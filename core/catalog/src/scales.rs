@@ -2,7 +2,7 @@
 //! Resolving references in dependency order avoids recursion on malformed data.
 use crate::{Catalog, Factor, MalformedTable, Result, Turning};
 use std::{collections::BTreeMap, ops::Mul};
-use unitcast_number::{CheckedDiv, Fraction, One, Zero, decimal, integer, pi};
+use unitcast_number::{CheckedDiv, Fraction, One, Zero, decimal, integer};
 
 #[derive(Debug, Clone)]
 pub struct Scale {
@@ -92,6 +92,7 @@ fn read(
 pub(crate) fn resolve<'a>(
     formulas: impl Iterator<Item = (&'a str, &'a str)>,
     currencies: &[String],
+    circle: &Fraction,
 ) -> Result<BTreeMap<String, Scale>> {
     let mut known = BTreeMap::new();
     for id in currencies {
@@ -104,13 +105,12 @@ pub(crate) fn resolve<'a>(
         );
     }
     let mut todo: Vec<_> = formulas.collect();
-    let circle = pi();
     let circle_name = crate::role("circle-constant")?;
     while !todo.is_empty() {
         let before = todo.len();
         let mut next = Vec::new();
         for (id, formula) in todo {
-            if let Some(scale) = read(formula, &known, &circle, circle_name)? {
+            if let Some(scale) = read(formula, &known, circle, circle_name)? {
                 if known.insert(id.into(), scale).is_some() {
                     return Err(MalformedTable);
                 }
@@ -129,7 +129,7 @@ pub(crate) fn resolve<'a>(
 pub struct Conversion<'a> {
     catalog: &'a Catalog,
     rates: &'a BTreeMap<String, Fraction>,
-    circle: Fraction,
+    circle: Option<Fraction>,
 }
 
 impl Catalog {
@@ -137,7 +137,7 @@ impl Catalog {
         Conversion {
             catalog: self,
             rates,
-            circle: pi(),
+            circle: None,
         }
     }
     pub fn turning(&self, expr: &[Factor]) -> Option<Turning> {
@@ -152,22 +152,27 @@ impl Catalog {
 impl Conversion<'_> {
     pub fn with_pi(mut self, circle: Fraction) -> Self {
         if circle > Fraction::zero() {
-            self.circle = circle;
+            self.circle = Some(circle);
         }
         self
+    }
+
+    fn scale(&self, scale: &Scale) -> Fraction {
+        self.circle
+            .as_ref()
+            .map_or_else(|| scale.factor.clone(), |circle| scale.factor_with(circle))
     }
 
     /// The rate of the reference currency is always one. A missing or
     /// non-positive quote means there is no conversion for this expression.
     pub fn factor_of(&self, expr: &[Factor]) -> Option<Fraction> {
-        let mut result = Fraction::one();
+        let mut result: Option<Fraction> = None;
         for (id, exponent) in expr {
-            let (id, count) = match id.split_once(' ') {
-                Some((count, _)) => (crate::single_id(id)?, decimal(count).ok()?),
-                None => (id.as_str(), Fraction::one()),
-            };
-            let scale = &self.catalog.unit(id)?.scale;
-            let mut factor = scale.factor_with(&self.circle).mul(count);
+            let scale = &self.catalog.unit(crate::single_id(id)?)?.scale;
+            let mut factor = self.scale(scale);
+            if let Some((count, _)) = id.split_once(' ') {
+                factor = factor.mul(decimal(count).ok()?);
+            }
             if let Some(code) = &scale.currency
                 && code != &self.catalog.base_currency
             {
@@ -180,23 +185,29 @@ impl Conversion<'_> {
             if bits.saturating_mul(u64::from(exponent.unsigned_abs())) > 100_000 {
                 return None;
             }
-            result = result.mul(factor.pow(*exponent));
-            if result.numer().bits().max(result.denom().bits()) > 100_000 {
+            let raised = match *exponent {
+                1 => factor,
+                -1 => factor.recip(),
+                power => factor.pow(power),
+            };
+            let product = match result {
+                Some(partial) => partial.mul(raised),
+                None => raised,
+            };
+            if product.numer().bits().max(product.denom().bits()) > 100_000 {
                 return None;
             }
+            result = Some(product);
         }
-        Some(result)
+        Some(result.unwrap_or_else(Fraction::one))
     }
 
     pub fn zero_of(&self, expr: &[Factor]) -> Fraction {
         if let [(id, 1)] = expr
             && let Some(unit) = self.catalog.unit(id)
+            && !unit.scale.shift.is_zero()
         {
-            return unit
-                .scale
-                .shift
-                .clone()
-                .mul(unit.scale.factor_with(&self.circle));
+            return unit.scale.shift.clone().mul(self.scale(&unit.scale));
         }
         Fraction::zero()
     }
@@ -228,6 +239,10 @@ impl Conversion<'_> {
         if power.unsigned_abs() > 512 {
             return None;
         }
-        Some(self.circle.clone().mul(integer(2)).pow(power))
+        if power == 0 {
+            return Some(Fraction::one());
+        }
+        let circle = self.circle.as_ref().unwrap_or(&self.catalog.circle);
+        Some(circle.mul(integer(2)).pow(power))
     }
 }

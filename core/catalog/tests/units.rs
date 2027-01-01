@@ -241,3 +241,41 @@ fn counted_factors() {
         assert_eq!(catalog.expression(invalid), None);
     }
 }
+
+#[test]
+fn compiled_scales_and_symbolic_powers_agree() {
+    let c = Catalog::load().unwrap();
+    let mut rates = BTreeMap::new();
+    for code in &c.currencies {
+        rates.insert(code.clone(), integer(1));
+    }
+    let conversion = c.conversion(&rates);
+    let explicit = c.conversion(&rates).with_pi(unitcast_number::pi());
+    for unit in &c.units {
+        let factors = [(unit.id.clone(), 1)];
+        assert_eq!(
+            conversion.factor_of(&factors).as_ref(),
+            Some(&unit.scale.factor),
+            "{}",
+            unit.id
+        );
+        assert_eq!(
+            conversion.factor_of(&factors),
+            explicit.factor_of(&factors),
+            "{}",
+            unit.id
+        );
+        assert_eq!(conversion.zero_of(&factors), explicit.zero_of(&factors));
+        assert_eq!(
+            conversion.factor_of(&[(unit.id.clone(), -1)]),
+            Some(unit.scale.factor.recip())
+        );
+    }
+    let circle = c.conversion(&rates).with_pi(integer(3));
+    let turn = c.expression("revolution").unwrap();
+    assert_eq!(circle.factor_of(&turn), Some(integer(6)));
+    assert_eq!(
+        circle.turn_factor(&c.expression("hertz").unwrap(), &turn),
+        Some(integer(6))
+    );
+}

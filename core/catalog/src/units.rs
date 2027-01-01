@@ -63,6 +63,7 @@ pub struct UnitSet {
 }
 
 pub struct Catalog {
+    pub(crate) circle: Fraction,
     pub units: Vec<Unit>,
     indexes: BTreeMap<String, usize>,
     pub sets: Vec<UnitSet>,
@@ -221,10 +222,12 @@ impl Catalog {
         let day = role("calendar-day")?;
         let (mut rows, sets) = table(day)?;
         let currencies = currency_codes().map(String::from).collect::<Vec<_>>();
+        let circle = unitcast_number::pi();
         let scales = scales::resolve(
             rows.iter()
                 .map(|row| (row.id.as_str(), row.formula.as_str())),
             &currencies,
+            &circle,
         )?;
         let currency = role("currency-dimension")?;
         rows.extend(currencies.iter().map(|id| Line {
@@ -349,6 +352,7 @@ impl Catalog {
         }
         Ok(Self {
             units: distinct,
+            circle,
             indexes,
             sets,
             currencies,
@@ -413,6 +417,9 @@ impl Catalog {
         Some(factors)
     }
     pub fn dimension(&self, factors: &[Factor]) -> Option<Dimension> {
+        if let [(id, 1)] = factors {
+            return Some(self.unit(single_id(id)?)?.dimension.clone());
+        }
         let mut map = BTreeMap::<String, Fraction>::new();
         for (id, power) in factors {
             for (name, n) in &self.unit(single_id(id)?)?.dimension.0 {
