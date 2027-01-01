@@ -269,6 +269,7 @@ impl Catalog {
                 id: row.id,
                 dimension,
                 size_rank: 0,
+                angle_group: None,
                 rate,
                 standard: scale.currency.clone(),
                 part,
@@ -334,7 +335,12 @@ impl Catalog {
             .enumerate()
             .map(|(i, u)| (u.id.clone(), i))
             .collect::<BTreeMap<_, _>>();
+        let mut groups = BTreeMap::new();
         for u in &mut distinct {
+            if u.traits.turning == Some(Turning::Angle) {
+                let next = groups.len();
+                u.unit.angle_group = Some(*groups.entry(u.scale.factor.clone()).or_insert(next));
+            }
             let rank = ranks.get(u.usual_id()).ok_or(MalformedTable)?;
             u.unit.size_rank = i32::try_from(*rank).map_err(|_| MalformedTable)?;
         }

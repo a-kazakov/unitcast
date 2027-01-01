@@ -11,11 +11,12 @@ use unitcast_number::{Fraction, One, decimal};
 use unitcast_parser::{UnitReading, UnitSpelling};
 
 fn placed(mark: &str) -> &str {
-    mark.trim_start_matches(['&', '!', '~', '%', '+', '='])
+    mark.trim_start_matches(['&', '!', '~', '%', '+'])
 }
 pub(crate) fn form_text(mark: &str) -> &str {
-    let text = placed(mark).trim_start_matches(['<']);
+    let text = placed(mark);
     let text = text.strip_prefix('$').unwrap_or(text);
+    let text = text.strip_prefix('<').unwrap_or(text);
     text.split_once('@').map_or(text, |(word, _)| word)
 }
 

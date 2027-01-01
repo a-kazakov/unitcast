@@ -6,4 +6,5 @@ currency-dimension S
 base-currency USD
 powers meter
 main-currencies 7
+circle-constant pi
 exclude-rates pi

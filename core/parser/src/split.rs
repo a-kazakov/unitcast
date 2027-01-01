@@ -1,75 +1,138 @@
-use crate::{*,lexicon::Sense};
+use crate::{lexicon::Sense, *};
 use std::collections::BTreeMap;
 use unicode_normalization::char::is_combining_mark;
 
-fn dense(c:char)->bool{
+fn dense(c: char) -> bool {
     matches!(c as u32,0xe00..=0xeff|0x1000..=0x109f|0x1780..=0x17ff|0x3040..=0x30ff|0x3400..=0x9fff|0xf900..=0xfaff|0x20000..=0x323af)
 }
 impl Parser {
-    pub(crate) fn split(&self,tokens:&[Token])->Vec<Token>{
-        let mut out=Vec::with_capacity(tokens.len());
-        for (i,t) in tokens.iter().enumerate(){
-            let name=&t.text;
-            if t.kind!=TokenKind::Word||name.chars().count()>128||self.known(&folded_key(name))||!self.data.zones.meanings_of(name,&[]).is_empty(){
-                out.push(t.clone());continue
+    pub(crate) fn split(&self, tokens: &[Token]) -> Vec<Token> {
+        let mut out = Vec::with_capacity(tokens.len());
+        for (i, t) in tokens.iter().enumerate() {
+            let name = &t.text;
+            if t.kind != TokenKind::Word
+                || name.chars().count() > 128
+                || self.known(&folded_key(name))
+                || !self.data.zones.meanings_of(name, &[]).is_empty()
+            {
+                out.push(t.clone());
+                continue;
             }
-            let followed=tokens.get(i.saturating_add(1)).is_some_and(|n|!n.space&&n.value().is_some());
-            let Some(pieces)=self.pieces(name,i>0&&!t.space,followed)else{out.push(t.clone());continue};
-            let mut pos=t.span.start;
-            for (n,text) in pieces.into_iter().enumerate(){
-                let end=pos.saturating_add(text.trim_matches('_').encode_utf16().count()).min(t.span.end);
-                let start=pos.min(end.saturating_sub(1));
-                out.push(Token{text,span:Span{start,end},space:n==0&&t.space,kind:TokenKind::Word});
-                pos=end;
+            let followed = tokens
+                .get(i.saturating_add(1))
+                .is_some_and(|n| !n.space && n.value().is_some());
+            let Some(pieces) = self.pieces(name, i > 0 && !t.space, followed) else {
+                out.push(t.clone());
+                continue;
+            };
+            let mut pos = t.span.start;
+            for (n, text) in pieces.into_iter().enumerate() {
+                let end = pos
+                    .saturating_add(text.trim_matches('_').encode_utf16().count())
+                    .min(t.span.end);
+                let start = pos.min(end.saturating_sub(1));
+                out.push(Token {
+                    text,
+                    span: Span { start, end },
+                    space: n == 0 && t.space,
+                    kind: TokenKind::Word,
+                });
+                pos = end;
             }
         }
         out
     }
-    fn pieces(&self,name:&str,glued:bool,followed:bool)->Option<Vec<String>>{
-        let tight=name.chars().any(dense);
-        let mut best=BTreeMap::new();
-        best.insert(name.len(),Vec::<String>::new());
-        let chars:Vec<_>=name.char_indices().map(|(i,_)|i).chain([name.len()]).collect();
-        for (i,(start,ch)) in name.char_indices().enumerate().collect::<Vec<_>>().into_iter().rev(){
-            if tight && start>0 && is_combining_mark(ch){continue}
-            for end in chars.iter().skip(i.saturating_add(1)).take(16).rev(){
-                let Some(rest)=best.get(end)else{continue};
-                if best.get(&start).is_some_and(|v|v.len()<=rest.len().saturating_add(1)){continue}
-                let part=name.get(start..*end)?;
-                let key=folded_key(part);
-                let valid=if tight{
-                    self.known(&key)||!self.data.zones.meanings_of(part,&[]).is_empty()
-                }else{self.words.get(&key).is_some_and(|v|v.iter().any(|w|matches!(w.sense,Sense::Number(_))))};
-                if valid{
-                    let mut result=vec![part.to_string()];
+    fn pieces(&self, name: &str, glued: bool, followed: bool) -> Option<Vec<String>> {
+        let tight = name.chars().any(dense);
+        let mut best = BTreeMap::new();
+        best.insert(name.len(), Vec::<String>::new());
+        let chars: Vec<_> = name
+            .char_indices()
+            .map(|(i, _)| i)
+            .chain([name.len()])
+            .collect();
+        for (i, (start, ch)) in name
+            .char_indices()
+            .enumerate()
+            .collect::<Vec<_>>()
+            .into_iter()
+            .rev()
+        {
+            if tight && start > 0 && is_combining_mark(ch) {
+                continue;
+            }
+            for end in chars.iter().skip(i.saturating_add(1)).take(16).rev() {
+                let Some(rest) = best.get(end) else { continue };
+                if best
+                    .get(&start)
+                    .is_some_and(|v| v.len() <= rest.len().saturating_add(1))
+                {
+                    continue;
+                }
+                let part = name.get(start..*end)?;
+                let key = folded_key(part);
+                let valid = if tight {
+                    self.known(&key) || !self.data.zones.meanings_of(part, &[]).is_empty()
+                } else {
+                    self.words
+                        .get(&key)
+                        .is_some_and(|v| v.iter().any(|w| matches!(w.sense, Sense::Number(_))))
+                };
+                if valid {
+                    let mut result = vec![part.to_string()];
                     result.extend(rest.iter().cloned());
-                    best.insert(start,result);
+                    best.insert(start, result);
                 }
             }
         }
-        if let Some(list)=best.remove(&0){return Some(list)}
-        if name.chars().any(|ch|ch as u32>0x24f)&&name.chars().all(|c|self.words.get(&folded_key(&c.to_string())).is_some_and(|v|v.iter().any(|w|matches!(w.sense,Sense::Constant(_))))){
-            return Some(name.chars().map(|ch|ch.to_string()).collect())
+        if let Some(list) = best.remove(&0) {
+            return Some(list);
         }
-        let marked=|part:&str|self.words.contains_key(&folded_key(part));
-        if followed&&marked(&format!("{name}_")){return Some(vec![format!("{name}_")])}
-        if glued&&marked(&format!("_{name}")){return Some(vec![format!("_{name}")])}
-        let mut longest=0;
-        let mut result=None;
-        for &a in chars.iter().take(17){
-            let prefix=format!("{}_",name.get(..a)?);
-            if a>0&&!marked(&prefix){continue}
-            for &b in chars.iter().rev().take(17){
-                let suffix=format!("_{}",name.get(b..)?);
-                if b<=a||b.saturating_sub(a)<=longest||b<name.len()&&!marked(&suffix){continue}
-                let core=name.get(a..b)?;
-                if !self.known(&folded_key(core))&&self.data.zones.meanings_of(core,&[]).is_empty(){continue}
-                let mut parts=Vec::new();
-                if a>0{parts.push(prefix.clone())}
+        if name.chars().any(|ch| ch as u32 > 0x24f)
+            && name.chars().all(|c| {
+                self.words
+                    .get(&folded_key(&c.to_string()))
+                    .is_some_and(|v| v.iter().any(|w| matches!(w.sense, Sense::Constant(_))))
+            })
+        {
+            return Some(name.chars().map(|ch| ch.to_string()).collect());
+        }
+        let marked = |part: &str| self.words.contains_key(&folded_key(part));
+        if followed && marked(&format!("{name}_")) {
+            return Some(vec![format!("{name}_")]);
+        }
+        if glued && marked(&format!("_{name}")) {
+            return Some(vec![format!("_{name}")]);
+        }
+        let mut longest = 0;
+        let mut result = None;
+        for &a in chars.iter().take(17) {
+            let prefix = format!("{}_", name.get(..a)?);
+            if a > 0 && !marked(&prefix) {
+                continue;
+            }
+            for &b in chars.iter().rev().take(17) {
+                let suffix = format!("_{}", name.get(b..)?);
+                if b <= a || b.saturating_sub(a) <= longest || b < name.len() && !marked(&suffix) {
+                    continue;
+                }
+                let core = name.get(a..b)?;
+                if !self.known(&folded_key(core))
+                    && !self.data.zones.is_beginning(core)
+                    && self.data.zones.meanings_of(core, &[]).is_empty()
+                {
+                    continue;
+                }
+                let mut parts = Vec::new();
+                if a > 0 {
+                    parts.push(prefix.clone())
+                }
                 parts.push(core.into());
-                if b<name.len(){parts.push(suffix)}
-                longest=b.saturating_sub(a);
-                result=Some(parts)
+                if b < name.len() {
+                    parts.push(suffix)
+                }
+                longest = b.saturating_sub(a);
+                result = Some(parts)
             }
         }
         result

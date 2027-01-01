@@ -47,6 +47,7 @@ fn read(
     formula: &str,
     known: &BTreeMap<String, Scale>,
     circle: &Fraction,
+    circle_name: &str,
 ) -> Result<Option<Scale>> {
     let (mut body, shift) = formula.split_once('+').unwrap_or((formula, "0"));
     let mut out = Scale::one();
@@ -60,7 +61,7 @@ fn read(
             out.currency = out.currency.or_else(|| size.currency.clone());
             power = size.power_of_pi;
             size.without_pi.clone()
-        } else if term == "pi" {
+        } else if term == circle_name {
             power = 1;
             Fraction::one()
         } else if let Ok(number) = decimal(term) {
@@ -104,11 +105,12 @@ pub(crate) fn resolve<'a>(
     }
     let mut todo: Vec<_> = formulas.collect();
     let circle = pi();
+    let circle_name = crate::role("circle-constant")?;
     while !todo.is_empty() {
         let before = todo.len();
         let mut next = Vec::new();
         for (id, formula) in todo {
-            if let Some(scale) = read(formula, &known, &circle)? {
+            if let Some(scale) = read(formula, &known, &circle, circle_name)? {
                 if known.insert(id.into(), scale).is_some() {
                     return Err(MalformedTable);
                 }

@@ -11,6 +11,7 @@ pub struct CatalogUnit {
     pub id: String,
     pub dimension: Dimension,
     pub size_rank: i32,
+    pub angle_group: Option<usize>,
     pub rate: Option<RateShape>,
     pub standard: Option<String>,
     pub part: Option<String>,

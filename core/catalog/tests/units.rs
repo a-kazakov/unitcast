@@ -65,6 +65,14 @@ fn consistent_units() {
     assert!(catalog.units.len() > 900);
     assert_eq!(&catalog.angles[..2], ["radian", "degree"]);
     assert_eq!(catalog.circular, "radian");
+    for a in &catalog.angles {
+        for b in &catalog.angles {
+            assert_eq!(
+                unit(a).angle_group == unit(b).angle_group,
+                unit(a).scale.factor == unit(b).scale.factor
+            );
+        }
+    }
     for u in &catalog.units {
         assert!(ids.insert(&u.id));
         assert!(u.scale.factor > Fraction::zero());

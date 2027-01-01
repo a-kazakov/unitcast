@@ -1,166 +1,379 @@
-use crate::{*,algebra::*,grammar::Reader,lexicon::Sense,search::Result};
-use unitcast_number::{One,integer};
+use crate::{algebra::*, grammar::Reader, lexicon::Sense, search::Result, *};
 use Production::*;
-pub(crate) struct Written{
-    pub list:Vec<UnitFactor>,pub part:bool,pub count:Fraction,
+use unitcast_number::{One, integer};
+pub(crate) struct Written {
+    pub list: Vec<UnitFactor>,
+    pub part: bool,
+    pub count: Fraction,
 }
-impl<'a> Reader<'a>{
-    pub fn unit(&self)->Option<&'a UnitSpelling>{self.parser.data.spellings.get(self.word()?.alt.unit?)}
-    pub fn unit_start(&self)->bool{
-        self.unit().is_some_and(|s|s.written_after&&!self.has(|p|matches!(p,TargetForm)))||self.word().is_some_and(|w|w.alt.uses.iter().any(|s|matches!(s,Sense::Prefix(_))))
+impl<'a> Reader<'a> {
+    pub fn unit(&self) -> Option<&'a UnitSpelling> {
+        self.parser.data.spellings.get(self.word()?.alt.unit?)
     }
-    pub fn spelled(&self,s:&UnitSpelling,span:Span,sign:i32)->Vec<UnitFactor>{
-        s.reading.factors.iter().map(|(id,n)|UnitFactor::new(id,n.saturating_mul(sign),span)).collect()
+    pub fn unit_start(&self) -> bool {
+        self.unit()
+            .is_some_and(|s| s.written_after && !self.has(|p| matches!(p, TargetForm)))
+            || self
+                .word()
+                .is_some_and(|w| w.alt.uses.iter().any(|s| matches!(s, Sense::Prefix(_))))
     }
-    pub fn read_units(&mut self,target:bool,inverted:bool)->Result<Written>{
-        let mut sign=if inverted{-1i32}else{1};
-        let mut list=Vec::new();
-        let mut count=Fraction::one();
-        let mut part=false;
-        let mut amount=None;
-        let start=self.span();
-        loop{
-            let mut power=1i32;
-            if let Some(n)=self.word().and_then(|w|w.alt.uses.iter().find_map(|s|if let Sense::Prefix(n)=s{Some(*n)}else{None})){
-                power=n;self.step();
+    pub fn spelled(&self, s: &UnitSpelling, span: Span, sign: i32) -> Vec<UnitFactor> {
+        s.reading
+            .factors
+            .iter()
+            .map(|(id, n)| UnitFactor::new(id, n.saturating_mul(sign), span))
+            .collect()
+    }
+    pub fn read_units(&mut self, target: bool, inverted: bool) -> Result<Written> {
+        let mut sign = if inverted { -1i32 } else { 1 };
+        let mut list = Vec::new();
+        let mut count = Fraction::one();
+        let mut part = false;
+        let mut amount = None;
+        let start = self.span();
+        loop {
+            let mut power = 1i32;
+            if let Some(n) = self.word().and_then(|w| {
+                w.alt.uses.iter().find_map(|s| {
+                    if let Sense::Prefix(n) = s {
+                        Some(*n)
+                    } else {
+                        None
+                    }
+                })
+            }) {
+                power = n;
+                self.step();
             }
-            let span=self.span();
-            let entry=self.unit().ok_or_else(||self.failure(Reason::Syntax))?;
+            let span = self.span();
+            let entry = self.unit().ok_or_else(|| self.failure(Reason::Syntax))?;
             self.step();
-            if !entry.reading.count.is_one(){
-                if !list.is_empty()||inverted||target{return Err(error(Reason::Syntax,if inverted{Span{start:span.start,end:span.start.saturating_add(entry.text.split_whitespace().next().unwrap_or_default().encode_utf16().count())}}else{span}))}
-                count=entry.reading.count.clone();
+            if !entry.reading.count.is_one() {
+                if !list.is_empty() || inverted || target {
+                    return Err(error(
+                        Reason::Syntax,
+                        if inverted {
+                            Span {
+                                start: span.start,
+                                end: span.start.saturating_add(
+                                    entry
+                                        .text
+                                        .split_whitespace()
+                                        .next()
+                                        .unwrap_or_default()
+                                        .encode_utf16()
+                                        .count(),
+                                ),
+                            }
+                        } else {
+                            span
+                        },
+                    ));
+                }
+                count = entry.reading.count.clone();
             }
-            if list.is_empty(){part=entry.part}
-            if self.take("^"){
-                let negative=self.take("-");
-                let n=self.small_integer().ok_or_else(||self.failure(Reason::Syntax))?;
-                power=if negative{n.saturating_neg()}else{n};self.step()
-            }else if let Some(n)=self.exponent(){power=n;self.step()}
-            else if self.word().is_some_and(|w|!w.space)&&matches!(self.small_integer(),Some(2|3))&&self.get(1).is_none_or(|n|n.alt.unit.is_none()){
-                power=self.small_integer().unwrap_or(1);self.step();
+            if (entry.part && (!list.is_empty() || inverted || target)) || part {
+                return Err(error(Reason::Syntax, span));
             }
-            if power==0||power.unsigned_abs()>10_000{return Err(error(Reason::InvalidNumber,self.previous()))}
-            let mut units=self.spelled(entry,span,power.saturating_mul(sign));
-            if let Some(n)=amount.take()&&let Some(first)=units.first_mut(){first.count=n}
+            if list.is_empty() {
+                part = entry.part
+            }
+            if self.take("^") {
+                let negative = self.take("-");
+                let n = self
+                    .small_integer()
+                    .ok_or_else(|| self.failure(Reason::Syntax))?;
+                power = if negative { n.saturating_neg() } else { n };
+                self.step()
+            } else if let Some(n) = self.exponent() {
+                power = n;
+                self.step()
+            } else if self.word().is_some_and(|w| !w.space)
+                && matches!(self.small_integer(), Some(2 | 3))
+                && self.get(1).is_none_or(|n| n.alt.unit.is_none())
+            {
+                power = self.small_integer().unwrap_or(1);
+                self.step();
+            }
+            if power == 0 || power.unsigned_abs() > 10_000 {
+                return Err(error(Reason::InvalidNumber, self.previous()));
+            }
+            if (entry.part || !entry.reading.count.is_one()) && power != 1 {
+                return Err(error(Reason::Syntax, span));
+            }
+            let mut units = self.spelled(entry, span, power.saturating_mul(sign));
+            if let Some(n) = amount.take()
+                && let Some(first) = units.first_mut()
+            {
+                first.count = n
+            }
             list.extend(units);
-            if list.len()>16{return Err(error(Reason::TooComplex,self.from(start)))}
-            let slash=self.is("/")||self.has(|p|matches!(p,JoinUnits));
-            if !slash&&!self.is("*"){break}
-            let Some(next)=self.get(1)else{break};
-            if slash&&next.token.text=="("&&self.get(2).is_some_and(|w|w.alt.unit.is_some()){
-                self.step();self.step();
-                if self.depth>=40{return Err(error(Reason::TooComplex,self.from(start)))}
-                self.depth=self.depth.saturating_add(1);
-                let mut nested=self.read_units(target,false)?;if !inverted{for f in &mut nested.list{f.exponent=f.exponent.saturating_neg()}}
-                self.depth=self.depth.saturating_sub(1);
-                if !self.take(")"){return Err(self.failure(Reason::Syntax))}
+            if list.len() > 16 {
+                return Err(error(Reason::TooComplex, self.from(start)));
+            }
+            let slash = self.is("/") || self.has(|p| matches!(p, JoinUnits));
+            if !slash && !self.is("*") {
+                break;
+            }
+            let Some(next) = self.get(1) else { break };
+            if slash && next.token.text == "(" && self.get(2).is_some_and(|w| w.alt.unit.is_some())
+            {
+                self.step();
+                self.step();
+                if self.depth >= 40 {
+                    return Err(error(Reason::TooComplex, self.from(start)));
+                }
+                self.depth = self.depth.saturating_add(1);
+                let mut nested = self.read_units(target, false)?;
+                if !inverted {
+                    for f in &mut nested.list {
+                        f.exponent = f.exponent.saturating_neg()
+                    }
+                }
+                self.depth = self.depth.saturating_sub(1);
+                if !self.take(")") {
+                    return Err(self.failure(Reason::Syntax));
+                }
                 list.extend(nested.list);
-                break
+                break;
             }
-            if target&&slash&&let Some(n)=next.token.value()&&self.get(2).is_some_and(|w|w.alt.unit.is_some()){
-                if !n.is_integer()||n<=&integer(0){return Err(self.failure(Reason::Syntax))}
-                amount=Some(n.to_integer());self.step();
-            }else{
-                let Some(other)=next.alt.unit.and_then(|i|self.parser.data.spellings.get(i))else{break};
-                if !other.written_after||!other.reading.count.is_one()||other.written_before&&self.get(2).is_some_and(|w|w.token.value().is_some()){break}
+            if target
+                && slash
+                && let Some(n) = next.token.value()
+                && self.get(2).is_some_and(|w| w.alt.unit.is_some())
+            {
+                if !n.is_integer() || n <= &integer(0) {
+                    return Err(self.failure(Reason::Syntax));
+                }
+                amount = Some(n.to_integer());
+                self.step();
+            } else {
+                let Some(other) = next
+                    .alt
+                    .unit
+                    .and_then(|i| self.parser.data.spellings.get(i))
+                else {
+                    break;
+                };
+                if !other.written_after
+                    || !other.reading.count.is_one()
+                    || other.written_before
+                        && self.get(2).is_some_and(|w| w.token.value().is_some())
+                {
+                    break;
+                }
             }
-            sign=if slash{-1}else{1};
+            sign = if slash { -1 } else { 1 };
             self.step();
         }
-        Ok(Written{list,part,count})
+        Ok(Written { list, part, count })
     }
-    pub fn next_target(&self)->bool{
-        self.get(1).is_none_or(|w|w.alt.unit.is_some()||w.alt.zone.is_some()||w.alt.has(|r|matches!(r,RadixLiteral|RadixPrefix|Epoch|Percentage))||w.alt.uses.iter().any(|s|matches!(s,Sense::Prefix(_))))
+    pub fn next_target(&self) -> bool {
+        self.get(1).is_none_or(|w| {
+            w.alt.unit.is_some()
+                || w.alt.zone.is_some()
+                || w.alt
+                    .has(|r| matches!(r, RadixLiteral | RadixPrefix | Epoch | Percentage))
+                || w.alt.uses.iter().any(|s| matches!(s, Sense::Prefix(_)))
+        })
     }
-    pub fn target_start(&self,explicit:bool)->bool{
-        self.unit_start()||self.word().is_some_and(|w|w.alt.zone.is_some()||w.alt.has(|p|matches!(p,RadixPrefix|RadixLiteral|Epoch|TargetForm)||explicit&&matches!(p,Percentage)))
+    pub fn target_start(&self, explicit: bool) -> bool {
+        self.unit_start()
+            || self.word().is_some_and(|w| {
+                w.alt.zone.is_some()
+                    || w.alt.has(|p| {
+                        matches!(p, RadixPrefix | RadixLiteral | Epoch | TargetForm)
+                            || explicit && matches!(p, Percentage)
+                    })
+            })
     }
-    pub fn target(&mut self,value:Value,explicit:bool)->Result<Value>{
-        let first=self.span();
-        let Some(word)=self.word()else{return Err(self.failure(Reason::Incomplete))};
-        let target=if word.alt.zone.is_some(){
-            crate::Target::Zone(self.zone(false)?.ok_or_else(||self.failure(Reason::Syntax))?)
-        }else if self.has(|r|matches!(r,Percentage)){
-            self.step();crate::Target::Percent
-        }else if self.has(|r|matches!(r,Epoch)){
-            self.step();crate::Target::Timestamp
-        }else if let Some((part,n))=word.alt.roles().find(|(r,_)|matches!(r,RadixPrefix|RadixLiteral)){
+    pub fn target(&mut self, value: Value, explicit: bool) -> Result<Value> {
+        let first = self.span();
+        let Some(word) = self.word() else {
+            return Err(self.failure(Reason::Incomplete));
+        };
+        let target = if word.alt.zone.is_some() {
+            crate::Target::Zone(
+                self.zone(false)?
+                    .ok_or_else(|| self.failure(Reason::Syntax))?,
+            )
+        } else if self.has(|r| matches!(r, Percentage)) {
             self.step();
-            let radix=if matches!(part,RadixPrefix){
-                if self.token().is_none_or(|t|t.value().is_none()){return Err(error(Reason::Syntax,first))}let n=self.small_integer().unwrap_or_default();self.step();n
-            }else{n.unwrap_or_default()};
-            if !(2..=36).contains(&radix){return Err(error(Reason::InvalidNumber,self.from(first)))}
+            crate::Target::Percent
+        } else if self.has(|r| matches!(r, Epoch)) {
+            self.step();
+            crate::Target::Timestamp
+        } else if let Some((part, n)) = word
+            .alt
+            .roles()
+            .find(|(r, _)| matches!(r, RadixPrefix | RadixLiteral))
+        {
+            self.step();
+            let radix = if matches!(part, RadixPrefix) {
+                if self.token().is_none_or(|t| t.value().is_none()) {
+                    return Err(error(Reason::Syntax, first));
+                }
+                let n = self.small_integer().unwrap_or_default();
+                self.step();
+                n
+            } else {
+                n.unwrap_or_default()
+            };
+            if !(2..=36).contains(&radix) {
+                return Err(error(Reason::InvalidNumber, self.from(first)));
+            }
             crate::Target::NumberBase(radix as u32)
-        }else{
-            if !self.unit_start()&&!self.has(|p|matches!(p,TargetForm)){return Err(self.failure(if word.token.value().is_some(){Reason::MissingOperator}else{Reason::Syntax}))}
-            let initial=self.read_units(true,false)?;
-            if initial.part&&!value.angle()&&value.shape.dim.is_none(){return Err(incompatible(value.span().union(self.previous())))}
-            let mut list=vec![initial.list];
-            while self.parser.defaults.iter().any(|p|matches!(p,AdjacentTarget)){
-                let sign=self.take("+")||self.take(",")||self.take(":");
-                let conjunction=self.has(|p|matches!(p,TargetList));
-                if conjunction{self.step()}
-                if !self.unit_start(){
-                    if sign||conjunction{return Err(if explicit{self.failure(Reason::Syntax)}else{error(Reason::Syntax,first)})}
-                    break
+        } else {
+            if !self.unit_start() && !self.has(|p| matches!(p, TargetForm)) {
+                return Err(self.failure(if word.token.value().is_some() {
+                    Reason::MissingOperator
+                } else {
+                    Reason::Syntax
+                }));
+            }
+            let initial = self.read_units(true, false)?;
+            if initial.part && !value.angle() && value.shape.dim.is_none() {
+                return Err(incompatible(value.span().union(self.previous())));
+            }
+            let mut list = vec![initial.list];
+            while self
+                .parser
+                .defaults
+                .iter()
+                .any(|p| matches!(p, AdjacentTarget))
+            {
+                let sign = self.take("+") || self.take(",") || self.take(":");
+                let conjunction = self.has(|p| matches!(p, TargetList));
+                if conjunction {
+                    self.step()
                 }
-                let before=self.span();
-                let next=self.read_units(true,false)?.list;
-                let prior=list.first().ok_or_else(||self.failure(Reason::Syntax))?;
-                let shape=self.parser.shape(prior);
-                let other=self.parser.shape(&next);
-                let standard=|u:&[UnitFactor]|u.first().and_then(|f|self.parser.data.units.get(&f.id)).and_then(|f|f.standard.as_ref());
-                if shape.point||other.point||shape.dim!=other.dim||standard(prior)!=standard(&next){
-                    return Err(if sign||conjunction{incompatible(self.from(first))}else{error(Reason::Syntax,before)})
+                if !self.unit_start() {
+                    if sign || conjunction {
+                        return Err(if explicit {
+                            self.failure(Reason::Syntax)
+                        } else {
+                            error(Reason::Syntax, first)
+                        });
+                    }
+                    break;
                 }
-                if !list.iter().any(|entry|entry.iter().map(|u|(&u.id,u.exponent)).eq(next.iter().map(|u|(&u.id,u.exponent)))){
+                let before = self.span();
+                let next = self.read_units(true, false)?.list;
+                let prior = list.first().ok_or_else(|| self.failure(Reason::Syntax))?;
+                let shape = self.parser.shape(prior);
+                let other = self.parser.shape(&next);
+                let standard = |u: &[UnitFactor]| {
+                    u.first()
+                        .and_then(|f| self.parser.data.units.get(&f.id))
+                        .and_then(|f| f.standard.as_ref())
+                };
+                if shape.point
+                    || other.point
+                    || shape.dim != other.dim
+                    || standard(prior) != standard(&next)
+                {
+                    return Err(if sign || conjunction {
+                        incompatible(self.from(first))
+                    } else {
+                        error(Reason::Syntax, before)
+                    });
+                }
+                if !list.iter().any(|entry| {
+                    entry
+                        .iter()
+                        .map(|u| (&u.id, u.exponent))
+                        .eq(next.iter().map(|u| (&u.id, u.exponent)))
+                }) {
                     list.push(next)
                 }
-                if list.len()>32{return Err(self.failure(Reason::TooComplex))}
+                if list.len() > 32 {
+                    return Err(self.failure(Reason::TooComplex));
+                }
             }
-            if list.len()==1{crate::Target::Unit(list.pop().unwrap_or_default())}else{crate::Target::Units(list)}
+            if list.len() == 1 {
+                crate::Target::Unit(list.pop().unwrap_or_default())
+            } else {
+                crate::Target::Units(list)
+            }
         };
-        let span=value.span().union(self.previous());
-        let result=self.convert(value,target,span);
-        if !explicit&&result.is_err(){return Err(error(Reason::Syntax,first))}
+        let span = value.span().union(self.previous());
+        let value = if value.moment() && self.has(|p| matches!(p, RangeEndSuffix)) {
+            self.remaining(value, self.span())?
+        } else {
+            value
+        };
+        let result = self.convert(value, target, span);
+        if !explicit && result.is_err() {
+            return Err(error(Reason::Syntax, first));
+        }
         result
     }
-    pub fn convert(&mut self,mut value:Value,mut target:crate::Target,span:Span)->Result<Value>{
-        let shape=match &mut target{
-            crate::Target::Zone(_)|crate::Target::Timestamp if value.moment()=>{
-                if value.kind()==Kind::Time{value=self.resolve_time(value)?}
+    pub fn convert(
+        &mut self,
+        mut value: Value,
+        mut target: crate::Target,
+        span: Span,
+    ) -> Result<Value> {
+        let shape = match &mut target {
+            crate::Target::Zone(_) | crate::Target::Timestamp if value.moment() => {
+                if value.kind() == Kind::Time {
+                    value = self.resolve_time(value)?
+                }
                 Shape::of(Kind::Moment)
             }
-            crate::Target::Percent if value.plain()=>Shape::of(Kind::Percent),
-            crate::Target::NumberBase(_) if value.plain()=>Shape::default(),
-            crate::Target::Unit(_)|crate::Target::Units(_) if !value.moment()&&value.kind()!=Kind::Part=>{
-                let entries:&mut[Vec<UnitFactor>]=match &mut target{
-                    crate::Target::Unit(u)=>std::slice::from_mut(u),crate::Target::Units(list)=>list,_=>return Err(incompatible(span))
+            crate::Target::Percent if value.plain() => Shape::of(Kind::Percent),
+            crate::Target::NumberBase(_) if value.plain() => Shape::default(),
+            crate::Target::Unit(_) | crate::Target::Units(_)
+                if !value.moment() && value.kind() != Kind::Part =>
+            {
+                let entries: &mut [Vec<UnitFactor>] = match &mut target {
+                    crate::Target::Unit(u) => std::slice::from_mut(u),
+                    crate::Target::Units(list) => list,
+                    _ => return Err(incompatible(span)),
                 };
-                let first=entries.first().ok_or_else(||incompatible(span))?;
-                let mut shape=self.parser.shape(first);
-                if value.plain()&&shape.dim.is_none()&&shape.below.is_empty(){
-                    let point=Span{start:value.span().end,end:value.span().end};
-                    self.open_angle(&mut value,point,None,first.first().map(|u|u.id.as_str()))?;
+                let first = entries.first().ok_or_else(|| incompatible(span))?;
+                let mut shape = self.parser.shape(first);
+                if value.plain() && shape.dim.is_none() && shape.below.is_empty() {
+                    let point = Span {
+                        start: value.span().end,
+                        end: value.span().end,
+                    };
+                    self.open_angle(
+                        &mut value,
+                        point,
+                        None,
+                        first.first().map(|u| u.id.as_str()),
+                    )?;
                 }
-                if shape.dim!=value.shape.dim{
-                    let below:Vec<_>=value.units.iter().filter(|u|u.exponent<0).cloned().collect();
-                    let dim=self.parser.shape(&below).dim;
-                    if !below.is_empty()&&value.shape.dim==shape.dim.product(&dim){
-                        for entry in entries.iter_mut(){entry.extend(below.clone())}
-                        shape.dim=value.shape.dim.clone();
-                        self.penalty=self.penalty.saturating_add(1000);
-                    }else if shape.dim==value.shape.dim.inverse(){
-                        self.penalty=self.penalty.saturating_add(1500);
-                    }else{return Err(incompatible(span))}
+                if shape.dim != value.shape.dim {
+                    let below: Vec<_> = value
+                        .units
+                        .iter()
+                        .filter(|u| u.exponent < 0)
+                        .cloned()
+                        .collect();
+                    let dim = self.parser.shape(&below).dim;
+                    if !below.is_empty() && value.shape.dim == shape.dim.product(&dim) {
+                        for entry in entries.iter_mut() {
+                            entry.extend(below.clone())
+                        }
+                        shape.dim = value.shape.dim.clone();
+                        self.penalty = self.penalty.saturating_add(1000);
+                    } else if shape.dim == value.shape.dim.inverse() {
+                        self.penalty = self.penalty.saturating_add(1500);
+                    } else {
+                        return Err(incompatible(span));
+                    }
                 }
-                value.units=entries.first().cloned().unwrap_or_default();
+                if shape.dim.is_none() && shape.below.is_empty() && shape.above.len() == 1 {
+                    shape = Shape::of(Kind::Angle)
+                }
+                value.units = entries.first().cloned().unwrap_or_default();
                 shape
             }
-            _=>return Err(incompatible(span))
+            _ => return Err(incompatible(span)),
         };
-        value.shape=shape;
-        value.wrap(|v|Expr::Convert(v,target,false),span)
+        value.shape = shape;
+        value.wrap(|v| Expr::Convert(v, target, false), span)
     }
 }

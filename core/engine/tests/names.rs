@@ -9,6 +9,16 @@ use unitcast_catalog::{BundledZones, Catalog, language_files};
 use unitcast_number::decimal;
 use unitcast_parser::{Expr, Parser, PrintedWords, Query, Reading, UnitPlace, UnitReading};
 
+/// Run complete tables even when several names fail. A single tokenizer
+/// change can affect many spellings that share a prefix.
+macro_rules! check {
+    ($errors:expr, $condition:expr, $($message:tt)*) => {
+        if !$condition {
+            $errors.push(format!($($message)*));
+        }
+    };
+}
+
 fn parser(catalog: &Catalog, code: &str) -> Parser {
     let data = catalog.parser_data(&[code.into()], code).unwrap();
     Parser::new(data, unitcast_rules::rules()).unwrap()
@@ -64,12 +74,14 @@ fn currencies_in_use() {
     let catalog = Catalog::load().unwrap();
     let parser = parser(&catalog, "en");
     let mut q = query("en");
+    let mut failures = vec![];
     let mut count = 0usize;
     let mut check = |text: String, code: &str, first: bool| {
         q.text = text;
         let ids = readings(&parser, &q);
         let n = if first { 1 } else { ids.len() };
-        assert!(
+        check!(
+            failures,
             ids.iter().take(n).any(|id| id == code),
             "{} expected {code}, got {ids:?}",
             q.text
@@ -106,6 +118,7 @@ fn currencies_in_use() {
         }
     }
     assert!(count > 145);
+    assert!(failures.is_empty(), "{failures:#?}");
 }
 
 #[test]
@@ -114,6 +127,7 @@ fn every_place_and_time_zone() {
     let parser = parser(&catalog, "en");
     let words = catalog.language("en").unwrap();
     let mut q = query("en");
+    let mut failures = vec![];
     let rows = include_str!("../../data/language/world-places.txt");
     let names = rows
         .lines()
@@ -122,7 +136,7 @@ fn every_place_and_time_zone() {
     assert!(names.len() > 7000);
     for name in names {
         q.text = format!("3 pm {name}");
-        assert!(parser.parse(&q).is_ok(), "{name}");
+        check!(failures, parser.parse(&q).is_ok(), "{name}");
     }
     let ambiguous = rows
         .lines()
@@ -132,8 +146,14 @@ fn every_place_and_time_zone() {
     assert!(ambiguous.len() > 300);
     for name in ambiguous {
         q.text = format!("3 pm {name}");
-        let menus = parser.parse(&q).unwrap().ambiguous_words;
-        assert_eq!(menus.len(), 1, "{name}");
+        let menus = parser
+            .parse(&q)
+            .map(|p| p.ambiguous_words)
+            .unwrap_or_default();
+        if menus.len() != 1 {
+            failures.push(format!("{name} has {} menus", menus.len()));
+            continue;
+        }
         let mut seen = BTreeSet::new();
         for option in &menus[0].options {
             let Reading::Zone(place) = option else {
@@ -141,8 +161,11 @@ fn every_place_and_time_zone() {
             };
             assert!(seen.insert(place), "{name} duplicates {place}");
             q.text = format!("3 pm {place}");
-            assert!(
-                parser.parse(&q).unwrap().ambiguous_words.is_empty(),
+            check!(
+                failures,
+                parser
+                    .parse(&q)
+                    .is_ok_and(|parsed| parsed.ambiguous_words.is_empty()),
                 "{name}: {place}"
             );
         }
@@ -154,7 +177,8 @@ fn every_place_and_time_zone() {
         q.text = "3 pm".into();
         let original = parser.parse(&q).unwrap().tree;
         q.text = parser.print(&original, &q.locale, &words).text;
-        assert!(
+        check!(
+            failures,
             parser
                 .parse(&q)
                 .is_ok_and(|again| original.same_meaning(&again.tree)),
@@ -162,6 +186,7 @@ fn every_place_and_time_zone() {
             q.text
         );
     }
+    assert!(failures.is_empty(), "{failures:#?}");
 }
 
 const CLASHES: &[&str] = &["R", "sb", "pm", "MN", "mN", "م.ب", "Gs", "TK", "Grad"];
@@ -182,7 +207,7 @@ fn ids(parser: &Parser, q: &mut Query, word: &str) -> Vec<String> {
 
 /// Group by spelling once. Rival readings are local to a name, even for
 /// languages whose short forms are shared by hundreds of prefixed units.
-fn check_names(catalog: &Catalog, code: &str) {
+fn check_names(catalog: &Catalog, code: &str, failures: &mut Vec<String>) {
     let words = catalog.language(code).unwrap();
     let parser = parser(catalog, code);
     let mut q = query(code);
@@ -215,7 +240,8 @@ fn check_names(catalog: &Catalog, code: &str) {
             && !text.to_lowercase().starts_with("marco")
         {
             let read = ids(&parser, &mut q, text);
-            assert!(
+            check!(
+                failures,
                 read.contains(id),
                 "{code}: {text} expected {id}, got {read:?}"
             );
@@ -250,7 +276,8 @@ fn check_names(catalog: &Catalog, code: &str) {
                 .first()
                 .and_then(|other| catalog.unit(other))
                 .is_some_and(|unit| unit.dimension == catalog.unit(id).unwrap().dimension);
-            assert!(
+            check!(
+                failures,
                 version || read.iter().any(|s| s == id),
                 "{code}: CLDR {name} expected {id}, got {read:?}"
             );
@@ -268,7 +295,11 @@ fn check_names(catalog: &Catalog, code: &str) {
             .collect::<BTreeSet<_>>();
         for name in &printed {
             let read = ids(&parser, &mut q, name);
-            assert_eq!(read.first(), Some(&unit.id), "{code}: {name} -> {read:?}");
+            check!(
+                failures,
+                read.first() == Some(&unit.id),
+                "{code}: {name} expected {id}, got {read:?}"
+            );
         }
         if !WITHOUT_CLEAR_NAME.contains(&(code, id)) {
             let mut names = printed.iter().map(String::as_str).collect::<BTreeSet<_>>();
@@ -290,7 +321,8 @@ fn check_names(catalog: &Catalog, code: &str) {
                     continue;
                 }
                 q.preferred.insert(Reading::Unit(rival.clone()), 1000.);
-                assert!(
+                check!(
+                    failures,
                     names
                         .iter()
                         .any(|n| ids(&parser, &mut q, n).first() == Some(&unit.id)),
@@ -309,7 +341,8 @@ fn check_names(catalog: &Catalog, code: &str) {
         {
             if !symbol.contains(['·', '⋅']) && !CLASHES.contains(&symbol.as_str()) {
                 let read = ids(&parser, &mut q, &symbol);
-                assert!(
+                check!(
+                    failures,
                     read.contains(&unit.id),
                     "{code}: {symbol} expected {id}, got {read:?}"
                 );
@@ -319,7 +352,8 @@ fn check_names(catalog: &Catalog, code: &str) {
                     q.locale.region = region.into();
                     let read = ids(&parser, &mut q, &symbol);
                     if let Some(other) = read.first().and_then(|s| catalog.unit(s)) {
-                        assert!(
+                        check!(
+                            failures,
                             other.usual_id() == id || unit.dimension != other.dimension,
                             "{code} {region}: {symbol} means {other:?}, expected {id}"
                         );
@@ -334,9 +368,15 @@ fn check_names(catalog: &Catalog, code: &str) {
 #[test]
 fn printed_names_and_symbols() {
     let catalog = Catalog::load().unwrap();
+    let mut failures = vec![];
     for code in language_codes() {
-        check_names(&catalog, code)
+        check_names(&catalog, code, &mut failures);
     }
+    assert!(
+        failures.is_empty(),
+        "{} failures: {failures:#?}",
+        failures.len()
+    );
 }
 
 fn language_request(code: &str) -> unitcast::Request {

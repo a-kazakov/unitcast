@@ -222,6 +222,7 @@ pub fn data() -> ParserData {
                         .map(|r| r.numerator.quotient(&r.denominator))
                         .unwrap_or_else(|| dimension(base)),
                     size_rank: pos as i32 + 1,
+                    angle_group: None,
                     part: part.map(String::from),
                     standard: standard.map(String::from),
                     arbitrary_zero: name == "swelter",
@@ -230,7 +231,7 @@ pub fn data() -> ParserData {
                 },
             );
             for place in [UnitPlace::Each, UnitPlace::Alone] {
-                let text = PrintedWords::name_of(&World,name,place);
+                let text = PrintedWords::name_of(&World, name, place);
                 data.spellings.push(UnitSpelling {
                     name: true,
                     ..spelling(&text, name)

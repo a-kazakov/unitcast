@@ -1,0 +1,141 @@
+//! Completing missing clock fields is limited to ranges.
+use crate::{algebra::*, clock::clock, grammar::Reader, search::Result, *};
+use Production::*;
+use unitcast_number::ToPrimitive;
+impl Reader<'_> {
+    fn as_clock(&self, mut v: Value, other: &Value, start: bool) -> Option<Value> {
+        if !v.plain() {
+            return Some(v);
+        }
+        if other.moment() && other.kind() != Kind::Time {
+            return None;
+        }
+        let Expr::Number(n, text) = &v.node.kind else {
+            return None;
+        };
+        let mut hour = n.to_integer().to_i32()?;
+        let minutes = text
+            .as_deref()
+            .and_then(|s| s.split_once('.'))
+            .map_or(Some(0), |(_, digits)| digits.parse().ok())?;
+        let flexible = minutes == 0 && text.as_ref().is_none_or(|t| !t.contains('.'));
+        if flexible && let Expr::Time(t, _) = &other.node.kind {
+            let alternate = hour.rem_euclid(12i32).saturating_add(12);
+            if start && hour > 0 && hour <= 12 && alternate <= i32::from(t.hour())
+                || !start
+                    && (t.hour() < 12 || other.explicit_half)
+                    && (1..12).contains(&hour)
+                    && hour < i32::from(t.hour())
+                    && alternate > i32::from(t.hour())
+            {
+                hour = alternate
+            }
+        }
+        v.node.kind = Expr::Time(clock(hour, minutes, 0)?, None);
+        v.shape = Shape::of(Kind::Time);
+        Some(v)
+    }
+    fn tomorrow(&self, v: Value) -> Result<Value> {
+        let mut v = self.resolve_time(v)?;
+        let span = v.span();
+        if let Expr::Moment(moment, _) = &mut v.node.kind {
+            *moment = moment
+                .date()
+                .tomorrow()
+                .map_err(|_| incompatible(span))?
+                .to_datetime(moment.time());
+        }
+        Ok(v)
+    }
+    pub fn remaining(&mut self, value: Value, span: Span) -> Result<Value> {
+        let reference = self.reference(span, value.kind() == Kind::Date)?;
+        let end = if let (Expr::Moment(now, _), Expr::Time(t, None)) =
+            (&reference.node.kind, &value.node.kind)
+            && now.time() > *t
+        {
+            self.tomorrow(value)?
+        } else {
+            self.resolve_time(value)?
+        };
+        self.moment_operation(Operator::Subtract, end, reference)
+    }
+    pub fn is_interval(&self, left: &Value) -> bool {
+        self.has(|p| matches!(p, RangeMiddle))
+            && (left.moment() || left.plain())
+            && !self.next_target()
+    }
+    pub fn range(&mut self, left: Value, right: Value) -> Result<Value> {
+        let span = left.span().union(right.span());
+        let mut left = self
+            .as_clock(left, &right, true)
+            .ok_or_else(|| incompatible(span))?;
+        let mut right = self
+            .as_clock(right, &left, false)
+            .ok_or_else(|| incompatible(span))?;
+        if !left.moment() || !right.moment() || left.shifted || right.shifted {
+            return Err(incompatible(span));
+        }
+        if let (Expr::Time(a, None), Expr::Time(b, None)) = (&left.node.kind, &right.node.kind)
+            && a > b
+        {
+            left = self.resolve_time(left)?;
+            right = self.tomorrow(right)?
+        }
+        self.moment_operation(Operator::Subtract, right, left)
+    }
+    pub fn moment_operation(
+        &mut self,
+        operator: Operator,
+        mut left: Value,
+        mut right: Value,
+    ) -> Result<Value> {
+        let span = left.span().union(right.span());
+        if operator == Operator::Subtract
+            && (left.plain() && right.kind() == Kind::Time
+                || left.kind() == Kind::Time && right.plain())
+        {
+            return self.range(left, right);
+        }
+        let duration = self
+            .parser
+            .data
+            .units
+            .get(&self.parser.data.clock)
+            .ok_or_else(|| incompatible(span))?
+            .dimension
+            .clone();
+        if operator == Operator::Add && right.moment() {
+            std::mem::swap(&mut left, &mut right)
+        }
+        let shape = if operator == Operator::Subtract && left.moment() && right.moment() {
+            if left.shifted || right.shifted {
+                return Err(incompatible(span));
+            }
+            if let (Expr::Time(a, None), Expr::Time(b, None)) = (&left.node.kind, &right.node.kind)
+            {
+                if a < b {
+                    std::mem::swap(&mut left, &mut right)
+                }
+            } else {
+                left = self.resolve_time(left)?;
+                right = self.resolve_time(right)?
+            }
+            Shape::quantity(duration)
+        } else if matches!(operator, Operator::Add | Operator::Subtract)
+            && left.moment()
+            && right.shape.dim == duration
+        {
+            if right.shifted {
+                return Err(incompatible(span));
+            }
+            left = self.resolve_time(left)?;
+            Shape::of(Kind::Moment)
+        } else {
+            return Err(incompatible(span));
+        };
+        Value::new(Expr::Binary(operator, left.node, right.node), span, shape).sized(
+            left.height.max(right.height),
+            left.weight.saturating_add(right.weight),
+        )
+    }
+}

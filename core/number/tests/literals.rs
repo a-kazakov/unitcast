@@ -50,3 +50,13 @@ fn long_literals_are_accepted_before_value_limits_are_checked() {
     assert!(decimal("1e100001").is_err());
     assert!(decimal("1e-100001").is_err());
 }
+
+#[test]
+fn rounding_keeps_a_bounded_number_of_significant_digits() {
+    assert_eq!(
+        significant(&(integer(365) / integer(12)), 10),
+        decimal("30.41666667").unwrap()
+    );
+    assert_eq!(significant(&integer(15), i32::MIN), integer(20));
+    assert_eq!(significant(&integer(15), i32::MAX), integer(15));
+}

@@ -1,186 +1,456 @@
 //! Prepare a bounded list of lexical alternatives before looking at dimensions.
-use crate::{*,lexicon::{Sense,Weights,Word},tokens::key};
-use std::collections::{BTreeMap,BTreeSet};
+use crate::{
+    lexicon::{Sense, Weights, Word},
+    tokens::key,
+    *,
+};
+use std::collections::{BTreeMap, BTreeSet};
 
-#[derive(Clone,Debug,Default)]
+#[derive(Clone, Debug, Default)]
 pub(crate) struct Alternative {
-    pub unit:Option<usize>,
-    pub uses:Vec<Sense>,
-    pub zone:Option<NamedZone>,
-    pub reading:Option<Reading>,
-    pub cost:i32,
-    pub languages:BTreeSet<String>,
+    pub unit: Option<usize>,
+    pub uses: Vec<Sense>,
+    pub zone: Option<NamedZone>,
+    pub reading: Option<Reading>,
+    pub cost: i32,
+    pub shifted: bool,
+    pub languages: BTreeSet<String>,
 }
 
 #[derive(Debug)]
 pub(crate) struct Term {
-    pub token:Token,
-    pub options:Vec<Alternative>,
-    pub languages:BTreeSet<String>,
+    pub token: Token,
+    pub options: Vec<Alternative>,
+    pub languages: BTreeSet<String>,
 }
 pub(crate) struct Sentence {
-    pub terms:Vec<Term>,
-    pub language_count:usize,
+    pub terms: Vec<Term>,
+    pub language_count: usize,
 }
-struct Phrase{
-    token:Token,
-    languages:BTreeSet<String>,
-    zones:Vec<NamedZone>,
+struct Phrase {
+    token: Token,
+    languages: BTreeSet<String>,
+    zones: Vec<NamedZone>,
 }
-fn capital(phrase:&str)->bool{
-    let mut letters=phrase.chars();
-    letters.next().is_some_and(char::is_uppercase)&&letters.next().is_none()
+fn capital(phrase: &str) -> bool {
+    let mut letters = phrase.chars();
+    letters.next().is_some_and(char::is_uppercase) && letters.next().is_none()
 }
-impl Parser{
-    pub(crate) fn prepare(&self,q:&Query,tokens:&[Token],short:bool)->Result<Sentence,ParseError>{
-        let whole=Span{start:0,end:q.text.encode_utf16().count()};
-        let too_large=ParseError{span:whole,reason:Reason::TooComplex};
-        let mut phrases=Vec::new();
-        let languages:Vec<_>=self.data.languages.iter().map(|l|l.code.clone()).collect();
-        let mut rest=tokens;
-        while let Some(first)=rest.first(){
-            let mut token=first.clone();
-            let mut length=1;
-            let mut zones=Vec::new();
-            if matches!(first.kind,TokenKind::Word|TokenKind::Sign) {
-                for n in (1..=rest.len().min(9)).rev(){
-                    let Some(group)=rest.get(..n)else{continue};
-                    if n>1&&short{continue}
-                    let text=key(group);
-                    let folded=folded_key(&text);
-                    let known=self.known(&folded);
-                    let possible_zone=first.kind==TokenKind::Word&&text.len()>1;
-                    let found=if possible_zone{self.data.zones.meanings_of(&text,&languages)}else{vec![]};
-                    if known||!found.is_empty(){
-                        if n>1&&found.is_empty()&&!self.words.contains_key(&folded)&&!self.entries(&folded).any(|(_,s)|(!s.case_sensitive||s.text==text)&&(s.written_after||rest.get(n).is_some_and(|t|t.value().is_some()))){continue}
-                        if n>1&&found.is_empty()&&let Some(last)=group.last()
-                            && self.words.get(&folded_key(&last.text)).is_some_and(|w|w.iter().any(|x|matches!(x.sense,Sense::Role(Production::Target,_))))
-                            &&rest.get(n).is_some_and(|t|self.entries(&folded_key(&t.text)).next().is_some())
-                            &&!rest.get(n).is_some_and(|t|self.words.get(&folded_key(&t.text)).is_some_and(|w|w.iter().any(|x|matches!(x.sense,Sense::Role(Production::Target,_))))){continue}
-                        token.text=text;
-                        if let Some(last)=group.last(){token.span=token.span.union(last.span)}
-                        zones=found;length=n;
-                        break
+impl Parser {
+    pub(crate) fn prepare(
+        &self,
+        q: &Query,
+        tokens: &[Token],
+        short: bool,
+    ) -> Result<Sentence, ParseError> {
+        let whole = Span {
+            start: 0,
+            end: q.text.encode_utf16().count(),
+        };
+        let too_large = ParseError {
+            span: whole,
+            reason: Reason::TooComplex,
+        };
+        let mut phrases = Vec::new();
+        let languages: Vec<_> = self.data.languages.iter().map(|l| l.code.clone()).collect();
+        let mut rest = tokens;
+        while let Some(first) = rest.first() {
+            let mut token = first.clone();
+            let mut length = 1;
+            let mut zones = Vec::new();
+            if matches!(first.kind, TokenKind::Word | TokenKind::Sign) {
+                for n in (1..=rest.len().min(9)).rev() {
+                    let Some(group) = rest.get(..n) else { continue };
+                    if n > 1 && short {
+                        continue;
+                    }
+                    let text = key(group);
+                    let folded = folded_key(&text);
+                    let known = self.known(&folded);
+                    let possible_zone = first.kind == TokenKind::Word && text.len() > 1;
+                    let found = if possible_zone {
+                        self.data.zones.meanings_of(&text, &languages)
+                    } else {
+                        vec![]
+                    };
+                    if known || !found.is_empty() {
+                        if n > 1
+                            && found.is_empty()
+                            && !self.words.contains_key(&folded)
+                            && !self.entries(&folded).any(|(_, s)| {
+                                (!s.case_sensitive || s.text == text)
+                                    && (s.written_after
+                                        || rest.get(n).is_some_and(|t| t.value().is_some()))
+                            })
+                        {
+                            continue;
+                        }
+                        if n > 1
+                            && found.is_empty()
+                            && let Some(last) = group.last()
+                            && self.words.get(&folded_key(&last.text)).is_some_and(|w| {
+                                w.iter()
+                                    .any(|x| matches!(x.sense, Sense::Role(Production::Target, _)))
+                            })
+                            && rest.get(n).is_some_and(|t| {
+                                self.entries(&folded_key(&t.text)).next().is_some()
+                                    || self.beginnings.contains(&folded_key(&t.text))
+                            })
+                            && !rest.get(n).is_some_and(|t| {
+                                self.words.get(&folded_key(&t.text)).is_some_and(|w| {
+                                    w.iter().any(|x| {
+                                        matches!(x.sense, Sense::Role(Production::Target, _))
+                                    })
+                                })
+                            })
+                        {
+                            continue;
+                        }
+                        token.text = text;
+                        if let Some(last) = group.last() {
+                            token.span = token.span.union(last.span)
+                        }
+                        zones = found;
+                        length = n;
+                        break;
                     }
                 }
             }
-            let folded=folded_key(&token.text);
-            let mut codes:BTreeSet<_>=self.entries(&folded).filter_map(|(_,s)|s.language.clone()).collect();
-            let after=phrases.last().is_some_and(|p:&Phrase|p.token.value().is_some());
-            for word in self.words.get(&folded).into_iter().flatten(){
-                if matches!(word.sense,Sense::Scale(_))&&!after{continue}
-                if let Some(language)=word.lang.and_then(|index|languages.get(index)){codes.insert(language.clone());}
+            let folded = folded_key(&token.text);
+            let mut codes: BTreeSet<_> = self
+                .entries(&folded)
+                .filter_map(|(_, s)| s.language.clone())
+                .collect();
+            let after = phrases
+                .last()
+                .is_some_and(|p: &Phrase| p.token.value().is_some());
+            for word in self.words.get(&folded).into_iter().flatten() {
+                if matches!(word.sense, Sense::Scale(_)) && !after {
+                    continue;
+                }
+                if let Some(language) = word.lang.and_then(|index| languages.get(index)) {
+                    codes.insert(language.clone());
+                }
             }
-            if codes.is_empty()&&!zones.is_empty(){codes.extend(self.data.zones.languages_of(&token.text))}
-            phrases.push(Phrase{token,zones,languages:codes});
-            rest=rest.get(length..).unwrap_or_default();
+            if codes.is_empty() && !zones.is_empty() {
+                codes.extend(self.data.zones.languages_of(&token.text))
+            }
+            phrases.push(Phrase {
+                token,
+                zones,
+                languages: codes,
+            });
+            rest = rest.get(length..).unwrap_or_default();
         }
-        let mut terms=Vec::new();
-        let base=self.language_weights(q);
-        let mut size=0usize;
-        for (i,phrase) in phrases.iter().enumerate(){
-            let mut weights=base.clone();
-            if phrase.languages.len()>1{
-                for other in &phrases{
-                    if other.token.kind!=TokenKind::Word || other.token.span==phrase.token.span || phrase.languages.is_subset(&other.languages){continue}
-                    for code in other.languages.intersection(&phrase.languages){
-                        if let Some(weight)=weights.get_mut(code){*weight=(*weight*1000.).min(1e90)}
+        let mut terms = Vec::new();
+        let base = self.language_weights(q);
+        let mut size = 0usize;
+        for (i, phrase) in phrases.iter().enumerate() {
+            let mut weights = base.clone();
+            if phrase.languages.len() > 1 {
+                for other in &phrases {
+                    if other.token.kind != TokenKind::Word
+                        || other.token.span == phrase.token.span
+                        || phrase.languages.is_subset(&other.languages)
+                    {
+                        continue;
+                    }
+                    for code in other.languages.intersection(&phrase.languages) {
+                        if let Some(weight) = weights.get_mut(code) {
+                            *weight = (*weight * 1000.).min(1e90)
+                        }
                     }
                 }
             }
-            let before=terms.last().is_some_and(|t:&Term|t.token.value().is_some());
-            let mut options=self.alternatives(phrase,q,&weights,before,i>0);
-            if options.is_empty()&&phrase.token.kind==TokenKind::Word {
-                let remainder=key(tokens.iter().find(|t|t.span.start==phrase.token.span.start).map(std::slice::from_ref).unwrap_or_default());
-                let incomplete=self.beginnings.contains(&folded_key(&remainder))||self.data.zones.is_beginning(&remainder);
-                let span=if incomplete{phrase.token.span.union(phrases.last().map_or(phrase.token.span,|last|last.token.span))}else{phrase.token.span};
-                return Err(ParseError{reason:if incomplete{Reason::Incomplete}else{Reason::UnknownWord},span})
+            let before = terms
+                .last()
+                .is_some_and(|t: &Term| t.token.value().is_some());
+            let mut options = self.alternatives(phrase, q, &weights, before, i > 0);
+            if options.is_empty() && phrase.token.kind == TokenKind::Word {
+                let remainder = key(tokens
+                    .iter()
+                    .find(|t| t.span.start == phrase.token.span.start)
+                    .map(std::slice::from_ref)
+                    .unwrap_or_default());
+                let incomplete = self.beginnings.contains(&folded_key(&remainder))
+                    || self.data.zones.is_beginning(&remainder);
+                let span = if incomplete {
+                    phrase.token.span.union(
+                        phrases
+                            .last()
+                            .map_or(phrase.token.span, |last| last.token.span),
+                    )
+                } else {
+                    phrase.token.span
+                };
+                return Err(ParseError {
+                    reason: if incomplete {
+                        Reason::Incomplete
+                    } else {
+                        Reason::UnknownWord
+                    },
+                    span,
+                });
             }
-            if options.is_empty(){options.push(Alternative::default())}
-            size=size.saturating_add(options.len());
-            if size>12_000{return Err(too_large)}
-            terms.push(Term{token:phrase.token.clone(),options,languages:phrase.languages.clone()});
+            if options.is_empty() {
+                options.push(Alternative::default())
+            }
+            size = size.saturating_add(options.len());
+            if size > 12_000 {
+                return Err(too_large);
+            }
+            terms.push(Term {
+                token: phrase.token.clone(),
+                options,
+                languages: phrase.languages.clone(),
+            });
         }
-        Ok(Sentence{terms,language_count:languages.len()})
+        Ok(Sentence {
+            terms,
+            language_count: languages.len(),
+        })
     }
-    fn alternatives(&self,p:&Phrase,q:&Query,weights:&Weights,after_number:bool,after:bool)->Vec<Alternative>{
-        let name=&p.token.text;
-        let folded=folded_key(name);
-        let mut out=Vec::new();
-        let mut groups:BTreeMap<Option<usize>,Vec<&Word>>=BTreeMap::new();
-        for w in self.words.get(&folded).into_iter().flatten(){
-            if w.exact.as_ref().is_some_and(|s|s!=name)
-                ||after&&capital(name)&&matches!(w.sense,Sense::Role(..))&&w.exact.is_none()
-                ||matches!(w.sense,Sense::Scale(_))&&!after_number {continue}
+    fn alternatives(
+        &self,
+        p: &Phrase,
+        q: &Query,
+        weights: &Weights,
+        after_number: bool,
+        after: bool,
+    ) -> Vec<Alternative> {
+        let name = &p.token.text;
+        let folded = folded_key(name);
+        let mut out = Vec::new();
+        let mut groups: BTreeMap<Option<usize>, Vec<&Word>> = BTreeMap::new();
+        for w in self.words.get(&folded).into_iter().flatten() {
+            if w.exact.as_ref().is_some_and(|s| s != name)
+                || after && capital(name) && matches!(w.sense, Sense::Role(..)) && w.exact.is_none()
+                || matches!(w.sense, Sense::Scale(_)) && !after_number
+            {
+                continue;
+            }
             groups.entry(w.lang).or_default().push(w)
         }
-        let ranked=self.ranked(name,q,weights);
-        let mut prior=0f64;
-        for &(index,points,usual) in &ranked{
-            let Some(spelling)=self.data.spellings.get(index)else{continue};
-            prior=prior.max(usual);
-            let reading=Reading::Unit(spelling.reading.clone());
-            let langs=self.entries(&folded).filter(|(_,s)|s.reading==spelling.reading).filter_map(|(_,s)|s.language.clone()).collect();
-            out.push((points,Alternative{unit:Some(index),reading:Some(reading),languages:langs,..Default::default()}))
+        let ranked = self.ranked(name, q, weights);
+        let mut prior = 0f64;
+        for &(index, points, usual) in &ranked {
+            let Some(spelling) = self.data.spellings.get(index) else {
+                continue;
+            };
+            prior = prior.max(usual);
+            let reading = Reading::Unit(spelling.reading.clone());
+            let langs = self
+                .entries(&folded)
+                .filter(|(_, s)| s.reading == spelling.reading)
+                .filter_map(|(_, s)| s.language.clone())
+                .collect();
+            out.push((
+                points,
+                Alternative {
+                    unit: Some(index),
+                    reading: Some(reading),
+                    languages: langs,
+                    ..Default::default()
+                },
+            ))
         }
-        let unit_count=out.len();
-        let mut choose_words=BTreeSet::new();
-        for (lang,words) in groups{
-            let ids:BTreeSet<_>=words.iter().map(|w|w.id.as_str()).collect();
-            let id=Reading::Word(format!("{folded}={}",ids.into_iter().collect::<Vec<_>>().join("+")));
-            let language=lang.and_then(|i|self.data.languages.get(i)).map(|l|&l.code);
-            let weight=language.and_then(|l|weights.get(l)).copied().unwrap_or(1.);
-            let points=score(Some(0),q.uses(&id))*weight;
-            let languages=language.cloned().into_iter().collect();
-            if !choose_words.insert(id.clone()){
-                if let Some((old,alt))=out.iter_mut().find(|(_,a)|a.reading.as_ref()==Some(&id)){
+        let unit_count = out.len();
+        let mut choose_words = BTreeSet::new();
+        for (lang, words) in groups {
+            let ids: BTreeSet<_> = words.iter().map(|w| w.id.as_str()).collect();
+            let id = Reading::Word(format!(
+                "{folded}={}",
+                ids.into_iter().collect::<Vec<_>>().join("+")
+            ));
+            let language = lang
+                .and_then(|i| self.data.languages.get(i))
+                .map(|l| &l.code);
+            let weight = language.and_then(|l| weights.get(l)).copied().unwrap_or(1.);
+            let points = score(Some(0), q.uses(&id)) * weight;
+            let languages: BTreeSet<_> = language.cloned().into_iter().collect();
+            if !choose_words.insert(id.clone()) {
+                if let Some((old, alt)) = out
+                    .iter_mut()
+                    .find(|(_, a)| a.reading.as_ref() == Some(&id))
+                {
                     alt.languages.extend(languages);
-                    *old=old.max(points)
+                    *old = old.max(points)
                 }
-                continue
+                continue;
             }
-            let mut uses:Vec<_>=words.iter().map(|w|w.sense.clone()).collect();
-            let ignored=uses.iter().any(|s|matches!(s,Sense::Role(Production::Ignore,_)));
-            if ignored{
-                uses.retain(|s|!matches!(s,Sense::Role(Production::Ignore,_)));
-                out.push((points,Alternative{uses:vec![Sense::Role(Production::Ignore,None)],cost:if uses.is_empty(){0}else{20_000},..Default::default()}));
+            let mut uses: Vec<_> = words.iter().map(|w| w.sense.clone()).collect();
+            if unit_count > 0
+                && uses
+                    .iter()
+                    .any(|s| matches!(s, Sense::Role(Production::TargetForm, _)))
+            {
+                for (_, o) in out.iter_mut().take(unit_count) {
+                    o.uses.push(Sense::Role(Production::TargetForm, None));
+                }
             }
-            if uses.is_empty(){continue}
-            let is_function=uses.iter().any(|s|matches!(s,Sense::Function(_)));
-            let is_word=uses.iter().any(|s|matches!(s,Sense::Number(_)|Sense::Scale(_)));
-            let cost=if unit_count>0&&is_function&&after_number{3000}else if unit_count>0&&is_word&&after_number{5}else{0};
-            out.push((points,Alternative{uses,reading:Some(id),languages,cost,..Default::default()}));
+            if unit_count > 0
+                && uses.iter().any(|s| {
+                    matches!(
+                        s,
+                        Sense::Role(Production::ClockPrefix | Production::ClockSuffix, Some(_))
+                    )
+                })
+            {
+                for (_, o) in out.iter_mut().take(unit_count) {
+                    o.shifted = true;
+                }
+            }
+            let ignored = uses
+                .iter()
+                .any(|s| matches!(s, Sense::Role(Production::Ignore, _)));
+            if ignored {
+                uses.retain(|s| !matches!(s, Sense::Role(Production::Ignore, _)));
+                out.push((
+                    points,
+                    Alternative {
+                        uses: vec![Sense::Role(Production::Ignore, None)],
+                        cost: if uses.is_empty() { 0 } else { 20_000 },
+                        ..Default::default()
+                    },
+                ));
+            }
+            if uses.is_empty() {
+                continue;
+            }
+            let is_function = uses.iter().any(|s| matches!(s, Sense::Function(_)));
+            let is_word = uses
+                .iter()
+                .any(|s| matches!(s, Sense::Number(_) | Sense::Scale(_)));
+            let cost = if unit_count > 0
+                && uses.iter().any(|s| {
+                    matches!(
+                        s,
+                        Sense::Role(Production::ClockPrefix | Production::ClockSuffix, _)
+                    )
+                }) {
+                2000
+            } else if unit_count > 0 && is_function && after_number {
+                3000
+            } else if unit_count > 0 && is_word && after_number {
+                5
+            } else {
+                0
+            };
+            let infix_count = uses
+                .iter()
+                .filter(|s| matches!(s, Sense::Role(Production::Infix(..), _)))
+                .count();
+            if infix_count > 1 {
+                let mut groups: Vec<_> = uses
+                    .split_inclusive(|s| matches!(s, Sense::Role(Production::Infix(..), _)))
+                    .collect();
+                if groups.last().is_some_and(|g| {
+                    !g.iter()
+                        .any(|s| matches!(s, Sense::Role(Production::Infix(..), _)))
+                }) {
+                    groups.pop();
+                }
+                for senses in groups {
+                    out.push((
+                        points,
+                        Alternative {
+                            uses: senses.to_vec(),
+                            reading: Some(id.clone()),
+                            languages: languages.clone(),
+                            cost,
+                            ..Default::default()
+                        },
+                    ));
+                }
+            } else {
+                out.push((
+                    points,
+                    Alternative {
+                        uses,
+                        reading: Some(id),
+                        languages,
+                        cost,
+                        ..Default::default()
+                    },
+                ));
+            }
         }
         // A unit and an operator of one language are two grammatical uses,
         // not two entries in the user's reading menu.
-        if choose_words.len()==1 && (p.languages.len()<2||unit_count==0){
-            for (_,alt) in out.iter_mut().skip(unit_count){alt.reading=None;}
+        if choose_words.len() == 1 && (p.languages.len() < 2 || unit_count == 0) {
+            for (_, alt) in out.iter_mut().skip(unit_count) {
+                alt.reading = None;
+            }
         }
-        let best=out.iter().map(|(points,_)|*points).fold(0f64,f64::max);
-        for (points,alt) in &mut out{
-            let ratio=best/points.max(f64::MIN_POSITIVE);
-            let other=prior/points.max(f64::MIN_POSITIVE);
-            let mut cost=if alt.reading.is_some(){100.*ratio.log2()}else{0.};
-            if other>=5.&&alt.unit.is_some(){cost+=4000.*other.log2()}
-            alt.cost=alt.cost.saturating_add(cost as i32)
+        let best = out.iter().map(|(points, _)| *points).fold(0f64, f64::max);
+        for (points, alt) in &mut out {
+            let ratio = best / points.max(f64::MIN_POSITIVE);
+            let other = prior / points.max(f64::MIN_POSITIVE);
+            let mut cost = if alt.reading.is_some() {
+                100. * ratio.log2()
+            } else {
+                0.
+            };
+            if other >= 5. && alt.unit.is_some() {
+                cost += 4000. * other.log2()
+            }
+            alt.cost = alt.cost.saturating_add(cost as i32)
         }
-        let mut names:Vec<_>=p.zones.iter().enumerate().map(|(rank,zone)|{
-            let id=Reading::Zone(zone.name.clone());
-            let mut value=zone.clone();
-            if p.zones.len()>1{value.source=Some(p.token.span)}
-            (score(Some(rank),q.uses(&id)),Alternative{zone:Some(value),reading:Some(id),..Default::default()})
-        }).collect();
-        names.sort_by(|a,b|b.0.total_cmp(&a.0));
-        for (rank,(_,alt)) in names.iter_mut().enumerate(){alt.cost=(rank as i32).saturating_mul(100)}
+        let mut names: Vec<_> = p
+            .zones
+            .iter()
+            .enumerate()
+            .map(|(rank, zone)| {
+                let id = Reading::Zone(zone.name.clone());
+                let mut value = zone.clone();
+                if p.zones.len() > 1 {
+                    value.source = Some(p.token.span)
+                }
+                (
+                    score(Some(rank), q.uses(&id)),
+                    Alternative {
+                        zone: Some(value),
+                        reading: Some(id),
+                        ..Default::default()
+                    },
+                )
+            })
+            .collect();
+        names.sort_by(|a, b| b.0.total_cmp(&a.0));
+        for (rank, (_, alt)) in names.iter_mut().enumerate() {
+            alt.cost = (rank as i32).saturating_mul(100)
+        }
         out.extend(names);
-        out.sort_by_key(|(_,a)|(a.cost,a.unit.is_some(),a.uses.iter().any(|s|matches!(s,Sense::Function(_)))));
-        out.into_iter().map(|(_,alt)|alt).collect()
+        out.sort_by_key(|(_, a)| {
+            (
+                a.cost,
+                a.unit.is_some(),
+                a.uses.iter().any(|s| matches!(s, Sense::Function(_))),
+            )
+        });
+        out.into_iter().map(|(_, alt)| alt).collect()
     }
 }
-impl Alternative{
-    pub fn roles(&self)->impl Iterator<Item=(Production,Option<i32>)>+'_{
-        self.uses.iter().filter_map(|s|if let Sense::Role(part,n)=s{Some((*part,*n))}else{None})
+impl Alternative {
+    pub fn roles(&self) -> impl Iterator<Item = (Production, Option<i32>)> + '_ {
+        self.uses.iter().filter_map(|s| {
+            if let Sense::Role(part, n) = s {
+                Some((*part, *n))
+            } else {
+                None
+            }
+        })
     }
-    pub fn has(&self,accept:impl Fn(Production)->bool)->bool{self.roles().any(|(part,_)|accept(part))}
-    pub fn number_word(&self)->Option<&NumberWord>{self.uses.iter().find_map(|s|if let Sense::Number(n)=s{Some(n)}else{None})}
+    pub fn has(&self, accept: impl Fn(Production) -> bool) -> bool {
+        self.roles().any(|(part, _)| accept(part))
+    }
+    pub fn number_word(&self) -> Option<&NumberWord> {
+        self.uses.iter().find_map(|s| {
+            if let Sense::Number(n) = s {
+                Some(n)
+            } else {
+                None
+            }
+        })
+    }
 }

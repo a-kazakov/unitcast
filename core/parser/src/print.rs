@@ -435,6 +435,7 @@ impl Writer<'_> {
                 self.put(self.words.timestamp())
             }
             Expr::Quantity(number, units) => {
+                let segment_start = self.line.segments.len();
                 let above = units.iter().any(|f| f.exponent > 0);
                 if !matches!(units.as_slice(),[f] if f.exponent==1&&f.stated) {
                     self.magnitude(number, arg);
@@ -448,6 +449,16 @@ impl Writer<'_> {
                     None
                 };
                 self.units(units, UnitPlace::After(value), false, !above, arg);
+                if let [f] = units.as_slice()
+                    && f.span == number.span
+                    && f.span == n.span
+                    && f.exponent == 1
+                    && let Some(last) = self.line.segments.last().copied()
+                    && let Some(first) = self.line.segments.get_mut(segment_start)
+                {
+                    first.printed.end = last.printed.end;
+                    self.line.segments.truncate(segment_start.saturating_add(1))
+                }
             }
             Expr::PerUnit(value, list) => {
                 self.node(value, level(&value.kind) < 6, arg);

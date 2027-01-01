@@ -284,3 +284,14 @@ fn rounding_marker_describes_the_whole_answer_but_is_never_copied() {
         "in ≈17.42 h"
     );
 }
+
+#[test]
+fn functions_count_angles_or_retain_their_units_as_requested() {
+    let engine = engine(&["en"], "en");
+    let request = request("en");
+    let rounded = engine.answer("round(atan(1))", &request);
+    assert_eq!(rounded.answers[0].text, "1 rad");
+    assert_eq!(rounded.menus[0].options.len(), 6);
+    let numeric = engine.answer("(asin(0.5) in rad) * 180 / pi", &request);
+    assert_eq!(numeric.answers[0].text, "30");
+}

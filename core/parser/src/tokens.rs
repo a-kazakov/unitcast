@@ -382,7 +382,10 @@ impl Scanner<'_> {
             .map(convert);
             return (
                 end,
-                self.range(start, end).iter().collect::<String>().to_ascii_lowercase(),
+                self.range(start, end)
+                    .iter()
+                    .collect::<String>()
+                    .to_ascii_lowercase(),
                 value,
             );
         }

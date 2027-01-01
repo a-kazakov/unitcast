@@ -73,7 +73,9 @@ fn rounded_integer(x: &Fraction, places: i32) -> BigInt {
     }
 }
 
-pub(crate) fn significant(x: &Fraction, digits: i32) -> Fraction {
+/// Round to a bounded decimal precision with ties away from zero.
+pub fn significant(x: &Fraction, digits: i32) -> Fraction {
+    let digits = digits.clamp(1, 10_000);
     let places = digits.saturating_sub(1).saturating_sub(exponent(x));
     scaled(rounded_integer(x, places), places)
 }
