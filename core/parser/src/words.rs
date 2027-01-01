@@ -894,6 +894,26 @@ impl Parser {
             }
             hour = term.token.text.len() <= 2 && term.token.text.parse::<u8>().is_ok();
         }
+        // A final question about the time left marks an endpoint. Treating
+        // either of its words as optional could create a duration.
+        let question = |a: &Alternative| a.has(|r| matches!(r, Production::UnitQuestion));
+        let suffix = |a: &Alternative| a.has(|r| matches!(r, Production::RangeEndSuffix));
+        if let [hour, colon, minute, middle @ .., ask, unit, end] = terms.as_mut_slice()
+            && hour.token.value().is_some()
+            && colon.token.text == ":"
+            && minute.token.value().is_some()
+            && middle.iter().all(|t| {
+                t.options
+                    .iter()
+                    .any(|a| a.has(|r| matches!(r, Production::UnitFirst)))
+            })
+            && unit.options.iter().any(|o| o.unit.is_some())
+            && ask.options.iter().any(question)
+            && end.options.iter().any(suffix)
+        {
+            ask.options.retain(question);
+            end.options.retain(suffix);
+        }
         disambiguate_connectors(&mut terms);
         Ok(Sentence {
             terms,

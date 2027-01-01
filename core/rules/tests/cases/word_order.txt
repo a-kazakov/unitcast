@@ -28,6 +28,7 @@ Primo 5 kiom zorks gise	Primo 5, 2027 − Dudeka 29, 2026 → zorks
 Primo 5 gise kiom zorks gise	Primo 5, 2027 − Dudeka 29, 2026 → zorks
 9:00-17:00 kiom zorks gise	5:00 late − 9:00 early → zorks
 23:00 kiom zorklets gise	Dudeka 29, 2026, 11:00 late home − Dudeka 29, 2026, 9:36 late home → zorklets
+25:00 kiom zorklets gise	IncompatibleUnits: 25:00 kiom zorklets gise
 until Primo 5	Primo 5, 2027 − Dudeka 29, 2026
 100 FRB wo 5 zorks	100 FRB ÷ 5 zorks
 100 FRB wo zork	100 FRB/zork

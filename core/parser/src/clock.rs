@@ -574,10 +574,12 @@ impl Reader<'_> {
                     })
                 || start_duration)
         {
-            // A duration inferred from the digits alone is a last resort.
-            // Prefer a stated unit even when optional words precede it.
-            if hour >= 24 && !per {
-                self.penalty = self.penalty.saturating_add(100_000);
+            if let Some([middle @ .., ask, _, end]) = self.words.get(self.at..)
+                && middle.iter().all(|w| w.alt.has(|r| matches!(r, UnitFirst)))
+                && ask.alt.has(|r| matches!(r, UnitQuestion))
+                && end.alt.has(|r| matches!(r, RangeEndSuffix))
+            {
+                return Err(incompatible(span.union(end.token.span)));
             }
             let short = seconds.is_none()
                 && (hour >= 24

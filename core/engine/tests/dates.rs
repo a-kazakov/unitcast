@@ -397,17 +397,20 @@ fn a_duration_target_can_be_marked_by_the_unit_itself_inside_parentheses() {
 }
 
 #[test]
-fn a_written_duration_unit_takes_priority_over_implicit_minutes() {
+fn a_wait_needs_a_time_of_day_but_a_duration_can_exceed_twenty_four_hours() {
     let r = request("en");
-    for (code, text) in [
-        ("az", "39328:30-a neçə saat qalıb"),
-        ("uz", "39328:30 ga necha soat qoldi"),
+    for (code, text, duration) in [
+        ("az", "39328:30-a neçə saat qalıb", "39328:30 saat"),
+        ("uz", "39328:30 ga necha soat qoldi", "39328:30 soat"),
     ] {
         let e = engine(&[code], "en");
+        let error = e.answer(text, &r).error.unwrap();
+        assert_eq!(error.reason, unitcast::Reason::IncompatibleUnits, "{text}");
+        assert_eq!(error.span.text(text), Some(text));
         assert_eq!(
-            e.answer(text, &r).parsed.unwrap().text,
+            e.answer(duration, &r).parsed.unwrap().text,
             "39,328.5 hours",
-            "{text}"
+            "{duration}"
         );
     }
 }
