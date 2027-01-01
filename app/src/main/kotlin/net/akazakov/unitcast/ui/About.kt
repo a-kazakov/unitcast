@@ -30,7 +30,7 @@ private const val REPOSITORY = "https://github.com/a-kazakov/unitcast"
 private class Link(@StringRes val name: Int, val address: String, @StringRes val details: Int? = null)
 
 private val ownPages = listOf(
-    Link(R.string.source_code, REPOSITORY, R.string.source_code_licence),
+    Link(R.string.source_code, REPOSITORY, R.string.source_code_host),
     Link(R.string.privacy_policy, "$REPOSITORY/blob/main/PRIVACY.md"),
     Link(R.string.licences, "$REPOSITORY/blob/main/NOTICE"),
 )
