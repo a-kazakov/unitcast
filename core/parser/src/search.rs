@@ -466,7 +466,7 @@ impl Parser {
                         // division need not cancel a product's divisor.
                         if known_dimension && written_product(&tree)
                             || matches!(&tree.kind, Expr::Binary(Operator::Divide, _, amount)
-                                if term.token.span.start >= amount.span.start || !written_rate_or_power(amount))
+                                if known_dimension || term.token.span.start >= amount.span.start || !written_rate_or_power(amount))
                             || matches!(&tree.kind, Expr::PerUnit(_, units)
                                 if units.iter().any(|u| u.span == term.token.span))
                         {

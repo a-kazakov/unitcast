@@ -279,10 +279,11 @@ impl Reader<'_> {
                             && self
                                 .get(offset.saturating_add(3))
                                 .is_some_and(|n| n.token.value().is_some())
-                        || w.alt
-                            .uses
-                            .iter()
-                            .any(|s| matches!(s, crate::lexicon::Sense::Function(_)))
+                        || (w.alt.number_word().is_some()
+                            || w.alt
+                                .uses
+                                .iter()
+                                .any(|s| matches!(s, crate::lexicon::Sense::Function(_))))
                             && self
                                 .parser
                                 .shape(&self.spelled(unit, start, 1))

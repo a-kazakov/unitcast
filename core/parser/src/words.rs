@@ -1259,6 +1259,20 @@ impl Parser {
                         .any(|s| matches!(s, Sense::Operator(Operator::Add | Operator::Subtract)))
                 });
             }
+            // A symbol with an attached exponent is a unit, even if a
+            // language also uses the letter as a word for subtraction.
+            if phrase.token.text.chars().count() == 1
+                && options.iter().any(|a| a.unit.is_some())
+                && next.is_some_and(|p| {
+                    !p.token.space && matches!(p.token.text.as_bytes(), [b'2'..=b'9'])
+                })
+            {
+                options.retain(|a| {
+                    !a.uses
+                        .iter()
+                        .any(|s| matches!(s, Sense::Operator(Operator::Subtract)))
+                });
+            }
             let attached_constant = before
                 && !phrase.token.space
                 && options
@@ -1671,6 +1685,10 @@ impl Parser {
                 || denominator
                 || !follows_number
                     && !terms.is_empty()
+                    // A scale can be the amount after a fronted target.
+                    && !matches!(terms, [unit, marker]
+                       if unit.options.iter().any(|a| a.unit.is_some())
+                       && marker.options.iter().any(|a| a.has(|p| matches!(p, Production::Target))))
                     // A scale may introduce the next measured amount.
                     && !next.is_some_and(|p| self.entries(&folded_key(&p.token.text)).next().is_some())
                     && !terms
