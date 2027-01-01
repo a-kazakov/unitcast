@@ -107,6 +107,9 @@ class ForRuleTest {
             "2 blips for ¤5/zork each" to "2 blips × 5 FRB/zork/blip",
             "¤5 each per zork for 2 blips" to "2 blips × 5 FRB/zork/blip",
             "2 blips/zork for ¤5 each" to "2 blips/zork × 5 FRB/blip",
+            "¤5/zork each for 2 blips for 3 zorks" to "2 blips × 5 FRB/zork/blip × 3 zorks",
+            "¤5/zork each for 3 zorks for 2 blips" to "2 blips × ((5 FRB/zork × 3 zorks)/blip)",
+            "2 blips for 3 zorks at ¤5/zork each" to "2 blips × ((3 zorks × 5 FRB/zork)/blip)",
             "¤3 for 5 blips" to "3 FRB ÷ 5 blips",
         )
     }

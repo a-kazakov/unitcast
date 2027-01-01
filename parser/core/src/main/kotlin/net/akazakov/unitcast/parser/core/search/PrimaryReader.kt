@@ -11,6 +11,7 @@ import net.akazakov.unitcast.parser.core.rule.ValueType
 import net.akazakov.unitcast.parser.core.rule.WrittenUnit
 import net.akazakov.unitcast.parser.core.token.Token
 import net.akazakov.unitcast.parser.core.token.constantAt
+import net.akazakov.unitcast.parser.core.token.isInsidePhrase
 import net.akazakov.unitcast.parser.core.tree.ConstantValue
 import net.akazakov.unitcast.parser.core.tree.NumberLiteral
 import net.akazakov.unitcast.parser.core.tree.Operator

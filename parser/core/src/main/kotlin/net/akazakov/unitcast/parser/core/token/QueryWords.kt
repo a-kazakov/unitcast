@@ -96,11 +96,6 @@ internal class QueryWords(
         new.filter { it.roles.isNotEmpty() }.flatMapTo(HashSet(earlier?.roles.orEmpty())) { it.roles }
     }
 
-    /** Whether a phrase that begins at [start] or later goes on behind the token before [end]. */
-    fun isInsidePhrase(start: Int, end: Int): Boolean =
-        (start..<end).any { index -> phrasesAt(index).any { it.end > end } }
-
-
     /** The longest name of a zone or a place at [start]. */
     fun zoneAt(start: Int): WordMatch<NamedZone>? = zones.getOrPut(start) {
         reach.add(start)
@@ -126,6 +121,10 @@ internal class QueryWords(
     fun isKnown(start: Int, end: Int): Boolean = phrasesAt(start).any { it.end == end } ||
         meanings.unitsAt(start, end).any { it.writtenAfter || tokens[end] is Token.Number || numberWordAt(end) != null }
 }
+
+/** Whether a phrase that begins at [start] or later goes on behind the token before [end]. */
+internal fun QueryWords.isInsidePhrase(start: Int, end: Int): Boolean =
+    (start..<end).any { index -> phrasesAt(index).any { it.end > end } }
 
 /** Whether a word for a number ends before the token [end]. */
 internal fun QueryWords.isNumberWordBefore(end: Int): Boolean =

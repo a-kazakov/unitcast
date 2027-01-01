@@ -112,11 +112,14 @@ internal class CallReader(
         }
     }
 
-    /** The index of the next value behind one that ends at [end]. With nothing between them, a sign is an operator. */
+    /**
+     * The index of the next value behind one that ends at [end]. Without a separator between them, a sign or a word for
+     * one is an operator, whatever else the word means.
+     */
     private fun nextInList(end: Int): Int? {
         val separated = if (isSeparator(end)) end + 1 else end
         val next = joins.firstNotNullOfOrNull { state.words.roleAt(separated, it) }?.end ?: separated
-        val isOperator = next == end && SIGNS.any { state.operatorEnd(end, it) != null }
+        val isOperator = separated == end && SIGNS.any { state.operatorEnd(end, it) != null }
         return next.takeUnless { isOperator }
     }
 

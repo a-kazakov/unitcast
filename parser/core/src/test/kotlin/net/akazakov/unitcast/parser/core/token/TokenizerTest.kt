@@ -14,7 +14,13 @@ class TokenizerTest {
     private val language = TinyLanguage()
     private val names = language.functions.associateBy { it.phrase }
     private val tokenizer =
-        Tokenizer(language.numberSyntax, language.ignoredEndings, names::get, { it.lowercase() == "bl" })
+        Tokenizer(
+            language.numberSyntax,
+            language.ignoredEndings,
+            names::get,
+            { it.lowercase() == "bl" },
+            { it == "pluso" },
+        )
 
     @Test
     fun `letters, digits and signs are separate tokens`() {
@@ -153,6 +159,7 @@ class TokenizerTest {
         assertEquals("number(5) sign(,) number(100) sign(-) number(1000)", valuesIn("biggest 5,100 -1,000"))
         assertEquals("number(5) sign(,) sign(-) number(100) sign(*) number(1234)", valuesIn("biggest 5,-100 * 1,234"))
         assertEquals("number(1) sign(/) number(2) sign(,) number(3)", valuesIn("biggest 1/2,3"))
+        assertEquals("number(3) sign(,) number(7) word(pluso) number(1000)", valuesIn("biggest 3,7 pluso 1,000"))
     }
 
     @Test

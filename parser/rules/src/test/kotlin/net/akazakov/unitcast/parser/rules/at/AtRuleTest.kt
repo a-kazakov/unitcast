@@ -198,4 +198,12 @@ class AtRuleTest {
             "5 blips/zork at ¤3 each" to "5 blips/zork × 3 FRB/blip",
         )
     }
+
+    @Test
+    fun `a price does not say how many there are`() {
+        assertMeanings(
+            "5 each at ¤3" to "5 × 3 FRB",
+            "5 blips each at ¤3" to "5 blips × 3 FRB/blip",
+        )
+    }
 }

@@ -1,6 +1,8 @@
 package net.akazakov.unitcast.parser.core.token
 
 import net.akazakov.unitcast.parser.core.language.WordRole
+import net.akazakov.unitcast.parser.core.tree.Convert
+import net.akazakov.unitcast.parser.core.tree.Node
 
 /** The role of words that the parser leaves out, such as a mark of the object of a sentence. */
 public val silent: WordRole = WordRole("silent")
@@ -41,8 +43,11 @@ internal enum class SilentWords {
 internal class SpokenTokens(
     val tokens: TokenList,
     /** Whether a question for the number of a unit is left out. */
-    val lacksQuestion: Boolean,
-)
+    private val lacksQuestion: Boolean,
+) {
+    /** Whether the [tree] can be the meaning of the query. A question for the number of a unit wants a conversion. */
+    fun isAnswer(tree: Node): Boolean = !lacksQuestion || tree is Convert
+}
 
 /** The [tokens] without the silent words. */
 internal fun withoutSilentWords(tokens: TokenList, words: QueryWords, which: SilentWords): SpokenTokens {

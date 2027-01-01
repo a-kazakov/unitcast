@@ -104,13 +104,13 @@ public object DateTimeRule : ContextRule {
 
     override val parts: List<RulePart> =
         listOf(
+            LiteralPart(setOf(whichDayToday, fromToday)) { listOfNotNull(TodayReader(it).read()) },
             LiteralPart(
                 setOf(now, fromToday, noon, midnight, beforeNoon, afterNoon, night) +
                     setOf(oclock, oclockBefore, halfHour, halfPast, pastHour) +
                     setOf(at, isoSeparator, isoUtc, of, ordinal, per, inUnit, era, zoneBefore, zoneAfter, ofReversed) +
                     weeks.flatMap { listOf(it.word, it.weekday) },
             ) { scope -> DateTimeReader(scope).read() },
-            LiteralPart(setOf(whichDayToday)) { listOfNotNull(TodayReader(it).read()) },
             PostfixPart(unix, PostfixLevel.Number) { _, operand, word ->
                 val node = Timestamp(operand.node, operand.node.span.union(word))
                 Outcome.Accepted(Operand(node, ValueType.Moment))

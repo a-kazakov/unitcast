@@ -52,7 +52,7 @@ public fun Algebra.cancelOrDivide(value: Operand, divisor: Operand): Outcome = w
 }
 
 /** Nobody divides by a price, so that a word that also has another meaning before one rather has that one. */
-private val Operand.isPrice: Boolean
+internal val Operand.isPrice: Boolean
     get() = node.unitFactors().singleOrNull()?.unit?.standard != null
 
 /**
@@ -111,33 +111,4 @@ public fun Algebra.perUnitOf(value: Operand, amount: Operand): Outcome? {
     val unit = value.node.unitFactors()
     val divisors = UnitExpression(unit.map { it.copy(exponent = -it.exponent) })
     return if (unit.isEmpty() || unit.any { it.exponent < 0 }) null else perUnit(amount, divisors)
-}
-
-/**
- * The [amount] for each one of the unit of [count], or for each one of a plain number. The total is of its type, or, if
- * the count is a rate, a rate for the same.
- */
-public fun Algebra.totalOf(count: Operand, amount: Operand): Outcome {
-    val counted = count.node.unitFactors().filter { it.exponent > 0 }
-    val isRate = count.type.denominators.isNotEmpty()
-    return if (counted.isEmpty()) {
-        if (count.type.isPlain) multiply(count, amount) else incompatible
-    } else {
-        val divisors = UnitExpression(counted.map { it.copy(exponent = -it.exponent) })
-        perUnit(amount, divisors).then { multiply(count, it) }.then {
-            // An angle of a function for one unit is a quantity, as the line says.
-            val hasOwnType = isRate || amount.type.kind == ValueType.Kind.Angle
-            Outcome.Accepted(if (hasOwnType) it else Operand(it.node, amount.type))
-        }
-    }
-}
-
-/**
- * The total if one side is an amount for each and the other one says how many there are, or `null` for anything else.
- * An amount that is already a rate for the other side is no amount for each one of it.
- */
-public fun Algebra.totalOfEach(left: Operand, right: Operand): Outcome? = when {
-    right.isForEach && !right.isRateFor(left) -> totalOf(left, right)
-    left.isForEach && !left.isRateFor(right) -> totalOf(right, left)
-    else -> null
 }

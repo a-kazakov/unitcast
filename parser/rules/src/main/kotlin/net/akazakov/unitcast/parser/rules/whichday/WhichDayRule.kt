@@ -5,9 +5,11 @@ import net.akazakov.unitcast.parser.core.rule.ContextRule
 import net.akazakov.unitcast.parser.core.rule.LiteralMatch
 import net.akazakov.unitcast.parser.core.rule.LiteralPart
 import net.akazakov.unitcast.parser.core.rule.LiteralScope
+import net.akazakov.unitcast.parser.core.rule.Outcome
 import net.akazakov.unitcast.parser.core.rule.RulePart
 import net.akazakov.unitcast.parser.core.rule.TargetMatch
 import net.akazakov.unitcast.parser.core.rule.TargetPart
+import net.akazakov.unitcast.parser.core.tree.Convert
 import net.akazakov.unitcast.parser.core.tree.Target
 
 /**
@@ -31,7 +33,11 @@ public object WhichDayRule : ContextRule {
     private fun readMoment(scope: LiteralScope): List<LiteralMatch> {
         val word = scope.roleAt(scope.start, whichDay) ?: return emptyList()
         return scope.expressionsAt(word.end).mapNotNull { moment ->
-            moment.toLiteral { scope.context.algebra.convert(it, Target.Day, scope.span(scope.start, moment.end)) }
+            moment.toLiteral {
+                val isDay = (it.node as? Convert)?.target == Target.Day
+                val span = scope.span(scope.start, moment.end)
+                if (isDay) Outcome.Accepted(it) else scope.context.algebra.convert(it, Target.Day, span)
+            }
         }
     }
 }

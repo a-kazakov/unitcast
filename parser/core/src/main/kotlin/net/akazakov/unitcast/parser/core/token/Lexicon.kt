@@ -101,5 +101,8 @@ internal class Lexicon(
     }
 }
 
+/** Whether [key] is a word for an operator. */
+internal fun Lexicon.isOperator(key: String): Boolean = isUsed(key) { it is WordUse.Operator }
+
 private fun beginnings(phrase: String): List<String> =
     phrase.indices.filter { phrase[it] == ' ' }.map { phrase.substring(0, it) }

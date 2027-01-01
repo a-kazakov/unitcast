@@ -11,6 +11,7 @@ internal class ArgumentScopes(
     /** What is read of the text so far. */
     private val tokens: List<Token>,
     private val functionOf: (String) -> FunctionName?,
+    private val isOperator: (String) -> Boolean,
 ) {
     /** For the whole query and each open parenthesis, the position up to which arguments stand there. */
     private val scopes = ArrayDeque(listOf(0))
@@ -31,7 +32,7 @@ internal class ArgumentScopes(
     /** Whether commas separate arguments at the number that starts at [start], the next token. */
     fun areSeparatedAt(start: Int): Boolean {
         if (start >= scopes.last() && startsList()) {
-            val end = text.endOfList(start)
+            val end = text.endOfList(start, isOperator)
             if (!groupWithZero.containsMatchIn(text.substring(start, end))) scopes[scopes.lastIndex] = end
         }
         return start < scopes.last()
@@ -64,29 +65,44 @@ internal class ArgumentScopes(
 }
 
 /** Where a list whose first value is at [start] ends: at a parenthesis that closes around it or at an operator. */
-private fun String.endOfList(start: Int): Int {
+private fun String.endOfList(start: Int, isOperator: (String) -> Boolean): Int {
     var depth = 0
     var before = ' '
     for (index in start..<length) {
         val sign = this[index]
         if (sign == '(') depth++
         if (sign == ')') depth--
-        if (depth < 0 || (depth == 0 && isOperatorAt(index, before))) return index
+        val isOperation = isSignAt(index, before) || isWordAt(index, before, isOperator)
+        if (depth < 0 || (depth == 0 && isOperation)) return index
         if (!sign.isWhitespace()) before = sign
     }
     return length
 }
 
+/** Whether a word for an operator begins at [index]. Behind a separator it is the sign of the next value. */
+private fun String.isWordAt(index: Int, before: Char, isOperator: (String) -> Boolean): Boolean {
+    val isBeginning = this[index].isLetter() && !this[index - 1].isLetter()
+    return isBeginning && !before.isSeparator() && wordsAt(index).any(isOperator)
+}
+
+private fun Char.isSeparator(): Boolean = this == ',' || this == ';'
+
+/** The words from [index] on, one of them and up to as many as an operator can have. */
+private fun String.wordsAt(index: Int): List<String> = operatorWords.matchAt(this, index)?.value
+    ?.let { all -> all.indices.filter { all[it] == ' ' }.map { all.substring(0, it) } + all }.orEmpty()
+
+private val operatorWords = Regex("""[\p{L}\p{M}]+(?: [\p{L}\p{M}]+){0,2}""")
+
 /**
  * Whether an operator stands at [index], with the character [before] it. The sign of the next value is none, nor is the
  * slash in a fraction.
  */
-private fun String.isOperatorAt(index: Int, before: Char): Boolean {
+private fun String.isSignAt(index: Int, before: Char): Boolean {
     val isSpaced = getOrNull(index + 1)?.isWhitespace() == true
     return when (this[index]) {
         '*', '×', '÷' -> true
         '/' -> isSpaced
-        '+', '-', '−' -> before != ',' && before != ';' && (isSpaced || before.isDigit() || before == ')')
+        '+', '-', '−' -> !before.isSeparator() && (isSpaced || before.isDigit() || before == ')')
         else -> false
     }
 }

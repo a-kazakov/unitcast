@@ -78,7 +78,8 @@ public class Algebra internal constructor(private val moments: MomentAlgebra, pr
             operand.type.isMoment || operand.type.hasArbitraryZero -> null
             else -> Negate(node, span)
         }
-        return negated?.let { Outcome.Accepted(Operand(it, operand.type)) } ?: incompatible
+        return negated?.let { Outcome.Accepted(Operand(it, operand.type, isForEach = operand.isForEach)) }
+            ?: incompatible
     }
 
     /** A number of units. The angle that a function returns has a unit already, so another one converts it. */
@@ -139,7 +140,7 @@ public class Algebra internal constructor(private val moments: MomentAlgebra, pr
         ) {
             it.isPlain || it.isAngle
         }
-    }
+    }.let { shown -> if (value.isForEach) shown.then { Outcome.Accepted(it.forEach()) } else shown }
 
     /**
      * The [base] increased or decreased by an [amount]. If only the amount is a percentage, it is a part of
@@ -221,8 +222,10 @@ private inline fun converted(
 /** Whether something can be so many times this. */
 internal val ValueType.hasMultiples: Boolean get() = isAmount && !hasArbitraryZero
 
-private fun accepted(operator: Operator, left: Operand, right: Operand, type: ValueType): Outcome =
-    Outcome.Accepted(Operand(Binary(operator, left.node, right.node, left.node.span.union(right.node.span)), type))
+private fun accepted(operator: Operator, left: Operand, right: Operand, type: ValueType): Outcome {
+    val node = Binary(operator, left.node, right.node, left.node.span.union(right.node.span))
+    return Outcome.Accepted(Operand(node, type, isForEach = left.isForEach || right.isForEach))
+}
 
 internal val incompatible: Outcome = Outcome.Rejected(Reason.IncompatibleUnits)
 

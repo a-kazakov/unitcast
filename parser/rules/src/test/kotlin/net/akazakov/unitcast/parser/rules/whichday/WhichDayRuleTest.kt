@@ -38,6 +38,18 @@ class WhichDayRuleTest {
     }
 
     @Test
+    fun `a day next to today is one in the zone next to it`() {
+        assertMeanings(
+            "today in far away" to "Dudeka 30, 2026 → which-weekday",
+            "today now in far away" to "Dudeka 30, 2026 → which-weekday",
+            "far away today" to "Dudeka 30, 2026 → which-weekday",
+            "which-weekday today in far away" to "Dudeka 30, 2026 → which-weekday",
+            "today 5 late in far away" to "Dudeka 29, 2026, 5:00 late home → far away",
+            "today" to "Dudeka 29, 2026",
+        )
+    }
+
+    @Test
     fun `an amount has no day`() {
         assertFailures(Reason.IncompatibleUnits, "which-weekday 3 blips" to "which-weekday 3 blips")
     }

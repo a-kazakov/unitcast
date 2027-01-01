@@ -56,6 +56,7 @@ class WrittenAnswersTest {
         assertEquals("Tuesday, December 29, 2026", main("what day is it").second)
         assertEquals("Wednesday, December 30, 2026", main("what day is it in Tokyo").second)
         assertEquals("Wednesday, December 30, 2026", main("what day is it right now in Tokyo").second)
+        assertEquals("Thursday, December 31, 2026", main("what day is tomorrow in Tokyo").second)
         assertEquals("2026年12月30日水曜日", answered("東京は今日何曜日", "ja").answers.single().text)
         assertEquals(
             "miércoles, 30 de diciembre de 2026",

@@ -149,7 +149,7 @@ function tan: tangens för, tangens av, tangens
 function ln: naturliga logaritmen av, naturliga logaritmen för, naturliga logaritmen, naturlig logaritm
 function log: logaritmen av, logaritmen för, logaritmen, logaritm, tiologaritmen av
 function abs: absolutbeloppet av, absolutbelopp, absolutvärdet av
-function average: medelvärdet av, genomsnittet av, medelvärde, genomsnitt, snittet av
+function average: medelvärdet av, genomsnittet av, medelvärde av, genomsnitt av, medelvärde, genomsnitt, snittet av
 function sum: summan av, summa
 function min: minsta av, minimum av
 function max: största av, maximum av

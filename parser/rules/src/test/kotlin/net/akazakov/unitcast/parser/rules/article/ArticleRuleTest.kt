@@ -34,6 +34,11 @@ class ArticleRuleTest {
     }
 
     @Test
+    fun `two rates for the same do not make a total`() {
+        assertFailures(Reason.IncompatibleUnits, "5 blips/zork * (¤3/zork each)" to "5 blips/zork * (¤3/zork each)")
+    }
+
+    @Test
     fun `a side without a unit is incompatible`() {
         assertFailures(
             Reason.IncompatibleUnits,
@@ -67,6 +72,11 @@ class ArticleRuleTest {
             "5 blips * ¤3 each" to "5 blips × 3 FRB/blip",
             "(¤3 each) * 5 blips" to "5 blips × 3 FRB/blip",
             "5 zorks/blip each * 2 blips" to "5 zorks/blip × 2 blips",
+            "-¤3 each * 5 blips" to "5 blips × (−3 FRB/blip)",
+            "¤3 each a zork * 5 blips" to "5 blips × 3 FRB/zork/blip",
+            "(¤3 each + ¤2 each) * 5 blips" to "5 blips × ((3 FRB + 2 FRB)/blip)",
+            "(¤3 each / 2) * 5 blips" to "5 blips × ((3 FRB ÷ 2)/blip)",
+            "5 blips * (10% off ¤3 each)" to "5 blips × ((3 FRB − 10% × 3 FRB)/blip)",
         )
     }
 }

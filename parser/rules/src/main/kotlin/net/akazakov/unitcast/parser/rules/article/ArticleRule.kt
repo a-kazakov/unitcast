@@ -41,14 +41,22 @@ public object ArticleRule : ContextRule {
             LiteralPart(setOf(article), ::readOne),
             UnitJoinPart(article),
             UnitJoinPart(each, canEnd = true),
-            InfixPart(Trigger.Word(each), Level.Product, right = Level.Phrase) { context, left, right ->
+            InfixPart(
+                Trigger.Word(each),
+                Level.Product,
+                right = Level.Phrase,
+                isPossibleAt = { !it.isBeforeArticle() },
+            ) { context, left, right ->
                 context.algebra.cancelOrDivide(left, right)
             },
             PostfixPart(each, PostfixLevel.Neighbour) { _, amount, _ ->
-                Outcome.Accepted(Operand(amount.node, amount.type, isGrouped = amount.isGrouped, isForEach = true))
+                Outcome.Accepted(amount.forEach())
             },
             SignPart(Operator.Multiply) { context, left, right -> context.algebra.totalOfEach(left, right) },
         )
+
+    /** In `5 blips each a zork`, the article is the one that divides. */
+    private fun LiteralScope.isBeforeArticle(): Boolean = roleAt(start, each)?.let { roleAt(it.end, article) } != null
 
     private fun readOne(scope: LiteralScope): List<LiteralMatch> {
         val word = scope.roleAt(scope.start, article)

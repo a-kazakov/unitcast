@@ -19,9 +19,9 @@ import net.akazakov.unitcast.parser.core.token.SpokenTokens
 import net.akazakov.unitcast.parser.core.token.TokenList
 import net.akazakov.unitcast.parser.core.token.Tokenizer
 import net.akazakov.unitcast.parser.core.token.WordSplitter
+import net.akazakov.unitcast.parser.core.token.isOperator
 import net.akazakov.unitcast.parser.core.token.silent
 import net.akazakov.unitcast.parser.core.token.withoutSilentWords
-import net.akazakov.unitcast.parser.core.tree.Convert
 
 /**
  * Finds out what a line of text says.
@@ -39,7 +39,13 @@ public class QueryParser(private val catalog: UnitCatalog, private val pack: Lan
     private val parts = RuleParts(rules)
     private val lexicon = Lexicon(catalog, pack, Relations(parts.relations))
     private val tokenizer =
-        Tokenizer(pack.numberSyntax, pack.ignoredEndings, lexicon::functionOf, lexicon::isAbbreviation)
+        Tokenizer(
+            pack.numberSyntax,
+            pack.ignoredEndings,
+            lexicon::functionOf,
+            lexicon::isAbbreviation,
+            lexicon::isOperator,
+        )
     private val splitter = WordSplitter(lexicon)
     private val languages = pack.languages.map { it.code }
 
@@ -70,8 +76,9 @@ public class QueryParser(private val catalog: UnitCatalog, private val pack: Lan
             val attempts = if (hasHabits) listOf(personal, usual) else listOf(usual)
             val results = spokenTokens(tokens, query, attempts.first()).asSequence().flatMap { spoken ->
                 attempts.map { priorities ->
-                    val readings = Attempts(query, spoken.tokens, priorities, lexicon, catalog, pack, parts)
-                    QueryReader(query.choices, readings).read().takeUnless { spoken.lacksQuestion && !it.isConversion }
+                    val readings = Attempts(query, spoken, priorities, lexicon, catalog, pack, parts)
+                    QueryReader(query.choices, readings).read()
+                        .takeUnless { it is ParseResult.Success && !spoken.isAnswer(it.tree) }
                 }
             }
             results.firstMeaning(whole)
@@ -89,9 +96,6 @@ public class QueryParser(private val catalog: UnitCatalog, private val pack: Lan
             .distinctBy { spoken -> (0..<spoken.tokens.size).map { spoken.tokens[it].span } }
     }
 }
-
-/** Whether this is a conversion, which a question for the number of a unit asks for, or an error. */
-private val ParseResult.isConversion: Boolean get() = this !is ParseResult.Success || tree is Convert
 
 /**
  * The first one of the results that is a meaning, or else an error for the [whole] query. A `null` has a meaning that

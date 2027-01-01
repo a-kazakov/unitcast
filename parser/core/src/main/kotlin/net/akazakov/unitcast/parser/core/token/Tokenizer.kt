@@ -60,14 +60,16 @@ internal class TokenList(
 }
 
 /**
- * Splits a text into tokens. It knows no word: [functionOf] tells it where commas separate arguments, and
- * [isAbbreviation] which words a dot belongs to, so that it does not begin the number after them.
+ * Splits a text into tokens. It knows no word: [functionOf] tells it where commas separate arguments, [isOperator]
+ * which words end a list of them, and [isAbbreviation] which words a dot belongs to, so that it does not begin the
+ * number after them.
  */
 internal class Tokenizer(
     private val syntax: NumberSyntax,
     private val ignoredEndings: Set<String>,
     private val functionOf: (String) -> FunctionName?,
     private val isAbbreviation: (String) -> Boolean,
+    private val isOperator: (String) -> Boolean,
 ) {
     fun tokenize(text: String, locale: LocaleData): TokenList = plainText(text, locale).let { plain ->
         Run(plain, NumberScanner(plain, locale, syntax)).readAll()
@@ -76,7 +78,7 @@ internal class Tokenizer(
     private inner class Run(private val text: String, private val numbers: NumberScanner) {
         private val tokens = mutableListOf<Token>()
 
-        private val arguments = ArgumentScopes(text, tokens, functionOf)
+        private val arguments = ArgumentScopes(text, tokens, functionOf, isOperator)
         private var invalidNumber: ParseError? = null
         private var position = 0
 

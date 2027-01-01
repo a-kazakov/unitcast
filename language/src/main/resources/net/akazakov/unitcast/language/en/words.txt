@@ -59,7 +59,7 @@ decimal-mark: point
 # --- dates and times
 ordinal: st, nd, rd, th
 era: -
-now: now, current time, local time, time now, right now, time, the time, current local time, what time is it, what time is it now, what time is it right now, what is the time, what's the time
+now: now, currently, at the moment, current time, local time, time now, right now, time, the time, current local time, what time is it, what time is it now, what time is it right now, what is the time, what's the time
 from-today -1: yesterday
 from-today 0: today
 from-today 1: tomorrow
@@ -78,7 +78,7 @@ this: this
 next: next
 last: last
 which-weekday: day of the week, day of week, weekday, what day of the week is, what day of the week was, what day of the week will be, what day of the week, what day is, what day was, what day will it be, what day will be, what weekday is, what weekday was, which day is, day of the week for, day of the week of
-which-weekday-today: today's date, date today, what day is it, what day is it today, what day is today, what is today's date, what is the date today, what's the date today, what's the date, what is the date, what date is it, what date is it today, what date is today, current date, what day of the week is it, what day of the week is today
+which-weekday-today: today's date, date today, what day is it, what day is it today, what day is today, what is today's date, what is the date today, what's the date today, what's the date, what is the date, what date is it, what date is it today, what date is today, current date, what day of the week is it, what day of the week is today, which day is it, which day is today, which day of the week is it, what weekday is it
 zone-difference: time difference, time difference between, time zone difference, time zone difference between
 place-ending: -
 # --- arithmetic
