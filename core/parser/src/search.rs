@@ -199,7 +199,6 @@ impl Analysis<'_> {
                 })
                 && e.span.start <= token.span.start
                 && e.span.end >= token.span.end
-                && e.reason != Reason::UnknownWord
             {
                 e.span = token.span
             }
@@ -564,8 +563,8 @@ impl Parser {
     }
 }
 
-// Prefer an explanation of the entire query. Without one, highlight
-// the first unconsumed word of the longest successful prefix.
+// Prefer errors that account for the complete expression. For syntax
+// mistakes, highlight the first token beyond the longest valid prefix.
 struct Diagnosis {
     error: ParseError,
     rank: (u8, usize, i32),
@@ -591,76 +590,45 @@ impl Diagnosis {
             let operator = matches!(next.token.text.as_str(), "+" | "-" | "*" | "/" | "^" | "→")
                 || next
                     .alt
-                    .has(|role| matches!(role, Production::Infix(..) | Production::Target));
-            if operator && reader.get(1).is_none() {
+                    .has(|r| matches!(r, Production::Infix(..) | Production::Target));
+            // An operator ends the expression that failed. The user may
+            // still be writing its other operand.
+            if operator {
+                complete = true;
+                if reader.get(1).is_none() {
+                    error = ParseError {
+                        reason: Incomplete,
+                        span: next.token.span,
+                    };
+                }
+            } else if next.token.text == ")" {
+                complete = true;
+            } else if next.alt.zone.is_some() {
                 error = ParseError {
-                    reason: Incomplete,
+                    reason: UnknownWord,
                     span: next.token.span,
                 };
-                complete = true;
-            } else if next.token.text == ")" {
-                let mut balance = 0i32;
-                complete = reader.words.iter().all(|word| {
-                    match word.token.text.as_str() {
-                        "(" => balance = balance.saturating_add(1),
-                        ")" => balance = balance.saturating_sub(1),
-                        _ => {}
-                    }
-                    balance >= 0
-                }) && (balance == 0
-                    || reader.words.last().is_some_and(|w| w.token.text == "("));
-            } else if operator && next.token.text != "/" {
-                complete = true;
             }
-        }
-        if !complete
-            && error.reason == IncompatibleUnits
-            && let Some(next) = reader.word()
-        {
-            error = ParseError {
-                span: next.token.span,
-                reason: if next.alt.zone.is_some() {
-                    // Outside a zone position a place alone is unknown.
-                    UnknownWord
-                } else if matches!(
-                    next.token.kind,
-                    TokenKind::Number(_) | TokenKind::Fraction(..)
-                ) || next.token.text == "("
-                {
-                    MissingOperator
-                } else {
-                    Syntax
-                },
-            };
         }
         let priority = match error.reason {
-            // A valid prefix has priority over a complete diagnosis
-            // from a reading that needed a spelling correction.
-            Incomplete
-                if complete
-                    && (cost < 3000
-                        || reader.words.last().is_some_and(|w| {
-                            matches!(w.token.text.as_str(), "+" | "-" | "*" | "/")
-                        })) =>
-            {
-                0
-            }
+            Incomplete if complete => 0,
             InvalidNumber => 1,
             IncompatibleUnits if complete => 2,
-            Incomplete if complete => 3,
-            MissingOperator => 4,
-            TooComplex if complete => 5,
-            TooComplex => 7,
-            _ => 6,
-        };
-        let remaining = if priority == 6 || priority == 4 {
-            end.saturating_sub(error.span.start)
-        } else {
-            0
+            MissingOperator => 3,
+            TooComplex if complete => 3,
+            _ => 4,
         };
         Self {
             error,
-            rank: (priority, remaining, cost),
+            rank: (
+                priority,
+                if priority >= 3 {
+                    end.saturating_sub(error.span.start)
+                } else {
+                    0
+                },
+                cost,
+            ),
         }
     }
 }
@@ -754,18 +722,6 @@ impl Plan {
                 groups,
                 pick,
             });
-            // A later target can borrow a denominator. Compare its
-            // numerator with the preferred reading of the earlier word
-            // before grouping the other standards of this dimension.
-            if let Some(id) = term
-                .options
-                .get(pick.unwrap_or_default())
-                .and_then(|a| parser.data.spellings.get(a.unit?))
-                .and_then(|row| row.reading.factors.first())
-                .and_then(|(id, _)| parser.data.units.get(id)?.standard.as_ref())
-            {
-                required.insert(id);
-            }
         }
         // When independent choices exceed the work budget, search consistent
         // interpretations of repeated words first. The same dimension may be
