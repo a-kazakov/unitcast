@@ -2,7 +2,7 @@
 use crate::{algebra::*, clock::clock, grammar::Reader, search::Result, *};
 use Production::*;
 use jiff::civil::{Date, DateTime};
-use unitcast_number::ToPrimitive;
+use unitcast_number::{ToPrimitive, integer};
 impl Reader<'_> {
     fn as_clock(&self, mut v: Value, other: &Value, start: bool) -> Option<Value> {
         if !v.plain() {
@@ -201,6 +201,25 @@ impl Reader<'_> {
             .ok_or_else(|| incompatible(span))?
             .dimension
             .clone();
+        // A break is subtracted from a completed duration, regardless
+        // of parentheses. A clock with an explicit anchor can also
+        // take a duration as its second operand.
+        let elapsed = operator == Operator::Subtract && left.shape.dim == duration
+            || operator == Operator::Add
+                && left.moment()
+                && (left.clock_seconds.is_none() || self.zone_follows());
+        if elapsed
+            && let Expr::Time(time, None) = &right.node.kind
+            && let Some(seconds) = right.clock_seconds.take()
+        {
+            let fields = [
+                integer(i64::from(time.hour())),
+                integer(i64::from(time.minute())),
+                *seconds,
+            ];
+            let amount = self.duration(right.span(), &fields, false)?;
+            return self.binary(operator, left, amount);
+        }
         if operator == Operator::Add && right.moment() {
             std::mem::swap(&mut left, &mut right)
         }

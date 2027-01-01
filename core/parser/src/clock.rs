@@ -677,14 +677,9 @@ impl Reader<'_> {
             && !ending_interval
             && !interval
             && previous.is_none_or(|w| w.token.value().is_none());
-        // With two bare clocks, a sum normally measures elapsed time.
-        // A named destination instead requires a shift of the first clock.
-        let shifting = self.shift_operand == Some(saved)
-            && (destination || self.clocks != ClockReading::Ambiguous);
         let elapsed = open
             && !day_adjacent
-            && (shifting
-                || self.clocks == ClockReading::Elapsed && ambiguous
+            && (self.clocks == ClockReading::Elapsed && ambiguous
                 || hour >= 24
                 || slash
                 || self.word().is_some_and(|w| w.multiplies())
@@ -738,6 +733,9 @@ impl Reader<'_> {
         let time =
             clock(hour, minute, second).ok_or_else(|| error(Reason::InvalidNumber, clock_span))?;
         let mut value = Value::new(Expr::Time(time, zone), clock_span, Shape::of(Kind::Time));
+        if open && !day_adjacent {
+            value.clock_seconds = Some(Box::new(seconds.unwrap_or_default()));
+        }
         if ambiguous {
             self.clocks = ClockReading::Ambiguous;
         }
@@ -787,7 +785,7 @@ fn previous_day(reader: &Reader<'_>, saved: usize) -> bool {
     if saved
         .checked_sub(1)
         .and_then(|i| reader.words.get(i))
-        .is_some_and(|w| matches!(w.token.text.as_str(), "+" | "-" | "*" | "/"))
+        .is_some_and(|w| matches!(w.token.text.as_str(), "+" | "-" | "*" | "/" | "("))
     {
         return false;
     }

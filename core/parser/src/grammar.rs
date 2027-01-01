@@ -31,7 +31,6 @@ pub(super) enum ClockReading {
 
 pub(crate) struct Reader<'a> {
     pub(super) clocks: ClockReading,
-    pub(super) shift_operand: Option<usize>,
     pub parser: &'a Parser,
     pub query: &'a Query,
     pub words: Vec<WordAt<'a>>,
@@ -52,7 +51,6 @@ impl<'a> Reader<'a> {
     pub fn new(parser: &'a Parser, query: &'a Query, words: Vec<WordAt<'a>>) -> Self {
         Self {
             clocks: ClockReading::Moment,
-            shift_operand: None,
             parser,
             query,
             words,
@@ -762,19 +760,6 @@ impl<'a> Reader<'a> {
                     let product = self.binary(operator, left, scalar)?;
                     left = self.target(product, true)?;
                     continue;
-                }
-                // A moment can only be increased by a duration. A
-                // subtraction from a duration also needs elapsed fields.
-                if operator == Operator::Add && left.moment()
-                    || operator == Operator::Subtract
-                        && self
-                            .parser
-                            .data
-                            .units
-                            .get(&self.parser.data.clock)
-                            .is_some_and(|clock| clock.dimension == left.shape.dim)
-                {
-                    self.shift_operand = Some(self.at);
                 }
                 let mut rhs = self.expression(precedence.saturating_add(1))?;
                 // A discount without its own price is the remaining

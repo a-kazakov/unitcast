@@ -46,6 +46,9 @@ pub(crate) struct Value {
     pub shifted_prefix: bool,
     pub whole_day: bool,
     pub explicit_half: bool,
+    /// Bare fields can measure elapsed time. Keep their full precision
+    /// until the enclosing operation chooses between the two readings.
+    pub clock_seconds: Option<Box<Fraction>>,
     pub inferred: Option<Inferred>,
 }
 pub(crate) fn error(reason: Reason, span: Span) -> ParseError {
@@ -70,6 +73,7 @@ impl Value {
             shifted_prefix: false,
             whole_day: false,
             explicit_half: false,
+            clock_seconds: None,
             inferred: None,
         }
     }
