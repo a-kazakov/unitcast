@@ -152,3 +152,15 @@ fn a_requested_fraction_is_reduced_and_can_be_copied() {
         assert_eq!(again.answers, result.answers, "{}", parsed.text);
     }
 }
+
+#[test]
+fn a_range_ending_can_also_introduce_a_denominator() {
+    // The suffix used after a deadline also means "for" between amounts.
+    let e = engine(&["ne"], "en");
+    let r = request("ne");
+    let by_word = e.answer("12 EURसम्म 5 घण्टा बराबर EUR पर घण्टा", &r);
+    let by_sign = e.answer("12 EUR / (5 घण्टा) → EUR/घण्टा", &r);
+    assert_eq!(by_word.error, None);
+    assert_eq!(by_word.answers[0].number, "2.40");
+    assert_eq!(by_word.answers[0].text, by_sign.answers[0].text);
+}

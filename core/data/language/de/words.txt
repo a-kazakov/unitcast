@@ -49,7 +49,7 @@ share-after: -
 percent-change: prozentuale Änderung, prozentuale Veränderung, Änderung in Prozent, prozentuale Steigerung, prozentualer Anstieg, prozentuale Zunahme, prozentuale Abnahme
 rate: Kurs, Wechselkurs, Währungskurs, aktueller Kurs, aktueller Wechselkurs, Kurs heute, Wechselkurs heute, _kurs
 base: Basis, zur Basis
-radix 16: hexadezimal
+radix 16: hexadezimal, hex
 radix 2: binär
 radix 8: oktal
 radix 10: dezimal

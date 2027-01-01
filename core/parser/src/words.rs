@@ -130,13 +130,20 @@ impl Parser {
                     let folded = folded_key(&text);
                     if calendar
                         && !numbered
+                        && !(rest.get(n).is_some_and(|next| next.value().is_some())
+                            && self.entries(&folded).any(|(_, entry)| {
+                                entry.written_before
+                                    && entry.reading.factors.iter().all(|(_, power)| *power < 0)
+                            }))
                         && !self.words.get(&folded).is_some_and(|words| {
                             words.iter().any(|w| {
                                 matches!(
                                     w.sense,
                                     Sense::Month(_)
                                         | Sense::Role(
-                                            Production::ClockHour(_) | Production::HalfClock,
+                                            Production::ClockHour(_)
+                                                | Production::HalfClock
+                                                | Production::RadixLiteral,
                                             _
                                         )
                                 )

@@ -23,7 +23,12 @@ impl Parser {
                 continue;
             }
             let tail = tokens.get(i.saturating_add(1)..).unwrap_or_default();
-            let Some(pieces) = self.pieces(name, i > 0 && !t.space, tail) else {
+            let preceding = i.checked_sub(1).and_then(|p| tokens.get(p));
+            let numeric = preceding
+                .filter(|p| !t.space && p.value().is_some() && p.text.len() <= 2)
+                .and_then(|p| self.radix_parts(&p.text, name));
+            let Some(pieces) = numeric.or_else(|| self.pieces(name, i > 0 && !t.space, tail))
+            else {
                 out.push(t.clone());
                 continue;
             };
@@ -50,6 +55,30 @@ impl Parser {
         }
         out
     }
+    /// A radix name can start with digits and end in an attached particle.
+    fn radix_parts(&self, digits: &str, word: &str) -> Option<Vec<String>> {
+        for (at, _) in word
+            .char_indices()
+            .rev()
+            .take_while(|(position, _)| *position > 0)
+        {
+            let (name, particle) = word.split_at_checked(at)?;
+            let key = folded_key(&format!("{digits}{name}"));
+            if self.words.get(&key).is_some_and(|words| {
+                words
+                    .iter()
+                    .any(|w| matches!(w.sense, Sense::Role(Production::RadixLiteral, _)))
+            }) {
+                for suffix in [format!("_{particle}"), particle.to_owned()] {
+                    if self.words.contains_key(&folded_key(&suffix)) {
+                        return Some(vec![name.to_owned(), suffix]);
+                    }
+                }
+            }
+        }
+        None
+    }
+
     fn inside_phrase(&self, tokens: &[Token], index: usize) -> bool {
         let starts = index.saturating_sub(8)..=index;
         starts.into_iter().any(|start| {

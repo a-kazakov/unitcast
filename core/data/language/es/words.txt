@@ -1,7 +1,7 @@
 # The Spanish words. The header of ../common/words.txt explains the lines.
 silent: cuánto es, cuánto son, cuánto, cuánta, cuántos, cuántas, convertir, pasar, el, los, las, equivale, equivalen, con un, con el, con una, con, son, es, calcula, calcular, por favor, cuánto vale, convierte, qué es, cuál es, cuál es el, cuál es la, cuanto es, tipo de cambio, tasa de cambio, cotización, cambio, tipo de cambio hoy, cotización del, tipo de cambio del, precio del
 # --- words of rules
-per: por, al, a la, por cada
+per: por, al, a la, por cada, el
 per-after: -
 how-many: cuántos, cuántas
 for: por, para, durante

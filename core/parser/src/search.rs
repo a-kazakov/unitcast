@@ -469,7 +469,50 @@ impl Plan {
                 .collect::<Vec<_>>();
             let short = s.terms.len() <= 16;
             if short {
-                order.sort_by_key(|(_, (term, _))| term.options.iter().all(|o| o.unit.is_none()));
+                order.sort_by_key(|(_, (term, _))| {
+                    term.options.iter().any(|o| {
+                        o.has(|r| {
+                            matches!(
+                                r,
+                                Production::Infix(..) | Production::Target | Production::JoinUnits
+                            )
+                        })
+                    })
+                });
+                for (position, (term, slot)) in &mut order {
+                    // With many homonyms, try grammatical joins and targets before
+                    // less likely readings, even if the spelling also names a unit.
+                    if slot.pick.is_some() {
+                        continue;
+                    }
+                    let amount = s
+                        .terms
+                        .get(position.saturating_add(1))
+                        .is_some_and(|next| next.token.value().is_some());
+                    slot.groups.sort_by_key(|g| {
+                        let Some(option) = g.first().and_then(|&i| term.options.get(i)) else {
+                            return 4;
+                        };
+                        if amount
+                            && option
+                                .has(|p| matches!(p, Production::Lasting | Production::LeadingRate))
+                            || !amount
+                                && option.has(|p| {
+                                    matches!(p, Production::Target | Production::JoinUnits)
+                                })
+                        {
+                            0
+                        } else if option
+                            .unit
+                            .and_then(|index| parser.data.spellings.get(index))
+                            .is_some_and(|u| u.written_after && !u.part)
+                        {
+                            1
+                        } else {
+                            2
+                        }
+                    });
+                }
             }
             for (position, (term, slot)) in order {
                 if slot.groups.len() == 1 {

@@ -22,6 +22,7 @@ pub(crate) struct Reader<'a> {
     pub range_start: bool,
     pub pending_sum: Option<Dimension>,
     sums: Vec<usize>,
+    group_target: Option<usize>,
 }
 
 impl<'a> Reader<'a> {
@@ -39,6 +40,7 @@ impl<'a> Reader<'a> {
             range_start: false,
             pending_sum: None,
             sums: Vec::new(),
+            group_target: None,
         }
     }
     pub fn get(&self, n: usize) -> Option<WordAt<'a>> {
@@ -127,10 +129,70 @@ impl<'a> Reader<'a> {
                 return Ok(result);
             }
         }
+        // An adjacent unit usually measures the preceding parenthesized
+        // value. If that breaks the dimensions, try it once as the target
+        // of the entire expression instead.
+        if first.as_ref().is_err_and(|e| e.reason == Reason::IncompatibleUnits)
+            && self.default(|p| matches!(p, AdjacentTarget))
+            && let Some(end) = self.words.windows(2).rposition(|w| {
+                matches!(w, [close, unit] if close.token.text == ")" && unit.alt.unit.is_some())
+            })
+        {
+            let mut other = Self::new(self.parser, self.query, self.words.clone());
+            other.group_target = Some(end.saturating_add(1));
+            if let Ok(result) = other.read_sentence()
+                && matches!(result.0.kind, Expr::Convert(_, crate::Target::Unit(_), _))
+            {
+                return Ok(result);
+            }
+        }
         first
     }
+    // A final variadic name binds the complete list. Keep the name outside
+    // the last expression so it does not attach to just the last argument.
+    fn sentence_value(&mut self) -> Result<Value> {
+        let Some(function) = self.words.last().and_then(|word| {
+            word.alt.uses.iter().find_map(|sense| {
+                if let Sense::Function(name) = sense
+                    && name.after
+                    && name.function.arity().is_none()
+                {
+                    Some(name.function)
+                } else {
+                    None
+                }
+            })
+        }) else {
+            return self.expression(CONVERSION);
+        };
+        let start = self.span();
+        let last = self
+            .words
+            .pop()
+            .ok_or_else(|| self.failure(Reason::Syntax))?;
+        let mut arguments = Vec::new();
+        let result = loop {
+            match self.expression(CONVERSION) {
+                Ok(value) => arguments.push(value),
+                Err(err) => break Err(err),
+            }
+            if self.word().is_none() {
+                let end = last.token.span;
+                break self.call(function, arguments, start.union(end), end);
+            }
+            if !self.take(",") && !self.take(";") {
+                break Err(self.failure(Reason::Syntax));
+            }
+        };
+        self.words.push(last);
+        if result.is_ok() {
+            self.step()
+        }
+        result
+    }
+
     fn read_sentence(&mut self) -> Result<(Node, i32, Vec<AmbiguousWord>, bool)> {
-        let mut value = self.expression(CONVERSION).map_err(|mut e| {
+        let mut value = self.sentence_value().map_err(|mut e| {
             if e.reason == Reason::IncompatibleUnits
                 && let Some(first) = self.words.first()
                 && first.token.text == "("
@@ -317,7 +379,11 @@ impl<'a> Reader<'a> {
                 break;
             }
             if min <= NEIGHBOUR
-                && self.has(|p| matches!(p, RelativeSuffix(_) | PartSuffix | RangeEndSuffix))
+                && self.has(|p| {
+                    matches!(p, RelativeSuffix(_) | PartSuffix)
+                        || matches!(p, RangeEndSuffix)
+                            && (left.moment() || !w.alt.has(|r| matches!(r, Infix(..))))
+                })
                 && !(self.has(|p| matches!(p, ReverseScale))
                     && self.get(1).is_some_and(|w| w.token.value().is_some()))
                 && !self.word().is_some_and(|w| {
@@ -388,7 +454,7 @@ impl<'a> Reader<'a> {
                             || matches!(n.token.text.as_str(), "*" | "/")
                     })
                 {
-                    self.penalty = self.penalty.saturating_add(6000)
+                    self.penalty = self.penalty.saturating_add(10_000)
                 }
                 continue;
             }
@@ -810,7 +876,15 @@ impl<'a> Reader<'a> {
                 if facts.descending && self.words.get(saved).is_some_and(|n| n.alt.unit.is_some()) {
                     self.penalty = self.penalty.saturating_sub(100);
                 }
-                let action = if let Some(f) = post {
+                let action = if facts.written_cancels
+                    && left
+                        .units
+                        .iter()
+                        .any(|factor| factor.exponent < 0 && factor.span.start == left.span().start)
+                {
+                    // A leading denominator is itself the marker for a rate.
+                    Action::Multiply
+                } else if let Some(f) = post {
                     self.step();
                     f(&facts)
                 } else {
@@ -889,6 +963,18 @@ impl<'a> Reader<'a> {
         }
         if self.has(|r| matches!(r, DecreasePrefix)) {
             return self.leading_discount();
+        }
+        // A source marker followed by two bare units describes conversion
+        // of one, distinct from a range with two endpoints.
+        if self.has(|r| matches!(r, RangeStart))
+            && self.unit_after(1).is_some()
+            && self
+                .get(2)
+                .is_some_and(|w| w.alt.has(|r| matches!(r, Production::Target)))
+            && self.unit_after(3).is_some()
+        {
+            self.step();
+            return self.implied_one();
         }
         if let Some(value) = self.leading_clock()? {
             return self.postfix(value);
@@ -1140,6 +1226,7 @@ impl<'a> Reader<'a> {
                                     || w.alt.has(|p| matches!(p, RangeMiddle | ClockPrefix))
                             })))
             && !self.as_exponent
+            && self.group_target != Some(self.at)
         {
             let mut entry = self.read_units(false, false)?;
             if self.has(|p| matches!(p, UnitQuestion)) && entry.list.iter().all(|f| f.exponent < 0)

@@ -148,8 +148,7 @@ function sum: 합계
 function min: 최솟값, 최소값
 function max: 최댓값, 최대값
 function factorial: 팩토리얼, 계승
-function lcm: 최소공배수, 최소 공배수
-function gcd: 최대공약수, 최대 공약수
+function-after average: 의 평균, _의 평균
 function-after sqrt: 의 제곱근, _의 제곱근, 제곱근
 function-after cbrt: 의 세제곱근, _의 세제곱근, 세제곱근
 function-after factorial: 팩토리얼, 계승, 의 팩토리얼, _의 팩토리얼, 의 계승, _의 계승

@@ -123,8 +123,7 @@ function sum: 合計
 function min: 最小値, 最小
 function max: 最大値, 最大
 function factorial: 階乗
-function lcm: 最小公倍数
-function gcd: 最大公約数
+function-after average: の平均
 function-after sqrt: の平方根, 平方根
 function-after cbrt: の立方根, 立方根
 function-after factorial: の階乗, 階乗

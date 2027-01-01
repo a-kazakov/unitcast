@@ -98,7 +98,8 @@ tatami|畳||帖
 >meter/second|秒速
 >/second|<秒速
 >/minute|<分速
->/hour|<時速,<1時間に,<一時間に
+>/hour|<時速,<1時間に,<一時間に,<時給
+>/day|<日給,<1日,<一日
 >/minute|<分速
 >/second|<秒速
 =USD||ドル,弗,アメリカドル,USドル
