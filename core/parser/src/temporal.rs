@@ -1,5 +1,10 @@
 //! Civil dates are resolved against the supplied instant and zone.
-use crate::{algebra::*, grammar::Reader, search::Result, *};
+use crate::{
+    algebra::*,
+    grammar::{ClockUse, Reader},
+    search::Result,
+    *,
+};
 use Production::*;
 use jiff::{Zoned, tz::AmbiguousOffset};
 
@@ -13,6 +18,18 @@ impl Reader<'_> {
         result
     }
 
+    fn range_endpoint(&mut self, kind: ClockUse) -> Result<Value> {
+        let outer = std::mem::replace(&mut self.clock_use, kind);
+        let value = self.endpoint(SUM);
+        self.clock_use = outer;
+        let value = value?;
+        if kind == ClockUse::Countdown && value.kind() == Kind::Time && self.suffixed_zone() {
+            let span = value.span();
+            self.next_occurrence(value, span)
+        } else {
+            Ok(value)
+        }
+    }
     pub fn home(&self) -> NamedZone {
         self.parser.data.zones.name_of(&self.query.zone)
     }
@@ -87,10 +104,8 @@ impl Reader<'_> {
                 .and_then(|i| self.words.get(i))
                 .map_or(start, |unit| unit.token.span.union(start));
             self.step();
-            let outer = self.countdown.replace(self.at);
-            let value = self.endpoint(SUM);
-            self.countdown = outer;
-            return self.remaining(value?, start).map(Some);
+            let value = self.range_endpoint(ClockUse::Countdown)?;
+            return self.remaining(value, start).map(Some);
         }
         if (!relative
             || self
@@ -104,7 +119,8 @@ impl Reader<'_> {
             self.range_start = true;
             let opening = self.word();
             let endpoint = self.get(1);
-            let mut left = self.endpoint(SUM)?;
+            let begin = self.at;
+            let mut left = self.range_endpoint(ClockUse::Interval)?;
             self.range_start = false;
             // A two-word opening may share its second word with a
             // clock prefix. Keep both words outside the first hour.
@@ -151,8 +167,14 @@ impl Reader<'_> {
             if !self.has(|p| matches!(p, RangeMiddle)) {
                 return Err(self.failure(Reason::Syntax));
             }
+            let kind = if matches!(self.words.get(begin..self.at), Some([now]) if now.alt.has(|p| matches!(p, CurrentMoment)))
+            {
+                ClockUse::Countdown
+            } else {
+                ClockUse::Interval
+            };
             self.step();
-            let right = self.endpoint(SUM)?;
+            let right = self.range_endpoint(kind)?;
             let mut result = self
                 .range(left, right)
                 .map_err(|_| incompatible(self.from(start)))?;

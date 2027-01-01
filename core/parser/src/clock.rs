@@ -1,5 +1,11 @@
 //! A colon can join fields of a clock reading or of a duration.
-use crate::{algebra::*, grammar::Reader, lexicon::Sense, search::Result, *};
+use crate::{
+    algebra::*,
+    grammar::{ClockUse, Reader},
+    lexicon::Sense,
+    search::Result,
+    *,
+};
 use Production::*;
 use jiff::civil::Time;
 use std::ops::Add;
@@ -338,16 +344,22 @@ impl Reader<'_> {
     }
     // In a countdown or a shift, a suffixed place names the clock's
     // source. A terminal request for a single zone is a conversion.
-    fn zoned_operand(&self) -> bool {
+    pub(super) fn suffixed_zone(&self) -> bool {
         self.words
             .get(..self.at)
-            .and_then(|w| w.last())
+            .and_then(|words| words.iter().rev().find(|w| w.token.text != ")"))
             .is_some_and(|w| w.alt.has(|p| matches!(p, ZoneLast)))
-            && (self.countdown.is_some()
-                || matches!(
+    }
+    fn zoned_operand(&self) -> bool {
+        self.suffixed_zone()
+            && match self.clock_use {
+                ClockUse::Countdown => true,
+                ClockUse::Interval => false,
+                ClockUse::Standalone => matches!(
                     self.operator_at_offset(0),
                     Some(Operator::Add | Operator::Subtract)
-                ))
+                ),
+            }
     }
     pub(super) fn clock_zone(&mut self, iso: bool) -> Result<(Option<NamedZone>, Span)> {
         let saved = (self.at, self.penalty);

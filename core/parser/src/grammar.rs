@@ -22,6 +22,13 @@ impl WordAt<'_> {
                 .any(|s| matches!(s, Sense::Operator(Operator::Multiply)))
     }
 }
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(super) enum ClockUse {
+    Standalone,
+    Countdown,
+    Interval,
+}
+
 pub(crate) struct Reader<'a> {
     pub parser: &'a Parser,
     pub query: &'a Query,
@@ -33,8 +40,7 @@ pub(crate) struct Reader<'a> {
     pub grouped: usize,
     pub as_exponent: bool,
     pub range_start: bool,
-    /// Start of the endpoint in a countdown anchored to the supplied moment.
-    pub(super) countdown: Option<usize>,
+    pub(super) clock_use: ClockUse,
     pub elapsed: bool,
     probing_rate: bool,
     pub alternate_scope: Option<usize>,
@@ -55,7 +61,7 @@ impl<'a> Reader<'a> {
             grouped: 0,
             as_exponent: false,
             range_start: false,
-            countdown: None,
+            clock_use: ClockUse::Standalone,
             elapsed: false,
             probing_rate: false,
             alternate_scope: None,
@@ -716,12 +722,8 @@ impl<'a> Reader<'a> {
                 // before a shift gives it a date.
                 if precedence == SUM
                     && left.kind() == Kind::Time
-                    && self.countdown == Some(start)
-                    && self
-                        .words
-                        .get(..self.at)
-                        .and_then(|w| w.last())
-                        .is_some_and(|w| w.alt.has(|p| matches!(p, ZoneLast)))
+                    && self.clock_use == ClockUse::Countdown
+                    && self.suffixed_zone()
                 {
                     let span = left.span();
                     left = self.next_occurrence(left, span)?;

@@ -270,6 +270,8 @@ fn an_explicit_current_moment_and_a_grouped_clock_keep_the_countdown() {
     let reader = support::engine(&["en"], "en");
     let mut r = support::request("en");
     r.now = "2026-12-29T12:00:00Z".parse().unwrap();
+    let plain = reader.answer("from now until 3 pm in Tokyo time", &r);
+    assert_eq!(plain.answers.first().map(|a| a.text.as_str()), Some("18 h"));
     for text in [
         "from now until 3 pm in Tokyo time + 2 hours",
         "from now to 3 pm in Tokyo time + 2 hours",
