@@ -322,6 +322,9 @@ impl Reader<'_> {
         }
         self.step();
         if named {
+            // A word completing a clock literal is not a separate
+            // reading of the second unit in a duration.
+            self.literal_units.insert(self.span());
             self.step();
         }
         Some(minute)

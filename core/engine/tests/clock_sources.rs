@@ -105,3 +105,9 @@ fn a_range_opener_does_not_become_part_of_the_hour() {
         );
     }
 }
+
+#[test]
+fn an_optional_article_after_a_range_marker_is_outside_the_clock() {
+    let text = "(damaun a las 15:30) / 25755";
+    assert_eq!(first_source("rm", text), "15:30");
+}

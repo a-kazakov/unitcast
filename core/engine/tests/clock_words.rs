@@ -24,6 +24,33 @@ fn clock_markers_and_implicit_relative_counts_do_not_create_unit_choices() {
 }
 
 #[test]
+fn the_second_field_of_a_duration_does_not_offer_a_time_of_day() {
+    for language in ["es", "af", "fr", "bs"] {
+        let e = engine(&[language, "en"], "en");
+        let answer = e.answer("1 h 30 min", &request("en"));
+        assert_eq!(answer.parsed.unwrap().text, "1 hour + 30 minutes");
+        assert!(answer.menus.is_empty(), "{language} {:?}", answer.menus);
+        assert!(
+            answer.readings.is_empty(),
+            "{language} {:?}",
+            answer.readings
+        );
+    }
+}
+
+#[test]
+fn a_connector_between_two_zones_is_not_a_weekday_abbreviation() {
+    let text = "3 pm Palmas to London";
+    for active in [["fi", "en"], ["en", "fi"]] {
+        let e = engine(&active, "en");
+        let answer = e.answer(text, &request("en"));
+        assert!(answer.parsed.unwrap().text.ends_with("→ London"));
+        assert!(answer.menus.is_empty(), "{active:?} {:?}", answer.menus);
+        assert_eq!(answer.readings.len(), 1, "{active:?} {:?}", answer.readings);
+    }
+}
+
+#[test]
 fn a_number_word_takes_precedence_over_a_later_languages_unit() {
     let text = "(18:00 - 10:00) / 45 min";
     let r = request("en");

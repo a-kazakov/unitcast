@@ -1008,13 +1008,21 @@ impl Parser {
                         || !a.uses.iter().any(|s| matches!(s, Sense::Weekday(_)))
                 });
             }
+            // Between two written places, a conversion word cannot
+            // simultaneously attach a weekday to the clock.
+            if terms.last().is_some_and(|t| t.options.iter().any(|o| o.zone.is_some()))
+                && next.is_some_and(|p| !p.zones.is_empty())
+                && options.iter().any(|o| o.has(|p| matches!(p, Production::Target)))
+            {
+                options.retain(|o| !o.uses.iter().any(|s| matches!(s, Sense::Weekday(_))));
+            }
             // When a long clock phrase is retried as a range, an
             // optional article is outside the explicit clock fields.
             if short
                 && terms.last().is_some_and(|prev| {
                     prev.options
                         .iter()
-                        .any(|a| a.has(|r| matches!(r, Production::RangeEnd)))
+                        .any(|a| a.has(|r| matches!(r, Production::RangeEnd | Production::RangeMiddle)))
                 })
                 && options
                     .iter()
