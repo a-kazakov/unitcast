@@ -3,6 +3,7 @@
 *gram|gr
 *EUR-cent|cent,cents,céntimo,céntimos
 *IRR|rial,riales
+nautical-mile|one=milla náutica;millas náuticas|M|!!M
 joule|one=joule;joules|J|julio,julios,+joule,+joules
 &week:sem,day:d,hour:h,minute:m,second:s|joined
 metric-horsepower|one=caballo de vapor;caballos de vapor|CV|!CV,cv,caballo,caballos

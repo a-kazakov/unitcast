@@ -68,7 +68,7 @@ impl Language {
         for (key, forms) in &names.priorities {
             let meaning = compound(key)?;
             for mark in list(forms) {
-                builder.form(mark, &meaning, false);
+                builder.form(mark, &meaning, mark.starts_with("!!"));
             }
         }
         for line in &names.units {
@@ -219,6 +219,7 @@ impl Builder<'_> {
             written_after: true,
             regions: vec![],
             unlikely: false,
+            exact_alternative: false,
             part: false,
             name: false,
             language: Some(self.language.code.into()),
@@ -248,6 +249,7 @@ impl Builder<'_> {
             item.written_before = placed(mark).starts_with(['$', '<']);
             item.written_after = after;
             item.unlikely = mark.starts_with("!!");
+            item.exact_alternative = item.unlikely;
             item.part = mark.starts_with('&');
             if let Some((_, region)) = mark.split_once('@') {
                 item.regions.push(region.into());

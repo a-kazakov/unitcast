@@ -38,6 +38,7 @@
 *celsius|!c
 *gallon|gal
 *millibar|mbar
+*megameter|!!Mm
 &degree,arcminute:′,arcsecond:″
 +foot|',′,’
 +inch|",″,”,''

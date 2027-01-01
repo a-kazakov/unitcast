@@ -205,8 +205,7 @@ impl Parser {
                     if forced && best.as_ref().is_none_or(|(prior, _)| cost < *prior) {
                         let mut ambiguous_words = angles;
                         for (term, reading, _) in choices {
-                            let target = matches!(&tree.kind, Expr::Convert(source, Target::Unit(_), _) if term.token.span.start >= source.span.end);
-                            let options = term.options(self, reading, target);
+                            let options = term.options(self, reading);
                             if options.len() > 1 {
                                 ambiguous_words.push(AmbiguousWord {
                                     span: term.token.span,
@@ -619,7 +618,7 @@ impl Term {
             .iter()
             .position(|a| a.reading.as_ref() == Some(wanted))
     }
-    fn options(&self, parser: &Parser, selected: &Reading, target: bool) -> Vec<Reading> {
+    fn options(&self, parser: &Parser, selected: &Reading) -> Vec<Reading> {
         // A language's grammatical reading represents all its roles in
         // this position. Only another language that knows it solely as
         // a unit can introduce a competing unit reading.
@@ -640,23 +639,14 @@ impl Term {
             let Some(r) = &option.reading else { continue };
             if selected != r {
                 if let Some(spelling) = option.unit.and_then(|i| parser.data.spellings.get(i))
-                    && spelling.case_sensitive
+                    && spelling.exact_alternative
                     && spelling.text != self.token.text
-                    && spelling
-                        .text
-                        .chars()
-                        .skip(1)
-                        .eq(self.token.text.chars().skip(1))
                     && self
                         .options
                         .iter()
                         .filter_map(|o| parser.data.spellings.get(o.unit?))
                         .any(|u| {
                             u.text == self.token.text
-                                && ((target && u.case_sensitive)
-                                    || (spelling.unlikely
-                                        && self.token.text.chars().count() == 1
-                                        && self.token.text.chars().all(char::is_lowercase)))
                                 && &Reading::Unit(u.reading.clone()) == selected
                         })
                 {

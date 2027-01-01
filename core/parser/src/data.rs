@@ -43,6 +43,8 @@ pub struct UnitSpelling {
     pub written_after: bool,
     pub regions: Vec<String>,
     pub unlikely: bool,
+    /// Only offer this alternative if its case matches or there is no exact spelling.
+    pub exact_alternative: bool,
     pub part: bool,
     pub name: bool,
     pub language: Option<String>,
