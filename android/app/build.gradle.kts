@@ -43,10 +43,6 @@ androidComponents.onVariants { variant ->
 
 android {
     ndkVersion = ndkRevision
-    sourceSets.named("test") {
-        resources.srcDir(core.dir("data/language"))
-        resources.include("*.json", "*.properties", "*.txt")
-    }
     namespace = "net.akazakov.unitcast"
 
     defaultConfig {
@@ -119,4 +115,10 @@ dependencies {
     testImplementation(libs.robolectric)
     testImplementation(libs.roborazzi)
     testImplementation(libs.roborazzi.compose)
+}
+
+tasks.withType<Test>().configureEach {
+    val languages = core.dir("data/language")
+    inputs.files(languages.file("languages.txt"), languages.file("world-places.txt"))
+    systemProperty("unitcast.languages", languages.asFile.absolutePath)
 }
