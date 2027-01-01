@@ -393,7 +393,20 @@ impl Reader<'_> {
             && before.is_none()
             && prefix.is_none()
             && suffix.is_none();
+        let ending_interval = previous.is_some_and(|w| {
+            w.alt.has(|p| matches!(p, RangeMiddle))
+                || w.token.text == "-"
+                    && saved
+                        .checked_sub(2)
+                        .and_then(|i| self.words.get(i))
+                        .is_some_and(|n| {
+                            n.token.value().is_some()
+                                || n.alt
+                                    .has(|r| matches!(r, Meridiem(_) | ClockHour(_) | ClockSuffix))
+                        })
+        });
         let stated = open
+            && !ending_interval
             && !day_adjacent
             && !self.has(|r| matches!(r, TargetForm))
             && self.unit().is_some_and(|s| self.starts_with_duration(s));

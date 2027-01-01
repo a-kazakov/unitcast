@@ -164,3 +164,56 @@ fn a_spoken_date_can_anchor_a_relative_duration() {
     let implied = e.answer("in 90 Tagen", &r);
     assert_eq!(today.parsed.unwrap().text, implied.parsed.unwrap().text);
 }
+
+#[test]
+fn the_supplied_instant_discards_only_the_fraction_of_a_second() {
+    let e = engine(&["en"], "en");
+    let mut r = request("en");
+    r.now = "2027-01-01T12:34:56.789Z".parse().unwrap();
+    assert_eq!(
+        e.answer("now in unix", &r).answers[0].text,
+        r.now.as_second().to_string()
+    );
+    let relative = e.answer("in 2 hours", &r);
+    assert!(relative.parsed.unwrap().text.contains("4:34:56 am"));
+    assert!(
+        relative
+            .answers
+            .iter()
+            .any(|a| a.text.contains("6:34:56 am"))
+    );
+}
+
+#[test]
+fn unit_after_an_interval_with_minutes_selects_the_result_unit() {
+    let e = engine(&["en"], "en");
+    let r = request("en");
+    assert_eq!(e.answer("9 to 17:30", &r).buttons.unwrap().len(), 10);
+    for (q, result) in [
+        ("9 to 17:30 h", "8.5 h"),
+        ("9:00 to 17:30 min", "510 min"),
+        ("from 9 to 17:30 min", "510 min"),
+        ("9-17:30 min", "510 min"),
+    ] {
+        let answer = e.answer(q, &r);
+        assert_eq!(
+            answer.answers.first().map(|a| a.text.as_str()),
+            Some(result),
+            "{q} {:?}",
+            answer.error
+        );
+    }
+    assert!(e.answer("from 9 to 17 min", &r).error.is_some());
+}
+
+#[test]
+fn surrounding_words_choose_the_language_for_ambiguous_places() {
+    let e = engine(&["de", "en"], "en");
+    let r = request("en");
+    let answer = e.answer("now in Kathmandu", &r);
+    assert!(
+        answer.answers[0].text.ends_with(" Kathmandu"),
+        "{:?}",
+        answer.answers[0]
+    );
+}

@@ -14,7 +14,7 @@ impl Reader<'_> {
             .resolve(&zone.id)
             .ok_or_else(|| self.failure(Reason::InvalidNumber))?;
         let now = self.query.now.to_zoned(tz).datetime();
-        Ok(now.date().at(now.hour(), now.minute(), 0, 0))
+        Ok(now.date().at(now.hour(), now.minute(), now.second(), 0))
     }
     pub fn reference(&self, span: Span, day: bool) -> Result<Value> {
         let home = self.home();
