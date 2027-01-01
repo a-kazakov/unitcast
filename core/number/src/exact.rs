@@ -430,6 +430,7 @@ impl Scalar {
             .map(Self::exact)
             .collect::<Option<Vec<_>>>()?;
         let answer = match trace.op {
+            Op::Uncertain => return None,
             Op::Constant(c) => Exact::constant(c)?,
             Op::Add => args.first()?.plus(args.get(1)?)?,
             Op::Sub => args.first()?.plus(&args.get(1)?.negative()?)?,

@@ -303,3 +303,75 @@ pub fn finite_decimal(value: &Fraction) -> Option<String> {
         terminating(value)?.render('.', None, 0)
     ))
 }
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct PreciseCopy {
+    pub text: String,
+    pub shown: String,
+    pub digits: usize,
+    /// True for the optional ten-decimal-places copy.
+    pub decimals: bool,
+}
+
+impl NumberText {
+    fn copy(&self, digits: &Digits, negative: bool, decimals: bool) -> PreciseCopy {
+        let sign = if negative { "-" } else { "" };
+        let exp = if digits.scientific() {
+            digits.exponent()
+        } else {
+            0
+        };
+        let suffix = if exp == 0 {
+            String::new()
+        } else {
+            format!("e{exp}")
+        };
+        let text = digits.render(self.decimal, None, exp);
+        let preview = if text.chars().count() > 17 {
+            let prefix = text.chars().take(17).collect::<String>();
+            format!("{}…", prefix.trim_end_matches(self.decimal))
+        } else {
+            text.clone()
+        };
+        PreciseCopy {
+            text: format!("{sign}{text}{suffix}"),
+            shown: format!("{sign}{preview}{suffix}"),
+            digits: digits.coefficient.len(),
+            decimals,
+        }
+    }
+
+    pub fn precise(&self, number: &Scalar, shown: &Fraction) -> Vec<PreciseCopy> {
+        let Some((x, exact)) = number.verified() else {
+            return vec![];
+        };
+        let digits = if let Some(d) = exact
+            .then(|| terminating(&x))
+            .flatten()
+            .filter(|v| v.coefficient.len() <= 10_000)
+        {
+            d
+        } else {
+            let mut d = Digits::significant(&x, 100);
+            let missing = 100usize.saturating_sub(d.coefficient.len());
+            if missing < 20 {
+                d.coefficient.extend(std::iter::repeat_n('0', missing));
+                d.places = d.places.saturating_add(count(missing));
+            }
+            d
+        };
+        let magnitude = digits.value();
+        if magnitude == *shown {
+            return vec![];
+        }
+        let mut copies = vec![];
+        if digits.places > 10 && terminating(shown).is_some_and(|v| v.places <= 10) {
+            let short = Digits::new(&magnitude, 10).trim();
+            if short.value() != *shown {
+                copies.push(self.copy(&short, x.is_negative(), true));
+            }
+        }
+        copies.push(self.copy(&digits, x.is_negative(), false));
+        copies
+    }
+}

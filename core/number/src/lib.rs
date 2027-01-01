@@ -157,3 +157,6 @@ pub use text::finite_decimal;
 pub use text::{NumberText, Precision, WrittenNumber};
 mod exact;
 pub use exact::{Exact, ExactForm};
+mod extended;
+mod fixed;
+pub use text::PreciseCopy;

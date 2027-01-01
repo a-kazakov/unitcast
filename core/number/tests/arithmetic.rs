@@ -1,5 +1,5 @@
 #![forbid(unsafe_code)]
-#![allow(clippy::arithmetic_side_effects)]
+#![allow(clippy::arithmetic_side_effects, clippy::unwrap_used)]
 use std::collections::BTreeSet;
 use unitcast_number::{Error::*, Function::*, *};
 

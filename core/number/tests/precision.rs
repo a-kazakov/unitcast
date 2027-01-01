@@ -1,5 +1,5 @@
 #![forbid(unsafe_code)]
-#![allow(clippy::arithmetic_side_effects)]
+#![allow(clippy::arithmetic_side_effects, clippy::unwrap_used)]
 use unitcast_number::{Function::*, *};
 fn n(s: &str) -> Scalar {
     decimal(s).unwrap().into()

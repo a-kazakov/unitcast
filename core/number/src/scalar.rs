@@ -27,6 +27,7 @@ pub(crate) enum Op {
     Div,
     Function(Function),
     Factorial(u32),
+    Uncertain,
 }
 
 #[derive(Debug)]
@@ -207,9 +208,18 @@ impl Function {
         if args.len() > usize::from(MAX_NODES) {
             return Err(TooLarge);
         }
-        let values: Vec<_> = args.iter().map(|x| x.value.cleaned()).collect();
+        let mut values: Vec<_> = args.iter().map(|x| x.value.cleaned()).collect();
+        let uncertain = self.correct_jump(args, &mut values)?;
         let result = self.calculate(&values)?;
-        Scalar::calculated(result, Op::Function(self), args.to_vec())
+        Scalar::calculated(
+            result,
+            if uncertain {
+                Op::Uncertain
+            } else {
+                Op::Function(self)
+            },
+            args.to_vec(),
+        )
     }
 }
 
