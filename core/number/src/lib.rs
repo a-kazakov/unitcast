@@ -1,5 +1,6 @@
 #![forbid(unsafe_code)]
 //! Exact rational arithmetic and the mathematical operations of a query.
+pub mod roman;
 
 pub use num_bigint::BigInt;
 pub use num_rational::BigRational as Fraction;
