@@ -113,6 +113,23 @@ fn logarithms_exponentials_and_tangents_keep_the_last_copied_digit() {
 }
 
 #[test]
+fn powers_of_e_keep_the_sign_and_integer_powers_multiply_exactly() {
+    let e = Constant::E.value();
+    for x in [n("2.5"), n("-2.5")] {
+        let direct = unary(Exponential, x.clone());
+        let power = e.pow(&x).unwrap();
+        assert_eq!(power, direct);
+        assert_eq!(power.extended(100), direct.extended(100));
+        assert!(e.negated().pow(&x).unwrap().real().is_none());
+    }
+    let product = e.mul(&e).unwrap();
+    assert_eq!(
+        e.pow(&2.into()).unwrap().extended(100),
+        product.extended(100)
+    );
+}
+
+#[test]
 fn cancellations_preserve_a_hundred_digits() {
     let one = Scalar::from(1);
     let examples = [
