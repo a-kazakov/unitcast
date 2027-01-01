@@ -8,6 +8,7 @@ before applying any exception. Kotlin defects have a separate list in
 | --- | --- | --- |
 | Rejected expressions | `48831 mis kell on praegu Moskvas` | A number followed by a complete time question without an operator can be rejected at the question or at the unbound place. Neither response contains a value, history or scores. A malformed combination may also leave different suggestions. |
 | Ambiguous diagnostics | `1700000000 in UTC` | Without a timestamp marker, a bare number cannot be converted to a zone. In two languages the failure can be an unbound word or an incompatible target. Both must show an error. |
+| Price per item | `5 kg at $3 each` | The language guide requires an error. A mass is incompatible with a price per item. The new diagnostic explains that mismatch instead of treating the expression as unfinished. |
 | Language evidence | A sentence using words from two languages | The order of entries in the learned language set is immaterial. Both membership and the score and timestamp for each language must agree. |
 | Score decay | A single stored language score of 2 after a fractional day | One adjacent floating-point step is allowed only when both scores agree with an independent high-precision calculation to that accuracy. Answer digits are compared exactly. |
 | Parsed source range | `10 pm to 6 am h h` | A repeated target can point to the first occurrence or the whole phrase. Changed ranges must be nested and valid UTF-16. Printed text, highlights, menu anchors, answers and history stay the same. |

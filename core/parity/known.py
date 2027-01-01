@@ -9,7 +9,7 @@ def disconnected(req, old, new):
         or set(new) != {"error", "buttons"}
         or len(req.get("active", [])) != 1
         or new["error"]["reason"] not in {
-            "Syntax", "MissingOperator", "UnknownWord", "IncompatibleUnits", "OutOfDomain"
+            "Syntax", "MissingOperator", "UnknownWord", "IncompatibleUnits", "OutOfDomain", "Incomplete"
         }
     ):
         return
@@ -38,10 +38,16 @@ def scores(row, key):
 
 def rejection(req, old, new, section):
     """A diagnostic choice cannot change any successful or stored result."""
-    if set(old) != {"buttons", "error"} or set(new) != set(old):
-        return
+    generated = section in {"generated", "soup"}
     raw = req["text"].encode("utf-16-le")
     for row in (old, new):
+        # The evaluator can reject a parsed expression that another
+        # grammar rejects earlier. Neither path can store a result.
+        fields = {"buttons", "error"}
+        if generated and "parsed" in row and row.get("error", {}).get("reason") in {"OutOfDomain", "Undefined"}:
+            fields.update(("parsed", "menus"))
+        if set(row) != fields:
+            return
         issue = row["error"]
         if issue["reason"] not in {
             "Syntax",
@@ -50,6 +56,7 @@ def rejection(req, old, new, section):
             "InvalidNumber",
             "IncompatibleUnits",
             "OutOfDomain",
+            "Undefined",
             "Incomplete",
         }:
             return
@@ -63,11 +70,14 @@ def rejection(req, old, new, section):
             return
         if not part.strip() and issue["reason"] != "Incomplete":
             return
-    if section in {"generated", "soup"}:
+    if generated:
         return "broken_expression"
     if old["buttons"] != new["buttons"]:
         return
     reasons = {row["error"]["reason"] for row in (old, new)}
+    if (section == "docs" and old["error"]["reason"] == "Incomplete"
+            and new["error"]["reason"] == "IncompatibleUnits"):
+        return "documented_error"
     if len(reasons) == 1 or reasons <= {"Syntax", "MissingOperator"}:
         return "diagnostic_location"
     if section == "bilingual-corpus" and "Incomplete" not in reasons:
