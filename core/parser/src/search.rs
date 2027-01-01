@@ -72,6 +72,24 @@ impl Analysis<'_> {
                 let end = large.span.end;
                 e.span = Span { start: end, end };
             }
+            if e.reason == Reason::UnknownWord
+                && sentence.terms.iter().any(|term| {
+                    term.token.span == e.span
+                        && term.options.iter().any(|a| a.zone.is_some())
+                        && term.options.iter().any(|a| a.unit.is_some())
+                })
+            {
+                // A place may also be a known unit outside a zone slot.
+                e.reason = Reason::Syntax;
+            }
+            if e.reason == Reason::Syntax
+                && let [name, slash] = sentence.terms.as_slice()
+                && slash.token.text == "/"
+                && name.options.iter().any(|a| a.unit.is_some())
+            {
+                e.reason = Reason::Incomplete;
+                e.span = slash.token.span;
+            }
             // If the opening phrase has no valid production, report its
             // first token. Later syntax errors keep their own span.
             let opening = e.reason == Reason::Syntax

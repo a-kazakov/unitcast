@@ -512,6 +512,9 @@ fn a_conversion_before_arithmetic_can_be_a_rate_instead() {
 fn a_power_ends_the_quantity_before_a_competing_unit_list() {
     let e = engine(&["am", "en"], "en");
     let r = request("en");
+    let rate = e.answer("55 gal / 1000 ft^2 in mm", &r);
+    assert_eq!(rate.answers.len(), 2);
+    assert!(rate.answers.iter().all(|a| a.text == "2.24 mm"));
     for (q, expected) in [
         ("sqrt 16 m^2 in ft", "sqrt(16 meters^2) → in + feet"),
         (

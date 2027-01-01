@@ -1169,6 +1169,26 @@ impl Parser {
                     }
                 }
             }
+            // A numeric suffix with no independent use needs an
+            // amount prefixed or followed by a unit.
+            if before
+                && !options.is_empty()
+                && options.iter().all(|a| {
+                    a.unit.is_none()
+                        && a.zone.is_none()
+                        && !a.uses.is_empty()
+                        && a.uses
+                            .iter()
+                            .all(|u| matches!(u, Sense::Scale(s) if !s.stands_alone))
+                })
+                && !next.is_some_and(|p| self.entries(&folded_key(&p.token.text)).next().is_some())
+                && !matches!(terms.as_slice(), [.., prefix, _] if prefix.options.iter().any(|o| o.unit.and_then(|id|self.data.spellings.get(id)).is_some_and(|u|u.written_before)))
+            {
+                return Err(ParseError {
+                    reason: Reason::UnknownWord,
+                    span: phrase.token.span,
+                });
+            }
             if options.is_empty() && phrase.token.kind == TokenKind::Word {
                 let remainder = key(tokens
                     .iter()

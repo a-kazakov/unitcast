@@ -873,3 +873,21 @@ fn unfinished_phrases_point_to_the_missing_operand() {
         );
     }
 }
+
+#[test]
+fn unfinished_divisors_and_context_only_words_are_distinct_errors() {
+    let e = Reader::new();
+    for (text, reason, word) in [
+        ("S/", Reason::Incomplete, "/"),
+        ("kg/", Reason::Incomplete, "/"),
+        ("5 mil", Reason::UnknownWord, "mil"),
+        ("2 mil e quinhentos", Reason::UnknownWord, "mil"),
+        ("Gb", Reason::Syntax, "Gb"),
+        ("gb", Reason::Syntax, "gb"),
+        ("London", Reason::UnknownWord, "London"),
+    ] {
+        let issue = e.engine.answer(text, &e.r).error.unwrap();
+        assert_eq!(issue.reason, reason, "{text}");
+        assert_eq!(issue.span.text(text), Some(word), "{text}");
+    }
+}
