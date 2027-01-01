@@ -35,31 +35,6 @@ class ArticleRuleTest {
     }
 
     @Test
-    fun `a price after each is the one for each`() {
-        assertMeanings(
-            "5 blips each ¤3" to "5 blips × 3 FRB/blip",
-            "5 blips each ¤3/zork" to "5 blips × 3 FRB/zork/blip",
-            "5 blips each ¤3/blip" to "5 blips × 3 FRB/blip",
-            "5 blips each ¤3/bloop" to "5 blips × 3 FRB/bloop",
-            "5 blips each 2 zorks/blip" to "5 blips × 2 zorks/blip",
-        )
-    }
-
-    @Test
-    fun `a rate for what each one has is applied as a rate`() {
-        assertMeanings(
-            "¤3/zork * 8 zorks each" to "3 FRB/zork × 8 zorks",
-            "8 zorks each * ¤3/zork" to "8 zorks × 3 FRB/zork",
-            "5 gizmos * (¤3/zork * 8 zorks each)" to "5 gizmos × ((3 FRB/zork × 8 zorks)/gizmo)",
-        )
-    }
-
-    @Test
-    fun `two rates for the same do not make a total`() {
-        assertFailures(Reason.IncompatibleUnits, "5 blips/zork * (¤3/zork each)" to "5 blips/zork * (¤3/zork each)")
-    }
-
-    @Test
     fun `a side without a unit is incompatible`() {
         assertFailures(
             Reason.IncompatibleUnits,
@@ -87,17 +62,42 @@ class ArticleRuleTest {
     }
 
     @Test
-    fun `an amount for each times how many there are is the total`() {
+    fun `an amount for each times how many things there are is the total`() {
         assertMeanings(
-            "¤3 each * 5 blips" to "5 blips × 3 FRB/blip",
-            "5 blips * ¤3 each" to "5 blips × 3 FRB/blip",
-            "(¤3 each) * 5 blips" to "5 blips × 3 FRB/blip",
-            "5 zorks/blip each * 2 blips" to "5 zorks/blip × 2 blips",
-            "-¤3 each * 5 blips" to "5 blips × (−3 FRB/blip)",
-            "¤3 each a zork * 5 blips" to "5 blips × 3 FRB/zork/blip",
-            "(¤3 each + ¤2 each) * 5 blips" to "5 blips × ((3 FRB + 2 FRB)/blip)",
-            "(¤3 each / 2) * 5 blips" to "5 blips × ((3 FRB ÷ 2)/blip)",
-            "5 blips * (10% off ¤3 each)" to "5 blips × ((3 FRB − 10% × 3 FRB)/blip)",
+            "¤3 each * 5 gizmos" to "5 gizmos × 3 FRB/gizmo",
+            "5 gizmos * ¤3 each" to "5 gizmos × 3 FRB/gizmo",
+            "(¤3 each) * 5 gizmos" to "5 gizmos × 3 FRB/gizmo",
+            "2 zorks each * 5 gizmos" to "5 gizmos × 2 zorks/gizmo",
+            "-¤3 each * 5 gizmos" to "5 gizmos × (−3 FRB/gizmo)",
+            "¤3 each a zork * 5 gizmos" to "5 gizmos × 3 FRB/zork/gizmo",
+            "¤3 each * 5 gizmos + ¤2" to "5 gizmos × 3 FRB/gizmo + 2 FRB",
         )
     }
+
+    @Test
+    fun `an amount for each goes with nothing else`() {
+        assertIncompatible(
+            "¤3 each * 5 blips",
+            "¤3 each / 5 gizmos",
+            "¤3 each + ¤2",
+            "¤3 each * ¤2",
+            "¤3/gizmo each * 5 gizmos",
+            "¤3 each * 5 gizmos/zork",
+            "8 zorks each * ¤3/zork",
+        )
+    }
+
+    @Test
+    fun `each says nothing if the amount after it may be for each one`() {
+        assertFailures(
+            Reason.MissingOperator,
+            "5 gizmos each ¤3" to "¤",
+            "5 gizmos each ¤3/zork" to "¤",
+            "8 zorks each ¤3/zork" to "¤",
+            "5 gizmos each 2 blips" to "2",
+        )
+    }
+
+    private fun assertIncompatible(vararg queries: String) =
+        assertFailures(Reason.IncompatibleUnits, *queries.map { it to it }.toTypedArray())
 }

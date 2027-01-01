@@ -10,6 +10,7 @@ import net.akazakov.unitcast.language.localeOf
 import net.akazakov.unitcast.parser.core.language.UnitPlace
 import net.akazakov.unitcast.units.UnitData
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 
 /**
@@ -186,6 +187,31 @@ class WordOfTwoRolesTest {
             reader.differences(templates.flatMap(Templates::all))
         }.toList().flatten()
         assertEquals("", problems.joinToString("\n"))
+    }
+
+    /** Not every word for each one may stand behind an amount, and then the query is an error. */
+    @Test
+    fun `an amount for each one of so many is the total or an error, also if the word between them divides`() {
+        val answers = languageCodes.parallelStream().map(::Reader).map { reader ->
+            val words = reader.phrases("each").flatMap { each -> reader.phrases("for").map { each to it } }
+            words.flatMap { (each, between) -> totals(reader, each, between) }.distinct()
+                .map { (query, signs) -> Triple("${reader.code} `$query`", reader.answer(query), reader.answer(signs)) }
+                .filter { (_, actual) -> actual != "error" }
+        }.toList().flatten()
+        val wrong = answers.filter { (_, actual, expected) -> actual != expected }
+        assertEquals("", wrong.joinToString("\n"))
+        assertTrue(answers.size > 200) { "only ${answers.size} queries have an answer" }
+    }
+
+    private fun totals(reader: Reader, each: String, between: String): List<Pair> {
+        val units = reader.words.units
+        val people = "5 ${units.nameOf(UnitData.unit("person"), UnitPlace.After(5.toBigDecimal()))}"
+        val person = units.nameOf(UnitData.unit("person"), UnitPlace.Each)
+        val month = units.nameOf(UnitData.unit("month"), UnitPlace.Each)
+        return listOf("3 USD", "3 USD/$month").flatMap { price ->
+            listOf("$price $each $between $people", "$people $between $price $each")
+                .map { Pair(it, "$people * $price/$person") }
+        }
     }
 
     @Test

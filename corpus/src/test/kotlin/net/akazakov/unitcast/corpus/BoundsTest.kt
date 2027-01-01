@@ -128,8 +128,7 @@ class BoundsTest {
             "parts of parts" to { repeated("1", it, " of ") + " in %" },
             "a long part" to { "(" + repeated("1", it, " + ") + ") of 2 in %" },
             "days in places" to { repeated("today in Tokyo", it, " ") },
-            "amounts for each" to { repeated("${'$'}3 each for 8 oz", it, " + ") },
-            "rates for each" to { "8 hours each at ${'$'}3/h" + repeated(" for 2 kg", it, "") },
+            "amounts for each" to { repeated("${'$'}3 each for 5 items", it, " + ") },
             "units without numbers" to { "5 * " + repeated("ft", it, " * ") },
         )
         chains.forEach { (name, chain) -> reader.assertGrowsInStep(name, longest = 100, chain = chain) }

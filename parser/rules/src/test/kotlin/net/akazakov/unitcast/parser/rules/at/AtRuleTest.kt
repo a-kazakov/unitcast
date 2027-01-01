@@ -190,28 +190,16 @@ class AtRuleTest {
     }
 
     @Test
-    fun `an amount for each is for each one on the other side`() {
+    fun `an amount for each and how many things there are make the total`() {
         assertMeanings(
-            "5 blips at ¤3 each" to "5 blips × 3 FRB/blip",
-            "at ¤3 each for 5 blips" to "5 blips × 3 FRB/blip",
-            "5 blips at ¤3/zork each" to "5 blips × 3 FRB/zork/blip",
-            "5 blips/zork at ¤3 each" to "5 blips/zork × 3 FRB/blip",
+            "5 gizmos at ¤3 each" to "5 gizmos × 3 FRB/gizmo",
+            "5 gizmos at ¤3/zork each" to "5 gizmos × 3 FRB/zork/gizmo",
+            "5 at ¤3 each" to "5 × 3 FRB",
         )
-    }
-
-    @Test
-    fun `a price does not say how many there are`() {
-        assertMeanings(
-            "5 each at ¤3" to "5 × 3 FRB",
-            "5 blips each at ¤3" to "5 blips × 3 FRB/blip",
-            "5 blips each at ¤3/zork" to "5 blips × 3 FRB/zork/blip",
-            "5 blips each at ¤3/zork for 8 zorks" to "5 blips × 3 FRB/zork/blip × 8 zorks",
-            "5 blips each at 2 glims" to "5 blips × 2 glims/blip",
-            "¤6 each at ¤3/zork" to "6 FRB ÷ 3 FRB/zork",
-            "8 zorks each at ¤3/zork" to "8 zorks × 3 FRB/zork",
-            "8 zorks each at ¤3/zork for 5 gizmos" to "5 gizmos × ((8 zorks × 3 FRB/zork)/gizmo)",
-            "8 zorks each at ¤6 / 2 zorks for 5 gizmos" to "5 gizmos × ((8 zorks × (6 FRB ÷ 2 zorks))/gizmo)",
-            "8 zorks at ¤3/zork for 5 gizmos" to "8 zorks × (3 FRB/zork ÷ 5 gizmos)",
+        assertFailures(
+            Reason.IncompatibleUnits,
+            "5 gizmos each at ¤3" to "5 gizmos each at ¤3",
+            "8 zorks each at ¤3/zork" to "8 zorks each at ¤3/zork",
         )
     }
 }

@@ -94,43 +94,28 @@ class ForRuleTest {
     }
 
     @Test
-    fun `an amount for each and how many there are make the total, in any order`() {
+    fun `an amount for each and how many things there are make the total, in any order`() {
         assertMeanings(
-            "¤3 each for 5 blips" to "5 blips × 3 FRB/blip",
-            "5 blips for ¤3 each" to "5 blips × 3 FRB/blip",
-            "3 glims each for 5 blips" to "5 blips × 3 glims/blip",
+            "¤3 each for 5 gizmos" to "5 gizmos × 3 FRB/gizmo",
+            "5 gizmos for ¤3 each" to "5 gizmos × 3 FRB/gizmo",
+            "3 glims each for 5 gizmos" to "5 gizmos × 3 glims/gizmo",
             "¤3 each for 5" to "5 × 3 FRB",
-            "5 for ¤3 each" to "5 × 3 FRB",
-            "5 blips ¤3 each daure" to "5 blips × 3 FRB/blip",
-            "5 blips/zork each for 2 zorks" to "5 blips/zork × 2 zorks",
-            "¤5/zork each for 2 blips" to "2 blips × 5 FRB/zork/blip",
-            "2 blips for ¤5/zork each" to "2 blips × 5 FRB/zork/blip",
-            "¤5 each per zork for 2 blips" to "2 blips × 5 FRB/zork/blip",
-            "2 blips/zork for ¤5 each" to "2 blips/zork × 5 FRB/blip",
-            "¤5/zork each for 2 blips for 3 zorks" to "2 blips × 5 FRB/zork/blip × 3 zorks",
-            "¤5/zork each for 3 zorks for 2 blips" to "2 blips × ((5 FRB/zork × 3 zorks)/blip)",
-            "2 blips for 3 zorks at ¤5/zork each" to "2 blips × ((3 zorks × 5 FRB/zork)/blip)",
-            "¤3 for 5 blips" to "3 FRB ÷ 5 blips",
+            "5 gizmos ¤3 each daure" to "5 gizmos × 3 FRB/gizmo",
+            "¤5/zork each for 2 gizmos" to "2 gizmos × 5 FRB/zork/gizmo",
+            "2 gizmos for ¤5/zork each" to "2 gizmos × 5 FRB/zork/gizmo",
+            "¤5 each per zork for 2 gizmos" to "2 gizmos × 5 FRB/zork/gizmo",
+            "¤5/zork each for 2 gizmos for 3 zorks" to "2 gizmos × 5 FRB/zork/gizmo × 3 zorks",
+            "¤3 for 5 gizmos" to "3 FRB ÷ 5 gizmos",
         )
     }
 
     @Test
-    fun `a rate for what each one has is applied first`() {
-        assertMeanings(
-            "¤3/zork for 8 zorks each" to "3 FRB/zork × 8 zorks",
-            "¤3/zork for 8 zorks each for 5 gizmos" to "5 gizmos × ((3 FRB/zork × 8 zorks)/gizmo)",
-            "9 hums for 2 zorks each" to "9 hums × 2 zorks",
-        )
-    }
-
-    @Test
-    fun `the word for each may stand behind what is counted`() {
-        assertMeanings(
-            "5 gizmos each for ¤3" to "5 gizmos × 3 FRB/gizmo",
-            "5 gizmos each for ¤3/zork" to "5 gizmos × 3 FRB/zork/gizmo",
-            "5 gizmos each for 2 zorks" to "5 gizmos × 2 zorks/gizmo",
-            "2 zorks each for 5 gizmos" to "5 gizmos × 2 zorks/gizmo",
-            "5 blips each for 2 glims/zork" to "5 blips × 2 glims/zork/blip",
+    fun `an amount for each is for things that are counted`() {
+        assertFailures(
+            Reason.IncompatibleUnits,
+            "¤3 each for 5 blips" to "¤3 each for 5 blips",
+            "¤5/zork each for 3 zorks" to "¤5/zork each for 3 zorks",
+            "5 gizmos each for ¤3" to "5 gizmos each for ¤3",
         )
     }
 }
