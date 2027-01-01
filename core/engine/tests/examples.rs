@@ -369,6 +369,8 @@ fn calendar_choices_and_their_use_in_prices_and_targets() {
         ("1 year in days", 1, "366 days → days"),
         ("20 EUR/mo in EUR/day", 1, "20 EUR/31 days → EUR/day"),
         ("1 month in hours", 4, "365/12 days → hours"),
+        ("1 month in hours", 5, "365.25/12 days → hours"),
+        ("1 month in hours", 6, "365.2425/12 days → hours"),
     ] {
         assert_eq!(pick(text, &[i]).parsed.unwrap().text, line);
     }

@@ -48,7 +48,7 @@ fn binary(op: Operator, left: Node, right: Node, span: Span) -> Node {
     Node::new(Expr::Binary(op, Box::new(left), Box::new(right)), span)
 }
 
-fn quantity(n: Fraction, unit: &str, span: Span, stated: bool) -> Node {
+fn magnitude(n: Fraction, span: Span) -> Node {
     let mut divisor = n.denom().clone();
     for prime in [BigInt::from(2), BigInt::from(5)] {
         use std::ops::{Div, Rem};
@@ -65,8 +65,23 @@ fn quantity(n: Fraction, unit: &str, span: Span, stated: bool) -> Node {
             span,
         )
     }
+    number
+}
+
+fn quantity(n: Fraction, unit: &str, span: Span, divisor: Option<i32>) -> Node {
+    // A calendar length can be named by an unreduced quotient. Retain
+    // its written form along with the exact value, including finite ones.
+    let written = divisor.filter(|&d| d > 1).and_then(|d| {
+        let numerator = (&n).mul(integer(i64::from(d)));
+        unitcast_number::finite_decimal(&numerator).map(|digits| format!("{digits}/{d}"))
+    });
+    let number = if written.is_some() {
+        Node::new(Expr::Number(n, written), span)
+    } else {
+        magnitude(n, span)
+    };
     let mut factor = UnitFactor::new(unit, 1, span);
-    factor.stated = stated;
+    factor.stated = divisor.is_some();
     Node::new(Expr::Quantity(Box::new(number), vec![factor]), span)
 }
 
@@ -88,9 +103,9 @@ impl Evaluator<'_> {
         ]
         .into_iter()
         .filter(|(n, _)| !n.is_zero())
-        .map(|(n, id)| quantity(n, id, span, false))
+        .map(|(n, id)| quantity(n, id, span, None))
         .reduce(|a, b| binary(Operator::Add, a, b, span));
-        sum.or_else(|| Some(quantity(integer(0), &self.catalog.day, span, false)))
+        sum.or_else(|| Some(quantity(integer(0), &self.catalog.day, span, None)))
     }
 
     fn mark(&self, factors: &mut [UnitFactor]) {
@@ -112,7 +127,12 @@ impl Evaluator<'_> {
                 denominators.push(u.clone());
             } else if let Some(length) = self.catalog.unit(&u.id).and_then(|v| v.length.as_ref()) {
                 let count = Fraction::from_integer(u.count.clone());
-                let term = quantity((&length.days).mul(count), &self.catalog.day, u.span, true);
+                let term = quantity(
+                    (&length.days).mul(count),
+                    &self.catalog.day,
+                    u.span,
+                    Some(length.divisor),
+                );
                 lengths.push(if u.exponent == 1 {
                     term
                 } else {

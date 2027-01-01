@@ -246,6 +246,15 @@ impl Reader<'_> {
 
         let zone = self.zone(iso)?;
         if zone.is_some()
+            && self.has(|r| matches!(r, CurrentMoment))
+            && self
+                .get(1)
+                .is_some_and(|w| w.alt.has(|r| matches!(r, Production::Target)))
+            && self.get(2).is_some_and(|w| w.alt.zone.is_some())
+        {
+            self.step();
+        }
+        if zone.is_some()
             && self.has(|p| matches!(p, Production::Target))
             && self
                 .get(1)

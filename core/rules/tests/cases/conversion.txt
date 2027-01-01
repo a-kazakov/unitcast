@@ -68,3 +68,8 @@ cubic blips per cubic bloops	1 bloop^3 → blips^3
 5 bloops in blips / 2	Syntax: /
 (5 bloops in blips) * 2	(5 bloops → blips) × 2
 blips/zork in 20 bloops / 2 zorks	20 bloops ÷ 2 zorks → blips/zork
+(blips in 3 bloops) / 7	Syntax: blips
+(kiom blips in 3 bloops) / 7	Syntax: kiom
+(3 bloops in blips) / 7	(3 bloops → blips) ÷ 7
+(3 bloops blips) / 7	Syntax: blips
+5 bloops blips * 2	Syntax: blips

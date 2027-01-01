@@ -125,6 +125,11 @@ impl Shape {
     pub fn of(kind: Kind) -> Self {
         Self {
             kind,
+            above: if kind == Kind::Angle {
+                vec![Dimension::default()]
+            } else {
+                vec![]
+            },
             ..Default::default()
         }
     }
@@ -408,10 +413,7 @@ impl Reader<'_> {
             return self.attach(value, units, false, &Fraction::one());
         }
         let shape = self.parser.shape(&units);
-        value.shape = value.shape.product(&shape, false);
-        if value.shape.below.is_empty() {
-            value.shape.below = shape.below;
-        }
+        value.shape = value.shape.product(&shape.raised(&integer(-1)), true);
         value.shape.kind = Kind::Quantity;
         value.units.extend(units.clone());
         if let Expr::Quantity(_, u) | Expr::PerUnit(_, u) = &mut value.node.kind {
@@ -428,11 +430,19 @@ impl Reader<'_> {
             return self.moment_operation(operator, l, r);
         }
         let add = matches!(operator, Operator::Add | Operator::Subtract);
-        if operator == Operator::Subtract && (l.shifted != r.shifted) {
-            return Err(incompatible(span));
-        }
-        if operator == Operator::Subtract && l.shifted_prefix && r.shifted_prefix {
-            return Err(incompatible(span));
+        if operator == Operator::Subtract && (l.shifted || r.shifted) {
+            // A shifted clock cannot be an endpoint. Two ordinary
+            // written durations may still use the same ambiguous name.
+            let written = |value: &Value| {
+                value.units.iter().any(|u| {
+                    self.words
+                        .iter()
+                        .any(|w| w.alt.unit.is_some() && w.token.span == u.span)
+                })
+            };
+            if (l.shifted_prefix && r.shifted_prefix) || !written(&l) || !written(&r) {
+                return Err(incompatible(span));
+            }
         }
         if !add
             && (l.shape.point || r.shape.point || l.kind() == Kind::Part || r.kind() == Kind::Part)

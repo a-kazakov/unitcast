@@ -319,3 +319,35 @@ fn impossible_hours_cannot_open_a_clock_interval() {
         assert!(result.error.is_some(), "{query}: {:?}", result.parsed);
     }
 }
+
+#[test]
+fn a_full_clock_or_date_at_the_end_of_a_range_can_take_a_target() {
+    for (language, source, unit) in [
+        ("eu", "9:00etatik 17:30era 2026/01/15", "egun"),
+        ("fil", "mula 9 ng umaga hanggang 5 ng hapon", "oras"),
+        ("id", "dari jam 9 sampai jam 17", "jam"),
+        ("gu", "સવારે 9 થી સાંજે 5", "કલાક"),
+    ] {
+        let e = engine(&[language], "en");
+        let mut r = request(language);
+        r.now = "2026-12-30T18:00:00Z".parse().unwrap();
+        r.zone = "Europe/Berlin".into();
+        let original = e.answer(source, &r).parsed.unwrap().text;
+        let target = e.answer(&format!("{source} {unit}"), &r);
+        let printed = target.parsed.map(|p| p.text);
+        assert!(
+            printed
+                .as_ref()
+                .is_some_and(|s| s.starts_with(&format!("{original} → "))),
+            "{source} {unit}: {printed:?} {:?}",
+            target.error
+        );
+    }
+}
+
+#[test]
+fn a_day_of_month_followed_by_a_clock_is_not_a_leading_rate() {
+    let e = engine(&["ja"], "en");
+    let result = e.answer("2027年1月1日 23:00 UTC", &request("ja"));
+    assert_eq!(result.parsed.unwrap().text, "January 1, 2027, 23:00 UTC");
+}
