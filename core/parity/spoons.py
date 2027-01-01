@@ -14,7 +14,7 @@ def signature(r):
 
 def source(r):
     match = re.fullmatch(r"(\(?)大さじ(\d+)杯は何ml(\) / \d+)?", r["text"])
-    if not match or r.get("active") != ["ja"] or bool(match[1]) != bool(match[3]):
+    if not match or "ja" not in r.get("active", []) or bool(match[1]) != bool(match[3]):
         return
     return {
         **r,
@@ -50,12 +50,12 @@ checks = (
 
 
 def alternatives(r, old, new):
-    language = r["active"][0]
+    language = r.get("shown", "en")
     m = re.fullmatch(
         r"\((3 Tassen in ml|1\.5リットルは何ミリリットル|大さじ2杯は何ml)\) / ([1-9]\d*)",
         r["text"],
     )
-    if not m:
+    if not m or language not in ("de", "ja"):
         return False
     sizes = {
         "3 Tassen in ml": "709.7647095",
@@ -114,12 +114,11 @@ def correction(r, a, b):
     if (
         not a.get("answers")
         or not b.get("answers")
-        or r.get("active") not in (["ja"], ["de"])
+        or r.get("active") not in (["ja"], ["de"], ["ja", "en"], ["en", "ja"])
     ):
         return
     if a["answers"] == b["answers"]:
         return
-    language = r["active"][0]
 
     def mapped(s):
         return re.sub(r"\t(teaspoon|tablespoon)(?=\n|$)", r"\tmetric-\1", s)
@@ -136,9 +135,7 @@ def correction(r, a, b):
     literal, x, y = proof
     if source(r) != literal or y.get("answers") != b["answers"] or not x.get("answers"):
         return
-    if x["answers"] != b["answers"] and not alternatives(
-        r, x["answers"], b["answers"]
-    ):
+    if x["answers"] != b["answers"] and not alternatives(r, x["answers"], b["answers"]):
         return
     start = r["text"].index("大さじ")
     span = {"start": start, "end": start + 3}
@@ -158,9 +155,17 @@ def correction(r, a, b):
         return
     if b["history"] != "\t".join([r["text"], b["answers"][0]["text"], *b["readings"]]):
         return
-    if not b["parsed"]["text"].count("大さじ") or [
-        s["source"] for s in a["parsed"]["segments"]
-    ] != [s["source"] for s in b["parsed"]["segments"]]:
+    substitutions = {
+        "ja": ("テーブルスプーン", "大さじ"),
+        "en": ("US tablespoons", "metric tablespoons"),
+    }
+    before, after = substitutions[r.get("shown", "en")]
+    if (
+        not before in a["parsed"]["text"]
+        or a["parsed"]["text"].replace(before, after) != b["parsed"]["text"]
+        or [s["source"] for s in a["parsed"]["segments"]]
+        != [s["source"] for s in b["parsed"]["segments"]]
+    ):
         return
     return {
         **a,
