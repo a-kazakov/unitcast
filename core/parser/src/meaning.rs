@@ -46,6 +46,26 @@ impl Node {
     pub fn same_meaning(&self, other: &Self) -> bool {
         self.meaning() == other.meaning()
     }
+    fn measured(&self) -> Option<Meaning> {
+        let mut node = self;
+        let mut units = Powers::new();
+        loop {
+            let (child, list) = match &node.kind {
+                Expr::PerUnit(n, u) => (n, u),
+                Expr::Quantity(n, u) if u.iter().any(|f| f.exponent > 0) => (n, u),
+                _ => return None,
+            };
+            for (key, n) in powers(list) {
+                let power = units.entry(key).or_default();
+                *power = power.saturating_add(n);
+            }
+            if matches!(node.kind, Expr::Quantity(..)) {
+                units.retain(|_, n| *n != 0);
+                return Some(Meaning::Amount(Box::new(child.meaning()), units));
+            }
+            node = child;
+        }
+    }
     fn meaning(&self) -> Meaning {
         if let Some(n) = self.folded() {
             return Meaning::Number(n);
@@ -72,13 +92,15 @@ impl Node {
                 Target::Percent => Head::TargetPercent,
                 Target::Timestamp => Head::TargetTimestamp,
             },
-            Expr::Binary(operator @ (Operator::Add | Operator::Subtract | Operator::Power), _, _) => {
-                Head::Operator(*operator)
-            }
-            Expr::Quantity(n, u) if u.iter().any(|f| f.exponent > 0) => {
-                return Meaning::Amount(Box::new(n.meaning()), powers(u));
-            }
-            _ => {
+            Expr::Binary(
+                operator @ (Operator::Add | Operator::Subtract | Operator::Power),
+                _,
+                _,
+            ) => Head::Operator(*operator),
+            Expr::Quantity(..) | Expr::PerUnit(..) | Expr::Negate(_) | Expr::Binary(..) => {
+                if let Some(amount) = self.measured() {
+                    return amount;
+                }
                 let mut value = Fraction::one();
                 let mut parts = Vec::new();
                 self.collect_product(false, &mut value, &mut parts);
@@ -118,7 +140,11 @@ impl Node {
                 *value = (&*value).neg();
                 a.collect_product(inverse, value, parts);
             }
-            Expr::PerUnit(n, u) | Expr::Quantity(n, u) if u.iter().all(|f| f.exponent < 0) => {
+            Expr::PerUnit(n, u) | Expr::Quantity(n, u) => {
+                if let Some(amount) = self.measured() {
+                    parts.push((inverse, amount));
+                    return;
+                }
                 n.collect_product(inverse, value, parts);
                 let mut units = powers(u);
                 for power in units.values_mut() {
