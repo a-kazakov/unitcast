@@ -5,6 +5,7 @@ import android.icu.text.DecimalFormat
 import android.icu.text.DecimalFormatSymbols
 import android.icu.text.NumberFormat
 import android.icu.util.ULocale
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
@@ -13,6 +14,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import net.akazakov.unitcast.bindings.Cancellation
 import net.akazakov.unitcast.bindings.Context
 import net.akazakov.unitcast.bindings.Order
 import net.akazakov.unitcast.bindings.Reader
@@ -56,6 +58,7 @@ class EngineCalculator(
             val locale = localeDataOf(Locale.getDefault(Locale.Category.FORMAT), is24Hour())
             val now = Instant.now()
             val zone = ZoneId.systemDefault()
+            val stop = Cancellation()
             val context = Context(
                 now.toEpochMilli(),
                 zone.id,
@@ -65,14 +68,26 @@ class EngineCalculator(
                 locale.dateOrder,
                 locale.is24Hour,
                 locale.hasPairs,
-                current.feed,
+                checkNotNull(current.snapshot),
                 picks.map(PickedReading::encoded),
                 favourites().encoded(now),
                 languageScores().encoded(now),
                 localUnits(home(), current).toList(),
                 MOST_ANSWERS,
+                stop,
             )
-            val output = engine.answer(text, context)
+            // transformLatest can move to the next input immediately. Native search
+            // observes the flag between attempts. The worker owns the handle until it exits.
+            val pending = scope.async(Dispatchers.Default) { engine.answer(text, context) }
+            val output = try {
+                pending.await()
+            } catch (cancelled: CancellationException) {
+                stop.cancel()
+                pending.cancel()
+                throw cancelled
+            } finally {
+                pending.invokeOnCompletion { stop.close() }
+            }
             Calculation(output.response(), current.date, now.atZone(zone).toLocalDate(), output.buttons)
         }
 

@@ -18,7 +18,7 @@ class ReaderTest {
         )
     }
 
-    private val feed = File(System.getProperty("unitcast.rates")).readText()
+    private val snapshot = checkNotNull(readRates(File(System.getProperty("unitcast.rates")).readText())).snapshot
 
     private fun context(picks: List<String> = emptyList()) = Context(
         1_798_608_960_000,
@@ -29,12 +29,13 @@ class ReaderTest {
         Order.MONTH_FIRST,
         false,
         false,
-        feed,
+        snapshot,
         picks,
         "",
         "",
         emptyList(),
         24,
+        null,
     )
 
     @Test
@@ -48,6 +49,20 @@ class ReaderTest {
             assertNotEquals(first.parsed?.text, chosen.parsed?.text)
             assertEquals(other, chosen.menus.single().selected)
             assertEquals(pick, chosen.record?.entry?.substringAfterLast('\t'))
+        }
+    }
+
+    @Test
+    fun cancellationDoesNotInvalidateTheNextCalculation() {
+        checkNotNull(reader(listOf("en"), "en", null)).use { engine ->
+            Cancellation().use { stop ->
+                stop.cancel()
+                val cancelled = engine.answer("5 km in m", context().copy(cancellation = stop))
+                assertEquals(emptyList<Row>(), cancelled.answers)
+            }
+            val row = engine.answer("1 / 3", context()).answers.first()
+            assertEquals("0.3333333333", row.number)
+            assertEquals(100, checkNotNull(row.precision).copies().last().digits)
         }
     }
 

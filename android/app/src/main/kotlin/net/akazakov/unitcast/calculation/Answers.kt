@@ -27,12 +27,12 @@ class ShownAnswer(
     val text: String = listOf(number, unit).filter(String::isNotEmpty).joinToString(" "),
     val label: String = text,
     val copies: List<AnswerCopy> = listOf(AnswerCopy(AnswerCopy.Way.Number, number)),
-    private val precise: List<AnswerCopy> = emptyList(),
+    private val precise: () -> List<AnswerCopy> = { emptyList() },
     val mayBePrecise: Boolean = false,
 ) {
     val hasCopyWays: Boolean get() = copies.size > 1 || (mayBePrecise && roundedAt != null)
 
-    fun preciseCopies(): List<AnswerCopy> = precise
+    fun preciseCopies(): List<AnswerCopy> = precise()
 
     override fun toString(): String = label
 
@@ -60,7 +60,7 @@ sealed interface Response {
 
 private fun CopyText.present() = AnswerCopy(AnswerCopy.Way.valueOf(way), text, shown, digits)
 
-private fun Row.present() = ShownAnswer(
+private fun Row.present(precise: () -> List<CopyText>) = ShownAnswer(
     ShownAnswer.Kind.valueOf(kind),
     number,
     unit,
@@ -72,16 +72,18 @@ private fun Row.present() = ShownAnswer(
     text,
     label,
     copies.map { it.present() },
-    precise.map { it.present() },
+    { precise().map { it.present() } },
     mayBePrecise,
 )
 
-internal fun Output.response(): Response {
+internal fun Output.response(
+    precise: (Int) -> List<CopyText> = { answers[it].precision?.copies().orEmpty() },
+): Response {
     error?.let { return Response.Failure(it.reason, it.span) }
     return Response.Answered(
         checkNotNull(parsed),
         menus,
-        answers.map { it.present() },
+        answers.mapIndexed { index, row -> row.present { precise(index) } },
         usesRates,
         units,
         languages.toSet(),

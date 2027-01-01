@@ -4,6 +4,7 @@ import android.os.Debug
 import android.util.Log
 import net.akazakov.unitcast.bindings.Context
 import net.akazakov.unitcast.bindings.Order
+import net.akazakov.unitcast.bindings.readRates
 import net.akazakov.unitcast.bindings.reader
 import net.akazakov.unitcast.rates.RatesStore
 import org.junit.Assert.assertEquals
@@ -23,12 +24,13 @@ class NativeReaderTest {
             Order.MONTH_FIRST,
             false,
             false,
-            rates.readText(),
+            checkNotNull(readRates(rates.readText())).snapshot,
             emptyList(),
             "",
             "",
             emptyList(),
             24,
+            null,
         )
         val start = System.nanoTime()
         checkNotNull(reader(listOf("en"), "en", null)).use { engine ->
