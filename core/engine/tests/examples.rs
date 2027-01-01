@@ -496,3 +496,14 @@ fn written_numbers_and_independent_calendar_lengths() {
         );
     }
 }
+
+#[test]
+fn a_spaced_division_ends_a_list_before_a_grouped_number() {
+    let e = engine(&["en"], "en");
+    let r = request("en");
+    for q in ["average of 50,100 /1,000", "average of 50,100 / 1,000"] {
+        let a = e.answer(q, &r);
+        assert_eq!(a.parsed.unwrap().text, "average(50, 100) ÷ 1000", "{q}");
+        assert_eq!(a.answers[0].text, "0.075", "{q}");
+    }
+}

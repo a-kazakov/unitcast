@@ -204,7 +204,11 @@ impl Session<'_> {
                 .unwrap_or_default()
         };
         if answers.is_empty() {
-            return Response::failure(Reason::OutOfDomain, tree.span);
+            return Response {
+                parsed: Some(line),
+                menus: self.menus(),
+                ..Response::failure(Reason::OutOfDomain, tree.span)
+            };
         }
         for answer in answers.iter_mut().skip(1) {
             answer.exact = None;

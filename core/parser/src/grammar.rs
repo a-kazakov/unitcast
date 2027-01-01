@@ -34,6 +34,7 @@ pub(crate) struct Reader<'a> {
     probing_rate: bool,
     sums: Vec<usize>,
     group_target: Option<usize>,
+    list_argument: bool,
 }
 
 impl<'a> Reader<'a> {
@@ -53,6 +54,7 @@ impl<'a> Reader<'a> {
             probing_rate: false,
             sums: Vec::new(),
             group_target: None,
+            list_argument: false,
         }
     }
     pub fn get(&self, n: usize) -> Option<WordAt<'a>> {
@@ -352,6 +354,9 @@ impl<'a> Reader<'a> {
         let mut left = self.primary()?;
         let mut pending_sides = Vec::new();
         while let Some(w) = self.word() {
+            if self.list_argument && min == UNARY && w.alt.has(|p| matches!(p, TargetList)) {
+                break;
+            }
             if min <= JOIN
                 && w.alt.has(|p| matches!(p, AmountEach))
                 && self.get(1).is_none_or(|next| {
@@ -1722,7 +1727,10 @@ impl<'a> Reader<'a> {
                     break;
                 }
                 let before = self.at;
-                match self.expression(UNARY) {
+                let saved = std::mem::replace(&mut self.list_argument, true);
+                let arg = self.expression(UNARY);
+                self.list_argument = saved;
+                match arg {
                     Ok(value) if self.at > before => args.push(value),
                     Err(e) if e.reason == Reason::TooComplex => return Err(e),
                     _ => {
