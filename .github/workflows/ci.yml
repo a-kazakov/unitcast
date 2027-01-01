@@ -61,10 +61,21 @@ jobs:
           distribution: temurin
           java-version: "21"
 
+      # After a change of the build files, the last cache still has most of the downloads.
+      - name: Restore the files of Gradle
+        id: gradle
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: &gradle-paths |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ hashFiles('android/**/*.gradle.kts', 'android/gradle/**', 'android/gradle.properties') }}
+          restore-keys: gradle-
+
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
         with:
-          cache-provider: basic
+          cache-disabled: true
 
       - name: Install Android SDK packages
         run: |
@@ -96,6 +107,13 @@ jobs:
         with:
           path: *cargo-paths
           key: ${{ steps.cargo.outputs.cache-primary-key }}
+
+      - name: Save the files of Gradle
+        if: github.ref == 'refs/heads/main' && steps.gradle.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: *gradle-paths
+          key: ${{ steps.gradle.outputs.cache-primary-key }}
 
       - name: Upload the debug APK
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
