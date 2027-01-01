@@ -60,13 +60,13 @@ impl Session<'_> {
         if *reading == w.selected {
             return Some(self.line(&self.parsed.tree));
         }
-        let mut q = self.q.clone();
-        q.choices.retain(|c| c.span != w.span);
-        q.choices.push(ReadingChoice {
+        let mut choices = self.q.choices.clone();
+        choices.retain(|c| c.span != w.span);
+        choices.push(ReadingChoice {
             span: w.span,
             reading: reading.clone(),
         });
-        let tree = self.engine.parser.parse(&q).ok()?.tree;
+        let tree = self.analysis.with_choices(choices).ok()?.tree;
         self.eval.evaluate(&tree).ok()?;
         Some(self.line(&tree))
     }

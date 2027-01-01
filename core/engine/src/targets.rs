@@ -93,8 +93,7 @@ impl Session<'_> {
         let Expr::Convert(source, _, _) = &tree.kind else {
             return None;
         };
-        let mut q = self.q.clone();
-        q.choices = self
+        let selected = self
             .source
             .iter()
             .map(|w| ReadingChoice {
@@ -103,7 +102,7 @@ impl Session<'_> {
             })
             .chain(choices.iter().cloned())
             .collect();
-        let parsed = self.engine.parser.parse(&q).ok()?;
+        let parsed = self.analysis.with_choices(selected).ok()?;
         let Expr::Convert(other, _, _) = &parsed.tree.kind else {
             return None;
         };

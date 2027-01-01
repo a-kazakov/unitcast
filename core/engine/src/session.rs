@@ -25,6 +25,7 @@ pub(crate) struct Session<'a> {
     pub q: &'a Query,
     pub request: &'a Request,
     pub parsed: &'a Parsed,
+    pub analysis: &'a unitcast_parser::Analysis<'a>,
     pub eval: Evaluator<'a>,
     pub source: Vec<&'a AmbiguousWord>,
     pub target: Vec<&'a AmbiguousWord>,
@@ -88,9 +89,12 @@ impl Engine {
 
     fn run(&self, text: &str, r: &Request) -> Response {
         let (q, mut prefs) = self.settings(text, r);
-        let parsed = self.parser.parse(&q);
+        let parsed = self.parser.analyze(&q).and_then(|analysis| {
+            let parsed = analysis.read()?;
+            Ok((analysis, parsed))
+        });
         self.versions(&q, &mut prefs);
-        let parsed = match parsed {
+        let (analysis, parsed) = match parsed {
             Ok(p) => p,
             Err(e) => {
                 let mut response = Response::failure(e.reason.into(), e.span);
@@ -109,6 +113,7 @@ impl Engine {
             q: &q,
             request: r,
             parsed: &parsed,
+            analysis: &analysis,
             eval,
             source,
             target,

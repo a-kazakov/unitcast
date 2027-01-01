@@ -9,8 +9,71 @@ use std::collections::{BTreeMap, BTreeSet};
 
 pub(crate) type Result<T> = std::result::Result<T, ParseError>;
 
+/// The written phrases and their available meanings are independent of
+/// explicit choices. Keeping them here lets every alternative share the
+/// same work, including overlapping names. No state survives the query.
+pub struct Analysis<'a> {
+    parser: &'a Parser,
+    query: &'a Query,
+    tokens: Vec<Token>,
+    split: Vec<Token>,
+    sentence: Sentence,
+    large: ParseError,
+}
+impl Analysis<'_> {
+    pub fn read(&self) -> Result<Parsed> {
+        self.read_query(self.query)
+    }
+    pub fn with_choices(&self, choices: Vec<ReadingChoice>) -> Result<Parsed> {
+        let mut q = self.query.clone();
+        q.choices = choices;
+        self.read_query(&q)
+    }
+    fn read_query(&self, q: &Query) -> Result<Parsed> {
+        let Self {
+            parser,
+            tokens,
+            split,
+            sentence,
+            large,
+            ..
+        } = self;
+        let large = *large;
+        let first = parser.search(q, sentence, large);
+        if first.is_err()
+            && sentence.terms.len() < split.len()
+            && let Ok(short) = parser.prepare(q, split, true)
+            && let Ok(parsed) = parser.search(q, &short, large)
+        {
+            return Ok(parsed);
+        }
+        first.map_err(|mut e| {
+            if e.reason == Reason::TooComplex {
+                return large;
+            }
+            if matches!(e.reason, Reason::MissingOperator | Reason::Incomplete)
+                && let Some(token) = tokens.iter().find(|t| {
+                    if e.reason == Reason::Incomplete {
+                        t.span.end == e.span.end
+                    } else {
+                        t.span.start == e.span.start
+                    }
+                })
+                && e.span.start <= token.span.start
+                && e.span.end >= token.span.end
+                && e.reason != Reason::UnknownWord
+            {
+                e.span = token.span
+            }
+            e
+        })
+    }
+}
 impl Parser {
     pub fn parse(&self, q: &Query) -> Result<Parsed> {
+        self.analyze(q)?.read()
+    }
+    pub fn analyze<'a>(&'a self, q: &'a Query) -> Result<Analysis<'a>> {
         let tokens = match self.tokens(q) {
             Err(e) if e.reason == Reason::InvalidNumber => {
                 if let Some(prefix) = (Span {
@@ -55,33 +118,13 @@ impl Parser {
             return Err(large);
         }
         let sentence = self.prepare(q, &split, false)?;
-        let first = self.search(q, &sentence, large);
-        if first.is_err()
-            && sentence.terms.len() < split.len()
-            && let Ok(short) = self.prepare(q, &split, true)
-            && let Ok(parsed) = self.search(q, &short, large)
-        {
-            return Ok(parsed);
-        }
-        first.map_err(|mut e| {
-            if e.reason == Reason::TooComplex {
-                return large;
-            }
-            if matches!(e.reason, Reason::MissingOperator | Reason::Incomplete)
-                && let Some(token) = tokens.iter().find(|t| {
-                    if e.reason == Reason::Incomplete {
-                        t.span.end == e.span.end
-                    } else {
-                        t.span.start == e.span.start
-                    }
-                })
-                && e.span.start <= token.span.start
-                && e.span.end >= token.span.end
-                && e.reason != Reason::UnknownWord
-            {
-                e.span = token.span
-            }
-            e
+        Ok(Analysis {
+            parser: self,
+            query: q,
+            tokens,
+            split,
+            sentence,
+            large,
         })
     }
 

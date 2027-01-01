@@ -24,6 +24,7 @@ mod percentage;
 mod print;
 mod questions;
 mod search;
+pub use search::Analysis;
 mod split;
 mod temporal;
 mod units;
