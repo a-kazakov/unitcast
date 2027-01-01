@@ -130,6 +130,18 @@ def classify(req, old, new, section=None):
         return "accepted", label
     if section == "soup" and compound_spelling(old, new):
         return "accepted", "compound_spelling"
+    # A period following a distributive word now divides even a duration.
+    # 30 min / 2 h * 48 h / 1.5 km = 480 min/km.
+    if (
+        section == "soup"
+        and req == {"text": "30 min every 2 h for 2 days / 1.500 km in m"}
+        and old.get("error", {}).get("reason") == "IncompatibleUnits"
+        and new.get("parsed", {}).get("text")
+        == "30 minutes ÷ 2 hours × 2 days ÷ 1.500 kilometers → minutes/kilometer"
+        and [row["text"] for row in new["answers"]] == ["480 min/km"]
+        and [copy["text"] for copy in new["answers"][0]["copies"]] == ["480", "480 min/km"]
+    ):
+        return "old bugs", "distributive_period"
     if section == "soup" and rate_chain(req, old, new):
         return "accepted", "rate_chain"
     if section == "soup" and fragment(req, old, new):
