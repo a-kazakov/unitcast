@@ -570,20 +570,8 @@ impl Reader<'_> {
             }
             _ => false,
         });
-        // An elapsed field after a relative duration has no source
-        // place. A following place converts the resulting moment.
         let bare = colon && !iso && before.is_none() && prefix.is_none() && suffix.is_none();
-        let (zone, last) = if self.elapsed
-            && bare
-            && self
-                .words
-                .first()
-                .is_some_and(|w| w.alt.has(|p| matches!(p, RelativePrefix(_))))
-        {
-            (None, self.previous())
-        } else {
-            self.clock_zone(timestamp)?
-        };
+        let (zone, last) = self.clock_zone(timestamp)?;
         let span = start.union(last);
         let clock_span = if explicit_target || zone.is_none() {
             literal
@@ -687,9 +675,7 @@ impl Reader<'_> {
         });
         let elapsed = open
             && !day_adjacent
-            && (self.elapsed && !ending_interval && !interval
-                || hour >= 24
-                || per
+            && (hour >= 24
                 || slash
                 || self.is("*")
                 || target
