@@ -206,3 +206,38 @@ fn small_exact_differences_do_decide_jumps() {
         2.into()
     );
 }
+
+#[test]
+fn real_results_keep_precision_after_complex_or_infinite_steps() {
+    let i = Scalar::imaginary();
+    let half_turn = Constant::Pi.value().div(&2.into()).unwrap();
+    let cases = [
+        (
+            i.pow(&i).unwrap(),
+            "0.2078795763507619085469556198349787700338778416317696080751358830554198772854821397886002778654260353",
+        ),
+        (
+            unary(Cosine, i),
+            "1.543080634815243778477905620757061682601529112365863704737402214710769063049223698964264726435543036",
+        ),
+        (
+            unary(ArcTangent, Scalar::infinity(false)),
+            "1.570796326794896619231321691639751442098584699687552910487472296153908203143104499314017412671058534",
+        ),
+    ];
+    for (value, digits) in cases {
+        let copy = FORMAT.precise(&value, &integer(0));
+        assert_eq!(copy.last().map(|c| c.text.as_str()), Some(digits));
+    }
+    assert_eq!(
+        unary(ArcTangent, Scalar::infinity(true))
+            .extended(120)
+            .unwrap(),
+        half_turn.negated().extended(120).unwrap()
+    );
+    let z = Scalar::complex(integer(5), integer(-4));
+    assert_eq!(
+        unary(Re, z.pow(&3.into()).unwrap()).extended(120).unwrap(),
+        integer(-115)
+    );
+}

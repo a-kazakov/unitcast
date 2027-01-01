@@ -1,6 +1,7 @@
 //! Re-evaluation at a caller-selected precision. Only the arithmetic is repeated,
 //! so the readings, exchange rates and unit choices stay those of the query.
 
+mod complex;
 use crate::fixed::Fixed;
 use crate::functions::root;
 use crate::scalar::{Calc, MAX_BITS, Op, Value, over};
@@ -120,6 +121,22 @@ impl Extended {
 
     fn apply(&self, f: Function, args: &[Value]) -> Calc<Value> {
         let first = args.first().ok_or(OutOfDomain)?;
+        if let Value::Infinity(negative) = first
+            && args.len() == 1
+        {
+            return self.limit(f, *negative);
+        }
+        let complex = args.iter().any(Value::is_complex)
+            || first.negative() && matches!(f, SquareRoot | NaturalLogarithm | Logarithm)
+            || f == Power
+                && first.negative()
+                && args
+                    .get(1)
+                    .and_then(Value::real)
+                    .is_some_and(|v| !v.is_integer());
+        if complex && !matches!(f, Argument | Absolute) {
+            return self.complex(f, args);
+        }
         let x = || first.number();
         let y = || args.get(1).ok_or(OutOfDomain)?.number();
         let result = match f {
