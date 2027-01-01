@@ -15,18 +15,75 @@ type Graph = BTreeMap<String, BTreeSet<String>>;
 /// Explicit allow-list for every dependency kind. Cargo's package declarations
 /// include test, build, optional and target-specific dependencies too.
 pub fn module_policies() -> Graph {
-    [
-        ("unitcast-number","num-bigint num-integer num-rational num-traits"),
-        ("unitcast-history",""),
-        ("unitcast-parser","unitcast-number unicode-normalization jiff"),
-        ("unitcast-rules","unitcast-parser unitcast-number jiff"),
-        ("unitcast-catalog","unitcast-number unitcast-parser unicode-normalization jiff jiff-tzdb"),
-        ("unitcast-evaluator","unitcast-number unitcast-parser unitcast-catalog jiff"),
-        ("unitcast-converter","unitcast-number unitcast-parser unitcast-catalog"),
-        ("unitcast","unitcast-catalog unitcast-converter unitcast-evaluator unitcast-history unitcast-number unitcast-parser unitcast-rules jiff serde_json"),
-        ("unitcast-replay","unitcast serde serde_json"),
-        ("unitcast-architecture","unitcast-catalog proc-macro2 syn regex serde_json"),
-    ].into_iter().map(|(name,dependencies)|(name.to_owned(),dependencies.split_ascii_whitespace().map(String::from).collect())).collect()
+    let mut policies = Graph::new();
+    let mut allow = |name: &str, deps: &[&str]| {
+        policies.insert(
+            name.to_owned(),
+            deps.iter().map(|s| s.to_string()).collect(),
+        );
+    };
+    allow(
+        "unitcast-number",
+        &["num-bigint", "num-integer", "num-rational", "num-traits"],
+    );
+    allow("unitcast-history", &[]);
+    allow(
+        "unitcast-parser",
+        &["unitcast-number", "unicode-normalization", "jiff"],
+    );
+    allow(
+        "unitcast-rules",
+        &["unitcast-parser", "unitcast-number", "jiff"],
+    );
+    allow(
+        "unitcast-catalog",
+        &[
+            "unitcast-number",
+            "unitcast-parser",
+            "unicode-normalization",
+            "jiff",
+            "jiff-tzdb",
+        ],
+    );
+    allow(
+        "unitcast-evaluator",
+        &[
+            "unitcast-number",
+            "unitcast-parser",
+            "unitcast-catalog",
+            "jiff",
+        ],
+    );
+    allow(
+        "unitcast-converter",
+        &["unitcast-number", "unitcast-parser", "unitcast-catalog"],
+    );
+    allow(
+        "unitcast",
+        &[
+            "unitcast-catalog",
+            "unitcast-converter",
+            "unitcast-evaluator",
+            "unitcast-history",
+            "unitcast-number",
+            "unitcast-parser",
+            "unitcast-rules",
+            "jiff",
+            "serde_json",
+        ],
+    );
+    allow("unitcast-replay", &["unitcast", "serde", "serde_json"]);
+    allow(
+        "unitcast-architecture",
+        &[
+            "unitcast-catalog",
+            "proc-macro2",
+            "syn",
+            "regex",
+            "serde_json",
+        ],
+    );
+    policies
 }
 
 pub fn graph(json: &Value) -> Graph {
