@@ -185,7 +185,7 @@ impl Parser {
             .collect();
         for word in self.words.get(&folded).into_iter().flatten() {
             if word.exact.as_deref().is_some_and(|s| s != text)
-                || matches!(word.sense, Sense::Scale(_)) && !after_number
+                || matches!(&word.sense, Sense::Scale(scale) if !after_number || scale.text.to_lowercase() != text.to_lowercase())
             {
                 continue;
             }
@@ -277,27 +277,28 @@ impl Parser {
                 && o.languages.is_disjoint(&target.languages)
                 && o.roles().next().is_some()
         }) {
-            // A percentage may force an infix reading in another
-            // language even when conversion was the first choice.
-            if let Some(before) = start.checked_sub(1).and_then(|i| tokens.get(i))
-                && self
-                    .words
-                    .get(&folded_key(&before.text))
-                    .is_some_and(|words| {
-                        words
-                            .iter()
-                            .any(|w| matches!(w.sense, Sense::Role(Production::Percentage, _)))
+            // A percentage or range may force a different reading
+            // even when conversion was the first choice.
+            let percentage = start
+                .checked_sub(1)
+                .and_then(|i| tokens.get(i))
+                .and_then(|before| self.words.get(&folded_key(&before.text)))
+                .is_some_and(|words| {
+                    words
+                        .iter()
+                        .any(|w| matches!(w.sense, Sense::Role(Production::Percentage, _)))
+                });
+            let first = target.languages.clone();
+            let cost = target.cost;
+            for option in options {
+                if option.cost > cost
+                    && option.languages.is_disjoint(&first)
+                    && option.has(|r| {
+                        matches!(r, Production::RangeMiddle)
+                            || percentage && matches!(r, Production::Infix(..))
                     })
-            {
-                let first = target.languages.clone();
-                let cost = target.cost;
-                for option in options {
-                    if option.cost > cost
-                        && option.languages.is_disjoint(&first)
-                        && option.has(|r| matches!(r, Production::Infix(..)))
-                    {
-                        option.correction = true;
-                    }
+                {
+                    option.correction = true;
                 }
             }
             return;
@@ -600,6 +601,10 @@ impl Parser {
                                 w.iter().any(|x| {
                                     matches!(x.sense, Sense::Role(Production::Target, _))
                                         && (x.lang == Some(0)
+                                            // An attached power ends the preceding unit.
+                                            || matches!(phrases.as_slice(), [.., previous, power]
+                                                if !power.token.space && power.token.value().is_some()
+                                                    && self.entries(&folded_key(&previous.token.text)).next().is_some())
                                             || !phrases
                                                 .last()
                                                 .is_some_and(|p| p.token.value().is_some())
@@ -771,15 +776,18 @@ impl Parser {
                     ..Default::default()
                 });
             }
-            // A capitalized zone or an unfinished conversion can coincide
-            // with weekday initials in another active language.
+            // A capitalized zone, a source before another zone or an
+            // unfinished conversion can coincide with weekday initials.
             if terms.last().is_some_and(|t| {
                 t.options.iter().any(|a| {
                     a.has(|r| matches!(r, Production::Meridiem(_) | Production::ClockSuffix))
                 })
             }) {
-                let zone =
-                    !phrase.zones.is_empty() && phrase.token.text.chars().all(char::is_uppercase);
+                let zone = !phrase.zones.is_empty()
+                    && (phrase.token.text.chars().all(char::is_uppercase)
+                        || phrases
+                            .get(i.saturating_add(1))
+                            .is_some_and(|p| !p.zones.is_empty()));
                 let same_language = options.iter().any(|a| {
                     a.has(|r| matches!(r, Production::Target))
                         && terms.last().is_some_and(|t| {
@@ -1014,9 +1022,10 @@ impl Parser {
         // either of its words as optional could create a duration.
         let question = |a: &Alternative| a.has(|r| matches!(r, Production::UnitQuestion));
         let suffix = |a: &Alternative| a.has(|r| matches!(r, Production::RangeEndSuffix));
-        if let [hour, colon, minute, middle @ .., ask, unit, end] = terms.as_mut_slice()
+        if let Some(at) = terms.iter().rposition(|term| term.token.text == ":")
+            && let Some([hour, _, minute, middle @ .., ask, unit, end]) =
+                terms.get_mut(at.saturating_sub(1)..)
             && hour.token.value().is_some()
-            && colon.token.text == ":"
             && minute.token.value().is_some()
             && middle.iter().all(|t| {
                 t.options
@@ -1059,7 +1068,7 @@ impl Parser {
                     && (capital(name) || symbol)
                     && matches!(w.sense, Sense::Role(..))
                     && w.exact.is_none()
-                || matches!(w.sense, Sense::Scale(_)) && !after_number
+                || matches!(&w.sense, Sense::Scale(scale) if !after_number || scale.text.to_lowercase() != name.to_lowercase())
             {
                 continue;
             }

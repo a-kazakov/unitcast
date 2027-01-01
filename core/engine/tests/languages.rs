@@ -452,3 +452,34 @@ fn a_bilingual_menu_has_distinct_readings_in_either_order() {
         );
     }
 }
+
+#[test]
+fn history_keeps_the_denomination_but_ignores_unrelated_leading_targets() {
+    let r = request("en");
+    let e = engine(&["en"], "en");
+    assert!(e.answer("seconds in 3 days", &r).readings.is_empty());
+    let divided = e.answer("5.5 EUR to EUR cents", &r);
+    assert_eq!(divided.answers.len(), 1);
+    assert_eq!(divided.readings.len(), 1);
+    assert_eq!(divided.readings[0].reading, "1*EUR-cent^1");
+    assert_eq!(divided.readings[0].start, 15);
+    for codes in [["en", "am"], ["am", "en"]] {
+        let e = engine(&codes, "en");
+        for q in ["5 ft 3 in in cm", "30 psi * 6 in2 in lbf"] {
+            let a = e.answer(q, &r);
+            assert_eq!(
+                a.answers[0].text,
+                if q.starts_with("5 ft") {
+                    "160.02 cm"
+                } else {
+                    "180 lbf"
+                }
+            );
+            assert_eq!(a.menus.len(), 1, "{q} {codes:?} {:?}", a.menus);
+            assert_eq!(a.menus[0].span.start, q.rfind("in").unwrap());
+        }
+        assert!(e.answer("in a week", &r).menus.is_empty());
+    }
+    let e = engine(&["en", "af"], "en");
+    assert!(e.answer("5k in miles", &r).menus.is_empty());
+}

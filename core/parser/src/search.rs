@@ -149,6 +149,50 @@ impl Parser {
         })
     }
 
+    fn resolve_readings(&self, tree: &Node, word: &mut AmbiguousWord, alive: &BTreeSet<Reading>) {
+        // The other parts of a split amount can decide which
+        // denomination was meant. Save that choice in history.
+        let monetary = |id: &str| {
+            self.data
+                .units
+                .get(id)
+                .is_some_and(|u| u.standard.is_some())
+        };
+        let denomination = match &tree.kind {
+            Expr::Convert(_, Target::Units(units), _) => units
+                .iter()
+                .skip(1)
+                .flatten()
+                .any(|f| f.span == word.span && monetary(&f.id)),
+            _ => false,
+        };
+        word.options.retain(|r| {
+            alive.contains(r)
+                || r == &word.selected
+                || denomination
+                    && matches!(r,Reading::Unit(u) if u.factors.iter().any(|(id,_)| monetary(id)))
+        });
+        if let Expr::Convert(source, Target::Unit(factors), _) = &tree.kind
+            && word.span.end <= source.span.start
+            && let [factor] = factors.as_slice()
+            && factor.span == word.span
+            && let Some(unit) = self.data.units.get(&factor.id)
+        {
+            // A fronted target asks for a matching dimension.
+            word.options.retain(|r| match r {
+                Reading::Unit(u) => match u.factors.as_slice() {
+                    [(id, 1)] => self
+                        .data
+                        .units
+                        .get(id)
+                        .is_some_and(|other| other.dimension == unit.dimension),
+                    _ => true,
+                },
+                _ => true,
+            });
+        }
+    }
+
     fn search(&self, q: &Query, s: &Sentence, large: ParseError) -> Result<Parsed> {
         let plan = Plan::new(self, s, q);
         let mut best: Option<(i32, Parsed)> = None;
@@ -246,6 +290,17 @@ impl Parser {
                     if forced && best.as_ref().is_none_or(|(prior, _)| cost < *prior) {
                         let mut ambiguous_words = angles;
                         for (term, reading, _) in choices {
+                            // A leading relative date starts with a connector,
+                            // not the numerator of a rate.
+                            if term.token.span.start == tree.span.start
+                                && matches!(reading, Reading::Word(_))
+                                && matches!(&tree.kind, Expr::Binary(_, start, _) if matches!(start.kind, Expr::Date(_) | Expr::Moment(..)))
+                                && term.options.iter().any(|a| {
+                                    a.has(|role| matches!(role, Production::RelativePrefix(_)))
+                                })
+                            {
+                                continue;
+                            }
                             let options = term.options(self, reading);
                             if options.len() > 1 {
                                 ambiguous_words.push(AmbiguousWord {
@@ -281,11 +336,27 @@ impl Parser {
             }
         }
         let (_, mut parsed) = best.ok_or_else(|| failure.map_or(large, |f| f.error))?;
+        // A connector and a neighbouring unit can exchange roles on
+        // the same path. Offer this choice only at the connector.
+        let connectors: BTreeSet<_> = parsed
+            .ambiguous_words
+            .iter()
+            .filter(|word| matches!(word.selected, Reading::Word(_)))
+            .flat_map(|word| {
+                word.options.iter().filter_map(|r| {
+                    if !matches!(r, Reading::Unit(_)) {
+                        return None;
+                    }
+                    meanings
+                        .get(&(word.span, r.clone()))
+                        .map(|(_, tree)| Rc::as_ptr(tree))
+                })
+            })
+            .collect();
         let mut comparisons = BTreeMap::new();
         for word in &mut parsed.ambiguous_words {
             if let Some(alive) = menus.get(&word.span) {
-                word.options
-                    .retain(|r| alive.contains(r) || r == &word.selected)
+                self.resolve_readings(&parsed.tree, word, alive);
             }
             // If a unit cancels a divisor or gives a known powered
             // dimension, do not suggest readings that break this relation.
@@ -303,9 +374,11 @@ impl Parser {
                     || meanings
                         .get(&(word.span, r.clone()))
                         .is_none_or(|(_, tree)| {
-                            !*comparisons
-                                .entry(Rc::as_ptr(tree))
-                                .or_insert_with(|| tree.same_meaning(&parsed.tree))
+                            !(matches!(r, Reading::Word(_))
+                                && connectors.contains(&Rc::as_ptr(tree)))
+                                && !*comparisons
+                                    .entry(Rc::as_ptr(tree))
+                                    .or_insert_with(|| tree.same_meaning(&parsed.tree))
                         })
             });
         }
@@ -778,6 +851,18 @@ impl Term {
                                     o.reading.as_ref() == Some(selected)
                                         && o.has(|role| matches!(role, Production::Target))
                                 }) =>
+                    {
+                        continue;
+                    }
+                    (Reading::Unit(_), Reading::Word(_))
+                        if !self.token.space
+                            && option.scale_language.is_some()
+                            && self.options.iter().any(|a| {
+                                a.reading.as_ref() == Some(selected)
+                                    && a.unit
+                                        .and_then(|i| parser.data.spellings.get(i))
+                                        .is_some_and(|u| u.exact_alternative)
+                            }) =>
                     {
                         continue;
                     }
