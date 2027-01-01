@@ -1195,35 +1195,8 @@ private class UniffiJnaCleanable(
 }
 
 
-// We decide at uniffi binding generation time whether we were
-// using Android or not.
-// There are further runtime checks to chose the correct implementation
-// of the cleaner.
-private fun UniffiCleaner.Companion.create(): UniffiCleaner =
-    try {
-        // For safety's sake: if the library hasn't been run in android_cleaner = true
-        // mode, but is being run on Android, then we still need to think about
-        // Android API versions.
-        // So we check if java.lang.ref.Cleaner is there, and use that…
-        java.lang.Class.forName("java.lang.ref.Cleaner")
-        JavaLangRefCleaner()
-    } catch (e: ClassNotFoundException) {
-        // … otherwise, fallback to the JNA cleaner.
-        UniffiJnaCleaner()
-    }
+private fun UniffiCleaner.Companion.create(): UniffiCleaner = UniffiJnaCleaner()
 
-private class JavaLangRefCleaner : UniffiCleaner {
-    val cleaner = java.lang.ref.Cleaner.create()
-
-    override fun register(value: Any, cleanUpTask: Runnable): UniffiCleaner.Cleanable =
-        JavaLangRefCleanable(cleaner.register(value, cleanUpTask))
-}
-
-private class JavaLangRefCleanable(
-    val cleanable: java.lang.ref.Cleaner.Cleanable
-) : UniffiCleaner.Cleanable {
-    override fun clean() = cleanable.clean()
-}
 
 /**
  * @suppress
@@ -1534,6 +1507,11 @@ open class Cancellation: Disposable, AutoCloseable, CancellationInterface
 
     private val wasDestroyed = AtomicBoolean(false)
     private val callCounter = AtomicLong(1)
+    /**
+     * @suppress
+     */
+    @Volatile
+    public var reachabilityFenceWorkaround: Boolean = false
 
     /**
      * Whether the current object has been destroyed and its reference is gone in the Rust side.
@@ -1602,10 +1580,10 @@ open class Cancellation: Disposable, AutoCloseable, CancellationInterface
         }
         return uniffiRustCall() { status ->
             UniffiLib.uniffi_unitcast_bindings_fn_clone_cancellation(handle, status).also {
-                // Use a reachability fence to ensure this object isn't finalized while `handle` is
-                // "in-flight" to the Rust side of things.  Otherwise, it's possible that the GC could
-                // finalize this object and free the handle before Rust can clone it.
-                java.lang.ref.Reference.reachabilityFence(this)
+                // We want to ensure this object isn't finalized while `handle` is "in-flight" to the Rust side of things. 
+                // However, the `java_8_compatible` flag is set, so we can't use `reachabilityFence`.
+                // Mutate a volatile variable instead, which achieves the same thing at the cost of some performance
+                reachabilityFenceWorkaround = !reachabilityFenceWorkaround
             }
         }
     }
@@ -1793,6 +1771,11 @@ open class Precision: Disposable, AutoCloseable, PrecisionInterface
 
     private val wasDestroyed = AtomicBoolean(false)
     private val callCounter = AtomicLong(1)
+    /**
+     * @suppress
+     */
+    @Volatile
+    public var reachabilityFenceWorkaround: Boolean = false
 
     /**
      * Whether the current object has been destroyed and its reference is gone in the Rust side.
@@ -1861,10 +1844,10 @@ open class Precision: Disposable, AutoCloseable, PrecisionInterface
         }
         return uniffiRustCall() { status ->
             UniffiLib.uniffi_unitcast_bindings_fn_clone_precision(handle, status).also {
-                // Use a reachability fence to ensure this object isn't finalized while `handle` is
-                // "in-flight" to the Rust side of things.  Otherwise, it's possible that the GC could
-                // finalize this object and free the handle before Rust can clone it.
-                java.lang.ref.Reference.reachabilityFence(this)
+                // We want to ensure this object isn't finalized while `handle` is "in-flight" to the Rust side of things. 
+                // However, the `java_8_compatible` flag is set, so we can't use `reachabilityFence`.
+                // Mutate a volatile variable instead, which achieves the same thing at the cost of some performance
+                reachabilityFenceWorkaround = !reachabilityFenceWorkaround
             }
         }
     }
@@ -2051,6 +2034,11 @@ open class RateSnapshot: Disposable, AutoCloseable, RateSnapshotInterface
 
     private val wasDestroyed = AtomicBoolean(false)
     private val callCounter = AtomicLong(1)
+    /**
+     * @suppress
+     */
+    @Volatile
+    public var reachabilityFenceWorkaround: Boolean = false
 
     /**
      * Whether the current object has been destroyed and its reference is gone in the Rust side.
@@ -2119,10 +2107,10 @@ open class RateSnapshot: Disposable, AutoCloseable, RateSnapshotInterface
         }
         return uniffiRustCall() { status ->
             UniffiLib.uniffi_unitcast_bindings_fn_clone_ratesnapshot(handle, status).also {
-                // Use a reachability fence to ensure this object isn't finalized while `handle` is
-                // "in-flight" to the Rust side of things.  Otherwise, it's possible that the GC could
-                // finalize this object and free the handle before Rust can clone it.
-                java.lang.ref.Reference.reachabilityFence(this)
+                // We want to ensure this object isn't finalized while `handle` is "in-flight" to the Rust side of things. 
+                // However, the `java_8_compatible` flag is set, so we can't use `reachabilityFence`.
+                // Mutate a volatile variable instead, which achieves the same thing at the cost of some performance
+                reachabilityFenceWorkaround = !reachabilityFenceWorkaround
             }
         }
     }
@@ -2298,6 +2286,11 @@ open class Reader: Disposable, AutoCloseable, ReaderInterface
 
     private val wasDestroyed = AtomicBoolean(false)
     private val callCounter = AtomicLong(1)
+    /**
+     * @suppress
+     */
+    @Volatile
+    public var reachabilityFenceWorkaround: Boolean = false
 
     /**
      * Whether the current object has been destroyed and its reference is gone in the Rust side.
@@ -2366,10 +2359,10 @@ open class Reader: Disposable, AutoCloseable, ReaderInterface
         }
         return uniffiRustCall() { status ->
             UniffiLib.uniffi_unitcast_bindings_fn_clone_reader(handle, status).also {
-                // Use a reachability fence to ensure this object isn't finalized while `handle` is
-                // "in-flight" to the Rust side of things.  Otherwise, it's possible that the GC could
-                // finalize this object and free the handle before Rust can clone it.
-                java.lang.ref.Reference.reachabilityFence(this)
+                // We want to ensure this object isn't finalized while `handle` is "in-flight" to the Rust side of things. 
+                // However, the `java_8_compatible` flag is set, so we can't use `reachabilityFence`.
+                // Mutate a volatile variable instead, which achieves the same thing at the cost of some performance
+                reachabilityFenceWorkaround = !reachabilityFenceWorkaround
             }
         }
     }
@@ -2568,6 +2561,11 @@ open class ZoneDataImpl: Disposable, AutoCloseable, ZoneData
 
     private val wasDestroyed = AtomicBoolean(false)
     private val callCounter = AtomicLong(1)
+    /**
+     * @suppress
+     */
+    @Volatile
+    public var reachabilityFenceWorkaround: Boolean = false
 
     /**
      * Whether the current object has been destroyed and its reference is gone in the Rust side.
@@ -2636,10 +2634,10 @@ open class ZoneDataImpl: Disposable, AutoCloseable, ZoneData
         }
         return uniffiRustCall() { status ->
             UniffiLib.uniffi_unitcast_bindings_fn_clone_zonedata(handle, status).also {
-                // Use a reachability fence to ensure this object isn't finalized while `handle` is
-                // "in-flight" to the Rust side of things.  Otherwise, it's possible that the GC could
-                // finalize this object and free the handle before Rust can clone it.
-                java.lang.ref.Reference.reachabilityFence(this)
+                // We want to ensure this object isn't finalized while `handle` is "in-flight" to the Rust side of things. 
+                // However, the `java_8_compatible` flag is set, so we can't use `reachabilityFence`.
+                // Mutate a volatile variable instead, which achieves the same thing at the cost of some performance
+                reachabilityFenceWorkaround = !reachabilityFenceWorkaround
             }
         }
     }

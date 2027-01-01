@@ -1,3 +1,4 @@
 [bindings.kotlin]
 package_name = "net.akazakov.unitcast.bindings"
 cdylib_name = "unitcast_bindings"
+java_8_compatible = true

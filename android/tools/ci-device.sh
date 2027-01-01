@@ -2,7 +2,8 @@
 # A disposable device on the Linux CI runner. Nothing is installed on a developer's device.
 set -euo pipefail
 sudo chgrp "$(id -gn)" /dev/kvm
-image='system-images;android-36;google_apis;x86_64'
+# Exercise native handle lifetimes on the oldest supported ART runtime.
+image='system-images;android-26;google_apis;x86_64'
 tools="$ANDROID_HOME/cmdline-tools/latest/bin"
 "$tools/sdkmanager" --install platform-tools emulator "$image"
 export PATH="$ANDROID_HOME/platform-tools:$PATH"
