@@ -252,7 +252,11 @@ private fun readingsOf(key: String): List<Reading> {
 }
 
 /** The units with these [keys], and those that are parts of one of them. */
-private fun localReadings(keys: Set<String>): Set<Reading> = keys.mapNotNullTo(HashSet<Reading>()) { readingOf(it) } +
-    UnitData.definitions.filter { it.scale.currency in keys }.map { UnitReading(it.unit) }
+private fun localReadings(keys: Set<String>): Set<Reading> = if (keys.isEmpty()) {
+    emptySet()
+} else {
+    keys.mapNotNullTo(HashSet<Reading>()) { readingOf(it) } +
+        UnitData.definitions.filter { it.scale.currency in keys }.map { UnitReading(it.unit) }
+}
 
 private fun UnitExpression.toReading() = UnitReading(factors.map { TemplateFactor(it.unit, it.exponent) })

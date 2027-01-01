@@ -97,6 +97,7 @@ private val apostrophes = Regex("""\.|['’‘ʻ`](?=[\p{L}-])""")
 
 /** Only between words: at the end of a name, a hyphen is a minus and a comma separates arguments. */
 private val spaces = Regex("""(?<=\p{L})(?:-|\s*,\s*|\s+)(?=[\p{L}\d])""")
+private val plainWords = Regex("[A-Za-z0-9]+(?: [A-Za-z0-9]+)*")
 private val saint = Regex("""\bsaint(e?)\b""")
 private val letters =
     mapOf('ß' to "ss", 'æ' to "ae", 'œ' to "oe", 'ø' to "o", 'ł' to "l", 'đ' to "d", 'ð' to "d", 'þ' to "th") +
@@ -107,6 +108,8 @@ private val letters =
  * "st" for "saint". `generate.mjs` does the same.
  */
 internal fun keyOf(name: String): String {
+    // The rest is slow, and most words need none of it.
+    if (plainWords.matches(name)) return name.lowercase().replace(saint, "st$1")
     val plain = Normalizer.normalize(name, Normalizer.Form.NFD).replace(marks, "").lowercase()
     val latin = plain.map { letters[it] ?: it.toString() }.joinToString("")
     return latin.replace(apostrophes, "").replace(spaces, " ").trim().replace(saint, "st$1")
