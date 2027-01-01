@@ -122,13 +122,46 @@ impl Reader<'_> {
         let division =
             separator.token.text == "/" || separator.alt.has(|p| matches!(p, UnitQuestion));
         let after = self.get(offset.saturating_add(2));
+        // An article shared with a conversion word can divide two
+        // bare units when they are not convertible to one another.
+        if self.at == 0
+            && !asking
+            && separator.alt.has(|p| matches!(p, ImpliedOne))
+            && self.converts(separator.token)
+            && after.is_some_and(|w| w.alt.unit.is_some())
+            && self.get(3).is_none()
+        {
+            let one = self.implied_one()?;
+            self.step();
+            let units = self.read_units(true, false)?.list;
+            self.penalty = self.penalty.saturating_add(20_000);
+            if self.parser.shape(&units).dim == one.shape.dim {
+                return self
+                    .convert(one, crate::Target::Unit(units), self.from(start))
+                    .map(Some);
+            }
+            let below = units
+                .into_iter()
+                .map(|mut u| {
+                    u.exponent = u.exponent.saturating_neg();
+                    u
+                })
+                .collect();
+            return self.per_unit(one, below).map(Some);
+        }
         // A question may specify a compound target before the whole
         // amount. The unit following its join then belongs to the target.
         if asking
             && separator.alt.has(|p| matches!(p, JoinUnits))
             && after.is_some_and(|w| w.alt.unit.is_some())
             && self.get(offset.saturating_add(3)).is_some_and(|w| {
-                w.token.value().is_some() || w.alt.number_word().is_some() || w.token.text == "("
+                w.token.value().is_some()
+                    || w.alt.number_word().is_some()
+                    || w.token.text == "("
+                    || w.alt.uses.iter().any(|sense| {
+                        matches!(sense, crate::lexicon::Sense::Function(name) if !name.after)
+                            || matches!(sense, crate::lexicon::Sense::Constant(_))
+                    })
             })
         {
             let mut probe = Self::new(self.parser, self.query, self.words.clone());
@@ -154,6 +187,46 @@ impl Reader<'_> {
                 .is_some_and(|next| next.alt.unit.is_some())
         {
             return Err(error(Reason::Syntax, separator.token.span));
+        }
+        if separator.alt.unit.is_some()
+            && self.converts(separator.token)
+            && let Some(connector) = after
+        {
+            // A second conversion word may instead introduce a
+            // divisor of a complete fronted question. Try this only
+            // when the connector itself is read as the amount.
+            if asking
+                && connector.alt.has(|r| matches!(r, ImpliedOne))
+                && self.converts(connector.token)
+                && self.get(4).is_some_and(|w| w.alt.unit.is_some())
+                && self.get(5).is_none()
+            {
+                self.step();
+                let target = self.spelled(unit, self.span(), 1);
+                self.step();
+                let one = self.implied_one()?;
+                let converted = self.convert(one, crate::Target::Unit(target), self.from(start))?;
+                self.step();
+                let below = self.read_units(false, true)?.list;
+                self.penalty = self.penalty.saturating_add(20_000);
+                return self.per_unit(converted, below).map(Some);
+            }
+            // Without a leading question, a bare unit and an article
+            // ask for one of the final unit, not a list of targets.
+            if !asking
+                && connector.alt.has(|r| matches!(r, TargetList))
+                && self
+                    .parser
+                    .words
+                    .get(&folded_key(&connector.token.text))
+                    .is_some_and(|words| {
+                        words
+                            .iter()
+                            .any(|w| matches!(w.sense, crate::lexicon::Sense::Role(ImpliedOne, _)))
+                    })
+            {
+                return Err(self.failure(Reason::Syntax));
+            }
         }
         if asking
             && separator.alt.unit.is_some()

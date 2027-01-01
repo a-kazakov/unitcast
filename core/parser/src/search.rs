@@ -385,6 +385,8 @@ impl Parser {
                         if known_dimension && written_product(&tree)
                             || matches!(&tree.kind, Expr::Binary(Operator::Divide, _, amount)
                                 if term.token.span.start >= amount.span.start)
+                            || matches!(&tree.kind, Expr::PerUnit(_, units)
+                                if units.iter().any(|u| u.span == term.token.span))
                         {
                             simple.entry(term.token.span).or_default().extend(
                                 group
@@ -402,13 +404,20 @@ impl Parser {
                     if forced && best.as_ref().is_none_or(|(prior, _)| cost < *prior) {
                         let mut ambiguous_words = angles;
                         for (term, reading, _) in choices {
-                            // A leading relative date starts with a connector,
-                            // not the numerator of a rate.
+                            // A leading relative date can also name a rate
+                            // when the article doubles as a conversion word.
                             if term.token.span.start == tree.span.start
                                 && matches!(reading, Reading::Word(_))
                                 && matches!(&tree.kind, Expr::Binary(_, start, _) if matches!(start.kind, Expr::Date(_) | Expr::Moment(..)))
                                 && term.options.iter().any(|a| {
                                     a.has(|role| matches!(role, Production::RelativePrefix(_)))
+                                })
+                                && !s.terms.get(1).is_some_and(|article| {
+                                    let has = |role: fn(Production) -> bool| {
+                                        article.options.iter().any(|a| a.has(role))
+                                    };
+                                    has(|r| matches!(r, Production::ImpliedOne))
+                                        && has(|r| matches!(r, Production::Target))
                                 })
                             {
                                 continue;

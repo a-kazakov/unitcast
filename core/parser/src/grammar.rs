@@ -161,7 +161,21 @@ impl<'a> Reader<'a> {
                         .words
                         .get(i.saturating_add(1))
                         .is_some_and(|n| n.token.text == "+");
+                // A divisor introduced by a conversion word can apply to
+                // a total, leaving the preceding price without a divisor.
+                let outer_divisor = w.alt.has(|p| matches!(p, JoinUnits))
+                    && self.converts(w.token)
+                    && self
+                        .words
+                        .get(i.saturating_add(1))
+                        .is_some_and(|u| u.alt.unit.is_some())
+                    && self
+                        .words
+                        .iter()
+                        .take(i)
+                        .any(|t| t.alt.has(|p| matches!(p, LeadingRate)));
                 (list_value
+                    || outer_divisor
                     || signed_amount
                     || w.alt
                         .has(|p| matches!(p, WholeSums | ChangePercent | AskShare)))
@@ -1039,6 +1053,18 @@ impl<'a> Reader<'a> {
                 } else {
                     apply(&facts)
                 };
+                // Moving a denominator outside the operation is only
+                // valid when the remaining numerator prices one unit.
+                if w.alt.has(|p| matches!(p, LeadingRate))
+                    && self.alternate_scope.contains(&self.at)
+                    && self.has(|p| matches!(p, JoinUnits))
+                {
+                    if action != Action::UnitPrice {
+                        return Err(incompatible(left.span().union(rhs.span())));
+                    }
+                    // A directly applicable written rate always wins.
+                    self.penalty = self.penalty.saturating_add(100_000);
+                }
                 if matches!(action, Action::UnitPrice | Action::ReversePrice)
                     && (left.each || rhs.each || w.alt.has(|p| matches!(p, AmountEach)))
                     && (facts.left_rate || facts.right_rate)
@@ -1823,7 +1849,17 @@ impl<'a> Reader<'a> {
                 if self.word().is_some_and(|w| !w.space) && self.parser.shape(&units).point {
                     // A suffix joined to the number normally repeats
                     // the scale named by its prefix.
-                    self.penalty = self.penalty.saturating_sub(3000);
+                    // When the same suffix surrounds the destination
+                    // scale, it belongs to that scale instead.
+                    let surrounds = self.unit_after(1).is_some_and(|to| to.reading != s.reading)
+                        && self.token().is_some_and(|current| {
+                            [2, 3]
+                                .into_iter()
+                                .any(|n| self.get(n).is_some_and(|w| w.token.text == current.text))
+                        });
+                    if !surrounds {
+                        self.penalty = self.penalty.saturating_sub(3000);
+                    }
                 }
                 self.step();
             }

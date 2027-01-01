@@ -297,6 +297,7 @@ impl<'a> Reader<'a> {
             if power > 1 && self.previous().start == span.end
                 && let [unit] = units.as_mut_slice()
                 && let Some(text) = self.from(span).text(&self.query.text)
+                && self.words.get(self.at.saturating_sub(1)).is_some_and(|w| text.ends_with(&w.token.text) || matches!(w.token.kind, TokenKind::Exponent(_)))
                 && self.parser.entries(&folded_key(text)).any(|(_, name)| {
                     matches!(name.reading.factors.as_slice(), [(id, exponent)] if *id==unit.id && *exponent==power)
                 })
@@ -336,6 +337,12 @@ impl<'a> Reader<'a> {
             {
                 sign = 1;
                 continue;
+            }
+            if !target
+                && self.alternate_scope.contains(&self.at)
+                && self.has(|p| matches!(p, JoinUnits))
+            {
+                break;
             }
             let slash = self.is("/") || self.has(|p| matches!(p, JoinUnits));
             if !slash && !self.is("*") {
@@ -903,8 +910,17 @@ impl<'a> Reader<'a> {
                                 w.alt.multiple && w.alt.has(|p| matches!(p, Production::Target))
                             }))
                 {
-                    let factors = Self::combined_factors([(&value.units, 1)])
+                    let mut factors = Self::combined_factors([(&value.units, 1)])
                         .ok_or_else(|| error(Reason::TooComplex, span))?;
+                    // An explicit quotient may name the very same unit
+                    // twice. Its written denominator still supplies the
+                    // missing half of a target naming just the numerator.
+                    if factors.is_empty()
+                        && matches!(value.node.kind, Expr::Quantity(..))
+                        && matches!(value.units.as_slice(), [numerator, denominator] if numerator.exponent > 0 && denominator.exponent < 0)
+                    {
+                        factors.clone_from(&value.units);
+                    }
                     let single = factors.iter().filter(|u| u.exponent > 0).count() == 1;
                     let below: Vec<_> = factors
                         .iter()
@@ -939,7 +955,9 @@ impl<'a> Reader<'a> {
                             // A partial target with a choice of standards
                             // usually asks for a different one.
                             2500
-                        } else if value.shape.above.iter().any(Dimension::is_none) {
+                        } else if value.shape.above.is_empty()
+                            || value.shape.above.iter().any(Dimension::is_none)
+                        {
                             2000
                         } else {
                             1000

@@ -396,7 +396,10 @@ impl Reader<'_> {
         if let Some(first) = units.first() {
             if first.span == value.span() {
                 if let Some(text) = first.span.text(&self.query.text)
-                    && (!count.is_one() || text.contains(['\'', '’']))
+                    && (!count.is_one()
+                        || text
+                            .split_once(['\'', '’'])
+                            .is_some_and(|(_, rest)| !rest.is_empty()))
                     && let Some(head) = text
                         .split([' ', '\'', '’'])
                         .next()

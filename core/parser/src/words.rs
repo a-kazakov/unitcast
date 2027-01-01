@@ -1181,6 +1181,25 @@ impl Parser {
                         // The repeated connector already has a position
                         // after the quantity, so the first name measures it.
                         options.retain(|o| !weaker(o));
+                    } else if let [.., large, small] = terms.as_slice()
+                        && !small.token.space
+                        && next.is_some_and(|n| self.entries(&folded_key(&n.token.text)).next().is_some())
+                        && large.options.iter().filter_map(|o| self.data.spellings.get(o.unit?)).any(|name| {
+                            let [(id, 1)] = name.reading.factors.as_slice() else { return false };
+                            self.data.units.get(id).and_then(|u| u.part.as_ref()).is_some_and(|part| {
+                                options.iter().filter_map(|o| self.data.spellings.get(o.unit?)).any(|other| {
+                                    matches!(other.reading.factors.as_slice(), [(id, 1)] if id == part)
+                                })
+                            })
+                        })
+                    {
+                        // An amount attached to the larger unit already
+                        // implies its smaller part. The shared symbol
+                        // before another unit introduces the target.
+                        for o in options.iter_mut().filter(|o| weaker(o)) {
+                            o.cost = o.cost.saturating_sub(100_000);
+                            o.correction = true;
+                        }
                     } else if matches!(terms.as_slice(), [.., operator, _] if operator.token.text == "^")
                     {
                         // An exponent ends the value. A unit of the

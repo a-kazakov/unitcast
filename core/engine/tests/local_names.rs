@@ -648,3 +648,168 @@ fn a_repeated_target_can_have_a_question_word_between_its_parts() {
         );
     }
 }
+
+#[test]
+fn a_final_apostrophe_is_part_of_a_name_and_not_a_contraction() {
+    let text = "כמה ס\"מ באינץ'";
+    let line = engine(&["he"], "en")
+        .answer(text, &request("he"))
+        .parsed
+        .unwrap();
+    assert_eq!(line.segments[0].source.text(text), Some("אינץ'"));
+}
+
+#[test]
+fn a_scale_next_to_a_number_can_start_a_counted_name() {
+    let text = "ötezer forint euróban";
+    let answer = engine(&["hu"], "en").answer(text, &request("hu"));
+    let line = answer.parsed.unwrap();
+    assert_eq!(line.segments[0].source.text(text), Some("öt"));
+    assert_eq!(line.segments[1].source.text(text), Some("ezer forint"));
+    assert!(answer.menus.is_empty());
+}
+
+#[test]
+fn a_local_power_can_have_a_different_spelling_from_a_complete_name() {
+    let text = "80 ម២";
+    let line = engine(&["km"], "en")
+        .answer(text, &request("km"))
+        .parsed
+        .unwrap();
+    assert_eq!(line.segments[1].source.text(text), Some("ម"));
+}
+
+#[test]
+fn an_explicit_temperature_scale_resolves_the_repeated_suffix() {
+    for (code, text, target) in [
+        ("ko", "화씨 100도는 섭씨 몇 도", "celsius"),
+        ("ko", "섭씨 37도를 화씨로", "fahrenheit"),
+        ("ja", "摂氏20度を華氏に", "fahrenheit"),
+        ("zh", "摄氏37度是多少华氏度", "fahrenheit"),
+    ] {
+        let response = engine(&[code], "en").answer(text, &request(code));
+        assert_eq!(response.answers[0].key.as_deref(), Some(target), "{text}");
+        assert!(response.menus.is_empty(), "{text}");
+        assert!(response.readings.is_empty(), "{text}");
+    }
+}
+
+#[test]
+fn an_identical_written_divisor_is_available_for_a_partial_target() {
+    let response = engine(&["is"], "is").answer(
+        "(100 gráður á fahrenheit í celsíus) / 34043",
+        &request("is"),
+    );
+    assert_eq!(response.menus.len(), 1);
+    assert_eq!(
+        response.menus[0]
+            .options
+            .iter()
+            .map(|o| o.name.as_str())
+            .collect::<Vec<_>>(),
+        ["gráður á Celsíus", "gráður á Fahrenheit"]
+    );
+}
+
+#[test]
+fn a_measurement_can_price_the_total_instead_of_the_quantity() {
+    let e = engine(&["ar"], "en");
+    let mut r = request("ar");
+    let q = "500 غرام ب10 دولار للكيلو";
+    let answer = e.answer(q, &r);
+    assert_eq!(answer.answers[0].text, "5.00 USD");
+    let menu = answer
+        .menus
+        .iter()
+        .find(|m| m.span.text(q) == Some("كيلو"))
+        .unwrap();
+    assert_eq!(menu.options.len(), 2);
+    let other = &menu.options[1];
+    assert_eq!(other.name, "kilometers");
+    r.picks.push(
+        unitcast::Pick::decode(&format!(
+            "{}:{}:{}",
+            menu.span.start, menu.span.end, other.reading
+        ))
+        .unwrap(),
+    );
+    let answer = e.answer(q, &r);
+    assert_eq!(
+        answer.parsed.unwrap().text,
+        "(500 grams × 10 USD/gram)/kilometer"
+    );
+    assert_eq!(answer.answers[0].text, "5,000.00 USD/km");
+    assert!(!answer.buttons.unwrap().is_empty());
+    r.picks.clear();
+    r.favourites =
+        unitcast::Scores::decode(&format!("17.0\t{}\tkilometer", r.now.as_millisecond()));
+    let grouped = e.answer(&format!("({q}) / 10"), &r);
+    assert_eq!(grouped.menus.len(), 2);
+    assert_eq!(grouped.answers[0].text, "0.50 USD");
+    assert_eq!(
+        e.answer("500 غرام ب10 دولار في كيلومتر", &r).answers[0].text,
+        "5,000.00 USD/km"
+    );
+    assert!(
+        e.answer("500 غرام ب10 دولار لكل كيلومتر", &r)
+            .error
+            .is_some()
+    );
+}
+
+#[test]
+fn a_second_connector_can_apply_a_divisor_to_a_fronted_conversion() {
+    for pair in [["en", "es"], ["es", "en"]] {
+        let a = engine(&pair, "en").answer("how many feet in a mile", &request("en"));
+        assert_eq!(a.menus.len(), 1);
+        assert_eq!(a.menus[0].options[1].name, "(1 inch → feet)/mile");
+    }
+    for pair in [["en", "cs"], ["cs", "en"]] {
+        let a = engine(&pair, "en").answer("feet in a mile", &request("en"));
+        assert_eq!(a.parsed.unwrap().text, "1 mile → feet");
+        assert!(a.menus.is_empty());
+    }
+}
+
+#[test]
+fn a_joined_minor_amount_can_end_at_a_shared_conversion_word() {
+    let text = "5'11 in cm";
+    let r = request("en");
+    for code in ["be", "kk", "ky", "mn", "ru", "uk"] {
+        let answer = engine(&[code, "en"], "en").answer(text, &r);
+        assert_eq!(
+            answer.parsed.unwrap().segments[3].source.text(text),
+            Some("11"),
+            "{code}"
+        );
+        assert_eq!(answer.languages, ["en"], "{code}");
+    }
+}
+
+#[test]
+fn a_relative_date_can_compete_with_a_rate_when_its_article_also_converts() {
+    let mut r = request("en");
+    for pair in [["en", "es"], ["es", "en"]] {
+        let e = engine(&pair, "en");
+        let answer = e.answer("in a week", &r);
+        assert_eq!(answer.menus.len(), 1);
+        assert_eq!(answer.menus[0].options[1].name, "inches");
+        r.picks
+            .push(unitcast::Pick::decode("0:2:1*inch^1").unwrap());
+        assert_eq!(
+            e.answer("in a week", &r).parsed.unwrap().text,
+            "1 inch/week"
+        );
+        assert_eq!(
+            e.answer("in a mile", &r).parsed.unwrap().text,
+            "1 inch → miles"
+        );
+        r.picks.clear();
+    }
+    assert!(
+        engine(&["en"], "en")
+            .answer("in a week", &r)
+            .menus
+            .is_empty()
+    );
+}
