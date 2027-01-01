@@ -41,7 +41,9 @@ internal fun FittingText(
     val ownHeight = style.lineHeight.value / style.fontSize.value
     val (smallest, lineHeight) = if (controls.isEmpty()) 6.dp to minOf(ownHeight, 1.2f).em else 5.dp to 1.4.em
     // Another callback makes Compose forget the size that it has found. It does not compare `autoSize`.
-    val callback = remember(space, onTextLayout) { { layout: TextLayoutResult -> onTextLayout(layout) } }
+    val callback = remember(space, style.fontSize, onTextLayout) {
+        { layout: TextLayoutResult -> onTextLayout(layout) }
+    }
     val widest = controls.values.maxOfOrNull { it.placeholder.width.value } ?: 0f
     Text(
         text = text.inPosterFont(),
