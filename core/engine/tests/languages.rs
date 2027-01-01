@@ -776,3 +776,33 @@ fn shared_spellings_respect_case_and_compatible_rate_units() {
         assert_eq!(a.answers[0].text, "1.7272 m");
     }
 }
+
+#[test]
+fn a_preposition_cannot_change_a_symbol_or_rewrite_a_price() {
+    use unitcast::Reason;
+    let r = request("en");
+    for code in ["be", "kk", "ky", "mn", "ru", "uk"] {
+        let e = engine(&[code, "en"], "en");
+        let a = e.answer("2 PB / 330000000 in MB", &r);
+        assert_eq!(a.answers[0].text, "6.06 MB", "{code}");
+    }
+    for code in ["ca", "it", "lt", "sq"] {
+        for active in [[code, "en"], ["en", code]] {
+            let e = engine(&active, "en");
+            let a = e.answer("5 l at $3600 per troy ounce", &r);
+            assert_eq!(
+                a.error.map(|e| e.reason),
+                Some(Reason::IncompatibleUnits),
+                "{active:?}"
+            );
+        }
+    }
+    for code in ["da", "is", "lt", "nb", "sv"] {
+        let e = engine(&[code, "en"], "en");
+        assert_eq!(
+            e.answer("5i%", &r).error.map(|e| e.reason),
+            Some(Reason::OutOfDomain),
+            "{code}"
+        );
+    }
+}

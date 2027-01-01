@@ -1279,8 +1279,17 @@ impl Parser {
             let before_sign = before
                 && next.is_some_and(|p| matches!(p.token.text.as_str(), "+" | "-"))
                 && options.iter().any(|a| a.unit.is_some());
+            let attached_constant = before
+                && !phrase.token.space
+                && options
+                    .iter()
+                    .any(|o| o.uses.iter().any(|s| matches!(s, Sense::Constant(_))))
+                && next.is_some_and(|p| !p.token.space && p.token.text == "%");
             let counted = before && options.iter().any(|a| a.unit.is_some());
             for option in &mut options {
+                if attached_constant && option.has(|r| matches!(r, Production::Target)) {
+                    option.cost = option.cost.saturating_add(5000);
+                }
                 if counted && option.has(|r| matches!(r, Production::AmountEach)) {
                     option.cost = option.cost.saturating_add(2000);
                 }
@@ -1371,11 +1380,12 @@ impl Parser {
                             o.list_member |= o.unit.is_some();
                         }
                     } else if matches!(terms.as_slice(), [.., numerator, operator, _]
-                        if operator.token.text == "/" && numerator.options.iter().any(|a|
-                            a.uses.iter().any(|s| matches!(s, Sense::Constant(_)))))
+                        if operator.token.text == "/" && (numerator.options.iter().any(|a|
+                            a.uses.iter().any(|s| matches!(s, Sense::Constant(_))))
+                            || self.entries(&folded_key(&phrase.token.text)).any(|(_,s)| s.fallback)))
                     {
-                        // A constant divided by a number may take an
-                        // angular target for the entire ratio.
+                        // A target after a numeric divisor applies to the
+                        // whole ratio, even next to a borrowed symbol.
                         for o in options.iter_mut().filter(|o| weaker(o)) {
                             o.cost = o.cost.saturating_sub(100_000);
                         }

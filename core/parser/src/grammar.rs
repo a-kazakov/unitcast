@@ -950,6 +950,16 @@ impl<'a> Reader<'a> {
                         .is_some_and(|n| n.alt.has(|p| matches!(p, JoinUnits)))
                     && self.unit_after(2).is_some();
                 let bare_amount = w.alt.has(|r| matches!(r, Lasting))
+                    && !(w.alt.multiple
+                        && self
+                            .parser
+                            .words
+                            .get(&folded_key(&w.token.text))
+                            .is_some_and(|words| {
+                                words
+                                    .iter()
+                                    .any(|x| matches!(x.sense, Sense::Role(JoinUnits, _)))
+                            }))
                     && self.unit().is_some()
                     && self.get(1).is_none_or(|n| {
                         n.alt.has(|p| matches!(p, Production::Target))
