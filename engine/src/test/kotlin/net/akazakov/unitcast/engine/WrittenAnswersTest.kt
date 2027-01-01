@@ -77,6 +77,16 @@ class WrittenAnswersTest {
     }
 
     @Test
+    fun `tomorrow in each place is the day after today there when the clocks change`() {
+        val night = Instant.parse("2027-03-28T00:30:00Z")
+        val days = listOf(
+            "Monday, March 29, 2027 Birmingham, United Kingdom",
+            "Sunday, March 28, 2027 Birmingham, Alabama",
+        )
+        assertEquals(days, answered("tomorrow in Birmingham", now = night).answers.map { it.text })
+    }
+
+    @Test
     fun `a question for the time of today is answered with the time`() {
         for (query in listOf("Tokyo local time today", "what time is it today in Tokyo", "time in Tokyo today")) {
             assertEquals("December 30, 2026, 2:36 pm Tokyo", main(query).second, query)
@@ -104,12 +114,14 @@ class WrittenAnswersTest {
         assertTrue(lengths.drop(1).all { ("365 days" in it) != (" 30 days" in it) }) { "$lengths" }
     }
 
+    private val evening = Instant.parse("2026-12-30T05:36:00Z")
+
     private fun main(text: String): Pair<Kind, String> = answered(text).answers.first().let { it.kind to it.text }
 
-    private fun answered(text: String, code: String = "en") = answer(text, code) as Response.Answered
+    private fun answered(text: String, code: String = "en", now: Instant = evening) =
+        answer(text, code, now) as Response.Answered
 
-    private fun answer(text: String, code: String = "en"): Response {
-        val now = Instant.parse("2026-12-30T05:36:00Z")
+    private fun answer(text: String, code: String = "en", now: Instant = evening): Response {
         val zone = ZoneId.of("America/Los_Angeles")
         return engines.getValue(code).answer(Request(text, localeOf(code), now, zone, rates, Options(5)))
     }

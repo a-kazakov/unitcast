@@ -209,6 +209,9 @@ class AtRuleTest {
             "5 blips each at 2 glims" to "5 blips × 2 glims/blip",
             "¤6 each at ¤3/zork" to "6 FRB ÷ 3 FRB/zork",
             "8 zorks each at ¤3/zork" to "8 zorks × 3 FRB/zork",
+            "8 zorks each at ¤3/zork for 5 gizmos" to "5 gizmos × ((8 zorks × 3 FRB/zork)/gizmo)",
+            "8 zorks each at ¤6 / 2 zorks for 5 gizmos" to "5 gizmos × ((8 zorks × (6 FRB ÷ 2 zorks))/gizmo)",
+            "8 zorks at ¤3/zork for 5 gizmos" to "8 zorks × (3 FRB/zork ÷ 5 gizmos)",
         )
     }
 }

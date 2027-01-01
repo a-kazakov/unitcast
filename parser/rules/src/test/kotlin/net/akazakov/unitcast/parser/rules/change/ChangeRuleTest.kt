@@ -17,6 +17,16 @@ class ChangeRuleTest {
     }
 
     @Test
+    fun `the size of an old value below zero has no sign`() {
+        assertMeanings(
+            "percent-change from -50 to 75" to "(75 − (−50)) ÷ absolute(−50) → %",
+            "percent-change from (10 - 60) to 75" to "(75 − (10 − 60)) ÷ absolute(10 − 60) → %",
+            "percent-change from -2 bloops to 3 bloops" to "(3 bloops − (−2 bloops)) ÷ absolute(−2 bloops) → %",
+            "percent-change from 50 to -75" to "(−75 − 50) ÷ 50 → %",
+        )
+    }
+
+    @Test
     fun `both values have one dimension`() {
         assertFailures(
             Reason.IncompatibleUnits,

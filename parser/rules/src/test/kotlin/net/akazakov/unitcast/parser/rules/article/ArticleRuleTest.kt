@@ -39,6 +39,9 @@ class ArticleRuleTest {
         assertMeanings(
             "5 blips each ¤3" to "5 blips × 3 FRB/blip",
             "5 blips each ¤3/zork" to "5 blips × 3 FRB/zork/blip",
+            "5 blips each ¤3/blip" to "5 blips × 3 FRB/blip",
+            "5 blips each ¤3/bloop" to "5 blips × 3 FRB/bloop",
+            "5 blips each 2 zorks/blip" to "5 blips × 2 zorks/blip",
         )
     }
 

@@ -36,6 +36,17 @@ class PeriodRuleTest {
     }
 
     @Test
+    fun `a conversion behind it shows the length in its own unit`() {
+        assertMeanings(
+            "zorks in 2028 to zorkages" to "Primo 1, 2029 − Primo 1, 2028 → zorkages",
+            "zorks in Dua 2028 in zorkages" to "Tria 1, 2028 − Dua 1, 2028 → zorkages",
+            "2028 kiom zorks in zorkages" to "Primo 1, 2029 − Primo 1, 2028 → zorkages",
+            "(zorks in 2028) in zorkages" to "Primo 1, 2029 − Primo 1, 2028 → zorks → zorkages",
+        )
+        assertFailures(Reason.IncompatibleUnits, "zorks in 2028 to blips" to "zorks in 2028 to blips")
+    }
+
+    @Test
     fun `a month without a year is the next one`() {
         assertMeanings(
             "zorks in Dua 2028" to "Tria 1, 2028 − Dua 1, 2028 → zorks",
