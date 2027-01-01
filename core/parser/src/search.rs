@@ -991,13 +991,20 @@ fn interchangeable(
         && !required.contains(&y.id)
 }
 
-// An explicit power or denominator can resolve the other side of a
-// product. Multiplication by a scalar alone supplies no such context.
+// A direct product can resolve a written power or cancel a denominator.
+// Keep the independent choices inside more complex expressions.
 fn written_product(tree: &Node) -> bool {
     let Expr::Binary(Operator::Multiply, left, right) = &tree.kind else {
         return false;
     };
-    written_rate_or_power(left) || written_rate_or_power(right)
+    fn direct(node: &Node) -> bool {
+        match &node.kind {
+            Expr::Number(..) | Expr::Quantity(..) | Expr::PerUnit(..) => true,
+            Expr::Binary(Operator::Multiply | Operator::Divide, a, b) => direct(a) && direct(b),
+            _ => false,
+        }
+    }
+    (written_rate_or_power(left) || written_rate_or_power(right)) && direct(left) && direct(right)
 }
 
 fn written_rate_or_power(node: &Node) -> bool {
