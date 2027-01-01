@@ -1,7 +1,7 @@
 //! Civil dates are resolved against the supplied instant and zone.
 use crate::{algebra::*, grammar::Reader, search::Result, *};
 use Production::*;
-use jiff::{Zoned, tz::AmbiguousOffset};
+use jiff::{ZonedDateTime, tz::AmbiguousOffset};
 
 impl Reader<'_> {
     // Reading an endpoint retains the enclosing range or shift on
@@ -16,13 +16,13 @@ impl Reader<'_> {
     pub fn home(&self) -> NamedZone {
         self.parser.data.zones.name_of(&self.query.zone)
     }
-    pub fn now_at(&self, zone: &NamedZone) -> Result<Zoned> {
+    pub fn now_at(&self, zone: &NamedZone) -> Result<ZonedDateTime> {
         let tz = self
             .query
             .zones
             .resolve(&zone.id)
             .ok_or_else(|| self.failure(Reason::InvalidNumber))?;
-        Ok(self.query.now.to_zoned(tz))
+        Ok(self.query.now.to_zoned_datetime(tz))
     }
     pub fn reference(&self, span: Span, day: bool) -> Result<Value> {
         let home = self.home();

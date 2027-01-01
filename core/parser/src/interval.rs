@@ -59,7 +59,9 @@ impl Reader<'_> {
                 .zones
                 .resolve(&zone.id)
                 .ok_or_else(|| incompatible(span))?;
-            let at = local.to_zoned(current).map_err(|_| incompatible(span))?;
+            let at = local
+                .to_zoned_datetime(current)
+                .map_err(|_| incompatible(span))?;
             if at.timestamp().as_second() < self.query.now.as_second() {
                 end = self.tomorrow(end)?;
             }
