@@ -5,8 +5,9 @@ The line numbers refer to methods in the Kotlin tests at d8b130a0. The Rust name
 
 | Kotlin method | Rust test |
 |---|---|
-| AnswerCopyTest 33, 56, 78, 185 | localized_names_and_numeric_copies and examples.rs copy_texts_and_time_zone_offsets |
-| AnswerCopyTest 88, 113, 132, 144, 157, 195 | order_duplicates_and_plain_minus and localized_names_and_numeric_copies |
+| ParsedNamesTest at 618634be, both methods | parsed_names_follow_the_quantity replaces the full-name copy cases removed from AnswerCopyTest |
+| AnswerCopyTest 33, 56, 78, 185 | localized_numeric_copies and examples.rs copy_texts_and_time_zone_offsets |
+| AnswerCopyTest 88, 113, 132, 144, 157, 195 | order_duplicates_and_plain_minus and localized_numeric_copies |
 | AnswerCopyTest 101 | only_formatted_text_keeps_digit_grouping |
 | DateCopiesTest 31, 42, 59, 67 | moment_date_and_duration_have_different_copy_formats and examples.rs copy_texts_and_time_zone_offsets |
 | LongNumbersTest 40 | examples.rs rounding_and_hundred_digits |

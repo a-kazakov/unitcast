@@ -166,28 +166,9 @@ fn corpus_meanings_readings_and_printed_trees() {
     assert_eq!((printed, deferred), (3083, 47));
 }
 
-// Reproduce the two seeded streams used to test mixed words and formulas.
-struct Stream(u64);
-impl Stream {
-    fn new() -> Self {
-        Self(20_261_230 ^ 0x5deece66d)
-    }
-    fn next(&mut self, n: usize) -> usize {
-        loop {
-            self.0 = self.0.wrapping_mul(0x5deece66d).wrapping_add(11) & ((1 << 48) - 1);
-            let b = (self.0 >> 17) as usize;
-            if n.is_power_of_two() {
-                return (b * n) >> 31;
-            }
-            if b - b % n + n - 1 < 1 << 31 {
-                return b % n;
-            }
-        }
-    }
-    fn pick<'a>(&mut self, items: &[&'a str]) -> &'a str {
-        items[self.next(items.len())]
-    }
-}
+#[path = "support/stream.rs"]
+mod stream;
+use stream::Stream;
 fn words(s: &str) -> Vec<&str> {
     let mut out = vec![];
     let mut iter = s.char_indices().peekable();

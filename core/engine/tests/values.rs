@@ -342,3 +342,8 @@ fn factorial_error_includes_the_parenthesized_argument() {
         assert_eq!((error.span.start, error.span.end), (0, q.len()), "{q}");
     }
 }
+
+#[path = "support/measures.rs"]
+mod measures;
+#[path = "support/stream.rs"]
+mod stream;
