@@ -65,6 +65,12 @@ impl Analysis<'_> {
             if e.reason == Reason::TooComplex {
                 return large;
             }
+            if e.reason == Reason::Incomplete && e.span == Span::default() {
+                // With only introductory words or punctuation, the
+                // missing expression begins after the entire query.
+                let end = large.span.end;
+                e.span = Span { start: end, end };
+            }
             // If the opening phrase has no valid production, report its
             // first token. Later syntax errors keep their own span.
             let opening = e.reason == Reason::Syntax
@@ -414,6 +420,14 @@ impl Diagnosis {
         use Reason::*;
         let end = reader.words.last().map_or(0, |w| w.token.span.end);
         let mut complete = reader.at >= reader.words.len() || error.span.end >= end;
+        if error.reason == Incomplete
+            && let [only] = reader.words.as_slice()
+            && only
+                .alt
+                .has(|role| matches!(role, Production::LeadingRate | Production::Target))
+        {
+            error.reason = Syntax;
+        }
         // A clock followed by an interval endpoint or a destination
         // is complete even when it gives an impossible time of day.
         if error.reason == InvalidNumber

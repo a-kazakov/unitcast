@@ -848,3 +848,25 @@ fn an_explicit_case_restriction_applies_to_short_aliases() {
     }
     assert_eq!(e.line("5k in miles"), "5 kilometers → miles");
 }
+
+#[test]
+fn unfinished_phrases_point_to_the_missing_operand() {
+    let e = Reader::new();
+    for text in ["=", "?", "how much is", "convert"] {
+        let error = e.engine.answer(text, &e.r).error.unwrap();
+        let end = text.encode_utf16().count();
+        assert_eq!(error.reason, Reason::Incomplete);
+        assert_eq!(error.span, Span { start: end, end }, "{text}");
+    }
+    for text in ["in", "at", "@"] {
+        let error = e.engine.answer(text, &e.r).error.unwrap();
+        assert_eq!(error.reason, Reason::Syntax, "{text}");
+        assert_eq!(
+            error.span,
+            Span {
+                start: 0,
+                end: text.len()
+            }
+        );
+    }
+}
