@@ -47,6 +47,15 @@ fn every_row_and_every_dispute() {
         }
         assert!(!a.answers.is_empty(), "{id}");
         let mut labels = BTreeSet::new();
+        let zero = a
+            .answers
+            .iter()
+            .filter(|a| {
+                a.kind == unitcast::Kind::Quantity && !matches!(a.unit.as_str(), "°C" | "°F" | "K")
+            })
+            .map(|a| a.number == "0")
+            .collect::<BTreeSet<_>>();
+        assert!(zero.len() <= 1, "{id} mixes zero and nonzero quantities");
         for answer in &a.answers {
             assert!(!answer.text.trim().is_empty(), "{id}");
             assert!(

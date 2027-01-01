@@ -1,0 +1,308 @@
+#![forbid(unsafe_code)]
+#![allow(
+    clippy::unwrap_used,
+    clippy::indexing_slicing,
+    clippy::arithmetic_side_effects
+)]
+use serde_json::Value;
+use unitcast::{Reason, Request};
+use unitcast_catalog::{Catalog, Language};
+use unitcast_evaluator::{Evaluation, Evaluator};
+use unitcast_parser::{Node, ParseError, Parsed, Parser, Query, Reading};
+mod support;
+
+struct World {
+    c: Catalog,
+    p: Parser,
+    shown: Language,
+    r: Request,
+}
+impl World {
+    fn new(active: &[&str]) -> Self {
+        let c = Catalog::load().unwrap();
+        let shown = c.language("en").unwrap();
+        let data = c
+            .parser_data(
+                &active.iter().map(|s| s.to_string()).collect::<Vec<_>>(),
+                "en",
+            )
+            .unwrap();
+        let p = Parser::new(data, unitcast_rules::rules()).unwrap();
+        Self {
+            c,
+            p,
+            shown,
+            r: support::request("en"),
+        }
+    }
+    fn parse(&self, text: &str) -> Result<Parsed, ParseError> {
+        self.p.parse(&Query {
+            text: text.into(),
+            now: self.r.now,
+            zone: self.r.zone.clone(),
+            locale: self.r.locale.clone(),
+            zones: self.r.zones.clone(),
+            choices: vec![],
+            seen: vec![],
+            languages: Default::default(),
+            preferred: Default::default(),
+            local: Default::default(),
+        })
+    }
+    fn eval(&self) -> Evaluator<'_> {
+        Evaluator::new(
+            &self.c,
+            &self.r.rates.values,
+            self.p.data.zones.name_of(&self.r.zone),
+            self.r.zones.as_ref(),
+        )
+    }
+    fn print(&self, n: &Node, hour24: bool) -> String {
+        let mut locale = self.r.locale.clone();
+        locale.hour24 = hour24;
+        self.p.print(n, &locale, &self.shown).text
+    }
+}
+
+fn rows() -> impl Iterator<Item = Value> {
+    include_str!("../../data/corpus/corpus.jsonl")
+        .lines()
+        .filter(|l| !l.is_empty())
+        .map(|l| serde_json::from_str(l).unwrap())
+}
+
+fn readings(p: &Parsed) -> String {
+    p.ambiguous_words
+        .iter()
+        .map(|w| {
+            w.options
+                .iter()
+                .map(|r| match r {
+                    Reading::Zone(s) | Reading::Word(s) => s.clone(),
+                    Reading::Unit(u) => u
+                        .factors
+                        .iter()
+                        .map(|(id, power)| {
+                            if *power == 1 {
+                                id.clone()
+                            } else {
+                                format!("{id}^{power}")
+                            }
+                        })
+                        .collect::<Vec<_>>()
+                        .join("*"),
+                })
+                .collect::<Vec<_>>()
+                .join(", ")
+        })
+        .collect::<Vec<_>>()
+        .join("; ")
+}
+
+#[test]
+fn corpus_meanings_readings_and_printed_trees() {
+    let world = World::new(&["en"]);
+    let eval = world.eval();
+    let mut failures = vec![];
+    let (mut printed, mut stated, mut deferred) = (0, 0, 0);
+    for row in rows() {
+        let q = row["query"].as_str().unwrap();
+        let expected = row["error"].as_str();
+        let parsed = world.parse(q);
+        let reason = parsed.as_ref().err().map(|e| Reason::from(e.reason).code());
+        if row["id"] == "82-25" {
+            assert_eq!(reason, Some("syntax"));
+            continue;
+        }
+        if matches!(expected, Some("undefined" | "out_of_domain")) {
+            deferred += 1;
+        } else if expected != reason {
+            failures.push(format!("{q}: {reason:?} vs {expected:?}"));
+            continue;
+        }
+        let Ok(p) = parsed else {
+            assert!(expected.is_some());
+            continue;
+        };
+        if let Some(order) = row["readings"].as_str() {
+            stated += 1;
+            if readings(&p) != order {
+                failures.push(format!("{q}: {} vs {order}", readings(&p)))
+            }
+        }
+        let shown = eval.with_lengths(&p.tree);
+        let same = |text: &str| {
+            world
+                .parse(text)
+                .is_ok_and(|a| eval.with_lengths(&a.tree).same_meaning(&shown))
+        };
+        if let Some(text) = row["parsed"].as_str()
+            && !same(text)
+        {
+            failures.push(format!("{q}: expected {text}"))
+        }
+        for clock in [false, true] {
+            let line = world.print(&shown, clock);
+            if !same(&line)
+                || !world
+                    .parse(&line)
+                    .is_ok_and(|p| world.print(&eval.with_lengths(&p.tree), clock) == line)
+            {
+                failures.push(format!("{q}: printed {line}"))
+            }
+        }
+        printed += 1;
+    }
+    assert!(
+        failures.is_empty(),
+        "{} failures {:#?}",
+        failures.len(),
+        failures.iter().take(18).collect::<Vec<_>>()
+    );
+    assert!(stated >= 29);
+    assert_eq!((printed, deferred), (3083, 47));
+}
+
+// Reproduce the two seeded streams used to test mixed words and formulas.
+struct Stream(u64);
+impl Stream {
+    fn new() -> Self {
+        Self(20_261_230 ^ 0x5deece66d)
+    }
+    fn next(&mut self, n: usize) -> usize {
+        loop {
+            self.0 = self.0.wrapping_mul(0x5deece66d).wrapping_add(11) & ((1 << 48) - 1);
+            let b = (self.0 >> 17) as usize;
+            if n.is_power_of_two() {
+                return b * n >> 31;
+            }
+            if b - b % n + n - 1 < 1 << 31 {
+                return b % n;
+            }
+        }
+    }
+    fn pick<'a>(&mut self, items: &[&'a str]) -> &'a str {
+        items[self.next(items.len())]
+    }
+}
+fn words(s: &str) -> Vec<&str> {
+    let mut out = vec![];
+    let mut iter = s.char_indices().peekable();
+    let digit = |c: char| c.is_ascii_digit() || ".,:".contains(c);
+    while let Some((start, c)) = iter.next() {
+        if c.is_ascii_whitespace() {
+            continue;
+        }
+        while iter
+            .peek()
+            .is_some_and(|(_, n)| digit(c) && digit(*n) || c.is_alphabetic() && n.is_alphabetic())
+        {
+            iter.next();
+        }
+        let end = iter.peek().map_or(s.len(), |(i, _)| *i);
+        out.push(&s[start..end]);
+    }
+    out
+}
+
+#[test]
+fn random_words_print_without_changing_meaning() {
+    let w = World::new(&["en"]);
+    let eval = w.eval();
+    let data = rows().collect::<Vec<_>>();
+    let rows = data
+        .iter()
+        .map(|row| row["query"].as_str().unwrap())
+        .collect::<Vec<_>>();
+    let tokens = rows.iter().flat_map(|s| words(s)).collect::<Vec<_>>();
+    let mut stream = Stream::new();
+    let mut valid = 0;
+    for _ in 0..20_000 {
+        let q = match stream.next(3) {
+            0 => (0..1 + stream.next(9))
+                .map(|_| stream.pick(&tokens))
+                .collect::<Vec<_>>()
+                .join(" "),
+            1 => {
+                let mut parts = stream.pick(&rows).split(' ').collect::<Vec<_>>();
+                let i = stream.next(parts.len());
+                parts[i] = stream.pick(&tokens);
+                parts.join(" ")
+            }
+            _ => [
+                stream.pick(&rows),
+                stream.pick(&[" ", " + ", " in ", " * ", " per ", " / ", " of "]),
+                stream.pick(&rows),
+            ]
+            .concat(),
+        };
+        if let Ok(p) = w.parse(&q) {
+            let shown = eval.with_lengths(&p.tree);
+            let line = w.print(&shown, false);
+            assert!(
+                w.parse(&line)
+                    .is_ok_and(|t| eval.with_lengths(&t.tree).same_meaning(&shown)),
+                "{q} -> {line}"
+            );
+            valid += 1;
+        }
+    }
+    assert!(valid > 400);
+}
+#[test]
+fn random_formulas_preserve_the_quantity_or_moment() {
+    let w = World::new(&["en"]);
+    let eval = w.eval();
+    let mut stream = Stream::new();
+    let terms = [
+        "today",
+        "now",
+        "Jan 31",
+        "1 month",
+        "0.5 month",
+        "1/52 year",
+        "2/7 months",
+        "3 days",
+        "1.5 years",
+        "1 decade",
+        "2 h",
+        "2",
+        "1/3",
+        "20 eur",
+        "5 usd/mo",
+        "usd/year",
+        "asin(1)",
+        "(1 month + 3 days)",
+        "(1 usd + 2 eur)/mo",
+    ];
+    let mut valid = 0;
+    for _ in 0..20_000 {
+        let mut q = String::new();
+        for _ in 0..2 + stream.next(4) {
+            q.push_str(stream.pick(&terms));
+            q.push_str(stream.pick(&[
+                " + ", " - ", " * ", " / ", " in ", " over ", " per ", " for ",
+            ]));
+        }
+        q.push_str(stream.pick(&terms));
+        let Ok(p) = w.parse(&q) else { continue };
+        let Ok(value) = eval.evaluate(&p.tree) else {
+            continue;
+        };
+        let line = w.print(&eval.with_lengths(&p.tree), false);
+        let again = w
+            .parse(&line)
+            .ok()
+            .and_then(|p| eval.evaluate(&p.tree).ok());
+        let ok = match (value, again) {
+            (Evaluation::PointInTime(a), Some(Evaluation::PointInTime(b))) => a.at == b.at,
+            (Evaluation::Amount(a), Some(Evaluation::Amount(b))) => {
+                a.dimension == b.dimension && a.value == b.value
+            }
+            _ => false,
+        };
+        assert!(ok, "{q} -> {line}");
+        valid += 1;
+    }
+    assert!(valid > 400);
+}
