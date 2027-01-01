@@ -347,5 +347,11 @@ fn all_languages_build_a_complete_lexicon() {
             .unwrap_or_else(|err| panic!("{code}: {err:?}"));
         assert!(data.spellings.len() > catalog.units.len(), "{code}");
         assert!(data.spellings.iter().all(|s| !s.text.is_empty()), "{code}");
+        for word in data.languages.iter().flat_map(|l| &l.number_words) {
+            if !word.value.is_integer() {
+                use unitcast_parser::NumberWordKind::{Fraction, Unit};
+                assert!(matches!(word.kind, Unit | Fraction), "{code}: {word:?}");
+            }
+        }
     }
 }

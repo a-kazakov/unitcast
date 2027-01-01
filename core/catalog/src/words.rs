@@ -212,6 +212,7 @@ fn number(entry: &Entry, text: &str) -> Result<NumberWord> {
         "myriad" => NumberWordKind::Myriad,
         "dozen" => NumberWordKind::Dozen,
         "part" => NumberWordKind::Fraction,
+        _ if !value.is_integer() => NumberWordKind::Unit,
         _ => match entry.arg.parse::<i64>().unwrap_or(i64::MAX) {
             1000.. => NumberWordKind::Scale,
             101.. => NumberWordKind::Hundreds,
