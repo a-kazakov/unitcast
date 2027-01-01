@@ -840,3 +840,23 @@ fn an_incidental_place_prefix_does_not_define_an_unknown_rate_unit() {
         assert_eq!(issue.span.text(text), Some("banana"));
     }
 }
+
+#[test]
+fn a_preposition_after_a_discount_can_also_name_the_currency_of_the_price() {
+    for (code, text, unit) in [
+        ("af", "afslag 20% op 80", "OP"),
+        ("nl", "korting 20% op 80", "OP"),
+        ("ro", "reducere de 20% din 80", "RSD"),
+    ] {
+        let a = engine(&["en", code], "en").answer(text, &request(code));
+        assert_eq!(a.parsed.unwrap().text, "80 − 20% × 80", "{code}");
+        assert!(
+            a.menus.iter().any(|m| m
+                .options
+                .iter()
+                .any(|o| o.name == format!("80 {unit} − 20% × 80 {unit}"))),
+            "{code} {:?}",
+            a.menus
+        );
+    }
+}

@@ -600,9 +600,10 @@ impl<'a> Reader<'a> {
             if min <= PHRASE
                 && left.discount.is_some()
                 && (self.starts_value()
+                    || self.unit().is_some_and(|u| u.written_before)
                     || self.has(|p| matches!(p, Infix(..) | DecreaseMark | RangeStartSuffix)))
             {
-                if !self.starts_value() || self.has(|r| matches!(r, Infix(..))) {
+                if self.has(|r| matches!(r, Infix(..) | DecreaseMark | RangeStartSuffix)) {
                     if self.has(|p| matches!(p, RangeStartSuffix)) {
                         self.penalty = self.penalty.saturating_sub(100);
                     }
