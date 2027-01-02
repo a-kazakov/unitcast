@@ -63,6 +63,7 @@
     <string name="on_device_model">በመሣሪያው ላይ ያለ የቋንቋ ሞዴል</string>
     <string name="model_available">ይገኛል</string>
     <string name="model_unavailable">በዚህ መሣሪያ ላይ አይገኝም</string>
+    <string name="model_not_started">ማስጀመር አልተቻለም: %1$s</string>
     <string name="model_not_downloaded">አልወረደም</string>
     <string name="model_downloading">በመውረድ ላይ</string>
     <string name="download_model">ሞዴሉን አውርድ</string>

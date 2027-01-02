@@ -63,6 +63,7 @@
     <string name="on_device_model">Γλωσσικό μοντέλο στη συσκευή</string>
     <string name="model_available">Διαθέσιμο</string>
     <string name="model_unavailable">Μη διαθέσιμο σε αυτή τη συσκευή</string>
+    <string name="model_not_started">Δεν ήταν δυνατή η εκκίνηση: %1$s</string>
     <string name="model_not_downloaded">Δεν έχει ληφθεί</string>
     <string name="model_downloading">Γίνεται λήψη</string>
     <string name="download_model">Λήψη του μοντέλου</string>

@@ -63,6 +63,7 @@
     <string name="on_device_model">ഉപകരണത്തിലെ ഭാഷാ മോഡൽ</string>
     <string name="model_available">ലഭ്യമാണ്</string>
     <string name="model_unavailable">ഈ ഉപകരണത്തിൽ ലഭ്യമല്ല</string>
+    <string name="model_not_started">തുടങ്ങാൻ കഴിഞ്ഞില്ല: %1$s</string>
     <string name="model_not_downloaded">ഡൗൺലോഡ് ചെയ്തിട്ടില്ല</string>
     <string name="model_downloading">ഡൗൺലോഡ് ചെയ്യുന്നു</string>
     <string name="download_model">മോഡൽ ഡൗൺലോഡ് ചെയ്യുക</string>

@@ -64,6 +64,7 @@
     <string name="on_device_model">מודל שפה במכשיר</string>
     <string name="model_available">זמין</string>
     <string name="model_unavailable">לא זמין במכשיר הזה</string>
+    <string name="model_not_started">לא ניתן היה להפעיל: %1$s</string>
     <string name="model_not_downloaded">לא הורד</string>
     <string name="model_downloading">בהורדה</string>
     <string name="download_model">הורדת המודל</string>

@@ -63,6 +63,7 @@
     <string name="on_device_model">مدل زبانی روی دستگاه</string>
     <string name="model_available">در دسترس</string>
     <string name="model_unavailable">در این دستگاه در دسترس نیست</string>
+    <string name="model_not_started">راه‌اندازی نشد: %1$s</string>
     <string name="model_not_downloaded">بارگیری نشده</string>
     <string name="model_downloading">در حال بارگیری</string>
     <string name="download_model">بارگیری مدل</string>

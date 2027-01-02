@@ -72,6 +72,7 @@ class InterpreterTest {
         }
         check(Refusal.Off, "", saying("1 lb in kg"), isOn = false)
         check(Refusal.NoModel, "", FakeModel(Status.Unavailable))
+        check(Refusal.NotStarted, "GenAiException 4", FakeModel(Status.Failed("GenAiException 4")))
         check(Refusal.NotDownloaded, "", FakeModel(Status.Downloadable))
         check(Refusal.Downloading, "", FakeModel(Status.Downloading))
         for (reason in listOf(Refusal.Busy, Refusal.Quota, Refusal.Background, Refusal.Failed)) {

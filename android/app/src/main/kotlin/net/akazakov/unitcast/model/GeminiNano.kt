@@ -1,6 +1,7 @@
 package net.akazakov.unitcast.model
 
 import android.content.Context
+import android.util.Log
 import com.google.mlkit.common.MlKit
 import com.google.mlkit.genai.common.FeatureStatus
 import com.google.mlkit.genai.common.GenAiException
@@ -26,13 +27,15 @@ private const val MOST_TOKENS = 48
  * after the first call, so a phone without it pays nothing, and no part of a phrase leaves the phone.
  */
 class GeminiNano(context: Context) : LocalModel {
+    // The app leaves out the provider that would do this at every start. It may be done only once, even if the client
+    // cannot be created: a second call fails for that reason alone and hides the first error.
+    private val library by lazy { MlKit.initialize(context) }
     private val client by lazy {
-        // The app leaves out the provider that would do this at every start.
-        MlKit.initialize(context)
+        library
         Generation.getClient()
     }
 
-    override suspend fun status(): Status = guarded({ Status.Unavailable }) {
+    override suspend fun status(): Status = guarded(::failureOf) {
         when (client.checkStatus()) {
             FeatureStatus.AVAILABLE -> Status.Available
             FeatureStatus.DOWNLOADABLE -> Status.Downloadable
@@ -78,14 +81,26 @@ private suspend fun <T> guarded(onError: (Throwable) -> T, run: suspend () -> T)
     }
 }
 
+/** A phone without the model reports a status too, so an error is not evidence about the phone. */
+private fun failureOf(error: Throwable): Status {
+    // The question contained no phrase, so all of it can be logged.
+    Log.w("Unitcast", "The model has no status", error)
+    return Status.Failed(causeOf(error))
+}
+
 private fun refusalOf(error: Throwable): Reply {
-    if (error !is GenAiException) return Reply.None(Refusal.Failed, error.javaClass.simpleName)
-    val reason = when (error.errorCode) {
+    val reason = when ((error as? GenAiException)?.errorCode) {
         ErrorCode.BUSY -> Refusal.Busy
         ErrorCode.PER_APP_BATTERY_USE_QUOTA_EXCEEDED -> Refusal.Quota
         ErrorCode.BACKGROUND_USE_BLOCKED -> Refusal.Background
-        ErrorCode.NOT_AVAILABLE, ErrorCode.FEATURE_NOT_FOUND, ErrorCode.NOT_SUPPORTED -> Refusal.NoModel
         else -> Refusal.Failed
     }
-    return Reply.None(reason, "code ${error.errorCode}")
+    return Reply.None(reason, causeOf(error))
+}
+
+/** A starting point for finding the cause: the error code of the library, or the class of the first error. */
+private fun causeOf(error: Throwable): String {
+    val errors = generateSequence(error) { it.cause }.toList()
+    val coded = errors.filterIsInstance<GenAiException>().firstOrNull()
+    return if (coded != null) "GenAiException ${coded.errorCode}" else errors.last().javaClass.name
 }

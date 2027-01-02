@@ -65,6 +65,7 @@
     <string name="on_device_model">Моўная мадэль на прыладзе</string>
     <string name="model_available">Даступная</string>
     <string name="model_unavailable">Недаступная на гэтай прыладзе</string>
+    <string name="model_not_started">Не ўдалося запусціць: %1$s</string>
     <string name="model_not_downloaded">Не спампавана</string>
     <string name="model_downloading">Спампоўваецца</string>
     <string name="download_model">Спампаваць мадэль</string>

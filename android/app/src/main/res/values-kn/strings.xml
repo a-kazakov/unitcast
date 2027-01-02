@@ -63,6 +63,7 @@
     <string name="on_device_model">ಸಾಧನದಲ್ಲಿರುವ ಭಾಷಾ ಮಾಡೆಲ್</string>
     <string name="model_available">ಲಭ್ಯವಿದೆ</string>
     <string name="model_unavailable">ಈ ಸಾಧನದಲ್ಲಿ ಲಭ್ಯವಿಲ್ಲ</string>
+    <string name="model_not_started">ಪ್ರಾರಂಭಿಸಲು ಆಗಲಿಲ್ಲ: %1$s</string>
     <string name="model_not_downloaded">ಡೌನ್‌ಲೋಡ್ ಆಗಿಲ್ಲ</string>
     <string name="model_downloading">ಡೌನ್‌ಲೋಡ್ ಆಗುತ್ತಿದೆ</string>
     <string name="download_model">ಮಾಡೆಲ್ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ</string>

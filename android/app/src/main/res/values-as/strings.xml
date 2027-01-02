@@ -63,6 +63,7 @@
     <string name="on_device_model">ডিভাইচত থকা ভাষাৰ মডেল</string>
     <string name="model_available">উপলব্ধ</string>
     <string name="model_unavailable">এই ডিভাইচত উপলব্ধ নহয়</string>
+    <string name="model_not_started">আৰম্ভ কৰিব পৰা নগ’ল: %1$s</string>
     <string name="model_not_downloaded">ডাউনল’ড কৰা হোৱা নাই</string>
     <string name="model_downloading">ডাউনল’ড হৈ আছে</string>
     <string name="download_model">মডেলটো ডাউনল’ড কৰক</string>

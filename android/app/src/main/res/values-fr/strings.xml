@@ -64,6 +64,7 @@
     <string name="on_device_model">Modèle de langage sur l’appareil</string>
     <string name="model_available">Disponible</string>
     <string name="model_unavailable">Non disponible sur cet appareil</string>
+    <string name="model_not_started">Impossible de démarrer : %1$s</string>
     <string name="model_not_downloaded">Non téléchargé</string>
     <string name="model_downloading">Téléchargement en cours</string>
     <string name="download_model">Télécharger le modèle</string>

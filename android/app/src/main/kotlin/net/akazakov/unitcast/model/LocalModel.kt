@@ -10,7 +10,19 @@ interface LocalModel {
     /** Asks the device's service for its model, and returns when that is over, even if it failed. */
     suspend fun download()
 
-    enum class Status { Available, Downloadable, Downloading, Unavailable }
+    sealed interface Status {
+        data object Available : Status
+
+        data object Downloadable : Status
+
+        data object Downloading : Status
+
+        /** As reported by the library. */
+        data object Unavailable : Status
+
+        /** An error: it is unknown whether the device has a model. [cause] is its class or its code. */
+        data class Failed(val cause: String) : Status
+    }
 
     sealed interface Reply {
         class Text(val text: String) : Reply
@@ -24,6 +36,7 @@ interface LocalModel {
 enum class Refusal(val label: String) {
     Off("switched off"),
     NoModel("no model on this device"),
+    NotStarted("model could not be started"),
     NotDownloaded("model not downloaded"),
     Downloading("model is being downloaded"),
     Busy("service busy"),

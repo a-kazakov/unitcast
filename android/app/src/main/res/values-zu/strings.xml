@@ -63,6 +63,7 @@
     <string name="on_device_model">Imodeli yolimi kudivayisi</string>
     <string name="model_available">Iyatholakala</string>
     <string name="model_unavailable">Ayitholakali kule divayisi</string>
+    <string name="model_not_started">Ayikwazanga ukuqaliswa: %1$s</string>
     <string name="model_not_downloaded">Ayilandiwe</string>
     <string name="model_downloading">Iyalandwa</string>
     <string name="download_model">Landa imodeli</string>

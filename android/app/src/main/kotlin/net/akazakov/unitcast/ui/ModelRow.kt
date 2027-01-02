@@ -1,6 +1,5 @@
 package net.akazakov.unitcast.ui
 
-import androidx.annotation.StringRes
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
@@ -36,7 +35,7 @@ internal fun ModelRow(
 ) {
     val shapes = ListItemDefaults.segmentedShapes(position.index, position.count)
     val row = modifier.testTag(Tags.MODEL)
-    val supporting = @Composable { Text(state.model?.let { stringResource(it.message()) }.orEmpty()) }
+    val supporting = @Composable { Text(state.model?.message().orEmpty()) }
     val attempts = stringResource(R.string.show_attempts)
     val title = @Composable { Text(stringResource(R.string.on_device_model)) }
     when (state.model) {
@@ -70,7 +69,7 @@ internal fun ModelRow(
             content = title,
         )
 
-        Status.Unavailable, null -> SegmentedListItem(
+        Status.Unavailable, is Status.Failed, null -> SegmentedListItem(
             shapes,
             row.semantics(mergeDescendants = true) {
                 // The row has no action of its own.
@@ -99,10 +98,11 @@ private fun quietColors(): ListItemColors = with(MaterialTheme.colorScheme) {
     )
 }
 
-@StringRes
-private fun Status.message(): Int = when (this) {
-    Status.Available -> R.string.model_available
-    Status.Downloadable -> R.string.model_not_downloaded
-    Status.Downloading -> R.string.model_downloading
-    Status.Unavailable -> R.string.model_unavailable
+@Composable
+private fun Status.message(): String = when (this) {
+    Status.Available -> stringResource(R.string.model_available)
+    Status.Downloadable -> stringResource(R.string.model_not_downloaded)
+    Status.Downloading -> stringResource(R.string.model_downloading)
+    Status.Unavailable -> stringResource(R.string.model_unavailable)
+    is Status.Failed -> stringResource(R.string.model_not_started, cause)
 }

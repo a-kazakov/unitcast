@@ -1,4 +1,6 @@
+import com.android.build.api.artifact.SingleArtifact
 import com.android.build.api.dsl.ApplicationExtension
+import com.android.build.api.variant.ApplicationAndroidComponentsExtension
 
 plugins {
     id("com.android.application")
@@ -39,6 +41,19 @@ extensions.configure<ApplicationExtension> {
             // The Rust tests run at the same time.
             all { it.maxParallelForks = (Runtime.getRuntime().availableProcessors() / 4).coerceIn(1, 4) }
         }
+    }
+}
+
+extensions.configure<ApplicationAndroidComponentsExtension> {
+    onVariants(selector().withBuildType("release")) { variant ->
+        val name = variant.name.replaceFirstChar { it.uppercase() }
+        val check =
+            tasks.register<CheckManifestClasses>("check${name}ManifestClasses") {
+                apks = variant.artifacts.get(SingleArtifact.APK)
+                manifest = variant.artifacts.get(SingleArtifact.MERGED_MANIFEST)
+                report = layout.buildDirectory.file("reports/manifest-classes/${variant.name}.txt")
+            }
+        tasks.matching { it.name == "assemble$name" }.configureEach { dependsOn(check) }
     }
 }
 

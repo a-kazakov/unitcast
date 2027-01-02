@@ -10,6 +10,10 @@
 -keep class com.google.android.gms.internal.mlkit_genai_common.** { *; }
 -keep class com.google.android.gms.internal.mlkit_genai_prompt.** { *; }
 
+# ML Kit makes the objects that register its parts from the names in the manifest. The rule of the library keeps only the
+# classes, and R8 removes a constructor that no rule names.
+-keep class * implements com.google.firebase.components.ComponentRegistrar { public <init>(); }
+
 # Desktop JNA window helpers are unreachable on Android.
 -dontwarn java.awt.Component
 -dontwarn java.awt.GraphicsEnvironment

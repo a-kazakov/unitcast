@@ -47,23 +47,24 @@ class ModelInterpreter(
         val (formula, refusal, details) = outcome
         attempts.update { (listOf(Attempt(phrase, formula, refusal, details, time)) + it).take(MOST_ATTEMPTS) }
         // No part of the phrase: other apps may read the log of some phones.
-        val kind = details.takeIf { refusal == Refusal.Failed }.orEmpty()
+        val kind = details.takeIf { refusal == Refusal.Failed || refusal == Refusal.NotStarted }.orEmpty()
         Log.i("Unitcast", "Model: ${refusal?.label ?: "formula"} $kind (${time.inWholeMilliseconds} ms)")
         return formula.takeIf { refusal == null }
     }
 
     private suspend fun interpret(phrase: String): Outcome {
         val missing = when {
-            !isOn() -> Refusal.Off
+            !isOn() -> Outcome(null, Refusal.Off)
 
-            else -> when (model.status()) {
+            else -> when (val status = model.status()) {
                 Status.Available -> null
-                Status.Downloadable -> Refusal.NotDownloaded
-                Status.Downloading -> Refusal.Downloading
-                Status.Unavailable -> Refusal.NoModel
+                Status.Downloadable -> Outcome(null, Refusal.NotDownloaded)
+                Status.Downloading -> Outcome(null, Refusal.Downloading)
+                Status.Unavailable -> Outcome(null, Refusal.NoModel)
+                is Status.Failed -> Outcome(null, Refusal.NotStarted, status.cause)
             }
         }
-        if (missing != null) return Outcome(null, missing)
+        if (missing != null) return missing
         val instruction = instructionOf(template(), reader().words())
         return when (val reply = model.answer(instruction, phrase)) {
             is Reply.None -> Outcome(null, reply.reason, reply.details)

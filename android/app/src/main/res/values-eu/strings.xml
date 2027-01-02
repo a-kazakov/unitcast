@@ -63,6 +63,7 @@
     <string name="on_device_model">Gailuko hizkuntza-eredua</string>
     <string name="model_available">Erabilgarri</string>
     <string name="model_unavailable">Ez dago erabilgarri gailu honetan</string>
+    <string name="model_not_started">Ezin izan da abiarazi: %1$s</string>
     <string name="model_not_downloaded">Deskargatu gabe</string>
     <string name="model_downloading">Deskargatzen</string>
     <string name="download_model">Deskargatu eredua</string>
