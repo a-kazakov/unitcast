@@ -63,6 +63,7 @@
     <string name="on_device_model">Språkmodell på enheten</string>
     <string name="model_available">Tillgänglig</string>
     <string name="model_unavailable">Inte tillgänglig på den här enheten</string>
+    <string name="model_not_started">Det gick inte att starta: %1$s</string>
     <string name="model_not_downloaded">Inte nedladdad</string>
     <string name="model_downloading">Laddas ned</string>
     <string name="download_model">Ladda ned modellen</string>

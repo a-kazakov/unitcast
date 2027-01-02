@@ -63,6 +63,7 @@
     <string name="on_device_model">Құрылғыдағы тіл моделі</string>
     <string name="model_available">Қолжетімді</string>
     <string name="model_unavailable">Бұл құрылғыда қолжетімді емес</string>
+    <string name="model_not_started">Іске қосу мүмкін болмады: %1$s</string>
     <string name="model_not_downloaded">Жүктеп алынбаған</string>
     <string name="model_downloading">Жүктеп алынуда</string>
     <string name="download_model">Модельді жүктеп алу</string>

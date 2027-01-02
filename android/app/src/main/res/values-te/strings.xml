@@ -63,6 +63,7 @@
     <string name="on_device_model">పరికరంలోని భాషా మోడల్</string>
     <string name="model_available">అందుబాటులో ఉంది</string>
     <string name="model_unavailable">ఈ పరికరంలో అందుబాటులో లేదు</string>
+    <string name="model_not_started">ప్రారంభించడం సాధ్యం కాలేదు: %1$s</string>
     <string name="model_not_downloaded">డౌన్‌లోడ్ కాలేదు</string>
     <string name="model_downloading">డౌన్‌లోడ్ అవుతోంది</string>
     <string name="download_model">మోడల్‌ను డౌన్‌లోడ్ చేయండి</string>

@@ -51,7 +51,17 @@ keeps one question for each Enter apart from the calculation, which starts anew 
 arrive. `ModelQueryTest` checks this on a device with a model that waits for the test.
 
 The library would send reports about its use to Google. The manifest removes the parts that do so, and `ManifestTest`
-fails if a library brings them back or adds a permission.
+fails if a library brings them back or adds a permission. Without them the library logs that it has no backend, and drops
+each report.
+
+An error of the library does not mean that the phone has no model. `Status.Unavailable` is only for what the library says
+about the phone. Every error is `Status.Failed`, and the settings, the log and the page of the reasons name its class or its
+code.
+
+Android and the libraries make objects of classes that only the manifest names, and R8 does not see that. Each
+`assembleRelease` runs `checkReleaseManifestClasses`: every component and every class in the meta-data must be in the APK,
+public, with a public constructor without parameters. If it fails, add a rule to `proguard-rules.pro` for the kind of the
+class and not for the one class.
 
 ### Safety and limits
 

@@ -63,6 +63,7 @@
     <string name="on_device_model">Sprogmodel på enheden</string>
     <string name="model_available">Tilgængelig</string>
     <string name="model_unavailable">Ikke tilgængelig på denne enhed</string>
+    <string name="model_not_started">Kunne ikke startes: %1$s</string>
     <string name="model_not_downloaded">Ikke downloadet</string>
     <string name="model_downloading">Downloades</string>
     <string name="download_model">Download modellen</string>

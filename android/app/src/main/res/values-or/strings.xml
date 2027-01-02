@@ -63,6 +63,7 @@
     <string name="on_device_model">ଡିଭାଇସରେ ଥିବା ଭାଷା ମଡେଲ</string>
     <string name="model_available">ଉପଲବ୍ଧ</string>
     <string name="model_unavailable">ଏହି ଡିଭାଇସରେ ଉପଲବ୍ଧ ନାହିଁ</string>
+    <string name="model_not_started">ଆରମ୍ଭ ହୋଇପାରିଲା ନାହିଁ: %1$s</string>
     <string name="model_not_downloaded">ଡାଉନଲୋଡ ହୋଇନାହିଁ</string>
     <string name="model_downloading">ଡାଉନଲୋଡ ହେଉଛି</string>
     <string name="download_model">ମଡେଲ ଡାଉନଲୋଡ କରନ୍ତୁ</string>

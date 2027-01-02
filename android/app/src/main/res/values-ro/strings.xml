@@ -64,6 +64,7 @@
     <string name="on_device_model">Model lingvistic pe dispozitiv</string>
     <string name="model_available">Disponibil</string>
     <string name="model_unavailable">Indisponibil pe acest dispozitiv</string>
+    <string name="model_not_started">Nu a putut fi pornit: %1$s</string>
     <string name="model_not_downloaded">Nedescărcat</string>
     <string name="model_downloading">Se descarcă</string>
     <string name="download_model">Descarcă modelul</string>

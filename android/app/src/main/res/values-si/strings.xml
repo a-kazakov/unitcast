@@ -63,6 +63,7 @@
     <string name="on_device_model">උපාංගයේ ඇති භාෂා ආකෘතිය</string>
     <string name="model_available">ලබා ගත හැක</string>
     <string name="model_unavailable">මෙම උපාංගයේ ලබා ගත නොහැක</string>
+    <string name="model_not_started">ආරම්භ කළ නොහැකි විය: %1$s</string>
     <string name="model_not_downloaded">බාගෙන නැත</string>
     <string name="model_downloading">බාගනිමින්</string>
     <string name="download_model">ආකෘතිය බාගන්න</string>

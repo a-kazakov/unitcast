@@ -65,6 +65,7 @@
     <string name="on_device_model">Jezikovni model v napravi</string>
     <string name="model_available">Na voljo</string>
     <string name="model_unavailable">Ni na voljo v tej napravi</string>
+    <string name="model_not_started">Ni bilo mogoče zagnati: %1$s</string>
     <string name="model_not_downloaded">Ni prenesen</string>
     <string name="model_downloading">Prenaša se</string>
     <string name="download_model">Prenesi model</string>

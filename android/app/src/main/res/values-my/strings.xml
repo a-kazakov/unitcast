@@ -62,6 +62,7 @@
     <string name="on_device_model">စက်ပေါ်ရှိ ဘာသာစကားမော်ဒယ်</string>
     <string name="model_available">ရနိုင်သည်</string>
     <string name="model_unavailable">ဤစက်တွင် မရနိုင်ပါ</string>
+    <string name="model_not_started">စတင်၍ မရနိုင်ပါ: %1$s</string>
     <string name="model_not_downloaded">ဒေါင်းလုဒ်မလုပ်ရသေးပါ</string>
     <string name="model_downloading">ဒေါင်းလုဒ်လုပ်နေသည်</string>
     <string name="download_model">မော်ဒယ်ကို ဒေါင်းလုဒ်လုပ်ရန်</string>

@@ -63,6 +63,7 @@
     <string name="on_device_model">آلے پر موجود لسانی ماڈل</string>
     <string name="model_available">دستیاب ہے</string>
     <string name="model_unavailable">اس آلے پر دستیاب نہیں</string>
+    <string name="model_not_started">شروع نہیں ہو سکا: %1$s</string>
     <string name="model_not_downloaded">ڈاؤن لوڈ نہیں ہوا</string>
     <string name="model_downloading">ڈاؤن لوڈ ہو رہا ہے</string>
     <string name="download_model">ماڈل ڈاؤن لوڈ کریں</string>

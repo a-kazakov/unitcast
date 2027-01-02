@@ -64,6 +64,7 @@
     <string name="on_device_model">Valodas modelis ierīcē</string>
     <string name="model_available">Pieejams</string>
     <string name="model_unavailable">Šajā ierīcē nav pieejams</string>
+    <string name="model_not_started">Neizdevās palaist: %1$s</string>
     <string name="model_not_downloaded">Nav lejupielādēts</string>
     <string name="model_downloading">Notiek lejupielāde</string>
     <string name="download_model">Lejupielādēt modeli</string>

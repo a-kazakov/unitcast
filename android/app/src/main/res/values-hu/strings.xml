@@ -63,6 +63,7 @@
     <string name="on_device_model">Eszközön futó nyelvi modell</string>
     <string name="model_available">Elérhető</string>
     <string name="model_unavailable">Ezen az eszközön nem érhető el</string>
+    <string name="model_not_started">Nem sikerült elindítani: %1$s</string>
     <string name="model_not_downloaded">Nincs letöltve</string>
     <string name="model_downloading">Letöltés folyamatban</string>
     <string name="download_model">Modell letöltése</string>

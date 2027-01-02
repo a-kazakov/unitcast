@@ -63,6 +63,7 @@
     <string name="on_device_model">Model linguistic sin l’apparat</string>
     <string name="model_available">Disponibel</string>
     <string name="model_unavailable">Betg disponibel sin quest apparat</string>
+    <string name="model_not_started">I n’è betg stà pussaivel da lantschar: %1$s</string>
     <string name="model_not_downloaded">Betg telechargià</string>
     <string name="model_downloading">Vegn telechargià</string>
     <string name="download_model">Telechargiar il model</string>

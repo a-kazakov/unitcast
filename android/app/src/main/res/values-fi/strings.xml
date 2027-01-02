@@ -63,6 +63,7 @@
     <string name="on_device_model">Laitteessa oleva kielimalli</string>
     <string name="model_available">Käytettävissä</string>
     <string name="model_unavailable">Ei käytettävissä tällä laitteella</string>
+    <string name="model_not_started">Käynnistys epäonnistui: %1$s</string>
     <string name="model_not_downloaded">Ei ladattu</string>
     <string name="model_downloading">Ladataan</string>
     <string name="download_model">Lataa malli</string>

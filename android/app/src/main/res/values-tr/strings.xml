@@ -63,6 +63,7 @@
     <string name="on_device_model">Cihazdaki dil modeli</string>
     <string name="model_available">Kullanılabilir</string>
     <string name="model_unavailable">Bu cihazda kullanılamıyor</string>
+    <string name="model_not_started">Başlatılamadı: %1$s</string>
     <string name="model_not_downloaded">İndirilmedi</string>
     <string name="model_downloading">İndiriliyor</string>
     <string name="download_model">Modeli indir</string>

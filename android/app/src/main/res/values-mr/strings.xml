@@ -63,6 +63,7 @@
     <string name="on_device_model">डिव्हाइसवरील भाषा मॉडेल</string>
     <string name="model_available">उपलब्ध</string>
     <string name="model_unavailable">या डिव्हाइसवर उपलब्ध नाही</string>
+    <string name="model_not_started">सुरू करता आले नाही: %1$s</string>
     <string name="model_not_downloaded">डाउनलोड केलेले नाही</string>
     <string name="model_downloading">डाउनलोड होत आहे</string>
     <string name="download_model">मॉडेल डाउनलोड करा</string>

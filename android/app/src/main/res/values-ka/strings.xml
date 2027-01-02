@@ -63,6 +63,7 @@
     <string name="on_device_model">ენის მოდელი მოწყობილობაზე</string>
     <string name="model_available">ხელმისაწვდომია</string>
     <string name="model_unavailable">ამ მოწყობილობაზე მიუწვდომელია</string>
+    <string name="model_not_started">გაშვება ვერ მოხერხდა: %1$s</string>
     <string name="model_not_downloaded">არ არის ჩამოტვირთული</string>
     <string name="model_downloading">იტვირთება</string>
     <string name="download_model">მოდელის ჩამოტვირთვა</string>
