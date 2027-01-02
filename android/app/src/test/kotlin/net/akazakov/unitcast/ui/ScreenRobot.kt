@@ -5,6 +5,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -35,6 +36,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.Insets
 import androidx.core.view.WindowInsetsCompat
@@ -56,6 +58,9 @@ private const val WAIT_MILLIS = 10_000L
 /** Shows the screen in the window of the test device (use `mdpi`, so that 1 px is 1 dp) above a keyboard. */
 internal class ScreenRobot(private val rule: ComposeContentTestRule) {
     var keyboard by mutableIntStateOf(0)
+
+    /** Less than the window of the test device, if it is specified. */
+    var width by mutableStateOf(Dp.Unspecified)
     var state by mutableStateOf(ScreenState())
     lateinit var field: TextFieldState
     var settings by mutableStateOf(
@@ -90,7 +95,7 @@ internal class ScreenRobot(private val rule: ComposeContentTestRule) {
         rule.setContent {
             DeviceConfigurationOverride(DeviceConfigurationOverride.WindowInsets(insets())) {
                 UnitcastTheme(state.languages.orEmpty(), darkTheme = dark) {
-                    Box {
+                    Box(Modifier.width(width)) {
                         UnitcastContent(state, field, actions, settings = { settings }, notice = notice)
                         // In screenshots, this hides what a real keyboard would hide.
                         Box(

@@ -56,7 +56,8 @@ licences against [the policy](../core/deny.toml). Update [NOTICE](../NOTICE) wit
 | Robolectric, Roborazzi | 4.18.1, 1.84.0 | Current stable; UI and screenshot tests without a device |
 | Android NDK | 29.0.14206865 | Link at API 26 for arm64-v8a, armeabi-v7a, x86_64 and x86 with [16 KB page support](https://developer.android.com/guide/practices/page-sizes) |
 | JNA | 5.19.1 | Loads the generated UniFFI interface on Android and on the host JVM |
-| AndroidX Test Runner | 1.7.0 | Exercises the packaged native library on an emulator |
+| AndroidX Test Runner | 1.7.0 | Exercises the packaged native library and the installed release build on an emulator |
+| [UiAutomation](https://developer.android.com/reference/android/app/UiAutomation) | Android 8 and later | `:device-tests` reads all windows and sends touches with it. It is a part of Android, so the release build needs nothing for the tests |
 | detekt | 2.0.0-alpha.8 | **Alpha.** The stable 1.23.8 predates Kotlin 2.5. This release is built against Kotlin 2.5.0 and AGP 9.5.3. It is a build tool and does not reach the APK |
 | ktlint rules, Compose rules | 2.0.0, 0.7.0 | The versions made for this detekt release |
 
@@ -69,6 +70,7 @@ proposes updates every week.
   suites are experimental, so we use Roborazzi, which is stable and runs on Robolectric, already needed
   for the behaviour tests.
 - `testing-setup` and the architecture page propose Hilt. One screen does not need it.
+- `testing-setup` proposes UI Automator or the Compose rule for tests of the whole app. `:device-tests` finds the controls by itself, needs the layers of the windows for that, and must not be linked to the app.
 - `testing-setup` proposes JaCoCo. Coverage can be added when there is logic to measure.
 - `adaptive` requires Navigation 3. The app has one screen and few pages on top of it, so one enum and
   Navigation Event for the back gesture are enough, and the panes of a large window are places in one custom layout.

@@ -30,6 +30,8 @@ internal val modulePolicies: Map<String, ModulePolicy> =
         ":bindings" to ModulePolicy(externals = setOf(KOTLIN_STDLIB, "net.java.dev.jna:jna")),
         ":rates" to ModulePolicy(projects = setOf(":bindings")),
         ":app" to ModulePolicy(projects = setOf(":bindings", ":rates"), externals = null),
+        // It knows nothing of the code, so that it tests the app that is installed.
+        ":device-tests" to ModulePolicy(),
     )
 
 /** Returns one message for each broken boundary; an empty list means that the graph is valid. */

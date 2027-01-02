@@ -14,9 +14,6 @@ if [[ ${1:-} == --suites ]]; then
     status=0
     (cd core && cargo test --workspace --locked --no-fail-fast) || status=$?
     wait "$gradle" || status=$?
-    if [[ $status == 0 && ${UNITCAST_DEVICE_TESTS:-} == 1 && -n ${UNITCAST_RELEASE_APK:-} ]]; then
-        android/tools/check-release.sh "$UNITCAST_RELEASE_APK"
-    fi
     exit "$status"
 fi
 cores=$(nproc)

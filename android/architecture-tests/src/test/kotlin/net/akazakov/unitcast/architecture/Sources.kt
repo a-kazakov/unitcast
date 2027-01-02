@@ -8,19 +8,31 @@ internal data class Case(val pattern: String, val thing: String, val shape: Stri
 internal class Source(val name: String, text: String) {
     /** Without comments and the text of literals. */
     val code: String = text.replace(NOT_CODE) { if (it.value.startsWith("\"")) "\"\"" else " " }
-    private val imports = IMPORT.findAll(code).associate { it.groupValues[2] to it.groupValues[1] }
+    private val imports =
+        IMPORT.findAll(code).associate { match ->
+            val (name, alias) = match.destructured
+            alias.ifEmpty { name.substringAfterLast('.') } to name
+        }
 
-    /** The package of an imported [type], or null. */
-    fun packageOf(type: String): String? = imports[type]
+    /** The [name] with its package if it is imported. */
+    fun fullName(name: String): String {
+        val first = name.substringBefore('.')
+        return imports[first]?.plus(name.removePrefix(first)) ?: name
+    }
 
     private companion object {
         val NOT_CODE = Regex("""/\*.*?\*/|//[^\n]*|"(?:\\.|[^"\\\n])*"""", RegexOption.DOT_MATCHES_ALL)
-        val IMPORT = Regex("""^import ([\w.]+)\.(\w+)""", RegexOption.MULTILINE)
+        val IMPORT = Regex("""^import ([\w.]+)(?: as (\w+))?""", RegexOption.MULTILINE)
     }
 }
 
 /** A class or an object with its types. */
-internal class Declaration(val name: String, val properties: List<String>, val interfaces: List<String>)
+internal class Declaration(
+    val name: String,
+    val properties: List<String>,
+    val classes: List<String>,
+    val interfaces: List<String>,
+)
 
 private val DECLARATION = Regex("""\b(?:class|interface|object)\b\s*(\w*)""")
 private val CONSTRUCTOR = Regex("""^(?:\s*<[^>{(]*>)?(?:\s+(?:private|internal|protected)\s+constructor)?\s*(?=\()""")
@@ -57,16 +69,20 @@ private fun String.supertypes(): List<String> {
     return types
 }
 
+private fun List<String>.names(): List<String> = mapNotNull { SUPERTYPE.find(it)?.groupValues?.get(1) }
+
 internal fun Source.declarations(): List<Declaration> =
     DECLARATION.findAll(code).filter { code.getOrNull(it.range.first - 1) !in listOf('.', ':') }.map { match ->
         var rest = code.substring(match.range.last + 1)
         val constructor = CONSTRUCTOR.find(rest)?.let { rest.brackets(it.range.last + 1) }.orEmpty()
         if (constructor.isNotEmpty()) rest = rest.substring(rest.indexOf(constructor) + constructor.length)
+        // A class is called, an interface is not.
+        val (classes, interfaces) = rest.supertypes().partition { '(' in it.substringBefore(" by ") }
         Declaration(
             name = match.groupValues[1].ifEmpty { "an object in $name" },
             properties = PROPERTY.findAll(constructor).map { it.groupValues[1] }.toList(),
-            // A class is called, an interface is not.
-            interfaces = rest.supertypes().filter { '(' !in it }.mapNotNull { SUPERTYPE.find(it)?.groupValues?.get(1) },
+            classes = classes.names(),
+            interfaces = interfaces.names(),
         )
     }.toList()
 
@@ -82,20 +98,25 @@ private val SERVICES =
         "androidx.compose.ui.platform.",
     )
 
-/** Each class of the app, and what it implements or holds of the platform. */
+private val PROVIDED = Regex("""([\w.]*\w)\s*\.?\s*\bprovides(?:Default|Computed)?\b""")
+
+/**
+ * Each class of the app with what it implements, extends or holds of the platform, and each file with the values of the
+ * platform that it replaces.
+ */
 internal fun platformCases(sources: List<Source>): List<Case> = sources.flatMap { source ->
-    fun String.isFrom(packages: List<String>): Boolean {
-        val from = source.packageOf(substringBefore('.')) ?: return false
-        return packages.any { "$from.$this".startsWith(it) }
+    fun case(pattern: String, thing: String, names: List<String>, packages: List<String>): Case {
+        val found = names.filter { name -> packages.any { source.fullName(name).startsWith(it) } }
+        return Case(pattern, thing, found.joinToString(" and ").ifEmpty { null })
     }
+    val provided = PROVIDED.findAll(source.code).map { it.groupValues[1] }.distinct().toList()
     source.declarations().flatMap { declaration ->
-        val own = declaration.interfaces.filter { it.isFrom(PLATFORM) }
-        val held = declaration.properties.filter { it.isFrom(SERVICES) }
         listOf(
-            Case("implements", declaration.name, own.joinToString(" and ").ifEmpty { null }),
-            Case("holds", declaration.name, held.joinToString(" and ").ifEmpty { null }),
+            case("implements", declaration.name, declaration.interfaces, PLATFORM),
+            case("extends", declaration.name, declaration.classes, SERVICES),
+            case("holds", declaration.name, declaration.properties, SERVICES),
         )
-    }
+    } + case("provides", source.name, provided, SERVICES)
 }
 
 /** The values of `AnswerKind` in the source of the library. */
