@@ -79,9 +79,9 @@
     <string name="names_of_units">Ονόματα μονάδων και ημερομηνιών</string>
     <string name="libraries">Βιβλιοθήκες</string>
 
-    <string name="crashed">Η εφαρμογή έκλεισε απροσδόκητα</string>
+    <string name="crash_report">Αναφορά σφάλματος</string>
     <string name="save_report">Αποθήκευση αναφοράς</string>
     <string name="share_report">Κοινοποίηση αναφοράς</string>
-    <string name="dismiss">Κλείσιμο</string>
+    <string name="report_not_saved">Δεν ήταν δυνατή η αποθήκευση της αναφοράς</string>
     <string name="with_last_query">Με το τελευταίο ερώτημα: %1$s</string>
 </resources>

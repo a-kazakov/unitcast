@@ -17,6 +17,7 @@ import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.hasAnyDescendant
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -125,6 +126,21 @@ class SettingsTest {
         rule.onNodeWithText("Privacy policy").performClick()
         val opened = shadowOf(rule.activity).nextStartedActivity
         assertEquals("https://github.com/a-kazakov/unitcast/blob/main/PRIVACY.md", opened.dataString)
+        back()
+        rule.onNodeWithTag(Tags.SETTINGS_SCREEN).assertExists()
+    }
+
+    @Test
+    fun `the row about a crash is there only with one, and opens its report`() {
+        open("en")
+        rule.onNodeWithText("Crash report").assertDoesNotExist()
+        screen.settings = screen.settings.copy(crashTime = crashTime)
+        rule.onNodeWithText("December 29 at 2:05", substring = true, useUnmergedTree = true).assertExists()
+        rule.onNodeWithText("Crash report").performClick()
+        rule.onNodeWithTag(Tags.CRASH_SCREEN).assertExists()
+        rule.onNodeWithText("Share report").assertExists()
+        // Without a query there is nothing to choose.
+        rule.onAllNodes(isToggleable()).assertCountEquals(0)
         back()
         rule.onNodeWithTag(Tags.SETTINGS_SCREEN).assertExists()
     }

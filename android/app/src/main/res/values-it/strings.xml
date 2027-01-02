@@ -80,9 +80,9 @@
     <string name="names_of_units">Nomi di unità e date</string>
     <string name="libraries">Librerie</string>
 
-    <string name="crashed">L\'app si è chiusa in modo imprevisto</string>
+    <string name="crash_report">Rapporto di arresto anomalo</string>
     <string name="save_report">Salva rapporto</string>
     <string name="share_report">Condividi rapporto</string>
-    <string name="dismiss">Chiudi</string>
+    <string name="report_not_saved">Impossibile salvare il rapporto</string>
     <string name="with_last_query">Con l\'ultima richiesta: %1$s</string>
 </resources>

@@ -80,9 +80,9 @@
     <string name="names_of_units">Noms d\'unitats i dates</string>
     <string name="libraries">Biblioteques</string>
 
-    <string name="crashed">L\'aplicació s\'ha tancat inesperadament</string>
+    <string name="crash_report">Informe de fallada</string>
     <string name="save_report">Desa l\'informe</string>
     <string name="share_report">Comparteix l\'informe</string>
-    <string name="dismiss">Tanca</string>
+    <string name="report_not_saved">No s’ha pogut desar l’informe</string>
     <string name="with_last_query">Amb l\'última consulta: %1$s</string>
 </resources>

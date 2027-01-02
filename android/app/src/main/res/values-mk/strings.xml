@@ -79,9 +79,9 @@
     <string name="names_of_units">Имиња на единици и датуми</string>
     <string name="libraries">Библиотеки</string>
 
-    <string name="crashed">Апликацијата неочекувано се затвори</string>
+    <string name="crash_report">Извештај за пад</string>
     <string name="save_report">Зачувај извештај</string>
     <string name="share_report">Сподели извештај</string>
-    <string name="dismiss">Затвори</string>
+    <string name="report_not_saved">Извештајот не можеше да се зачува</string>
     <string name="with_last_query">Со последното барање: %1$s</string>
 </resources>

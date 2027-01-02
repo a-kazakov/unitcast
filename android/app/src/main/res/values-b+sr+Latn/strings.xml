@@ -80,9 +80,9 @@
     <string name="names_of_units">Nazivi jedinica i datuma</string>
     <string name="libraries">Biblioteke</string>
 
-    <string name="crashed">Aplikacija se neočekivano zatvorila</string>
+    <string name="crash_report">Izveštaj o padu aplikacije</string>
     <string name="save_report">Sačuvaj izveštaj</string>
     <string name="share_report">Podeli izveštaj</string>
-    <string name="dismiss">Zatvori</string>
+    <string name="report_not_saved">Čuvanje izveštaja nije uspelo</string>
     <string name="with_last_query">Sa poslednjim upitom: %1$s</string>
 </resources>

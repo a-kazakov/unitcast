@@ -81,9 +81,9 @@
     <string name="names_of_units">Imena enot in datumov</string>
     <string name="libraries">Knjižnice</string>
 
-    <string name="crashed">Aplikacija se je nepričakovano zaprla</string>
+    <string name="crash_report">Poročilo o zrušitvi</string>
     <string name="save_report">Shrani poročilo</string>
     <string name="share_report">Deli poročilo</string>
-    <string name="dismiss">Zapri</string>
+    <string name="report_not_saved">Poročila ni bilo mogoče shraniti</string>
     <string name="with_last_query">Z zadnjim vnosom: %1$s</string>
 </resources>

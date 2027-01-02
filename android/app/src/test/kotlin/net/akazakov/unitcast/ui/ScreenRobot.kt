@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.input.TextFieldState
-import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -50,6 +49,8 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.robolectric.RuntimeEnvironment
+import java.time.Instant
+import java.time.ZoneId
 
 internal const val STATUS_BAR = 24
 internal const val NAVIGATION_BAR = 24
@@ -63,6 +64,9 @@ internal class ScreenRobot(private val rule: ComposeContentTestRule) {
     var width by mutableStateOf(Dp.Unspecified)
     var state by mutableStateOf(ScreenState())
     lateinit var field: TextFieldState
+
+    /** The last query before the crash, for the page with the report. */
+    var crashQuery: String? = null
     var settings by mutableStateOf(
         SettingsState(
             listOf("en", "ja"),
@@ -81,7 +85,6 @@ internal class ScreenRobot(private val rule: ComposeContentTestRule) {
         units: List<UnitWord> = unitsAt(result?.text.orEmpty()),
         history: List<HistoryEntry> = earlier,
         examples: List<Example> = examples(),
-        notice: @Composable () -> Unit = {},
     ) {
         this.keyboard = keyboard
         state = ScreenState(
@@ -96,7 +99,22 @@ internal class ScreenRobot(private val rule: ComposeContentTestRule) {
             DeviceConfigurationOverride(DeviceConfigurationOverride.WindowInsets(insets())) {
                 UnitcastTheme(state.languages.orEmpty(), darkTheme = dark) {
                     Box(Modifier.width(width)) {
-                        UnitcastContent(state, field, actions, settings = { settings }, notice = notice)
+                        UnitcastContent(
+                            state,
+                            field,
+                            actions,
+                            settings = { settings },
+                            crashReport = { onBack ->
+                                CrashReportScreen(
+                                    crashQuery,
+                                    withQuery = true,
+                                    {},
+                                    {},
+                                    {},
+                                    onBack,
+                                )
+                            },
+                        )
                         // In screenshots, this hides what a real keyboard would hide.
                         Box(
                             Modifier.align(BottomCenter).fillMaxWidth().height(this@ScreenRobot.keyboard.dp).background(
@@ -226,3 +244,6 @@ internal fun SemanticsNodeInteractionsProvider.openPage(@StringRes name: Int) {
 
 /** The language of the texts in this test. */
 internal fun appLanguage(): String = RuntimeEnvironment.getApplication().getString(R.string.language)
+
+/** On the day of the other samples, in the time zone of the device. */
+internal val crashTime: Instant = today.atTime(14, 5).atZone(ZoneId.systemDefault()).toInstant()

@@ -10,11 +10,17 @@ import android.os.Process
 import androidx.annotation.RequiresApi
 import androidx.core.content.FileProvider
 import androidx.core.content.pm.PackageInfoCompat
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.onStart
+import kotlinx.coroutines.flow.transformLatest
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -99,9 +105,6 @@ class CrashReports(
 ) {
     private val folder = context.noBackupFilesDir.resolve("crashes")
 
-    /** The time of the last crash that the user has saved or dismissed. */
-    private val handled = folder.resolve("handled")
-
     /** The time of the last crash whose query the user does not want in the report. */
     private val withoutQuery = folder.resolve("without-query")
 
@@ -113,9 +116,23 @@ class CrashReports(
         "${info.versionName} (${PackageInfoCompat.getLongVersionCode(info)})"
     }
 
-    /** The crash that the user has not been told about yet; `null` if there is none or it is not known yet. */
+    /** The last crash; `null` if there was none within a day before the start, or if it is not known yet. */
     val crash: StateFlow<Crash?>
         field = MutableStateFlow<Crash?>(null)
+
+    /** Completed as soon as it is known whether there was a crash. */
+    private val isKnown = CompletableDeferred<Unit>()
+
+    /** The time of the crash until it is a day old, and then `null`. Nothing comes before it is known. */
+    @OptIn(ExperimentalCoroutinesApi::class)
+    val recentTime: Flow<Instant?> = crash.onStart { isKnown.await() }.transformLatest { crash ->
+        val left = crash?.let { Duration.between(clock.instant(), it.time + Recent) } ?: Duration.ZERO
+        if (left > Duration.ZERO) {
+            emit(crash?.time)
+            delay(left.toMillis())
+        }
+        emit(null)
+    }
 
     /** Writes every exception that ends the process to a file. Then the earlier handler does what it always did. */
     fun install() {
@@ -135,7 +152,8 @@ class CrashReports(
             // Without a report the app still has to start.
             val found = runCatching { latest() }.getOrNull()
             crash.value = found
-            // The choice stays for this crash, also if Android ends the process before the report is saved.
+            isKnown.complete(Unit)
+            // The choice stays for this crash, even if Android ends the process before the report is saved.
             found?.withQuery?.collect { isWanted ->
                 val _ = runCatching {
                     if (isWanted) withoutQuery.delete() else withoutQuery.write(found.time)
@@ -144,18 +162,17 @@ class CrashReports(
         }
     }
 
-    /** Writes the report to the file that the user has chosen. After that, the crash does not come back. */
-    fun save(file: Uri) {
+    /** Writes the report to the [file] that the user has chosen. Calls [onFailure] on the main thread if it cannot. */
+    fun save(file: Uri, onFailure: () -> Unit) {
         scope.launch {
             // While the user chose the file, Android may have ended the process.
             val saved = runCatching {
-                checkNotNull(crash.value ?: latest()).also { crash ->
-                    checkNotNull(context.contentResolver.openOutputStream(file, "wt")).use {
-                        it.write(crash.report(crash.withQuery.value).encodeToByteArray())
-                    }
+                val crash = checkNotNull(crash.value ?: latest())
+                checkNotNull(context.contentResolver.openOutputStream(file, "wt")).use {
+                    it.write(crash.report(crash.withQuery.value).encodeToByteArray())
                 }
             }
-            saved.onSuccess(::forget)
+            if (saved.isFailure) withContext(Dispatchers.Main.immediate) { onFailure() }
         }
     }
 
@@ -171,31 +188,18 @@ class CrashReports(
         }.getOrNull()
     }
 
-    fun dismiss(crash: Crash) {
-        scope.launch { forget(crash) }
-    }
-
-    private fun forget(crash: Crash) {
-        val _ = runCatching {
-            handled.write(crash.time)
-            shared.deleteRecursively()
-        }
-        this.crash.value = null
-    }
-
     private fun latest(): Crash? {
         val oldest = clock.instant() - Recent
-        folder.listFiles().orEmpty().filter { it != handled && it.time < oldest }.forEach { it.delete() }
+        folder.listFiles().orEmpty().filter { it.time < oldest }.forEach { it.delete() }
         // The user may have left the list of apps without a choice, and then nobody needs the copy.
         shared.listFiles().orEmpty().filter { it.time < oldest }.forEach { it.deleteRecursively() }
-        val last = handled.readTime() ?: Instant.EPOCH
         val all = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             exits()
         } else {
             folder.listFiles { file -> file.extension == EXCEPTION }.orEmpty()
                 .map { crashOf(it.nameWithoutExtension, it.time, "exception") { null } }
         }
-        return all.filter { it.time > maxOf(oldest, last) }.maxByOrNull { it.time }
+        return all.filter { it.time > oldest }.maxByOrNull { it.time }
     }
 
     @RequiresApi(Build.VERSION_CODES.R)

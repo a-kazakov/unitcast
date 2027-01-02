@@ -81,9 +81,9 @@
     <string name="names_of_units">Vienetų ir datų pavadinimai</string>
     <string name="libraries">Bibliotekos</string>
 
-    <string name="crashed">Programa netikėtai užsidarė</string>
+    <string name="crash_report">Strigties ataskaita</string>
     <string name="save_report">Išsaugoti ataskaitą</string>
     <string name="share_report">Bendrinti ataskaitą</string>
-    <string name="dismiss">Uždaryti</string>
+    <string name="report_not_saved">Nepavyko išsaugoti ataskaitos</string>
     <string name="with_last_query">Su paskutine užklausa: %1$s</string>
 </resources>

@@ -78,9 +78,9 @@
     <string name="names_of_units">Nama unit dan tarikh</string>
     <string name="libraries">Pustaka</string>
 
-    <string name="crashed">Apl ditutup tanpa diduga</string>
+    <string name="crash_report">Laporan ranap</string>
     <string name="save_report">Simpan laporan</string>
     <string name="share_report">Kongsi laporan</string>
-    <string name="dismiss">Tutup</string>
+    <string name="report_not_saved">Laporan tidak dapat disimpan</string>
     <string name="with_last_query">Dengan pertanyaan terakhir: %1$s</string>
 </resources>

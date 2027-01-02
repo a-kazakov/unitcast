@@ -79,9 +79,9 @@
     <string name="names_of_units">Birliklar va sanalar nomlari</string>
     <string name="libraries">Kutubxonalar</string>
 
-    <string name="crashed">Ilova kutilmaganda yopildi</string>
+    <string name="crash_report">Nosozlik hisoboti</string>
     <string name="save_report">Hisobotni saqlash</string>
     <string name="share_report">Hisobotni ulashish</string>
-    <string name="dismiss">Yopish</string>
+    <string name="report_not_saved">Hisobotni saqlab bo‘lmadi</string>
     <string name="with_last_query">Oxirgi soʻrov bilan: %1$s</string>
 </resources>

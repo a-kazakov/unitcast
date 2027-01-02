@@ -79,9 +79,9 @@
     <string name="names_of_units">एकके आणि तारखांची नावे</string>
     <string name="libraries">लायब्ररी</string>
 
-    <string name="crashed">अ‍ॅप अनपेक्षितपणे बंद झाले</string>
+    <string name="crash_report">क्रॅश अहवाल</string>
     <string name="save_report">अहवाल सेव्ह करा</string>
     <string name="share_report">अहवाल शेअर करा</string>
-    <string name="dismiss">बंद करा</string>
+    <string name="report_not_saved">अहवाल सेव्ह करता आला नाही</string>
     <string name="with_last_query">शेवटच्या इनपुटसह: %1$s</string>
 </resources>

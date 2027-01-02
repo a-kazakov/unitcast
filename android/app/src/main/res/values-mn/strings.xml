@@ -79,9 +79,9 @@
     <string name="names_of_units">Нэгж ба огнооны нэрс</string>
     <string name="libraries">Сангууд</string>
 
-    <string name="crashed">Апп гэнэт хаагдлаа</string>
+    <string name="crash_report">Гэмтлийн тайлан</string>
     <string name="save_report">Тайланг хадгалах</string>
     <string name="share_report">Тайланг хуваалцах</string>
-    <string name="dismiss">Хаах</string>
+    <string name="report_not_saved">Тайланг хадгалж чадсангүй</string>
     <string name="with_last_query">Сүүлийн асуулгын хамт: %1$s</string>
 </resources>

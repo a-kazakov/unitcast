@@ -79,9 +79,9 @@
     <string name="names_of_units">ਇਕਾਈਆਂ ਅਤੇ ਤਾਰੀਖਾਂ ਦੇ ਨਾਮ</string>
     <string name="libraries">ਲਾਇਬ੍ਰੇਰੀਆਂ</string>
 
-    <string name="crashed">ਐਪ ਅਚਾਨਕ ਬੰਦ ਹੋ ਗਈ</string>
+    <string name="crash_report">ਕ੍ਰੈਸ਼ ਰਿਪੋਰਟ</string>
     <string name="save_report">ਰਿਪੋਰਟ ਸੰਭਾਲੋ</string>
     <string name="share_report">ਰਿਪੋਰਟ ਸਾਂਝੀ ਕਰੋ</string>
-    <string name="dismiss">ਬੰਦ ਕਰੋ</string>
+    <string name="report_not_saved">ਰਿਪੋਰਟ ਸੰਭਾਲੀ ਨਹੀਂ ਜਾ ਸਕੀ</string>
     <string name="with_last_query">ਆਖਰੀ ਇਨਪੁੱਟ ਸਮੇਤ: %1$s</string>
 </resources>

@@ -79,9 +79,9 @@
     <string name="names_of_units">Navne på enheder og datoer</string>
     <string name="libraries">Biblioteker</string>
 
-    <string name="crashed">Appen lukkede uventet</string>
+    <string name="crash_report">Nedbrudsrapport</string>
     <string name="save_report">Gem rapport</string>
     <string name="share_report">Del rapport</string>
-    <string name="dismiss">Luk</string>
+    <string name="report_not_saved">Rapporten kunne ikke gemmes</string>
     <string name="with_last_query">Med den seneste indtastning: %1$s</string>
 </resources>

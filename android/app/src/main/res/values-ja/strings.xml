@@ -78,9 +78,9 @@
     <string name="names_of_units">単位と日付の名称</string>
     <string name="libraries">ライブラリ</string>
 
-    <string name="crashed">アプリが予期せず終了しました</string>
+    <string name="crash_report">クラッシュレポート</string>
     <string name="save_report">レポートを保存</string>
     <string name="share_report">レポートを共有</string>
-    <string name="dismiss">閉じる</string>
+    <string name="report_not_saved">レポートを保存できませんでした</string>
     <string name="with_last_query">最後の入力を含める: %1$s</string>
 </resources>

@@ -79,9 +79,9 @@
     <string name="names_of_units">एकाइ र मितिका नामहरू</string>
     <string name="libraries">लाइब्रेरीहरू</string>
 
-    <string name="crashed">एप अप्रत्याशित रूपमा बन्द भयो</string>
+    <string name="crash_report">क्र्यास रिपोर्ट</string>
     <string name="save_report">रिपोर्ट सेभ गर्नुहोस्</string>
     <string name="share_report">रिपोर्ट सेयर गर्नुहोस्</string>
-    <string name="dismiss">बन्द गर्नुहोस्</string>
+    <string name="report_not_saved">रिपोर्ट सेभ गर्न सकिएन</string>
     <string name="with_last_query">पछिल्लो इनपुटसहित: %1$s</string>
 </resources>

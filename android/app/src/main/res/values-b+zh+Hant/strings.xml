@@ -78,9 +78,9 @@
     <string name="names_of_units">單位和日期名稱</string>
     <string name="libraries">程式庫</string>
 
-    <string name="crashed">應用程式意外關閉</string>
+    <string name="crash_report">當機報告</string>
     <string name="save_report">儲存報告</string>
     <string name="share_report">分享報告</string>
-    <string name="dismiss">關閉</string>
+    <string name="report_not_saved">無法儲存報告</string>
     <string name="with_last_query">包含上次的輸入：%1$s</string>
 </resources>

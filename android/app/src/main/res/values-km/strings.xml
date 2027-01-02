@@ -78,9 +78,9 @@
     <string name="names_of_units">ឈ្មោះឯកតា និងកាលបរិច្ឆេទ</string>
     <string name="libraries">បណ្ណាល័យកូដ</string>
 
-    <string name="crashed">កម្មវិធីបានបិទដោយមិនរំពឹងទុក</string>
+    <string name="crash_report">របាយការណ៍គាំង</string>
     <string name="save_report">រក្សាទុករបាយការណ៍</string>
     <string name="share_report">ចែករំលែករបាយការណ៍</string>
-    <string name="dismiss">បិទ</string>
+    <string name="report_not_saved">មិនអាចរក្សាទុករបាយការណ៍បានទេ</string>
     <string name="with_last_query">ជាមួយសំណួរចុងក្រោយ៖ %1$s</string>
 </resources>

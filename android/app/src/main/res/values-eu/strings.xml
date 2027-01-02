@@ -79,9 +79,9 @@
     <string name="names_of_units">Unitateen eta daten izenak</string>
     <string name="libraries">Liburutegiak</string>
 
-    <string name="crashed">Aplikazioa ustekabean itxi da</string>
+    <string name="crash_report">Hutsegite-txostena</string>
     <string name="save_report">Gorde txostena</string>
     <string name="share_report">Partekatu txostena</string>
-    <string name="dismiss">Itxi</string>
+    <string name="report_not_saved">Ezin izan da gorde txostena</string>
     <string name="with_last_query">Azken kontsultarekin: %1$s</string>
 </resources>

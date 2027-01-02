@@ -78,9 +78,9 @@
     <string name="names_of_units">단위 및 날짜 이름</string>
     <string name="libraries">라이브러리</string>
 
-    <string name="crashed">앱이 예기치 않게 종료되었습니다</string>
+    <string name="crash_report">비정상 종료 보고서</string>
     <string name="save_report">보고서 저장</string>
     <string name="share_report">보고서 공유</string>
-    <string name="dismiss">닫기</string>
+    <string name="report_not_saved">보고서를 저장하지 못했습니다</string>
     <string name="with_last_query">마지막 입력 포함: %1$s</string>
 </resources>
