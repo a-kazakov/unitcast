@@ -9,6 +9,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.withContext
 import net.akazakov.unitcast.bindings.languageFor
 import net.akazakov.unitcast.calculation.Calculator
 import net.akazakov.unitcast.calculation.EngineCalculator
@@ -25,6 +26,9 @@ import net.akazakov.unitcast.data.UserData
 import net.akazakov.unitcast.data.keyboardTags
 import net.akazakov.unitcast.data.systemLocale
 import net.akazakov.unitcast.data.systemTags
+import net.akazakov.unitcast.model.GeminiNano
+import net.akazakov.unitcast.model.LocalModel
+import net.akazakov.unitcast.model.ModelInterpreter
 import net.akazakov.unitcast.rates.RatesStore
 
 /** Starts to build the engine before the first frame, in the background. */
@@ -56,6 +60,7 @@ class Services(
     usage: StoredUsage = CoreUsage,
     examples: ExampleSource? = null,
     val crashes: CrashReports = CrashReports(application),
+    val model: LocalModel = GeminiNano(application),
     calculatorFor: ((Languages, UserData) -> Calculator)? = null,
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
@@ -71,21 +76,37 @@ class Services(
 
     val examples: ExampleSource = examples ?: ExampleFiles(application)
 
-    private val engine: Calculator = calculatorFor?.invoke(languages, userData) ?: EngineCalculator(
-        scope,
-        activeLanguages = languages.active,
-        shownLanguage,
-        home = { systemLocale(application) },
-        rates::current,
-        is24Hour = { DateFormat.is24HourFormat(application) },
-        favourites = { userData.favourites.first() },
-        languageScores = { userData.languageScores.first() },
-    )
+    private val engine by lazy {
+        EngineCalculator(
+            scope,
+            activeLanguages = languages.active,
+            shownLanguage,
+            home = { systemLocale(application) },
+            rates::current,
+            is24Hour = { DateFormat.is24HourFormat(application) },
+            favourites = { userData.favourites.first() },
+            languageScores = { userData.languageScores.first() },
+        )
+    }
+
+    private val queries: Calculator = calculatorFor?.invoke(languages, userData) ?: engine
 
     val calculator: Calculator = Calculator { text, picks ->
         crashes.remember(text)
-        engine.calculate(text, picks)
+        queries.calculate(text, picks)
     }
+
+    private val instruction by lazy {
+        application.resources.openRawResource(R.raw.instruction).bufferedReader().use { it.readText() }
+    }
+
+    val interpreter = ModelInterpreter(
+        model,
+        reader = { engine },
+        calculator,
+        isOn = { userData.usesModel.first() },
+        template = { withContext(Dispatchers.IO) { instruction } },
+    )
 
     init {
         crashes.find()

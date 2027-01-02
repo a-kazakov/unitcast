@@ -61,6 +61,13 @@
     <string name="rates_updated">Döviz kurları güncellendi</string>
     <string name="rates_unchanged">Döviz kurları değişmedi</string>
     <string name="rates_not_updated">Döviz kurları güncellenemedi</string>
+    <string name="on_device_model">Cihazdaki dil modeli</string>
+    <string name="model_available">Kullanılabilir</string>
+    <string name="model_unavailable">Bu cihazda kullanılamıyor</string>
+    <string name="model_not_downloaded">İndirilmedi</string>
+    <string name="model_downloading">İndiriliyor</string>
+    <string name="download_model">Modeli indir</string>
+    <string name="interpreted">Cihazda yorumlandı</string>
     <string name="version">Sürüm</string>
 
     <string name="about">Uygulama hakkında</string>

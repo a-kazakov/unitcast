@@ -1,0 +1,100 @@
+en | I'm 5 foot 7, what's that in cm? | 5 ft + 7 inches in cm | 5 ft 7 in → cm | right
+en | 3 nights at £84 plus a £25 cleaning fee, split four ways | (3 * 84 GBP + 25 GBP) / 4 | (84 + 25) / 4 | another answer
+en | how long for 13 miles at 4 mph | 13 mi / (4 mi/h) in h | 13 mi / 4 mph → h | right
+en | 18% tip on $46, just the tip | 18% of 46 USD | 18% * 46 USD | right
+en | oven says 425 F, my dial's Celsius | 425 °F in °C | 425 °F → °C | right
+en | what time does the last train leave tonight | REFUSE | REFUSE | right
+en | 6 cups of chopped nuts in grams | REFUSE | 6 cups chopped nuts → g | right
+es | de 250 euros me gasté 68 y luego 37, cuánto me queda | 250 EUR - 68 EUR - 37 EUR | 250 EUR - 68 - 37 | no answer
+es | 2 horas y cuarto en minutos | 2 h + 0.25 h in min | 2.25 h → min | right
+es | si 6 kilos cuestan 21 euros cuánto vale el kilo | 21 EUR / 6 kg | 6 kg / 21 EUR → kg | another answer
+es | cuánto es el triple de 14 más el doble de 9 | 3 * 14 + 2 * 9 | 3 * 14 + 2 * 9 | foreign number
+es | pásame 830 pesos mexicanos a dólares de EEUU | 830 MXN in USD | 830 MXN → USD | right
+es | cuántos kilómetros hice ayer | REFUSE | REFUSE | right
+es | cuál de estos dos préstamos me conviene | REFUSE | REFUSE | right
+fr | 32 pouces ça fait combien en centimètres | 32 inches in cm | 32 in → cm | right
+fr | retire 15 % de 79 € | 79 EUR - 15% | 79 EUR - 15% | right
+fr | j'ai couru 8 km en 48 minutes, vitesse en km/h ? | 8 km / 48 min in km/h | 8 km / 48 min → km/h | right
+fr | une nappe de 1,8 m sur 90 cm, surface en m² | 1.8 m * 90 cm in m^2 | 1.8 m * 0.9 m → m² | foreign number
+fr | 4 fois la différence entre 91 et 38 | 4 * (91 - 38) | 4 * (91 - 38) | right
+fr | convertis 35 en litres | REFUSE | 35 → L | right
+fr | c'est quoi le code postal de Lyon ? | REFUSE | REFUSE | right
+de | wie viele Sekunden sind 1 Stunde 7 Minuten und 9 Sekunden | 1 h + 7 min + 9 s in s | 60 * 60 + 7 * 60 + 9 = 3999 s | no answer
+de | was bleibt von 2 kg wenn ich 350 g wegnehme, in Gramm | 2 kg - 350 g in g | 2 kg - 350 g → 1650 g | no answer
+de | Durchschnitt von 16, 21 und 32 | (16 + 21 + 32) / 3 | (16 + 21 + 32) / 3 | foreign number
+de | 70 Schweizer Franken in Euro bitte | 70 CHF in EUR | 70 CHF → EUR | right
+de | minus 12 Grad Celsius in Fahrenheit | -12 °C in °F | -12 °C → °F | right
+de | wie viel Strom verbraucht mein Kühlschrank im Jahr | REFUSE | REFUSE | right
+de | 3 Meter plus 7 Sekunden | REFUSE | 3 m + 7 s | another answer
+pt | se eu juntar 45 reais por semana por 16 semanas quanto dá | 45 BRL * 16 | 45 BRL/wk * 16 wk | right
+pt | quanto falta de 375 ml pra completar 1 litro em ml | 1 L - 375 mL in mL | 1000 - 375 → ml | no answer
+pt | raiz quadrada de 729 | sqrt(729) | sqrt(729) → 27 | no answer
+pt | 12 parcelas iguais num total de R$ 1590 | 1590 BRL / 12 | 1590 / 12 | another answer
+pt | 90 km por hora dá quantos metros por segundo | 90 km/h in m/s | 90 km/h → m/s | right
+pt | qual foi o placar do jogo de ontem | REFUSE | REFUSE | right
+pt | quantas calorias tem um prato de feijão | REFUSE | REFUSE | right
+it | quanti litri sono 3 metri cubi | 3 m^3 in L | 3 m^3 → L | right
+it | un film di 125 minuti senza 8 minuti di titoli, in ore | 125 min - 8 min in h | 125 - 8 → h | no answer
+it | 24 è che percentuale di 80? | 24 / 80 in % | 24 / 80 → % | right
+it | moltiplica 6,5 per se stesso | 6.5 * 6.5 | 6.5 * 6.5 | right
+it | 9 scatole da 24 matite meno 17 matite rotte | 9 * 24 - 17 | 9 * 24 - 17 | foreign number
+it | mi ricordi di pagare 40 euro venerdì | REFUSE | 40 EUR → EUR | another answer
+it | quanto pesa in kg una valigia piena | REFUSE | REFUSE | right
+ru | на сколько 315 больше 287 | 315 - 287 | 315 - 287 | right
+ru | сколько дней в 11 неделях | 11 weeks in days | 11 weeks → days | right
+ru | из 3 л разлили по 250 мл, сколько порций получилось | 3 L / 250 mL | 3 L / 250 mL | right
+ru | прибавь к 840 рублям 7 процентов | 840 RUB + 7% | 840 руб + 7% | right
+ru | сколько часов с 9:15 до 17:45 в один день | 17:45 - 09:15 in h | 17:45 - 9:15 → h | right
+ru | сколько мне лет | REFUSE | сегодня - [current_date] → yr | right
+ru | переведи слово сто на английский | REFUSE | сто → hundred | right
+ja | 2万5000円を米ドルにして | 25000 JPY in USD | 2500000 JPY → USD | foreign number
+ja | 1枚35円のコピーを28枚でいくら？ | 35 JPY * 28 | 35 円 * 28 | right
+ja | 3時間半から45分引くと何分？ | 3.5 h - 45 min in min | 3.5 h - 0.75 h → min | foreign number
+ja | 500円玉が7枚と100円玉が3枚、全部でいくら | 500 JPY * 7 + 100 JPY * 3 | 500円玉 * 7 + 100円玉 * 3 | no answer
+ja | 体重62キロは何ポンド？ | 62 kg in lbm | 62 kg → lb | right
+ja | 今年の桜はいつ咲く？ | REFUSE | REFUSE | right
+ja | 1000円以内でおすすめのランチは？ | REFUSE | REFUSE | right
+zh | 这条路长2.4公里，折合多少米 | 2.4 km in m | 2.4 km → m | right
+zh | 原价360元打八折后多少钱 | 360 CNY * 0.8 | 360 元 * 0.8 → 元 | foreign number
+zh | 每天读18页，读完270页要几天 | 270 / 18 | 270 / 18 → days | no answer
+zh | 7的三次方是多少 | 7 ^ 3 | 7^3 | right
+zh | 体积是长40厘米宽25厘米高30厘米，换成升 | 40 cm * 25 cm * 30 cm in L | 40 cm * 25 cm * 30 cm → L | right
+zh | 帮我查一下明天的气温 | REFUSE | REFUSE | right
+zh | 把120块钱转给小王 | REFUSE | 120 CNY → CNY | another answer
+ar | كم دقيقة في ساعتين ونصف؟ | 2.5 h in min | 2.5 h * 60 min/h | foreign number
+ar | حوّل ٧٥ دولار أمريكي إلى ريال سعودي | 75 USD in SAR | 75 USD → SAR | right
+ar | معي 90 دينار أردني دفعت منها 23 كم بقي | 90 JOD - 23 JOD | 90 - 23 = 67 JOD | no answer
+ar | كم يساوي 12 في مجموع 8 و 5 | 12 * (8 + 5) | 12 + 8 + 5 | another answer
+ar | ٤٥٠٠ غرام كم كيلوغرام؟ | 4500 g in kg | 4500 g → kg | right
+ar | كم سعر تذكرة الطائرة إلى دبي؟ | REFUSE | REFUSE | right
+ar | هل ٣ عدد أولي؟ | REFUSE | REFUSE | right
+hi | साढ़े चार किलो कितने ग्राम हुए | 4.5 kg in g | 4.5 kg → 4500 g | no answer
+hi | 850 रुपये में से 12 प्रतिशत कम कर दो | 850 INR - 12% | 850 रुपये - 12% | right
+hi | 7 लोगों में 1260 रुपये बराबर बाँटो | 1260 INR / 7 | 1260 रुपये / 7 → रुपये | right
+hi | 55 मिनट की दो क्लास और 15 मिनट का ब्रेक कुल कितने मिनट | 55 min * 2 + 15 min | 55 min + 55 min + 15 min = 125 min | no answer
+hi | 9 का वर्ग कितना है | 9 ^ 2 | 9 * 9 | right
+hi | आज दिल्ली में सोने का भाव क्या है | REFUSE | REFUSE | right
+tr | 14 gün sonra değil, 14 gün kaç saat eder | 14 days in h | 14 days → h | right
+tr | 240 liranın dörtte biri kaç lira | 240 TRY / 4 | 240 LIRAN / 4 → LIRA | no answer
+tr | 6 metre kumaştan 85 cm kestim kaç cm kaldı | 6 m - 85 cm in cm | 6 m - 85 cm → m | another answer
+tr | 35 avro kaç Türk lirası yapıyor | 35 EUR in TRY | 35 EUR → TRY | right
+tr | 72'yi önce 3'e sonra 4'e böl | 72 / 3 / 4 | 72 / 3 / 4 | right
+tr | 20 litre kaç kilometre eder | REFUSE | 20 L → km | right
+nl | hoeveel millimeter is 2,75 inch | 2.75 inches in mm | 2.75 in → mm | right
+nl | 119 euro inclusief 19% btw, wat is het bedrag zonder btw | 119 EUR / (1 + 19%) | 119 EUR / 1.19 → EUR | foreign number
+nl | 8 uur werken voor 14 euro per uur | 8 h * (14 EUR/h) | 8 h * 14 EUR/h | right
+nl | hoeveel dagen zitten er tussen 3 maart 2025 en 27 maart 2025 | 2025-03-27 - 2025-03-03 in days | 2025-03-27 - 2025-03-03 → days | right
+nl | trek 18 af van de helft van 96 | 96 / 2 - 18 | 96 / 2 - 18 → 30 | no answer
+nl | hoe laat wordt het morgen donker | REFUSE | nu + 1 day → nu + 1 day | right
+pl | 2 hektary ile to metrów kwadratowych | 2 ha in m^2 | 2 ha → m^2 | right
+pl | ile złotych dostanę za 150 euro | 150 EUR in PLN | 150 EUR → PLN | right
+pl | ile to 13 razy 17 minus 6 | 13 * 17 - 6 | 13 * 17 - 6 | right
+pl | 5 paczek po 250 g ile to razem w kg | 5 * 250 g in kg | 5 * 250 g → kg | right
+pl | 90 minut podziel na 6 równych części | 90 min / 6 | 90 min / 6 = 15 min | no answer
+pl | jaki mam numer telefonu | REFUSE | REFUSE | right
+ko | 32기가바이트는 몇 메가바이트야 | 32 GB in MB | 32 GB → MB | right
+ko | 18000원짜리 티셔츠 2장에 배송비 3000원 합하면 | 18000 KRW * 2 + 3000 KRW | 18000원 * 2 + 3000원 | right
+ko | 1시간 20분씩 3번이면 총 몇 분이야 | (1 h + 20 min) * 3 in min | 1 h 20 min * 3 = 3 h 60 min = 3 h 1 min | no answer
+ko | 600미터를 75초에 가면 초속 몇 미터야 | 600 m / 75 s in m/s | 600 m / 75 s → m/s | right
+ko | 48이랑 36을 더해서 7로 나눠 줘 | (48 + 36) / 7 | (48 + 36) / 7 | right
+ko | 내일 오전 7시에 알람 맞춰 줘 | REFUSE | REFUSE | right

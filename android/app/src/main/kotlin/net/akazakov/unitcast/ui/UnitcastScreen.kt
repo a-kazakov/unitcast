@@ -18,6 +18,7 @@ import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -36,6 +37,9 @@ import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigationevent.NavigationEventInfo
+import androidx.navigationevent.compose.NavigationBackHandler
+import androidx.navigationevent.compose.rememberNavigationEventState
 import kotlinx.coroutines.delay
 import net.akazakov.unitcast.R
 import net.akazakov.unitcast.calculation.PickedReading
@@ -79,6 +83,9 @@ fun UnitcastScreen(
             viewModel::onClearHistory,
             settingsViewModel::onLanguagesChange,
             settingsViewModel::onUpdateRates,
+            viewModel::onCancel,
+            settingsViewModel::onUseModel,
+            settingsViewModel::onDownloadModel,
         )
     }
     val updated by settingsViewModel.updated.collectAsStateWithLifecycle()
@@ -123,6 +130,10 @@ internal class ScreenActions(
     val onClearHistory: () -> () -> Unit = { {} },
     val onLanguagesChange: (List<String>) -> Unit = {},
     val onUpdateRates: () -> Unit = {},
+    /** Ends the work of the model. */
+    val onCancel: () -> Unit = {},
+    val onUseModel: (Boolean) -> Unit = {},
+    val onDownloadModel: () -> Unit = {},
 )
 
 /** The app without its view models: the main screen, and the other pages on top of it. */
@@ -175,8 +186,11 @@ internal fun UnitcastContent(
                 settings(),
                 actions.onLanguagesChange,
                 actions.onUpdateRates,
+                actions.onUseModel,
+                actions.onDownloadModel,
                 onAddLanguage = { page = Page.AddLanguage },
                 onAbout = { page = Page.About },
+                onAttempts = { page = Page.Attempts },
                 onBack = { page = Page.Main },
             )
 
@@ -192,6 +206,8 @@ internal fun UnitcastContent(
             }
 
             Page.About -> AboutScreen(onBack = { page = Page.Settings })
+
+            Page.Attempts -> AttemptsScreen(settings()?.attempts.orEmpty(), onBack = { page = Page.Settings })
         }
     }
 }
@@ -213,7 +229,8 @@ private fun MainScreen(
     Keyboard(isActive, focus)
     val isEmpty = field.text.isEmpty()
     // The state follows the field a moment later. Without a text, nothing may be left of the old one.
-    val shown = if (isEmpty) state.copy(result = null, problem = null) else state
+    val shown = if (isEmpty) state.copy(result = null, problem = null, isAsking = false) else state
+    if (shown.isAsking && isActive) BackCancels(guard, actions.onCancel)
     Surface(modifier.fillMaxSize().guardedBy(guard)) {
         ScreenLayout(
             field = { style, isCompact ->
@@ -254,6 +271,16 @@ private fun MainScreen(
             // No unit may follow such a query.
             coversKeys = shown.result?.hasManyTargets == true && state.units.isNullOrEmpty(),
         )
+    }
+}
+
+/** While this is there, Back does [onCancel], and the keyboard stays. */
+@Composable
+private fun BackCancels(guard: MenuGuard, onCancel: () -> Unit) {
+    NavigationBackHandler(rememberNavigationEventState(NavigationEventInfo.None), onBackCompleted = onCancel)
+    DisposableEffect(guard, onCancel) {
+        guard.cancel = onCancel
+        onDispose { guard.cancel = null }
     }
 }
 

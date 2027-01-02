@@ -155,6 +155,8 @@ pub struct NumberSyntax {
 }
 #[derive(Clone, Debug, Default)]
 pub struct CalendarWords {
+    /// The usual name of each month that has one, in their order.
+    pub month_names: BTreeMap<i32, String>,
     pub months: BTreeMap<String, i32>,
     pub weekdays: BTreeMap<String, i32>,
 }

@@ -60,6 +60,13 @@
     <string name="rates_updated">បានធ្វើបច្ចុប្បន្នភាពអត្រាប្ដូរប្រាក់</string>
     <string name="rates_unchanged">អត្រាប្ដូរប្រាក់មិនបានផ្លាស់ប្ដូរទេ</string>
     <string name="rates_not_updated">មិនអាចធ្វើបច្ចុប្បន្នភាពអត្រាប្ដូរប្រាក់បានទេ</string>
+    <string name="on_device_model">ម៉ូដែលភាសានៅលើឧបករណ៍</string>
+    <string name="model_available">មាន</string>
+    <string name="model_unavailable">មិនមាននៅលើឧបករណ៍នេះទេ</string>
+    <string name="model_not_downloaded">មិនបានទាញយកទេ</string>
+    <string name="model_downloading">កំពុងទាញយក</string>
+    <string name="download_model">ទាញយកម៉ូដែល</string>
+    <string name="interpreted">បានបកស្រាយនៅលើឧបករណ៍</string>
     <string name="version">កំណែ</string>
 
     <string name="about">អំពីកម្មវិធី</string>

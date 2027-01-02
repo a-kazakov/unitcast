@@ -61,6 +61,13 @@
     <string name="rates_updated">Vaihtokurssit päivitetty</string>
     <string name="rates_unchanged">Vaihtokurssit eivät ole muuttuneet</string>
     <string name="rates_not_updated">Vaihtokurssien päivitys epäonnistui</string>
+    <string name="on_device_model">Laitteessa oleva kielimalli</string>
+    <string name="model_available">Käytettävissä</string>
+    <string name="model_unavailable">Ei käytettävissä tällä laitteella</string>
+    <string name="model_not_downloaded">Ei ladattu</string>
+    <string name="model_downloading">Ladataan</string>
+    <string name="download_model">Lataa malli</string>
+    <string name="interpreted">Tulkittu laitteella</string>
     <string name="version">Versio</string>
 
     <string name="about">Tietoja sovelluksesta</string>

@@ -61,6 +61,13 @@
     <string name="rates_updated">Gengi gjaldmiðla var uppfært</string>
     <string name="rates_unchanged">Gengi gjaldmiðla hefur ekki breyst</string>
     <string name="rates_not_updated">Ekki tókst að uppfæra gengi gjaldmiðla</string>
+    <string name="on_device_model">Mállíkan í tækinu</string>
+    <string name="model_available">Tiltækt</string>
+    <string name="model_unavailable">Ekki tiltækt í þessu tæki</string>
+    <string name="model_not_downloaded">Ekki sótt</string>
+    <string name="model_downloading">Verið er að sækja</string>
+    <string name="download_model">Sækja líkanið</string>
+    <string name="interpreted">Túlkað í tækinu</string>
     <string name="version">Útgáfa</string>
 
     <string name="about">Um forritið</string>

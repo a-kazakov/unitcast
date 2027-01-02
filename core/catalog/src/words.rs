@@ -346,7 +346,12 @@ impl LanguageFiles {
                                 } else {
                                     &mut words.calendar.weekdays
                                 };
-                                numbers.insert(text.to_lowercase(), value.ok_or(MalformedTable)?);
+                                let value = value.ok_or(MalformedTable)?;
+                                numbers.insert(text.to_lowercase(), value);
+                                if key == "month" {
+                                    let names = &mut words.calendar.month_names;
+                                    names.entry(value).or_insert_with(|| text.to_owned());
+                                }
                             }
                             "function" | "function-after" => {
                                 let known = shared

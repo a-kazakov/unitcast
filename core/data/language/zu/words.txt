@@ -127,11 +127,11 @@ number 2: kubili, amabili, ezimbili, izimbili, nambili, ababili, emibili
 number 3: kuthathu, amathathu, ezintathu, nantathu, abathathu, emithathu
 number 4: kune, amane, ezine, nane, abane, emine
 number 5: kuhlanu, amahlanu, ezinhlanu, nanhlanu, abahlanu, emihlanu
-number 6: isithupha, ayisithupha, eziyisithupha, nesithupha, eyisithupha
-number 7: isikhombisa, ayisikhombisa, eziyisikhombisa, nesikhombisa, eyisikhombisa
-number 8: isishiyagalombili, ayisishiyagalombili, eziyisishiyagalombili, nesishiyagalombili, eyisishiyagalombili
-number 9: isishiyagalolunye, ayisishiyagalolunye, eziyisishiyagalolunye, nesishiyagalolunye, eyisishiyagalolunye
-number 10: ishumi, ayishumi, eziyishumi, neshumi, eyishumi, elishumi
+number 6: isithupha, ayisithupha, eziyisithupha, nesithupha, eyisithupha, abayisithupha
+number 7: isikhombisa, ayisikhombisa, eziyisikhombisa, nesikhombisa, eyisikhombisa, abayisikhombisa
+number 8: isishiyagalombili, ayisishiyagalombili, eziyisishiyagalombili, nesishiyagalombili, eyisishiyagalombili, abayisishiyagalombili
+number 9: isishiyagalolunye, ayisishiyagalolunye, eziyisishiyagalolunye, nesishiyagalolunye, eyisishiyagalolunye, abayisishiyagalolunye
+number 10: ishumi, ayishumi, eziyishumi, neshumi, eyishumi, elishumi, abayishumi
 number 11: ishumi nanye, ayishumi nanye, eziyishumi nanye, eyishumi nanye
 number 12: ishumi nambili, ayishumi nambili, eziyishumi nambili, eyishumi nambili
 number 13: ishumi nantathu, ayishumi nantathu, eziyishumi nantathu, eyishumi nantathu

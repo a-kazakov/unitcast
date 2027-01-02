@@ -3,6 +3,7 @@ package net.akazakov.unitcast.data
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import kotlinx.coroutines.CoroutineScope
@@ -48,6 +49,11 @@ class UserData(
         store.data.map { it[LANGUAGES]?.lines() }.distinctUntilChanged()
             .shareIn(scope, SharingStarted.Eagerly, replay = 1)
 
+    /** Whether the model of the device may interpret a query. It may, until the user switches it off. */
+    val usesModel: Flow<Boolean> = store.data.map { it[USES_MODEL] ?: true }.distinctUntilChanged()
+
+    fun useModel(isOn: Boolean) = change { it[USES_MODEL] = isOn }
+
     /** Puts [entry] on top. It takes the place of an earlier one with the same query, and of [replaced]. */
     fun remember(entry: HistoryEntry, replaced: HistoryEntry? = null) = change { data ->
         data[HISTORY] = usage.remember(data[HISTORY].orEmpty(), entry, replaced)
@@ -90,6 +96,7 @@ class UserData(
         val HISTORY = stringPreferencesKey("history")
         val UNITS = stringPreferencesKey("units")
         val LANGUAGES = stringPreferencesKey("languages")
+        val USES_MODEL = booleanPreferencesKey("uses_model")
         val LANGUAGE_SCORES = stringPreferencesKey("language_scores")
     }
 }

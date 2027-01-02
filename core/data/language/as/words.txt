@@ -133,14 +133,14 @@ letters 9: -
 letters 12: -
 number 0: শূন্য
 number 1: এক, এটা
-number 2: দুই, দুটা
+number 2: দুই, দুটা, দুজন
 number 3: তিনি, তিনিটা
 number 4: চাৰি, চাৰিটা
 number 5: পাঁচ, পাঁচটা
 number 6: ছয়, ছটা
 number 7: সাত, সাতটা
 number 8: আঠ, আঠটা
-number 9: ন, নটা
+number 9: ন, নটা, নজন
 number 10: দহ, দহটা
 number 11: এঘাৰ
 number 12: বাৰ

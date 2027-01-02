@@ -128,12 +128,12 @@ exponent-after 3: do sześcianu, do trzeciej, sześcienny, sześcienne, szeście
 exponent-before 2: -
 exponent-before 3: -
 number 1: pierwszej
-number 2: drugiej
-number 3: trzeciej
-number 4: czwartej
-number 5: piątej
-number 6: szóstej
-number 7: siódmej
+number 2: drugiej, dwoje, dwojga
+number 3: trzeciej, troje, trojga
+number 4: czwartej, czworo, czworga
+number 5: piątej, pięcioro, pięciorga
+number 6: szóstej, sześcioro, sześciorga
+number 7: siódmej, siedmioro, siedmiorga
 number 8: ósmej
 number 9: dziewiątej
 number 10: dziesiątej
@@ -155,9 +155,9 @@ number 4: czwartej
 number 5: piątej
 number 6: szóstej
 number 7: siódmej
-number 8: ósmej
-number 9: dziewiątej
-number 10: dziesiątej
+number 8: ósmej, ośmioro, ośmiorga
+number 9: dziewiątej, dziewięcioro, dziewięciorga
+number 10: dziesiątej, dziesięcioro, dziesięciorga
 number 11: jedenastej
 number 12: dwunastej
 number 13: trzynastej

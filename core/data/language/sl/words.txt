@@ -148,15 +148,15 @@ exponent-after 3: na kub, na tretjo, kubični, kubična, kubičnih
 exponent-before 2: kvadratni, kvadratna, kvadratne, kvadratnih, kvadratnega, kvadratnem, kvadratno, kv., kv
 exponent-before 3: kubični, kubična, kubične, kubičnih, kubičnega, kubičnem, kub.
 number 1: enih
-number 2: dveh
-number 3: treh
-number 4: štirih
-number 5: petih
-number 6: šestih
-number 7: sedmih
-number 8: osmih
-number 9: devetih
-number 10: desetih
+number 2: dveh, dvoje
+number 3: treh, troje
+number 4: štirih, četvero
+number 5: petih, petero
+number 6: šestih, šestero
+number 7: sedmih, sedmero
+number 8: osmih, osmero
+number 9: devetih, devetero
+number 10: desetih, desetero
 number 11: enajstih
 number 12: dvanajstih
 dozen: ducat, ducata, ducati, ducatov

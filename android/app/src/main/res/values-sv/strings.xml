@@ -61,6 +61,13 @@
     <string name="rates_updated">Växelkurserna har uppdaterats</string>
     <string name="rates_unchanged">Växelkurserna har inte ändrats</string>
     <string name="rates_not_updated">Det gick inte att uppdatera växelkurserna</string>
+    <string name="on_device_model">Språkmodell på enheten</string>
+    <string name="model_available">Tillgänglig</string>
+    <string name="model_unavailable">Inte tillgänglig på den här enheten</string>
+    <string name="model_not_downloaded">Inte nedladdad</string>
+    <string name="model_downloading">Laddas ned</string>
+    <string name="download_model">Ladda ned modellen</string>
+    <string name="interpreted">Tolkat på enheten</string>
     <string name="version">Version</string>
 
     <string name="about">Om appen</string>

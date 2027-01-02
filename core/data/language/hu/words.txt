@@ -123,6 +123,7 @@ letters 12: -
 number 0.75: háromnegyed
 number 1.5: másfél
 number 2: két
+number 3: hárman
 number 4: néggyel
 number 12: tizenkét
 number 22: huszonkét

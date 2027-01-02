@@ -61,6 +61,13 @@
     <string name="rates_updated">Eguneratu dira kanbio-tasak</string>
     <string name="rates_unchanged">Kanbio-tasak ez dira aldatu</string>
     <string name="rates_not_updated">Ezin izan dira eguneratu kanbio-tasak</string>
+    <string name="on_device_model">Gailuko hizkuntza-eredua</string>
+    <string name="model_available">Erabilgarri</string>
+    <string name="model_unavailable">Ez dago erabilgarri gailu honetan</string>
+    <string name="model_not_downloaded">Deskargatu gabe</string>
+    <string name="model_downloading">Deskargatzen</string>
+    <string name="download_model">Deskargatu eredua</string>
+    <string name="interpreted">Gailuan interpretatua</string>
     <string name="version">Bertsioa</string>
 
     <string name="about">Aplikazioari buruz</string>

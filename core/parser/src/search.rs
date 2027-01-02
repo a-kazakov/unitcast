@@ -245,6 +245,23 @@ impl Parser {
     pub fn parse(&self, q: &Query) -> Result<Parsed> {
         self.analyze(q)?.read()
     }
+    /// A text that is nothing but a zone, which is no expression without a time.
+    pub fn zone(&self, q: &Query) -> Option<NamedZone> {
+        let analysis = self.analyze(q).ok()?;
+        let terms = &analysis.sentence.terms;
+        let words = terms.iter().map(|term| {
+            let zone = term.options.iter().find(|option| option.zone.is_some());
+            Some(WordAt {
+                token: &term.token,
+                alt: zone.or_else(|| term.options.first())?,
+                space: term.token.space,
+                skipped_word: false,
+            })
+        });
+        let mut reader = Reader::new(self, q, words.collect::<Option<Vec<_>>>()?);
+        let zone = reader.marked_zone(false).ok()??;
+        reader.word().is_none().then_some(zone)
+    }
     pub fn analyze<'a>(&'a self, q: &'a Query) -> Result<Analysis<'a>> {
         let large = ParseError {
             span: Span {

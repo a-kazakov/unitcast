@@ -61,6 +61,13 @@
     <string name="rates_updated">විනිමය අනුපාත යාවත්කාලීන කරන ලදි</string>
     <string name="rates_unchanged">විනිමය අනුපාත වෙනස් වී නැත</string>
     <string name="rates_not_updated">විනිමය අනුපාත යාවත්කාලීන කළ නොහැකි විය</string>
+    <string name="on_device_model">උපාංගයේ ඇති භාෂා ආකෘතිය</string>
+    <string name="model_available">ලබා ගත හැක</string>
+    <string name="model_unavailable">මෙම උපාංගයේ ලබා ගත නොහැක</string>
+    <string name="model_not_downloaded">බාගෙන නැත</string>
+    <string name="model_downloading">බාගනිමින්</string>
+    <string name="download_model">ආකෘතිය බාගන්න</string>
+    <string name="interpreted">උපාංගයේදී අර්ථකථනය කළා</string>
     <string name="version">අනුවාදය</string>
 
     <string name="about">යෙදුම ගැන</string>

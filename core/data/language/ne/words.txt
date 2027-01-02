@@ -119,7 +119,7 @@ number 0: शून्य, सुन्ना
 number 2: दुइ
 number 3: तीन
 number 5: पांच, पाच
-number 6: छः, छ
+number 6: छः, छ, छजना
 number 10: दश
 number 12: बाह्र, बार
 number 18: अठाह्र, अठारह

@@ -70,7 +70,7 @@ class UnitcastViewModelTest {
         rates: Rates = FakeRates(),
         languages: Languages = languagesFor(data),
         examples: ExampleSource = ExampleSource { _, _ -> emptyList() },
-    ) = UnitcastViewModel(::answer, data, rates, languages, examples, saved)
+    ) = UnitcastViewModel(::answer, { null }, data, rates, languages, examples, saved)
 
     /** What a new process gets. */
     private fun SavedStateHandle.copy() = SavedStateHandle(keys().associateWith { get<Any?>(it) })
@@ -107,6 +107,7 @@ class UnitcastViewModelTest {
     /** With the prepared answers for the units that the user prefers. */
     private fun TestScope.sampleModel(data: UserData, saved: SavedStateHandle = SavedStateHandle()) = UnitcastViewModel(
         { text, picks -> calculated(text, picks, data.favourites.first()) },
+        { null },
         data,
         FakeRates(),
         languagesFor(data),

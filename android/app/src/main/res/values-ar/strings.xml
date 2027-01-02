@@ -65,6 +65,13 @@
     <string name="rates_updated">تم تحديث أسعار الصرف</string>
     <string name="rates_unchanged">لم تتغير أسعار الصرف</string>
     <string name="rates_not_updated">تعذر تحديث أسعار الصرف</string>
+    <string name="on_device_model">نموذج لغوي على الجهاز</string>
+    <string name="model_available">متاح</string>
+    <string name="model_unavailable">غير متاح على هذا الجهاز</string>
+    <string name="model_not_downloaded">لم يتم تنزيله</string>
+    <string name="model_downloading">جارٍ التنزيل</string>
+    <string name="download_model">تنزيل النموذج</string>
+    <string name="interpreted">تم التفسير على الجهاز</string>
     <string name="version">الإصدار</string>
 
     <string name="about">حول التطبيق</string>

@@ -180,10 +180,12 @@ from-today 2: бурсигуни
 from-today -2: алдынгуни
 number 0: нол
 number 1: бир
-number 2: еки
-number 3: уш
-number 4: торт
-number 7: жети
+number 2: еки, екеу, екеуге
+number 3: уш, үшеу, үшеуге, ушеу, ушеуге
+number 4: торт, төртеу, төртеуге, тортеу, тортеуге
+number 5: бесеу, бесеуге
+number 6: алтау, алтауға, алтауга
+number 7: жети, жетеу, жетеуге
 number 8: сегиз
 number 9: тогыз
 number 11: он бир

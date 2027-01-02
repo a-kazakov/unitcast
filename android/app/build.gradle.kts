@@ -47,7 +47,8 @@ android {
 
     defaultConfig {
         applicationId = "net.akazakov.unitcast"
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        // Its application has a model that the tests control.
+        testInstrumentationRunner = "net.akazakov.unitcast.ModelRunner"
         ndk.abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64", "x86")
         versionName = releaseVersion.getProperty("versionName")
         versionCode = releaseVersion.getProperty("versionCode").toInt()
@@ -107,6 +108,7 @@ dependencies {
     implementation(libs.androidx.navigationevent.compose)
     implementation(libs.androidx.work.runtime)
     implementation(libs.kotlinx.coroutines.android)
+    implementation(libs.mlkit.genai.prompt)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     debugImplementation(libs.androidx.compose.ui.tooling)
 

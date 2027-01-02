@@ -61,6 +61,13 @@
     <string name="rates_updated">Փոխարժեքները թարմացվել են</string>
     <string name="rates_unchanged">Փոխարժեքները չեն փոխվել</string>
     <string name="rates_not_updated">Չհաջողվեց թարմացնել փոխարժեքները</string>
+    <string name="on_device_model">Լեզվական մոդել սարքում</string>
+    <string name="model_available">Հասանելի է</string>
+    <string name="model_unavailable">Հասանելի չէ այս սարքում</string>
+    <string name="model_not_downloaded">Ներբեռնված չէ</string>
+    <string name="model_downloading">Ներբեռնվում է</string>
+    <string name="download_model">Ներբեռնել մոդելը</string>
+    <string name="interpreted">Մեկնաբանվել է սարքում</string>
     <string name="version">Տարբերակ</string>
 
     <string name="about">Հավելվածի մասին</string>

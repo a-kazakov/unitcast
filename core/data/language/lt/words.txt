@@ -140,15 +140,15 @@ letters 9: mlrd, mlrd.
 letters 12: trln, trln.
 number 1: pirma, pirmą, pirmos, pirmoji
 number 1.5: pusantro, pusantros, pusantra, pusantrą
-number 2: antra, antrą, antros
-number 3: trečia, trečią, trečios
-number 4: ketvirta, ketvirtą, ketvirtos
-number 5: penkta, penktą, penktos
-number 6: šešta, šeštą, šeštos
-number 7: septinta, septintą, septintos
-number 8: aštunta, aštuntą, aštuntos
-number 9: devinta, devintą, devintos
-number 10: dešimta, dešimtą, dešimtos, dešimties, dešimčiai
+number 2: antra, antrą, antros, dviese
+number 3: trečia, trečią, trečios, trise
+number 4: ketvirta, ketvirtą, ketvirtos, keturiese
+number 5: penkta, penktą, penktos, penkiese
+number 6: šešta, šeštą, šeštos, šešiese
+number 7: septinta, septintą, septintos, septyniese
+number 8: aštunta, aštuntą, aštuntos, aštuoniese
+number 9: devinta, devintą, devintos, devyniese
+number 10: dešimta, dešimtą, dešimtos, dešimties, dešimčiai, dešimtiese
 number 11: vienuolikta, vienuoliktą, vienuoliktos
 number 12: dvylikta, dvyliktą, dvyliktos
 number 20: dvidešimties

@@ -7,7 +7,9 @@ use std::collections::BTreeSet;
 use unitcast_catalog::{key, single_id};
 use unitcast_converter::{Expression, Preferences};
 use unitcast_evaluator::{Evaluation, Evaluator, Reason as Failure, factors};
-use unitcast_parser::{AmbiguousWord, Expr, Node, Parsed, Query, Reading, Target, UnitFactor};
+use unitcast_parser::{
+    AmbiguousWord, Analysis, Expr, Node, ParseError, Parsed, Query, Reading, Target, UnitFactor,
+};
 
 impl From<Failure> for Reason {
     fn from(e: Failure) -> Self {
@@ -26,10 +28,18 @@ pub(crate) struct Session<'a> {
     pub q: &'a Query,
     pub request: &'a Request,
     pub parsed: &'a Parsed,
-    pub analysis: &'a unitcast_parser::Analysis<'a>,
+    pub analysis: &'a Analysis<'a>,
     pub eval: Evaluator<'a>,
     pub source: Vec<&'a AmbiguousWord>,
     pub target: Vec<&'a AmbiguousWord>,
+}
+
+/// Of all readings, the one that is answered. If none can be calculated, the best of the grammar.
+pub(crate) fn calculable(
+    analysis: &Analysis<'_>,
+    eval: &Evaluator<'_>,
+) -> Result<Parsed, ParseError> {
+    analysis.read_matching(|tree| eval.evaluate(tree).is_ok())
 }
 
 pub(crate) fn target_units(t: &Target) -> Vec<&[UnitFactor]> {
@@ -88,6 +98,12 @@ impl Engine {
             .unwrap_or_else(|_| Response::failure(Reason::Internal, span))
     }
 
+    pub(crate) fn evaluator<'a>(&'a self, r: &'a Request) -> Evaluator<'a> {
+        let here = self.parser.data.zones.name_of(&r.zone);
+        Evaluator::new(&self.catalog, &r.rates.values, here, r.zones.as_ref())
+            .with_cancellation(r.cancelled.as_deref())
+    }
+
     fn run(&self, text: &str, r: &Request) -> Response {
         let (q, mut prefs) = self.settings(text, r);
         let stopped = || q.is_cancelled();
@@ -104,11 +120,9 @@ impl Engine {
             return interrupted();
         }
 
-        let here = self.parser.data.zones.name_of(&r.zone);
-        let eval = Evaluator::new(&self.catalog, &r.rates.values, here, r.zones.as_ref())
-            .with_cancellation(q.cancelled.as_deref());
+        let eval = self.evaluator(r);
         let parsed = self.parser.analyze(&q).and_then(|analysis| {
-            let parsed = analysis.read_matching(|tree| eval.evaluate(tree).is_ok())?;
+            let parsed = calculable(&analysis, &eval)?;
             Ok((analysis, parsed))
         });
         if stopped() {

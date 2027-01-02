@@ -63,6 +63,13 @@
     <string name="rates_updated">Курси валют оновлено</string>
     <string name="rates_unchanged">Курси валют не змінилися</string>
     <string name="rates_not_updated">Не вдалося оновити курси валют</string>
+    <string name="on_device_model">Мовна модель на пристрої</string>
+    <string name="model_available">Доступна</string>
+    <string name="model_unavailable">Недоступна на цьому пристрої</string>
+    <string name="model_not_downloaded">Не завантажено</string>
+    <string name="model_downloading">Завантажується</string>
+    <string name="download_model">Завантажити модель</string>
+    <string name="interpreted">Витлумачено на пристрої</string>
     <string name="version">Версія</string>
 
     <string name="about">Про застосунок</string>

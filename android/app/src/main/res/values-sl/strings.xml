@@ -63,6 +63,13 @@
     <string name="rates_updated">Menjalni tečaji so posodobljeni</string>
     <string name="rates_unchanged">Menjalni tečaji se niso spremenili</string>
     <string name="rates_not_updated">Menjalnih tečajev ni bilo mogoče posodobiti</string>
+    <string name="on_device_model">Jezikovni model v napravi</string>
+    <string name="model_available">Na voljo</string>
+    <string name="model_unavailable">Ni na voljo v tej napravi</string>
+    <string name="model_not_downloaded">Ni prenesen</string>
+    <string name="model_downloading">Prenaša se</string>
+    <string name="download_model">Prenesi model</string>
+    <string name="interpreted">Raztolmačeno v napravi</string>
     <string name="version">Različica</string>
 
     <string name="about">O aplikaciji</string>

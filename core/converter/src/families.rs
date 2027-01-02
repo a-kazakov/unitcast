@@ -194,6 +194,21 @@ impl Families {
         forms
     }
 
+    /// The plain units of all families, without currencies, in the order of the table.
+    pub fn everyday<'a>(&'a self, c: &'a Catalog) -> impl Iterator<Item = &'a str> {
+        let mut known = BTreeSet::new();
+        self.all
+            .iter()
+            .flat_map(Family::members)
+            .filter(|form| form.simple())
+            .filter_map(|form| form.first().first())
+            .filter(|(id, power)| {
+                *power == 1 && c.unit(id).is_some_and(|u| u.scale.currency.is_none())
+            })
+            .map(|(id, _)| id.as_str())
+            .filter(move |id| known.insert(*id))
+    }
+
     pub fn starters(&self, c: &Catalog, region: &str, p: &Preferences) -> Vec<String> {
         let Some((_, list)) = self
             .starters

@@ -140,15 +140,15 @@ letters 9: mljrd., mljrd
 letters 12: trilj., trilj
 number 1: vienu, vienam, vienai, viena, vienos
 number 1.5: pusotra, pusotras, pusotru, pusotrs, pusotram, pusotrai
-number 2: divu, divus, divām, diviem, divos
-number 3: triju, trim, trijām, trijiem, trijos, trijās
-number 4: četru, četrus, četrām, četriem, četros
-number 5: piecu, piecus, piecām, pieciem, piecos
-number 6: sešu, sešus, sešām, sešiem, sešos
-number 7: septiņu, septiņus, septiņām, septiņiem, septiņos
-number 8: astoņu, astoņus, astoņām, astoņiem, astoņos
-number 9: deviņu, deviņus, deviņām, deviņiem, deviņos
-number 10: desmitiem, desmitos
+number 2: divu, divus, divām, diviem, divos, divatā
+number 3: triju, trim, trijām, trijiem, trijos, trijās, trijatā
+number 4: četru, četrus, četrām, četriem, četros, četratā
+number 5: piecu, piecus, piecām, pieciem, piecos, piecatā
+number 6: sešu, sešus, sešām, sešiem, sešos, sešatā
+number 7: septiņu, septiņus, septiņām, septiņiem, septiņos, septiņatā
+number 8: astoņu, astoņus, astoņām, astoņiem, astoņos, astoņatā
+number 9: deviņu, deviņus, deviņām, deviņiem, deviņos, deviņatā
+number 10: desmitiem, desmitos, desmitatā
 number 11: vienpadsmitos
 number 12: divpadsmitos
 number 100: simts, simti, simtu, simtiem, simtus

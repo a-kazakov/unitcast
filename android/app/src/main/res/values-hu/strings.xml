@@ -61,6 +61,13 @@
     <string name="rates_updated">Az árfolyamok frissültek</string>
     <string name="rates_unchanged">Az árfolyamok nem változtak</string>
     <string name="rates_not_updated">Az árfolyamokat nem sikerült frissíteni</string>
+    <string name="on_device_model">Eszközön futó nyelvi modell</string>
+    <string name="model_available">Elérhető</string>
+    <string name="model_unavailable">Ezen az eszközön nem érhető el</string>
+    <string name="model_not_downloaded">Nincs letöltve</string>
+    <string name="model_downloading">Letöltés folyamatban</string>
+    <string name="download_model">Modell letöltése</string>
+    <string name="interpreted">Az eszközön értelmezve</string>
     <string name="version">Verzió</string>
 
     <string name="about">Az alkalmazásról</string>

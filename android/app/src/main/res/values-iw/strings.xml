@@ -62,6 +62,13 @@
     <string name="rates_updated">שערי החליפין עודכנו</string>
     <string name="rates_unchanged">שערי החליפין לא השתנו</string>
     <string name="rates_not_updated">לא ניתן היה לעדכן את שערי החליפין</string>
+    <string name="on_device_model">מודל שפה במכשיר</string>
+    <string name="model_available">זמין</string>
+    <string name="model_unavailable">לא זמין במכשיר הזה</string>
+    <string name="model_not_downloaded">לא הורד</string>
+    <string name="model_downloading">בהורדה</string>
+    <string name="download_model">הורדת המודל</string>
+    <string name="interpreted">פוענח במכשיר</string>
     <string name="version">גרסה</string>
 
     <string name="about">על האפליקציה</string>

@@ -61,6 +61,13 @@
     <string name="rates_updated">Valyuta kurslari yangilandi</string>
     <string name="rates_unchanged">Valyuta kurslari o‘zgarmagan</string>
     <string name="rates_not_updated">Valyuta kurslarini yangilab bo‘lmadi</string>
+    <string name="on_device_model">Qurilmadagi til modeli</string>
+    <string name="model_available">Mavjud</string>
+    <string name="model_unavailable">Bu qurilmada mavjud emas</string>
+    <string name="model_not_downloaded">Yuklab olinmagan</string>
+    <string name="model_downloading">Yuklab olinmoqda</string>
+    <string name="download_model">Modelni yuklab olish</string>
+    <string name="interpreted">Qurilmada talqin qilindi</string>
     <string name="version">Versiya</string>
 
     <string name="about">Ilova haqida</string>

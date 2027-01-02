@@ -73,6 +73,8 @@ impl Engine {
 }
 mod buttons;
 mod forms;
+mod formula;
+pub use formula::{FormulaUnit, FormulaWords};
 mod menus;
 mod moments;
 mod names;

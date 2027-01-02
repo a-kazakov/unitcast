@@ -61,6 +61,13 @@
     <string name="rates_updated">Ils curs da stgomi èn actualisads</string>
     <string name="rates_unchanged">Ils curs da stgomi n’èn betg sa midads</string>
     <string name="rates_not_updated">I n’è betg stà pussaivel d’actualisar ils curs da stgomi</string>
+    <string name="on_device_model">Model linguistic sin l’apparat</string>
+    <string name="model_available">Disponibel</string>
+    <string name="model_unavailable">Betg disponibel sin quest apparat</string>
+    <string name="model_not_downloaded">Betg telechargià</string>
+    <string name="model_downloading">Vegn telechargià</string>
+    <string name="download_model">Telechargiar il model</string>
+    <string name="interpreted">Interpretà sin l’apparat</string>
     <string name="version">Versiun</string>
 
     <string name="about">Davart l\'app</string>
