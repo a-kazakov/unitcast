@@ -20,6 +20,7 @@ pub(crate) struct Alternative {
     pub splits_power: bool,
     pub multiple: bool,
     pub shared_join: bool,
+    pub rate_article: bool,
     pub list_member: bool,
     pub weaker_word: bool,
     // Marks an hour and has the spelling of a place.
@@ -120,7 +121,7 @@ impl Parser {
         }
         limit
     }
-    pub(super) fn has_sense(&self, name: &str, accepts: impl Fn(&Sense) -> bool) -> bool {
+    pub(crate) fn has_sense(&self, name: &str, accepts: impl Fn(&Sense) -> bool) -> bool {
         self.words
             .get(name)
             .is_some_and(|words| words.iter().any(|w| accepts(&w.sense)))
@@ -1127,6 +1128,7 @@ impl Parser {
             Self::clock_markers(phrase, terms.last(), next, following, short, &mut options);
             self.word_context(&terms, phrase, next, following, &mut options);
             self.rank_connectors(&terms, phrase, next, &mut options);
+            Self::article_readings(&mut options);
             options.sort_by_key(|o| o.cost);
             // Units with a common measure can only form a descending
             // sum in their preferred sizes. A change of case must not
@@ -1364,6 +1366,22 @@ impl Parser {
         {
             for option in options.iter_mut().filter(|a| a.zone.is_some()) {
                 option.cost = option.cost.saturating_add(weights::AMOUNT_AFTER_ARTICLE);
+            }
+        }
+    }
+
+    // Keep both grammatical uses of the same article. The complete
+    // numeral determines whether it can take a unit through the article.
+    fn article_readings(options: &mut Vec<Alternative>) {
+        for i in 0..options.len() {
+            if let Some(a) = options.get(i)
+                && a.has(|p| matches!(p, Production::ImpliedOne))
+                && a.has(|p| matches!(p, Production::JoinUnits))
+            {
+                options.push(Alternative {
+                    rate_article: true,
+                    ..a.clone()
+                });
             }
         }
     }
@@ -2048,6 +2066,7 @@ impl Parser {
                     matches!(
                         w.sense,
                         Sense::Role(Production::Infix(..) | Production::JoinUnits, _)
+                            | Sense::Operator(_)
                     )
                     .then_some(w.id.as_str())
                 })
@@ -2059,7 +2078,14 @@ impl Parser {
             if infix_roles.len() > 1 || !infix_roles.is_empty() && another_target {
                 let mut groups: Vec<Vec<Sense>> = Vec::new();
                 let mut keys = Vec::new();
+                let mut variants = Vec::new();
                 for w in &words {
+                    if let Sense::Role(Production::SharedInfix(other, row), value) = w.sense {
+                        if infix_roles.contains(other) {
+                            variants.push(vec![Sense::Role(Production::Infix(row), value)]);
+                        }
+                        continue;
+                    }
                     if matches!(w.sense, Sense::Role(Production::Ignore, _)) {
                         continue;
                     }
@@ -2075,8 +2101,14 @@ impl Parser {
                         groups.push(vec![w.sense.clone()])
                     }
                 }
-                for senses in groups {
-                    let cost = if senses.iter().any(|s| {
+                // On equal scores a two-role match outranks a single role.
+                for senses in variants.into_iter().chain(groups) {
+                    let cost = if senses
+                        .iter()
+                        .any(|s| matches!(s, Sense::Operator(Operator::Multiply)))
+                    {
+                        weights::MULTIPLICATION_WORD
+                    } else if senses.iter().any(|s| {
                         matches!(
                             s,
                             Sense::Role(Production::Sides | Production::LeadingRate, _)
@@ -2349,6 +2381,9 @@ fn disambiguate_connectors(terms: &mut [Term]) {
 }
 
 impl Alternative {
+    pub fn relation(&self, position: Position) -> Option<&'static Relation> {
+        relation(self.roles().map(|(p, _)| p), position)
+    }
     pub fn roles(&self) -> impl Iterator<Item = (Production, Option<i32>)> + '_ {
         self.uses.iter().filter_map(|s| {
             if let Sense::Role(part, n) = s {

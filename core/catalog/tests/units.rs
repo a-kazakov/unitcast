@@ -70,7 +70,7 @@ fn counted_things_have_no_physical_measure() {
     let counted: Vec<_> = catalog
         .units
         .iter()
-        .filter(|u| u.counted)
+        .filter(|u| u.dimension == unitcast_parser::Dimension::base(&u.id))
         .map(|u| u.id.as_str())
         .collect();
     assert_eq!(counted, ["person", "user", "item", "token", "piece"]);

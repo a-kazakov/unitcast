@@ -108,6 +108,8 @@ kurs dolara | 1 USD
 koliko dana ima 2028. | January 1, 2029 − January 1, 2028 → days
 2m + 10 | 2.000.000 + 10
 10 + 2M | 10 + 2.000.000
+4 na 5 m | 4 meters × 5 meters
+3 m na 4 m | 3 meters × 4 meters
 koliko je sati u Novom Sadu | now at time zone Novi Sad
 koliko grama ima u karatu | 1 carat → grams
 koliko litara ima u barelu | 1 oil barrel → liters

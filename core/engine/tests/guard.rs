@@ -189,7 +189,13 @@ impl Reader {
         let numbers = numbers.collect::<Vec<_>>();
         let places = numbers.iter().map(|n| UnitPlace::After(Some(n)));
         let places = places.chain([UnitPlace::Each, UnitPlace::Alone]);
-        let forms = places.map(|place| self.words.name_of(id, place));
+        // An ambiguous name can be printed with its unambiguous symbol.
+        let forms = places.flat_map(|place| {
+            [
+                self.words.name_of(id, place),
+                self.words.symbol_of(id, place),
+            ]
+        });
         forms.collect::<BTreeSet<_>>().into_iter().collect()
     }
 
@@ -333,7 +339,22 @@ fn every_kind_of_quantity_in_every_pattern() {
                 let cancels = FIXED.iter().any(|(mark, id)| {
                     pattern.contains(mark) && dimension(id) == dimension(&thing.a)
                 });
-                if cancels {
+                // A fixed operand can supply a denominator. Compare all
+                // rates that admit the same cancellation in this grammar.
+                let supplied = catalog
+                    .unit(&thing.a)
+                    .unwrap()
+                    .rate
+                    .as_ref()
+                    .is_some_and(|rate| {
+                        FIXED.iter().any(|(mark, id)| {
+                            pattern.contains(mark) && dimension(id) == &rate.denominator
+                        })
+                    });
+                if supplied && i >= SIGNS.len() {
+                    let pool = format!("{pattern} {}, denominator supplied", reader.code);
+                    add("line", &pool, reader.line(&r, &own, &other));
+                } else if cancels {
                     let shape = match r.answers.first() {
                         None => "error".into(),
                         Some(first) => format!("{:?}", first.kind),

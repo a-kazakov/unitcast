@@ -74,7 +74,7 @@ korijen iz 16 | sqrt(16)
 kvadratni korijen iz 144 | sqrt(144)
 treći korijen iz 27 | cbrt(27)
 sinus 30 stupnjeva | sin(30 degrees)
-4 puta 5 m | 4 meters × 5 meters
+4 puta 5 m | 4 × 5 meters
 100 eura na 5 osoba | 100 EUR ÷ 5 people
 100 Mbps u MB/s | 100 megabits/second → MB/second (MB/s)
 milijun i pol eura u dolarima | 1.500.000 EUR → USD
@@ -115,6 +115,7 @@ tečaj dolara | 1 USD
 koliko dana ima 2028. | January 1, 2029 − January 1, 2028 → days
 2m + 10 | 2.000.000 + 10
 10 + 2M | 10 + 2.000.000
+3 m puta 4 m | 3 meters × 4 meters
 koliko je sati u Novom Sadu | now at time zone Novi Sad
 koliko grama ima u karatu | 1 carat → grams
 koliko litara ima u barelu | 1 oil barrel → liters

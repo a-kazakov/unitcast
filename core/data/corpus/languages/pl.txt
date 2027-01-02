@@ -145,8 +145,8 @@ ile dni ma rok 2028 | January 1, 2029 − January 1, 2028 → days
 10 dolców w złotych | 10 USD → PLN
 2m + 10 | 2 000 000 + 10
 10 + 2M | 10 + 2 000 000
-5 mln zł | 5 000 000 PLN
 3 m na 4 m | 3 meters × 4 meters
+5 mln zł | 5 000 000 PLN
 4 godziny po 30 zł za godzinę | 4 hours × 30 PLN/hour
 ile gramów w karacie | 1 carat → grams
 ile litrów w baryłce | 1 oil barrel → liters

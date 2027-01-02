@@ -10,13 +10,18 @@ pub(super) fn rule() -> Rule {
         .bind("in-unit", TargetForm)
         .bind("source-after", SourceEnd)
         .bind("target-after", TargetEnd)
-        .bind("in", Infix(CONVERSION, SUM, apply))
+        .bind(
+            "in",
+            Infix(spread!(
+                CONVERSION,
+                Multiply,
+                Divide,
+                |f| measured(f),
+                !measured(f)
+            )),
+        )
 }
 
-fn apply(f: &Facts) -> Action {
-    if !f.left_quantity || !f.right_quantity {
-        Action::Skip
-    } else {
-        f.spread()
-    }
+fn measured(f: &Facts) -> bool {
+    f.left_quantity && f.right_quantity
 }

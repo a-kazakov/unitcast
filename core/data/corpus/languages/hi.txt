@@ -63,6 +63,8 @@
 डॉलर रेट | 1 USD
 2026 रोमन अंकों में | 2026 → Roman numerals
 2028 में कितने दिन | January 1, 2029 − January 1, 2028 → days
+4 गुणा 5 m | 4 × 5 meters
+3 m गुणा 4 m | 3 meters × 4 meters
 10 रु | 10 INR
 10 वर्ग मीटर को ft² | 10 meters^2 → feet^2
 2 किलो * 10 मीटर/सेकंड^2 | 2 kilograms × 10 meters/second^2

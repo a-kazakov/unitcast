@@ -1,5 +1,41 @@
 #![forbid(unsafe_code)]
 //! Context-sensitive productions registered by the engine.
+// Each condition becomes a pure named predicate and a printable reduction.
+macro_rules! row {
+    ($level:ident, $assoc:ident, |$f:ident| $($name:ident: $guard:expr => $action:ident),+ $(,)?) => {
+        &Relation {
+            level: $level, association: Association::$assoc,
+            reductions: &[$(Reduction {
+                condition: stringify!($name),
+                predicate: stringify!($guard),
+                accepts: {fn $name($f:&Facts)->bool { $guard } $name},
+                action: Action::$action,
+            }),+],
+        }
+    };
+}
+
+// Shared constructions are independent of the role that introduces them.
+macro_rules! spread {
+    ($level:ident, $apply:ident, $quotient:ident, |$f:ident| $domain:expr $(, $skip:expr)?) => {
+        row!($level, Left, |$f|
+            distributes: $domain && $f.distributes() => $apply,
+            missing_factor: $domain && !$f.distributes() && $f.counts_right => ReverseDivide,
+            quotient: $domain && !$f.distributes() && !$f.counts_right => $quotient,
+            $(outside_domain: $skip => Skip,)?
+        )
+    };
+}
+
+macro_rules! divisor {
+    () => {
+        row!(PRODUCT, Left, |f|
+            cancels: f.amounts() && f.cancels => CancelDivisor,
+            divisor: f.amounts() && !f.cancels => Divide,
+        )
+    };
+}
+
 mod adjacent;
 mod article;
 mod at;

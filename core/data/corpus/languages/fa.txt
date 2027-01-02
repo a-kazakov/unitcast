@@ -83,3 +83,5 @@
 نرخ دلار | 1 USD
 2026 به اعداد رومی | 2026 → Roman numerals
 2028 چند روز است | January 1, 2029 − January 1, 2028 → days
+4 در 5 m | 4 meters × 5 meters
+3 m در 4 m | 3 meters × 4 meters

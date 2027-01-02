@@ -98,7 +98,7 @@ fn parsed_lines_keep_their_meaning_with_either_clock() {
     let rows = rows().collect::<Vec<_>>();
     for hour24 in [false, true] {
         let checked = batches::run(&rows, 24, |batch| lines_keep_their_meaning(batch, hour24));
-        assert_eq!(checked.iter().sum::<usize>(), 3263);
+        assert_eq!(checked.iter().sum::<usize>(), 3264);
     }
 }
 

@@ -84,7 +84,7 @@ fn a_conversion_target_cannot_call_a_function_on_the_following_sign() {
 }
 
 #[test]
-fn a_shared_rate_word_needs_parentheses_to_multiply_a_function() {
+fn a_shared_rate_word_needs_parentheses_before_a_function() {
     for languages in [&["it"][..], &["en", "it"], &["it", "en"]] {
         let reader = engine(languages, "en");
         let settings = request("en");
@@ -103,9 +103,17 @@ fn a_shared_rate_word_needs_parentheses_to_multiply_a_function() {
             "2 volte sec - 60°",
         ] {
             let reply = reader.answer(text, &settings);
+            // With a bare function result both operators are viable.
+            let shared = text.starts_with("2 per ") && languages.len() > 1;
+            let divide = shared && languages.first() == Some(&"en");
+            assert_eq!(
+                reply.menus.len(),
+                usize::from(shared),
+                "{languages:?} {text}"
+            );
             assert_eq!(
                 reply.answers.first().map(|a| a.text.as_str()),
-                Some("4"),
+                Some(if divide { "1" } else { "4" }),
                 "{languages:?} {text}: {:?} {:?}",
                 reply.parsed,
                 reply.error

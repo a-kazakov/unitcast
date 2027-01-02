@@ -349,7 +349,7 @@ impl Reader<'_> {
             && !asking
             && !range
             && !division
-            && !separator.alt.has(|p| matches!(p, Infix(CONVERSION, ..)))
+            && !separator.alt.has(|p| p.infix_level() == Some(CONVERSION))
         {
             return Err(incompatible(self.from(start)));
         }

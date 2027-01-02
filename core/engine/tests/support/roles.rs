@@ -669,3 +669,350 @@ fn percentage_questions() {
     assert!(errors.is_empty(), "{}", errors.join("\n"));
     assert!(count > 500, "only {count} percentage answers");
 }
+
+#[test]
+fn shared_side_connectors_admit_both_product_targets() {
+    let counts = pool::map(language_codes(), 4, |code| {
+        let e = Engine::new(vec![code.into()], "en").unwrap();
+        let r = request("en");
+        let language = &e.parser.data.languages[0];
+        let mut operators = phrases(&language.roles, &["per"]);
+        operators.extend(
+            language
+                .operators
+                .iter()
+                .filter(|w| w.operator == unitcast_parser::Operator::Multiply)
+                .map(|w| w.phrase.as_str()),
+        );
+        let shared = phrases(&language.roles, &["by"]);
+        let mut count = 0;
+        for word in shared.into_iter().filter(|w| operators.contains(w)) {
+            for (text, expected) in [
+                (format!("3 {word} 2 kg → g"), "6,000 g"),
+                (format!("3 {word} 2 kg → kg²"), "6 kg²"),
+                (format!("2 {word} 30 min"), "60 min"),
+                (format!("30 min {word} 2"), "60 min"),
+                (format!("2 {word} 30 min + 15 min"), "75 min"),
+                (format!("30 min {word} 2 + 15 min"), "75 min"),
+            ] {
+                let response = e.answer(&text, &r);
+                assert_eq!(
+                    response.answers.first().map(|a| a.text.as_str()),
+                    Some(expected),
+                    "{code} {text}"
+                );
+                count += 1;
+            }
+        }
+        count
+    });
+    assert!(counts.into_iter().sum::<usize>() > 0);
+}
+
+/// A word that joins sides and divides joins what has a square of its own.
+/// Other measures of one dimension keep their ratio.
+#[test]
+fn words_for_sides_and_division_follow_the_square_of_the_unit() {
+    let counts = pool::map(language_codes(), 4, |code| {
+        let e = Engine::new(vec![code.into()], "en").unwrap();
+        let r = request("en");
+        let roles = &e.parser.data.languages[0].roles;
+        let division = phrases(roles, &["per"]);
+        let shared = phrases(roles, &["by"]);
+        let mut count = 0;
+        for word in shared.into_iter().filter(|w| division.contains(w)) {
+            for (text, expected) in [
+                (format!("3 m {word} 4 m"), "12 m²"),
+                (format!("3 {word} 4 m"), "12 m²"),
+                (format!("60 cm {word} 40 cm"), "2,400 cm²"),
+                (format!("10 kg {word} 4 kg"), "2.5"),
+                (format!("6 h {word} 4 h"), "1.5"),
+                (format!("3 {word} 4 kg"), "12 kg"),
+            ] {
+                let response = e.answer(&text, &r);
+                assert_eq!(
+                    response.answers.first().map(|a| a.text.as_str()),
+                    Some(expected),
+                    "{code} {text}"
+                );
+                count += 1;
+            }
+        }
+        count
+    });
+    assert!(counts.into_iter().sum::<usize>() > 0);
+}
+
+/// A percentage is never a side, and taking a share precedes its quotient with
+/// the amount. The operation is the same before a number and before a measure.
+#[test]
+fn a_share_before_a_shared_word_ignores_the_unit() {
+    let counts = pool::map(language_codes(), 4, |code| {
+        let e = Engine::new(vec![code.into()], "en").unwrap();
+        let r = request("en");
+        let roles = &e.parser.data.languages[0].roles;
+        let words = phrases(roles, &["by"]);
+        let divides = phrases(roles, &["for", "over", "at"]);
+        let mut shares = phrases(roles, &["of", "percent-off", "by"]);
+        // Endings are not separate words.
+        shares.retain(|word| divides.contains(word) && !word.contains(['_', '-']));
+        let answer = |text: &str| {
+            let response = e.answer(text, &r);
+            let first = response.answers.into_iter().next();
+            first.map(|a| a.text).unwrap_or_default()
+        };
+        for word in &words {
+            let share = answer(&format!("20% {word} 80"));
+            assert!(!share.is_empty(), "{code} {word}");
+            for unit in [".00 EUR", " km"] {
+                let text = format!("20% {word} 80{unit}");
+                assert_eq!(answer(&text), format!("{share}{unit}"), "{code} {text}");
+            }
+        }
+        for word in &shares {
+            for unit in ["", ".00 EUR"] {
+                let text = format!("1/2 {word} 80{unit}");
+                assert_eq!(answer(&text), format!("40{unit}"), "{code} {text}");
+            }
+        }
+        words.len() + shares.len()
+    });
+    assert!(counts.into_iter().sum::<usize>() > 0);
+}
+
+/// Equal amounts have the same relation to a fraction with an article.
+/// Repeating its unit does not make it a rate.
+#[test]
+fn a_fraction_with_an_article_ignores_the_unit_of_its_partner() {
+    let counts = pool::map(language_codes(), 4, |code| {
+        let e = Engine::new(vec![code.into()], "en").unwrap();
+        let r = request("en");
+        let roles = &e.parser.data.languages[0].roles;
+        let mut articles = phrases(roles, &["article"]);
+        // Endings are not separate words.
+        articles.retain(|word| !word.contains('_'));
+        let connectors = phrases(roles, &["for"]);
+        let answer = |text: &str| {
+            let response = e.answer(text, &r);
+            response.answers.into_iter().next().map(|a| a.text)
+        };
+        // Each article meets each connector once, in one of the two orders.
+        for (i, article) in articles.iter().enumerate() {
+            for (j, word) in connectors.iter().enumerate() {
+                let query = |amount: &str| match (i + j) % 2 {
+                    0 => format!("{amount} {word} 1/2 {article} h"),
+                    _ => format!("1/2 {article} h {word} {amount}"),
+                };
+                let (same, other) = (query("2 h"), query("120 min"));
+                assert_eq!(answer(&same), answer(&other), "{code} {same}");
+            }
+        }
+        articles.len()
+    });
+    assert!(counts.into_iter().sum::<usize>() > 0);
+}
+
+/// An article after a fraction measures the noun, so a price for it stays a
+/// price per unit.
+#[test]
+fn a_measured_fraction_divides_a_price() {
+    let counts = pool::map(language_codes(), 4, |code| {
+        let e = Engine::new(vec![code.into()], "en").unwrap();
+        let r = request("en");
+        let roles = &e.parser.data.languages[0].roles;
+        let articles = phrases(roles, &["article"]);
+        let connectors = phrases(roles, &["for"]);
+        for (i, article) in articles.iter().enumerate() {
+            for (j, word) in connectors.iter().enumerate() {
+                let half = ["1/2", "0.5"][(i + j) % 2];
+                let text = format!("4 USD {word} {half} {article} kg");
+                let response = e.answer(&text, &r);
+                assert_eq!(
+                    response.answers.first().map(|a| a.text.as_str()),
+                    Some("8.00 USD/kg"),
+                    "{code} {text}"
+                );
+            }
+        }
+        articles.len() * connectors.len()
+    });
+    assert!(counts.into_iter().sum::<usize>() > 0);
+}
+
+#[test]
+fn article_readings_use_the_complete_product_in_either_order() {
+    let counts = pool::map(language_codes(), 4, |code| {
+        let e = Engine::new(vec![code.into()], "en").unwrap();
+        let r = request("en");
+        let articles = phrases(&e.parser.data.languages[0].roles, &["article"]);
+        for (i, word) in articles.iter().enumerate() {
+            for (j, (left, right, expected)) in [
+                (format!("0.5 {word} kg"), "15 mg/kg", "7.5 mg"),
+                (format!("12.50 {word} h"), "8 h", "100"),
+                (format!("12.50 {word} h"), "30 min", "6.25"),
+            ]
+            .into_iter()
+            .enumerate()
+            {
+                let text = match (i + j) % 2 {
+                    0 => format!("{left} * {right}"),
+                    _ => format!("{right} * {left}"),
+                };
+                let response = e.answer(&text, &r);
+                assert_eq!(
+                    response.answers.first().map(|a| a.text.as_str()),
+                    Some(expected),
+                    "{code} {text}"
+                );
+            }
+        }
+        articles.len()
+    });
+    assert!(counts.into_iter().sum::<usize>() > 0);
+}
+
+/// An article introduces a noun. Without one the word is the symbol that is
+/// spelled like it, after every numeral and in every operation.
+#[test]
+fn a_symbol_spelled_like_an_article_measures_every_numeral() {
+    let counts = pool::map(language_codes(), 4, |code| {
+        let e = Engine::new(vec![code.into()], "en").unwrap();
+        let r = request("en");
+        let parsed = |text: &str| e.answer(text, &r).parsed.unwrap_or_default().text;
+        let mut count = 0;
+        for word in phrases(&e.parser.data.languages[0].roles, &["article"]) {
+            // A phrase can have a symbol and a second word.
+            if word.contains(' ') {
+                continue;
+            }
+            let whole = parsed(&format!("2 {word}"));
+            let Some(unit) = whole.strip_prefix("2 ") else {
+                continue;
+            };
+            for text in [
+                format!("2.5 {word}"),
+                format!("3/2 {word}"),
+                format!("0.5 {word} * 4"),
+                format!("4 * 1.5 {word}"),
+                format!("9 kg / 2.5 {word}"),
+            ] {
+                let reading = parsed(&text);
+                assert!(reading.contains(unit), "{code} {text}: {reading}");
+            }
+            count += 1;
+        }
+        count
+    });
+    assert!(counts.into_iter().sum::<usize>() > 1);
+}
+
+/// A short form can be a unit and a multiple. The amount next to a
+/// distributive word is a measure if it can be one.
+#[test]
+fn a_distributive_word_prefers_a_measure_to_a_multiple() {
+    let counts = pool::map(language_codes(), 4, |code| {
+        let e = Engine::new(vec![code.into()], "en").unwrap();
+        let r = request("en");
+        let data = &e.parser.data;
+        let language = &data.languages[0];
+        // Words with another relation can also mean that one. Endings are
+        // not separate words.
+        let only = |roles: &[&str]| {
+            let mut words = phrases(&language.roles, roles);
+            words.retain(|word| {
+                let relation = |w: &&RoleWord| {
+                    w.phrase == *word && !["article", "silent"].contains(&w.role.as_str())
+                };
+                let mut all = language.roles.iter().filter(relation);
+                !word.starts_with('_')
+                    && !language.operators.iter().any(|o| o.phrase == *word)
+                    && all.all(|w| roles.contains(&w.role.as_str()))
+            });
+            words
+        };
+        let mut short = vec!["k"];
+        short.extend(
+            language
+                .number_words
+                .iter()
+                .filter(|w| w.kind == unitcast_parser::NumberWordKind::Scale)
+                .map(|w| w.text.as_str())
+                .filter(|s| {
+                    data.spellings
+                        .iter()
+                        .any(|u| u.text == *s && u.reading.count == integer(1))
+                }),
+        );
+        let mut texts = vec![];
+        for name in short {
+            let before = only(&["per", "each"]).into_iter();
+            texts.extend(before.map(|w| format!("12 USD {}", join(w, &format!("5 {name}")))));
+            let after = only(&["per-after"]).into_iter();
+            texts.extend(after.map(|w| format!("5 {name} {w} 12 USD")));
+        }
+        for text in &texts {
+            let response = e.answer(text, &r);
+            let first = response.answers.first().map_or("", |a| a.text.as_str());
+            assert!(first.contains("USD/"), "{code} {text}: {first}");
+        }
+        texts.len()
+    });
+    assert!(counts.into_iter().sum::<usize>() > 0);
+}
+
+/// An article belongs to a numeral before everything that the numeral can
+/// count, and a percentage is the same with it and without it.
+#[test]
+fn an_article_can_stand_between_a_fraction_and_a_percentage() {
+    let counts = pool::map(language_codes(), 4, |code| {
+        let e = Engine::new(vec![code.into()], "en").unwrap();
+        let r = request("en");
+        let roles = &e.parser.data.languages[0].roles;
+        // A word that also asks for a form asks for a percentage here.
+        let targets = phrases(roles, &["to", "in"]);
+        let mut articles = phrases(roles, &["article"]);
+        articles.retain(|word| !word.contains('_') && !targets.contains(word));
+        let answer = |text: &str| {
+            let response = e.answer(text, &r);
+            response.answers.into_iter().next().map(|a| a.text)
+        };
+        for (i, word) in articles.iter().enumerate() {
+            let (half, rest) = (["1/2", "0.5"][i % 2], ["", " * 80 EUR"][i % 2]);
+            for rest in [rest, " * 300"] {
+                let text = format!("{half} {word} %{rest}");
+                let plain = answer(&format!("{half} %{rest}"));
+                assert!(plain.is_some());
+                assert_eq!(answer(&text), plain, "{code} {text}");
+            }
+        }
+        articles.len()
+    });
+    assert!(counts.into_iter().sum::<usize>() > 0);
+}
+
+/// A word for multiplication has the precedence of the sign, even if it can
+/// also join the two sides of something.
+#[test]
+fn a_word_for_multiplication_follows_a_division_like_the_sign() {
+    let counts = pool::map(language_codes(), 4, |code| {
+        let e = Engine::new(vec![code.into()], "en").unwrap();
+        let r = request("en");
+        let operators = e.parser.data.languages[0].operators.iter();
+        let times = operators.filter(|w| w.operator == unitcast_parser::Operator::Multiply);
+        let mut count = 0;
+        for word in times {
+            for (left, right, expected) in [
+                ("90 km / 2 h", "3", "135 km/h"),
+                ("80 EUR / 4 kg", "3 kg", "60.00 EUR"),
+            ] {
+                let text = format!("{left} {}", join(&word.phrase, right));
+                let response = e.answer(&text, &r);
+                let first = response.answers.first().map(|a| a.text.as_str());
+                assert_eq!(first, Some(expected), "{code} {text}");
+                count += 1;
+            }
+        }
+        count
+    });
+    assert!(counts.into_iter().sum::<usize>() > 0);
+}

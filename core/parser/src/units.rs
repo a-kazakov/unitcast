@@ -1005,7 +1005,8 @@ impl<'a> Reader<'a> {
                             .shape(entries.first().ok_or_else(|| incompatible(span))?);
                     }
                 }
-                if shape.dim != value.shape.dim
+                value.reciprocal = shape.dim != value.shape.dim;
+                if value.reciprocal
                     && !(entries.len() == 1 && shape.dim == value.shape.dim.inverse())
                 {
                     return Err(incompatible(span));

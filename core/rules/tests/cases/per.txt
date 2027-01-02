@@ -9,12 +9,12 @@
 6 blips per 2 zorks	6 blips ÷ 2 zorks
 6 per 2 zorks	6 ÷ 2 zorks
 5 blips/zork per 2 glims	5 blips/zork ÷ 2 glims
-5 hums per 2 zorks	5 hums ÷ 2 zorks
+5 hums per 2 zorks	5 hums × 2 zorks
 blips per bloop	1 bloop → blips
 2 * blips per blorp	2 × (1 blorp → blips)
 blips per blorp + 1	IncompatibleUnits: blips per blorp + 1
 blips per zork	Syntax: blips
-6 blips per 2	IncompatibleUnits: 6 blips per 2
+6 blips per 2	6 blips ÷ 2
 now per 2 zorks	IncompatibleUnits: now per 2 zorks
 5 blips per	Incomplete: per
 ¤5/zork per	Incomplete: per

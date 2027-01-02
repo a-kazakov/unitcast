@@ -70,13 +70,14 @@ cuántos días tiene 2028 | January 1, 2029 − January 1, 2028 → days
 5 kilos a 3 euros por kilo | 5 kilograms × 3 EUR/kilogram
 2M + 10 | 2.000.000 + 10
 10 + 2m | 10 + 2.000.000
+4 por 5 m | 4 meters × 5 meters
+3 m por 4 m | 3 meters × 4 meters
 10 MX$ | 10 MXN
 10 metros cuadrados en ft² | 10 meters^2 → feet^2
 1 hectárea en áreas | 1 hectare → square decameters
 6 áreas en m² | 6 square decameters → meters^2
 150 pavos en dólares | 150 EUR → dólares (USD)
 5 M€ | 5.000.000 EUR
-3 m por 4 m | 3 meters × 4 meters
 4 horas a 20 euros por hora | 4 hours × 20 EUR/hour
 3 kg por día en gramos por hora | 3 kilograms/day → grams/hour
 60 Hz en milisegundos | 60 hertz → milliseconds

@@ -1,31 +1,29 @@
-//! Add descending units of one standard. A trailing number names a marked part or, after a conjunction, a fraction.
+//! A leading divisor can introduce a product. Adjacent parts of a sum descend in size.
+//! A trailing number can supply a smaller part or a fraction.
 use unitcast_parser::{Production::*, *};
 
 pub(super) fn rule() -> Rule {
     Rule::new("neighbour", &[])
-        .bind("", Adjacent(NEIGHBOUR, apply))
+        .bind(
+            "",
+            Implicit(row!(NEIGHBOUR, Left, |f|
+                prefix: prefixed(f) => Multiply,
+                descending: !prefixed(f) && f.descending => Join,
+                subunit: !prefixed(f) && !f.descending && f.part_available && f.right_plain => Smaller,
+                separate: !prefixed(f) && !f.descending && !(f.part_available && f.right_plain) => Skip,
+            )),
+        )
         .bind(
             "and",
-            Infix(NEIGHBOUR, JOIN, |f| {
-                if f.right_part {
-                    Action::FractionalPart
-                } else if f.descending {
-                    Action::Join
-                } else {
-                    Action::Skip
-                }
-            }),
+            Infix(row!(NEIGHBOUR, Left, |f|
+                fractional: f.right_fraction => FractionalPart,
+                descending: !f.right_fraction && f.descending => Join,
+                separate: !f.right_fraction && !f.descending => Skip,
+            )),
         )
         .bind("and-half", PartSuffix)
 }
 
-fn apply(f: &Facts) -> Action {
-    use Action::*;
-    if f.descending {
-        Join
-    } else if f.part_available && f.right_plain {
-        Smaller
-    } else {
-        Skip
-    }
+fn prefixed(f: &Facts) -> bool {
+    f.divisor_first && f.cancels
 }

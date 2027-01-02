@@ -79,8 +79,8 @@ class and not for the one class.
 - The parser has no dependency on the catalog, rules, evaluator or platforms. It receives spellings,
   dimensions, written numerators and denominators, priorities and grammatical marks. Conversion
   factors and exchange rates stay outside the parser.
-- No code branches on a particular unit, currency, dimension, language or word. Put exceptions in
-  the data as marks or priorities. No real unit name, symbol, alias, prefix or currency appears in
+- No code branches on a particular unit, currency, dimension, language or word. Language-specific grammar and
+  vocabulary belong in the corresponding data and rules. Shared constructions use the same rows. No real unit name, symbol, alias, prefix or currency appears in
   parser or rule code, tests, fixtures or comments.
 - Each context-dependent word has an independent module in `core/rules`, a documented contract and
   its own tests. The engine registers the rules. They bind roles to productions and act on `Facts`
@@ -108,8 +108,8 @@ class and not for the one class.
   Calendar months stay calendar months. Offer choices for open assumptions in the same menus.
 
 ### Contracts of the trickiest words
-`per`: right side is a number with a unit that cancels a *written* denominator on the left -> multiply; number with a unit but nothing to cancel -> divide; bare unit -> part of the unit (divide); bare units of one dimension on both sides and no numbers -> conversion factor (`feet per mile` = 5280).
-`at` with a rate on the right: left matches the rate's denominator -> multiply; its numerator -> divide; both -> the side that is written in the same unit as the left side, the denominator first, and an error if there is none; neither -> the same for one factor of the left side, or else an error. The parser compares the units and passes the matching sides to the rule. A quantity that does not express a rate is for one unit of the left side. Between a day and a time of day it joins them into one moment.
+`per`: right side is a number with a unit that cancels a denominator on the left -> multiply; number with or without a unit and nothing to cancel -> divide; bare unit -> part of the unit (divide); bare units of one dimension on both sides and no numbers -> conversion factor (`feet per mile` = 5280).
+`at` with a rate on the right: left matches the rate's denominator -> multiply; its numerator -> divide; both -> the side that is written in the same unit as the left side, the denominator first, and an error if there is none; neither -> the same for one factor of the left side, or else an error. The parser compares the units and passes the matching sides to the rule. A plain number on the left multiplies a measured amount. A single named factor can supply an amount for each unit on the left. Between a day and a time of day it joins them into one moment.
 `in`, `over` and `for` before a number with a unit: one side cancels a written or implied denominator of the other -> multiply; otherwise -> divide. `in` before a bare unit is a conversion. If the unit only fits what the value has in the numerator, it keeps the units below it.
 A target at the end of the query needs no word if the value converts to it; any other bare unit after a value is an error. A word for a conversion that also names a unit is such a target if nothing follows it and no other word has to change its meaning for that. A bare unit at the beginning, before a conversion, is one of it, or the target if `in` and an amount follow.
 A target may be several units (`Target::Units`), in the order of the query. The parser compares their dimensions and standards; the converter sorts them by size and divides the amount. It also rounds the last number, the only one that the interface does not round, because this can change the numbers before it. The answers of a query without a target use the same code with the sets of units in `units.txt`; no code knows which units belong together.

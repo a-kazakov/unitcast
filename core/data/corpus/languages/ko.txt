@@ -93,6 +93,8 @@ kg당 5000원 | 5000 KRW/kilogram
 3킬로그람은 몇 그램 | 3 kilograms → grams
 2키로그람은 몇 그램 | 2 kilograms → grams
 2근은 몇 그램 | 2 kin → grams
+4 곱하기 5 m | 4 × 5 meters
+3 m 곱하기 4 m | 3 meters × 4 meters
 10 원 | 10 KRW
 10불은 몇 원 | 10 USD → KRW
 6평은 몇 제곱미터 | 6 pyeong → meters^2

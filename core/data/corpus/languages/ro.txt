@@ -149,3 +149,4 @@ câte zile are 2028 | January 1, 2029 − January 1, 2028 → days
 10 euroi în lei | 10 EUR → lei (RON)
 2m + 10 | 2.000.000 + 10
 10 + 2M | 10 + 2.000.000
+3 m pe 4 m | 3 meters × 4 meters

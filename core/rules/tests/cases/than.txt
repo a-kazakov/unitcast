@@ -9,3 +9,8 @@
 3 more	Incomplete: more
 3 less than	Incomplete: than
 5 more than 10 of 3 blips	(10 + 5) × 3 blips
+0.5 more than 80	80 + 0.5
+1 more than 80	80 + 1
+duono more than 80	80 + 1 ÷ 2 × 80
+(20 / 4) more than 50	50 + 20 ÷ 4
+(20 / 4) less than 50	50 − 20 ÷ 4

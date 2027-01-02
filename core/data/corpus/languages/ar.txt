@@ -67,6 +67,8 @@
 3 دونمات إلى متر مربع | 3 dunams → meters^2
 5 دقيقه إلى ثوان | 5 minutes → seconds
 3 كيلو بسعر 10 ريال للكيلو | 3 kilograms × 10 SAR/kilogram
+4 في 5 m | 4 meters × 5 meters
+3 m في 4 m | 3 meters × 4 meters
 10 ر.س | 10 SAR
 10 متر مربع إلى ft² | 10 meters^2 → feet^2
 2 فدان في م² | 2 feddans → meters^2

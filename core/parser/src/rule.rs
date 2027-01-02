@@ -1,6 +1,8 @@
 //! A rule binds language roles to productions. Its binary decisions receive
 //! only grammatical facts, with the identities of the two operands erased.
 
+use crate::Relation;
+
 #[derive(Clone, Debug)]
 pub struct Rule {
     pub id: &'static str,
@@ -56,11 +58,13 @@ pub enum Production {
     UnitFirst,
     UnitQuestion,
     ImpliedOne,
-    Infix(u8, u8, fn(&Facts) -> Action),
+    Infix(&'static Relation),
+    /// An additional reading licensed by two roles of the same word.
+    SharedInfix(&'static str, &'static Relation),
+    Postposed(&'static Relation),
+    Implicit(&'static Relation),
     /// A relation at product precedence can alternatively bind whole sums.
     WholeSums,
-    SuffixRelation(u8, fn(&Facts) -> Action),
-    Adjacent(u8, fn(&Facts) -> Action),
     MixedNumeral,
     WrittenNumeral,
     DecimalMark,
@@ -120,29 +124,25 @@ pub enum Production {
 #[derive(Clone, Copy, Debug, Default)]
 pub struct Facts {
     pub left_quantity: bool,
-    pub right_price: bool,
-    pub right_duration: bool,
-    pub right_counted: bool,
     pub right_quantity: bool,
     pub left_plain: bool,
     pub right_plain: bool,
-    pub left_percent: bool,
-    pub right_percent: bool,
     pub left_part: bool,
-    pub split_total: bool,
+    pub left_percent: bool,
     pub right_part: bool,
+    pub right_fraction: bool,
     pub left_moment: bool,
     pub right_moment: bool,
     pub left_day: bool,
     pub right_clock: bool,
     pub left_rate: bool,
+    pub divisor_first: bool,
     pub right_rate: bool,
-    pub left_written: bool,
     pub right_written: bool,
+    pub right_implied: bool,
     pub cancels: bool,
     pub reverse_cancels: bool,
     pub counts_right: bool,
-    pub written_cancels: bool,
     pub numerator: bool,
     pub denominator: bool,
     pub exact_above: bool,
@@ -150,24 +150,19 @@ pub struct Facts {
     pub reverse_numerator: bool,
     pub reverse_exact_above: bool,
     pub same: bool,
+    /// The square of the right unit has a name or a unit of its own, as an area has.
     pub side: bool,
     pub descending: bool,
     pub part_available: bool,
 }
 impl Facts {
-    /// A rate counts its numerator and accumulates over its denominator.
-    pub fn spread(&self) -> Action {
-        if self.left_moment || self.right_moment {
-            Action::Reject
-        } else if self.counts_right && self.reverse_exact_above && !self.exact_below {
-            Action::ReverseDivide
-        } else if self.cancels || self.reverse_cancels {
-            Action::Multiply
-        } else if self.counts_right {
-            Action::ReverseDivide
-        } else {
-            Action::Divide
-        }
+    pub fn amounts(&self) -> bool {
+        !self.left_moment && !self.right_moment
+    }
+
+    pub fn distributes(&self) -> bool {
+        (self.cancels || self.reverse_cancels)
+            && !(self.counts_right && self.reverse_exact_above && !self.exact_below)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -181,6 +176,11 @@ pub enum Action {
     ReverseAdd,
     ReverseSubtract,
     Multiply,
+    ApplyLeftRate,
+    ApplyRightRate,
+    /// Either side can be the rate. A comparison competes with it.
+    ApplyRate,
+    CancelDivisor,
     Divide,
     ReverseDivide,
     Decrease,

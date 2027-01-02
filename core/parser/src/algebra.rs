@@ -22,15 +22,38 @@ pub(crate) struct Shape {
     pub dim: Dimension,
     pub above: Vec<Dimension>,
     pub below: Vec<Dimension>,
-    pub hidden: Option<RateShape>,
+    pub hidden: Option<Box<RateShape>>,
     pub point: bool,
 }
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) enum Article {
+    Measure,
+    Rate,
+}
+
+// Resolve only ties between complete, compatible readings. A written
+// denominator supplied in its own unit precedes an inferred rate.
+#[derive(Clone, Copy, Default, PartialEq, Eq, PartialOrd, Ord)]
+pub(crate) enum Attachment {
+    #[default]
+    Written,
+    Directed,
+    Measure,
+    Count,
+    ReversedCount,
+    PartitiveRate,
+}
+
 #[derive(Clone, Debug)]
 pub(crate) struct Value {
     pub node: Box<Node>,
     pub shape: Shape,
     pub units: Vec<UnitFactor>,
+    pub reciprocal: bool,
+    pub decimal: bool,
+    pub article: Option<Article>,
     pub grouped: bool,
+    pub mixed_tail: Option<Box<UnitFactor>>,
     pub each: bool,
     pub height: usize,
     pub weight: usize,
@@ -55,7 +78,11 @@ impl Value {
             node: Box::new(Node::new(kind, span)),
             shape,
             units: vec![],
+            reciprocal: false,
+            decimal: false,
+            article: None,
             grouped: false,
+            mixed_tail: None,
             each: false,
             height: 1,
             weight: 1,
@@ -87,9 +114,84 @@ impl Value {
     pub fn angle(&self) -> bool {
         self.kind() == Kind::Angle || self.shape.stated_angle()
     }
+    // A measured quotient has a single denominator. Dividing two
+    // rates or collecting a sum over one unit is a compound expression.
+    pub fn single_amount(&self) -> bool {
+        let measured = |n: &Node| {
+            matches!(&n.kind, Expr::Quantity(_, units)
+            if units.iter().all(|u| u.exponent > 0))
+        };
+        matches!(self.node.kind, Expr::Quantity(..))
+            || matches!(&self.node.kind, Expr::Binary(Operator::Divide, a, b)
+                if measured(a) && measured(b))
+    }
+    fn last_component(&self) -> Option<&UnitFactor> {
+        self.mixed_tail.as_deref().or_else(|| self.units.last())
+    }
+    pub fn fractional_component(&self) -> bool {
+        self.decimal && matches!(self.node.kind, Expr::Number(..)) || self.written_fraction()
+    }
+    // Division supplies the numerator of a stated rate. Multiplication
+    // supplies its denominator, possibly from a factor of another rate.
+    fn supplied_by(&self, amount: &Value, action: Action) -> Option<Attachment> {
+        if !self.shape.rate() {
+            return None;
+        }
+        let (above, below) = self.shape.sides();
+        let denominator = below.iter().fold(Dimension::default(), |d, a| d.product(a));
+        let fills =
+            amount.shape.dim == denominator || matches_side(&amount.shape.sides().0, &denominator);
+        if action == Action::ReverseDivide {
+            return (self.article != Some(Article::Rate)
+                && matches_side(&above, &amount.shape.dim))
+            .then_some(Attachment::Measure);
+        }
+        if !fills
+            || !matches!(
+                action,
+                Action::ApplyLeftRate
+                    | Action::ApplyRightRate
+                    | Action::ApplyRate
+                    | Action::Multiply
+            )
+        {
+            return None;
+        }
+        let exact = self
+            .units
+            .iter()
+            .any(|a| a.exponent < 0 && amount.units.iter().any(|b| b.exponent > 0 && a.id == b.id));
+        if self.article != Some(Article::Rate) {
+            return Some(if exact {
+                Attachment::Written
+            } else {
+                Attachment::Measure
+            });
+        }
+        // An article supplies a denominator only by inference. A measure
+        // that fills it confirms a decimal count. A partitive measures its
+        // noun, unless the partner has a count or rate of its own.
+        let counted = amount.shape.rate() || amount.article.is_some();
+        match (self.decimal, action) {
+            (false, Action::Multiply) => None,
+            (_, Action::ApplyRate) if !counted => None,
+            (false, _) => counted.then_some(Attachment::PartitiveRate),
+            (true, Action::ApplyLeftRate) => Some(Attachment::Directed),
+            (true, Action::ApplyRightRate) if amount.article == Some(Article::Measure) => {
+                Some(Attachment::ReversedCount)
+            }
+            (true, _) if exact => Some(Attachment::Directed),
+            (true, _) => Some(Attachment::Count),
+        }
+    }
     pub fn part(&self) -> bool {
-        self.kind() == Kind::Percent
-            || self.plain() && self.node.folded().is_some_and(|n| n < Fraction::one())
+        self.kind() == Kind::Percent || self.written_fraction()
+    }
+    // The numerator and denominator of a single numeral share its source
+    // span. Division of independent operands has two distinct spans.
+    fn written_fraction(&self) -> bool {
+        matches!(&self.node.kind, Expr::Binary(Operator::Divide, a, b)
+                if a.span == b.span && matches!(a.kind, Expr::Number(..)) && matches!(b.kind, Expr::Number(..)))
     }
     pub fn join(self, operator: Operator, rhs: Self, shape: Shape) -> Result<Self> {
         let span = self.span().union(rhs.span());
@@ -277,7 +379,12 @@ impl Parser {
             }
             if factors.len() == 1 && factor.exponent == 1 {
                 shape.point = u.arbitrary_zero;
-                shape.hidden = u.rate.clone().filter(|r| !r.written);
+                shape.hidden = u
+                    .rate
+                    .as_ref()
+                    .filter(|r| !r.written)
+                    .cloned()
+                    .map(Box::new);
             }
         }
         shape
@@ -289,6 +396,48 @@ fn matches_side(side: &[Dimension], dim: &Dimension) -> bool {
             || side.iter().fold(Dimension::default(), |d, a| d.product(a)) == *dim)
 }
 impl Reader<'_> {
+    // Direction comes from the grammatical role of the connector.
+    // The same two operands may occur in either surface order.
+    pub fn score_articles(&mut self, left: &Value, right: &Value, action: Action) {
+        use crate::weights;
+        let reversed = match action {
+            Action::ApplyLeftRate => Action::ApplyRightRate,
+            Action::ApplyRightRate => Action::ApplyLeftRate,
+            Action::Divide => Action::ReverseDivide,
+            Action::ReverseDivide => Action::Divide,
+            role => role,
+        };
+        let parser = self.parser;
+        let query = self.query;
+        // An inferred denominator keeps the first meaning of its unit.
+        let usual = |v: &Value| {
+            v.article != Some(Article::Rate)
+                || v.units.iter().filter(|u| u.exponent < 0).all(|u| {
+                    u.span.text(&query.text).is_none_or(|name| {
+                        parser
+                            .spellings(name, query)
+                            .first()
+                            .is_none_or(|s| s.reading.factors.iter().any(|(id, _)| *id == u.id))
+                    })
+                })
+        };
+        if let Some(best) = left
+            .supplied_by(right, action)
+            .filter(|_| usual(left))
+            .into_iter()
+            .chain(right.supplied_by(left, reversed).filter(|_| usual(right)))
+            .min()
+        {
+            self.penalty = self.penalty.saturating_sub(weights::SINGLE_RATE);
+            self.attachment = best;
+        } else {
+            for v in [left, right] {
+                if v.article == Some(Article::Rate) {
+                    self.penalty = self.penalty.saturating_add(weights::IMPLIED_COUNT);
+                }
+            }
+        }
+    }
     pub fn facts(&self, l: &Value, r: &Value) -> Facts {
         let left = &l.shape;
         let right = &r.shape;
@@ -315,8 +464,7 @@ impl Reader<'_> {
             })
         };
         let left_unit = l
-            .units
-            .last()
+            .last_component()
             .and_then(|u| self.parser.data.units.get(&u.id));
         let right_unit = r
             .units
@@ -334,8 +482,7 @@ impl Reader<'_> {
                 a.dimension == b.dimension
                     && a.standard == b.standard
                     && a.size_rank > b.size_rank
-                    && l.units
-                        .last()
+                    && l.last_component()
                         .zip(r.units.first())
                         .is_some_and(|(x, y)| size(x, a) > size(y, b))
             })
@@ -343,27 +490,22 @@ impl Reader<'_> {
             && r.units.iter().skip(1).all(|f| f.exponent < 0);
         Facts {
             left_quantity: l.kind() == Kind::Quantity,
-            right_price: self.price(r),
-            right_duration: self.duration_dimension() == Some(&r.shape.dim),
-            right_counted: self.counts(r),
             right_quantity: r.kind() == Kind::Quantity,
             left_plain: l.plain(),
             right_plain: r.plain(),
-            left_percent: l.kind() == Kind::Percent,
-            right_percent: r.kind() == Kind::Percent,
             left_part: l.part(),
-            split_total: matches!(l.units.as_slice(), [u] if u.exponent == 1)
-                && matches!(r.units.as_slice(), [u] if u.exponent == 1)
-                && left_unit.is_some_and(|u| u.receives_share)
-                && right_unit.is_some_and(|u| u.standard.is_some()),
+            left_percent: l.kind() == Kind::Percent,
             right_part: r.part(),
+            right_fraction: r.fractional_component(),
             left_moment: l.moment(),
             right_moment: r.moment(),
             left_day: l.kind() == Kind::Date,
             right_clock: r.kind() == Kind::Time,
             left_rate: left.rate(),
+            divisor_first: matches!(&l.node.kind, Expr::Quantity(n, units) if units.iter().any(|u| u.exponent < 0 && u.span.end <= n.span.start)),
             right_rate: right.rate(),
-            left_written: !left.below.is_empty(),
+            right_implied: matches!(&r.node.kind, Expr::Quantity(n, units)
+                if units.iter().any(|u| u.span == n.span)),
             right_written: !right.below.is_empty(),
             cancels: left.rate()
                 && r.kind() == Kind::Quantity
@@ -377,7 +519,6 @@ impl Reader<'_> {
                 && r.kind() == Kind::Quantity
                 && left_above.len() == 1
                 && left_above.contains(&right.dim),
-            written_cancels: matches_side(&left.below, &right.dim),
             numerator,
             denominator,
             exact_above: same_id(true),
@@ -717,31 +858,7 @@ impl Reader<'_> {
         result.whole_day = whole_day;
         Ok(result)
     }
-    pub fn price(&self, value: &Value) -> bool {
-        value.units.iter().any(|f| {
-            f.exponent > 0
-                && self
-                    .parser
-                    .data
-                    .units
-                    .get(&f.id)
-                    .is_some_and(|unit| unit.standard.is_some())
-        })
-    }
-    fn counts(&self, value: &Value) -> bool {
-        !value.units.is_empty()
-            && value.units.iter().all(|f| {
-                f.exponent > 0
-                    && self
-                        .parser
-                        .data
-                        .units
-                        .get(&f.id)
-                        .is_some_and(|unit| unit.counted)
-            })
-    }
-    /// The marked operand is the amount for one. Its partner must be a
-    /// number or a count of things the amount does not already mention.
+    /// A distributive suffix supplies a denominator from the other operand.
     pub fn total_each(&mut self, left: Value, right: Value) -> Result<Value> {
         let (mut amount, count) = if left.each {
             (left, right)
@@ -749,15 +866,13 @@ impl Reader<'_> {
             (right, left)
         };
         if count.each
-            || !count.plain()
-                && (!self.counts(&count)
-                    || amount.units.iter().any(|f| {
-                        self.parser
-                            .data
-                            .units
-                            .get(&f.id)
-                            .is_some_and(|u| u.dimension == count.shape.dim)
-                    }))
+            || amount.units.iter().any(|f| {
+                self.parser
+                    .data
+                    .units
+                    .get(&f.id)
+                    .is_some_and(|u| u.dimension == count.shape.dim)
+            })
         {
             return Err(incompatible(
                 amount.span().union(count.span()).union(self.previous()),
@@ -808,7 +923,9 @@ impl Reader<'_> {
             ReverseSubtract => return self.binary(Operator::Subtract, right, left),
             Divide => Operator::Divide,
             ReverseDivide => return self.binary(Operator::Divide, right, left),
-            Multiply => Operator::Multiply,
+            Multiply | ApplyLeftRate | ApplyRightRate | ApplyRate | CancelDivisor => {
+                Operator::Multiply
+            }
             Choose if right.kind() == Kind::Percent || left.kind() == Kind::Percent => {
                 return Err(incompatible(span));
             }
@@ -834,20 +951,20 @@ impl Reader<'_> {
                     units.truncate(1)
                 }
                 right.shape = self.parser.shape(&right.units);
-                let units = right.units.clone();
+                let tail = right.units.pop();
                 let mut sum = self.binary(Operator::Add, left, right)?;
                 return if below.is_empty() {
                     // A following smaller amount must descend from the
                     // last unit. A divisor instead applies to the sum,
                     // which takes its unit from the first amount.
-                    sum.units = units;
+                    sum.mixed_tail = tail.map(Box::new);
                     Ok(sum)
                 } else {
                     self.per_unit(sum, below)
                 };
             }
             Smaller | FractionalPart => {
-                let unit = left.units.last().ok_or_else(|| incompatible(span))?;
+                let unit = left.last_component().ok_or_else(|| incompatible(span))?;
                 let id = if action == Smaller {
                     self.parser
                         .data
@@ -863,7 +980,7 @@ impl Reader<'_> {
                 return self.apply(Join, left, right);
             }
             EqualSides => {
-                if !left.grouped && left.kind() != Kind::Percent {
+                if !left.grouped {
                     left = self.attach(left, right.units.clone(), false, &Fraction::one())?
                 }
                 Operator::Multiply
@@ -872,14 +989,12 @@ impl Reader<'_> {
                 if matches!(action, Decrease | Increase) {
                     std::mem::swap(&mut left, &mut right)
                 }
-                if right.kind() != Kind::Percent && right.part() {
-                    right = self.binary(Operator::Multiply, right, left.clone())?
-                }
-                if matches!(action, Decrease | ReverseDecrease) {
+                let sign = if matches!(action, Decrease | ReverseDecrease) {
                     Operator::Subtract
                 } else {
                     Operator::Add
-                }
+                };
+                return self.adjust(sign, left, right);
             }
             Range => return self.range(left, right),
             CombineMoment => return self.combine_moment(left, right),

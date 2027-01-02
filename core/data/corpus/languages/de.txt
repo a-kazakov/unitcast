@@ -79,13 +79,14 @@ wie viele Tage hat 2028 | January 1, 2029 − January 1, 2028 → days
 2 Zentner in kg | 100 kilograms → kilograms
 2m + 10 | 2.000.000 + 10
 10 + 2M | 10 + 2.000.000
+4 mal 5 m | 4 × 5 meters
+3 m mal 4 m | 3 meters × 4 meters
 10 US$ | 10 USD
 10 Quadratmeter in ft² | 10 meters^2 → feet^2
 1 Hektar in Ar | 1 hectare → square decameters
 6 Ar in m² | 6 square decameters → meters^2
 500 Euronen in Dollar | 500 EUR → Dollar (USD)
 5 Mio. Euro | 5.000.000 EUR
-3 m mal 4 m | 3 meters × 4 meters
 4 Stunden für 30 Euro pro Stunde | 4 hours × 30 EUR/hour
 Kubikwurzel aus 27 | cbrt(27)
 3 kg pro Tag in Gramm pro Stunde | 3 kilograms/day → grams/hour

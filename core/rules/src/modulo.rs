@@ -2,5 +2,8 @@
 use unitcast_parser::{Production::*, *};
 
 pub(super) fn rule() -> Rule {
-    Rule::new("modulo", &[]).bind("modulo", Infix(PRODUCT, PHRASE, |_| Action::Modulo))
+    Rule::new("modulo", &[]).bind(
+        "modulo",
+        Infix(row!(PRODUCT, Left, |_f| always: true => Modulo)),
+    )
 }

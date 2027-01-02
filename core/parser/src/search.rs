@@ -372,7 +372,7 @@ impl Parser {
         let plan = Plan::new(self, s, q)?;
         // A conventional spelling keeps its original priority only among
         // readings that work. Menu choices follow the same order.
-        type Rank = (bool, usize, usize, i32);
+        type Rank = (bool, usize, usize, i32, bool, crate::algebra::Attachment);
         let mut best: Option<(Rank, Parsed)> = None;
         let mut menus = BTreeMap::<Span, BTreeSet<Reading>>::new();
         let mut simple = BTreeMap::<Span, BTreeSet<Reading>>::new();
@@ -475,7 +475,7 @@ impl Parser {
                 }
             });
             match result {
-                Ok((tree, penalty, known_dimension)) => {
+                Ok((tree, penalty, known_dimension, reciprocal)) => {
                     let failed = !accept(&tree);
                     q.check_cancelled()?;
                     cost = cost.saturating_add(penalty);
@@ -484,7 +484,15 @@ impl Parser {
                             !reader.literal_units.contains(&term.token.span)
                         });
                     }
-                    let rank = (failed, reader.alternate_suffixes, split_powers, cost);
+                    // A direct conversion wins an otherwise equal tie.
+                    let rank = (
+                        failed,
+                        reader.alternate_suffixes,
+                        split_powers,
+                        cost,
+                        reciprocal,
+                        reader.attachment,
+                    );
                     // All contested words on this path share a single tree.
                     let mut meaning = None;
                     for (term, reading, group) in &choices {
