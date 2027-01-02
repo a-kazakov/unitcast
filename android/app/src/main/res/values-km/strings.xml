@@ -62,6 +62,7 @@
     <string name="on_device_model">ម៉ូដែលភាសានៅលើឧបករណ៍</string>
     <string name="model_available">មាន</string>
     <string name="model_unavailable">មិនមាននៅលើឧបករណ៍នេះទេ</string>
+    <string name="model_not_started">មិនអាចចាប់ផ្ដើមបានទេ: %1$s</string>
     <string name="model_not_downloaded">មិនបានទាញយកទេ</string>
     <string name="model_downloading">កំពុងទាញយក</string>
     <string name="download_model">ទាញយកម៉ូដែល</string>

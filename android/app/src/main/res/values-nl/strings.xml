@@ -63,6 +63,7 @@
     <string name="on_device_model">Taalmodel op het apparaat</string>
     <string name="model_available">Beschikbaar</string>
     <string name="model_unavailable">Niet beschikbaar op dit apparaat</string>
+    <string name="model_not_started">Kon niet worden gestart: %1$s</string>
     <string name="model_not_downloaded">Niet gedownload</string>
     <string name="model_downloading">Wordt gedownload</string>
     <string name="download_model">Model downloaden</string>

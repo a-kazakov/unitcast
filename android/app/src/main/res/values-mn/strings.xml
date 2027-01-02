@@ -63,6 +63,7 @@
     <string name="on_device_model">Төхөөрөмж дээрх хэлний загвар</string>
     <string name="model_available">Боломжтой</string>
     <string name="model_unavailable">Энэ төхөөрөмжид боломжгүй</string>
+    <string name="model_not_started">Эхлүүлж чадсангүй: %1$s</string>
     <string name="model_not_downloaded">Татаагүй</string>
     <string name="model_downloading">Татаж байна</string>
     <string name="download_model">Загварыг татах</string>

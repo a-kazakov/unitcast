@@ -63,6 +63,7 @@
     <string name="on_device_model">Լեզվական մոդել սարքում</string>
     <string name="model_available">Հասանելի է</string>
     <string name="model_unavailable">Հասանելի չէ այս սարքում</string>
+    <string name="model_not_started">Չհաջողվեց գործարկել: %1$s</string>
     <string name="model_not_downloaded">Ներբեռնված չէ</string>
     <string name="model_downloading">Ներբեռնվում է</string>
     <string name="download_model">Ներբեռնել մոդելը</string>

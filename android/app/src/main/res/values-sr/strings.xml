@@ -64,6 +64,7 @@
     <string name="on_device_model">Језички модел на уређају</string>
     <string name="model_available">Доступан</string>
     <string name="model_unavailable">Није доступан на овом уређају</string>
+    <string name="model_not_started">Покретање није успело: %1$s</string>
     <string name="model_not_downloaded">Није преузет</string>
     <string name="model_downloading">Преузима се</string>
     <string name="download_model">Преузми модел</string>

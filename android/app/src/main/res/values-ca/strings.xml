@@ -64,6 +64,7 @@
     <string name="on_device_model">Model de llengua al dispositiu</string>
     <string name="model_available">Disponible</string>
     <string name="model_unavailable">No disponible en aquest dispositiu</string>
+    <string name="model_not_started">No s’ha pogut iniciar: %1$s</string>
     <string name="model_not_downloaded">No s’ha baixat</string>
     <string name="model_downloading">S’està baixant</string>
     <string name="download_model">Baixa el model</string>

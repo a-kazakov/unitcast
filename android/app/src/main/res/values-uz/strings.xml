@@ -63,6 +63,7 @@
     <string name="on_device_model">Qurilmadagi til modeli</string>
     <string name="model_available">Mavjud</string>
     <string name="model_unavailable">Bu qurilmada mavjud emas</string>
+    <string name="model_not_started">Ishga tushirib bo‘lmadi: %1$s</string>
     <string name="model_not_downloaded">Yuklab olinmagan</string>
     <string name="model_downloading">Yuklab olinmoqda</string>
     <string name="download_model">Modelni yuklab olish</string>

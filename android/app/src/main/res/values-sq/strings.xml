@@ -63,6 +63,7 @@
     <string name="on_device_model">Modeli gjuhësor në pajisje</string>
     <string name="model_available">I disponueshëm</string>
     <string name="model_unavailable">Nuk disponohet në këtë pajisje</string>
+    <string name="model_not_started">Nuk mund të nisej: %1$s</string>
     <string name="model_not_downloaded">Nuk është shkarkuar</string>
     <string name="model_downloading">Po shkarkohet</string>
     <string name="download_model">Shkarko modelin</string>

@@ -63,6 +63,7 @@
     <string name="on_device_model">Muundo wa lugha kwenye kifaa</string>
     <string name="model_available">Unapatikana</string>
     <string name="model_unavailable">Haupatikani kwenye kifaa hiki</string>
+    <string name="model_not_started">Imeshindwa kuanza: %1$s</string>
     <string name="model_not_downloaded">Haujapakuliwa</string>
     <string name="model_downloading">Unapakuliwa</string>
     <string name="download_model">Pakua muundo</string>

@@ -63,6 +63,7 @@
     <string name="on_device_model">Mállíkan í tækinu</string>
     <string name="model_available">Tiltækt</string>
     <string name="model_unavailable">Ekki tiltækt í þessu tæki</string>
+    <string name="model_not_started">Ekki tókst að ræsa: %1$s</string>
     <string name="model_not_downloaded">Ekki sótt</string>
     <string name="model_downloading">Verið er að sækja</string>
     <string name="download_model">Sækja líkanið</string>

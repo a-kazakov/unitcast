@@ -157,6 +157,7 @@ class SettingsTest {
         mapOf(
             Status.Unavailable to "Not available on this device",
             Status.Downloading to "Downloading",
+            Status.Failed("java.lang.NullPointerException") to "Could not be started: java.lang.NullPointerException",
             Status.Downloadable to "Not downloaded",
         ).forEach { (status, text) ->
             screen.settings = screen.settings.copy(model = status)
@@ -177,7 +178,13 @@ class SettingsTest {
             Attempt("half past", "5:30", Refusal.ForeignNumber, "5:30", 900.milliseconds),
             Attempt("a pound", "1 lb", null, "", 700.milliseconds),
         )
-        Status.entries.forEach { status ->
+        listOf(
+            Status.Available,
+            Status.Downloadable,
+            Status.Downloading,
+            Status.Unavailable,
+            Status.Failed("GenAiException 4"),
+        ).forEach { status ->
             screen.settings = screen.settings.copy(model = status, attempts = attempts)
             rule.onNodeWithTag(Tags.MODEL).performTouchInput { longClick() }
             rule.onNodeWithTag(Tags.ATTEMPTS_SCREEN).assertExists()
