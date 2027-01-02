@@ -31,7 +31,7 @@ $3.49/gal | 3.27 EUR/US gal · 568.01 JPY/US gal · …
 255 in hex | ff
 1 / 8 in percent | 12.5%
 3 pm Tokyo | December 29, 2026, 10:00 pm Pacific · December 30, 2026, 6:00 am UTC · …
-now + 1 hour | December 29, 2026, 10:36 pm Pacific · December 30, 2026, 6:36 am UTC · in 1 h · 1798612560
+now + 1 hour | December 29, 2026, 10:36 pm Pacific · December 30, 2026, 6:36 am UTC · 1798612560
 January 1 | Friday, January 1, 2027 · in 3 days
 in 3 days | Friday, January 1, 2027
 60 rev / 1 min in Hz | 1 Hz

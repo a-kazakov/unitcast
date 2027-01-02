@@ -10,7 +10,9 @@ mod batches;
 mod support;
 use std::collections::BTreeSet;
 use unitcast::{Answer, Engine, Kind, Request, Way, Way::*};
+use unitcast_catalog::{Catalog, Language};
 use unitcast_number::{Fraction, Signed, decimal, integer};
+use unitcast_parser::UnitPlace;
 
 struct Reader {
     engine: std::sync::Arc<Engine>,
@@ -599,7 +601,7 @@ fn every_rounded_number_of_an_answer_has_more_digits() {
         ),
         (
             "jan 5 2035 3 pm",
-            2,
+            3,
             "in 8.0186805556 yr",
             "in 8.018680555555555… yr",
         ),
@@ -734,7 +736,7 @@ fn problem(reader: &Reader, query: &str, answer: &Answer) -> Option<String> {
                 let exact = answer.rounded_at.is_none();
                 same_moment(reader, query, &copy.text, &known[0], exact)
             }
-            Kind::Combined => {
+            _ if answer.kind == Kind::Combined || first.key != answer.key => {
                 // The same unit among the answers to the query, or for a target to the longest copy.
                 let others = [query, longest.text.as_str()].map(|q| reader.rows(q));
                 let row = others.iter().flatten().find(|a| a.key == first.key);
@@ -981,4 +983,47 @@ fn no_way_to_copy_appears_twice() {
             assert_eq!(texts.len(), different.len(), "{value}{target}: {texts:?}");
         }
     }
+}
+
+/// Each language has one unit in its turn, as the phrases of a language are written alike.
+#[test]
+fn a_written_distance_is_read_in_its_language() {
+    let units = ["hour", "minute", "day", "second", "year"];
+    let codes = unitcast::language_codes().enumerate().collect::<Vec<_>>();
+    let problems = batches::run(&codes, 24, |batch| {
+        let catalog = Catalog::load().unwrap();
+        let english = catalog.language("en").unwrap();
+        let mut problems = vec![];
+        for (index, code) in batch {
+            let reader = Reader {
+                engine: support::engine(&["en", code], code),
+                request: support::request(code),
+            };
+            let words = catalog.language(code).unwrap();
+            let size = integer(5);
+            let phrases = |words: &Language| {
+                let place = UnitPlace::After(Some(&size));
+                let unit = units[index % units.len()];
+                [
+                    words.ahead(unit, "5", place),
+                    words.passed(unit, "5", place),
+                ]
+            };
+            let moment = |text: &str| {
+                let typed = reader.engine.answer(text, &reader.request);
+                let first = typed.answers.into_iter().next()?;
+                let iso = first.copies.iter().find(|c| c.way == Iso)?;
+                Some(iso.text.clone())
+            };
+            for (text, usual) in phrases(&words).iter().zip(phrases(&english)) {
+                let found = moment(text);
+                if found.is_none() || found != moment(&usual) {
+                    problems.push(format!("{code} {text} | {found:?}"));
+                }
+            }
+        }
+        problems
+    });
+    let problems = problems.concat();
+    assert!(problems.is_empty(), "{}: {problems:#?}", problems.len());
 }

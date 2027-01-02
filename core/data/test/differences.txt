@@ -94,6 +94,7 @@ numbers | 10 km {in} {n}:30 | n A ÷ (n U + n U), kilometer/hour, kilometer, hou
 numbers | 20 EUR / ({n} {day}) | n U ÷ n U, EUR, MKD | 21; 31; 61; 91 | mk | to decide GUARD-3: the word for one day is also the short form of a currency
 numbers | 20 EUR {per} {n} {day} | n U ÷ n U, EUR, MKD | 21; 61; 91 | mk | to decide GUARD-3: the word for one day is also the short form of a currency
 numbers | 20 EUR {per} {n} {day} | n U/U, USD/week, EUR/week | 7 | mn | seven days are the word for a week in the language
+numbers | 20 EUR {per} {n} {day} | n U ÷ n U, hour/EUR, day, EUR | 2; 3; 4; 5; 6; 8; 9; 10; 11; 12 | mn | the words mean the days for a price, and less than a day is given in hours
 numbers | 20 EUR / ({n} {day}); 20 EUR {per} {n} {day} | n U/U, EUR/day, EUR, day; n U/U, USD/month-28, EUR/month-28; n U/U, USD/month-29, EUR/month-29; n U/U, USD/month, EUR/month; n U/U, USD/month-31, EUR/month-31; n U/U, USD/year, EUR/year; n U/U, USD/year-366, EUR/year-366 | 28; 29; 30; 31; 365; 366 | * -mk | to remove ENGINE-3: some numbers of days are a month or a year
 numbers | 20 EUR / ({n} {day}) | n U/U, EUR/day, EUR, day | 28; 29; 30; 365; 366 | mk | to remove ENGINE-3: some numbers of days are a month or a year
 numbers | 20 EUR {per} {n} {day} | n U/U, USD/month-28, EUR/month-28; n U/U, USD/month-29, EUR/month-29; n U/U, USD/month, EUR/month; n U/U, USD/month-31, EUR/month-31; n U/U, USD/year, EUR/year; n U/U, USD/year-366, EUR/year-366 | 28; 29; 30; 31; 365; 366 | mk | to remove ENGINE-3: some numbers of days are a month or a year

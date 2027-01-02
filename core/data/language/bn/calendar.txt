@@ -52,11 +52,11 @@ after-noon: PM
 date: {day} {month}, {year}
 day: {weekday}, {date}
 time: {time} {half}
-ahead year: {0} বছরে
+ahead year: {0} বছরের মধ্যে
 ahead day: {0} দিনের মধ্যে
-ahead hour: {0} ঘণ্টায়
-ahead minute: {0} মিনিটে
-ahead second: {0} সেকেন্ডে
+ahead hour: {0} ঘণ্টার মধ্যে
+ahead minute: {0} মিনিটের মধ্যে
+ahead second: {0} সেকেন্ডের মধ্যে
 passed year: {0} বছর পূর্বে
 passed day: {0} দিন আগে
 passed hour: {0} ঘণ্টা আগে

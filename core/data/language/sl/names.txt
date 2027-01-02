@@ -135,7 +135,7 @@ funt|one=ruski funt;two=ruska funta;few=ruski funti;alone=ruski funti;ruskih fun
 +liter-per-100-km|l na 100 km,litrov na 100 km,litri na 100 km,litra na 100 km,liter na 100 km,l na 100,litrov na 100,l/100
 *gigabyte|gb
 *terabyte|tb
-+day|dnevih,dnevu
++day|dnevih,dnevu,dnevoma
 +year|letih,leto dni,letom dni,letu
 +week|teden dni,tednom dni,tednu
 +month|mesec dni,mesecem dni,mesecu

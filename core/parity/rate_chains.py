@@ -194,6 +194,7 @@ def timestamp(value, answers):
     return [a["text"] for a in answers] == [
         clock(ZoneInfo("America/Los_Angeles"), "Pacific"),
         clock(timezone.utc, "UTC"),
+        f"in {float(value[0]):,.2f} days",
         f"in {float(value[0]/365):.2f} yr",
         str(int(when.timestamp())),
     ]
@@ -221,7 +222,7 @@ def rate_chain(req, new):
     ):
         return False
     answers = new["answers"]
-    if not answers or new["history"].split("\t")[:2] != [text, answers[0]["text"]]:
+    if not answers or new["history"].split("\t")[:2] != [text, answers[0]["label"]]:
         return False
     try:
         if line.startswith(NOW + " + "):

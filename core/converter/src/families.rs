@@ -44,6 +44,16 @@ impl Form {
             dimension,
         })
     }
+    /// Whether the two differ, and only in what they divide by.
+    pub(crate) fn differs_in_divisor(&self, other: &Self) -> bool {
+        let side = |form: &Self, above| {
+            let mut side = form.first().to_vec();
+            side.retain(|(_, n)| (*n > 0) == above);
+            side.sort();
+            side
+        };
+        side(self, true) == side(other, true) && side(self, false) != side(other, false)
+    }
     pub(crate) fn parse(c: &Catalog, name: &str) -> Option<Self> {
         if name.len() > 4096 {
             return None;
