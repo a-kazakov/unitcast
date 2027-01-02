@@ -419,31 +419,124 @@ fn function(f: Function, args: &[Exact]) -> Option<Exact> {
     }
 }
 
+/// The real and the imaginary part of an exact number.
+#[derive(Default, Clone)]
+struct Parts(Exact, Exact);
+
+impl Parts {
+    fn real(n: Exact) -> Self {
+        Self(n, Exact::default())
+    }
+    fn as_real(&self) -> Option<&Exact> {
+        self.1.0.is_empty().then_some(&self.0)
+    }
+    fn plus(&self, other: &Self) -> Option<Self> {
+        Some(Self(self.0.plus(&other.0)?, self.1.plus(&other.1)?))
+    }
+    fn negative(&self) -> Option<Self> {
+        Some(Self(self.0.negative()?, self.1.negative()?))
+    }
+    fn times(&self, other: &Self) -> Option<Self> {
+        let (Self(a, b), Self(c, d)) = (self, other);
+        Some(Self(
+            a.times(c)?.plus(&b.times(d)?.negative()?)?,
+            a.times(d)?.plus(&b.times(c)?)?,
+        ))
+    }
+    /// The square of the absolute value.
+    fn square(&self) -> Option<Exact> {
+        self.0.times(&self.0)?.plus(&self.1.times(&self.1)?)
+    }
+    fn inverse(&self) -> Option<Self> {
+        if let Some(real) = self.as_real() {
+            return Some(Self::real(real.inverse()?));
+        }
+        let size = Self::real(self.square()?.inverse()?);
+        Self(self.0.clone(), self.1.negative()?).times(&size)
+    }
+    /// e to the power of this number.
+    fn exponential(&self) -> Option<Self> {
+        let size = Exact::constant(Constant::E)?.power(&self.0.fraction()?)?;
+        Self(circular(Cosine, &self.1)?, circular(Sine, &self.1)?).times(&Self::real(size))
+    }
+    fn power(&self, power: &Self) -> Option<Self> {
+        if self.as_real() == Exact::constant(Constant::E).as_ref() {
+            return power.exponential();
+        }
+        let power = power.as_real()?.fraction().filter(Fraction::is_integer)?;
+        let count = power.numer().to_i32()?;
+        if count.unsigned_abs() > MAX_DEGREE {
+            return None;
+        }
+        let base = if count < 0 {
+            self.inverse()?
+        } else {
+            self.clone()
+        };
+        let one = Self::real(Exact::rational(Fraction::one())?);
+        (0..count.unsigned_abs()).try_fold(one, |product, _| product.times(&base))
+    }
+    fn function(f: Function, args: &[Self]) -> Option<Self> {
+        let real = args.iter().map(|x| x.as_real().cloned());
+        let real = real.collect::<Option<Vec<_>>>();
+        if let Some(answer) = real.and_then(|args| function(f, &args)) {
+            return Some(Self::real(answer));
+        }
+        let first = args.first()?;
+        let root = |x: &Exact| x.power(&ratio(1, 2));
+        match f {
+            Re => Some(Self::real(first.0.clone())),
+            Im => Some(Self::real(first.1.clone())),
+            Conjugate => Some(Self(first.0.clone(), first.1.negative()?)),
+            Sum | Average => {
+                let sum = |parts: fn(&Self) -> &Exact| {
+                    let parts = args.iter().map(parts).cloned().collect::<Vec<_>>();
+                    function(f, &parts)
+                };
+                Some(Self(sum(|x| &x.0)?, sum(|x| &x.1)?))
+            }
+            Absolute if first.as_real().is_none() => Some(Self::real(root(&first.square()?)?)),
+            SquareRoot => Some(Self(Exact::default(), root(&first.as_real()?.negative()?)?)),
+            Exponential => first.exponential(),
+            Power => first.power(args.get(1)?),
+            _ => None,
+        }
+    }
+}
+
 impl Scalar {
+    /// The exact value of a real number, even after complex intermediate steps.
     pub fn exact(&self) -> Option<Exact> {
+        self.exact_parts()?.as_real().cloned()
+    }
+
+    fn exact_parts(&self) -> Option<Parts> {
         let Some(trace) = &self.trace else {
-            return Exact::rational(self.real()?.clone());
+            let (real, imaginary) = self.parts()?;
+            return Some(Parts(
+                Exact::rational(real.clone())?,
+                Exact::rational(imaginary.clone())?,
+            ));
         };
         let args = trace
             .args
             .iter()
-            .map(Self::exact)
+            .map(Self::exact_parts)
             .collect::<Option<Vec<_>>>()?;
         let answer = match trace.op {
             Op::Uncertain | Op::WithoutForm => return None,
-            Op::Constant(c) => Exact::constant(c)?,
+            Op::Constant(c) => Parts::real(Exact::constant(c)?),
             Op::Add => args.first()?.plus(args.get(1)?)?,
             Op::Sub => args.first()?.plus(&args.get(1)?.negative()?)?,
             Op::Mul => args.first()?.times(args.get(1)?)?,
             Op::Div => args.first()?.times(&args.get(1)?.inverse()?)?,
-            Op::Function(f) => function(f, &args)?,
-            Op::Factorial(step) => Exact::rational(
-                Value::of(args.first()?.fraction()?)
-                    .factorial(step)
-                    .ok()?
-                    .real()?
-                    .clone(),
-            )?,
+            Op::Function(f) => Parts::function(f, &args)?,
+            Op::Factorial(step) => {
+                let value = Value::of(args.first()?.as_real()?.fraction()?);
+                Parts::real(Exact::rational(
+                    value.factorial(step).ok()?.real()?.clone(),
+                )?)
+            }
         };
         if self.flipped {
             answer.negative()

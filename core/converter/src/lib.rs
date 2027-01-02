@@ -44,4 +44,6 @@ pub struct Row {
     pub negative: bool,
     /// A carry may have changed the value before the last part was printed.
     pub rounded: bool,
+    /// All parts of a sum before its last number was rounded.
+    pub unrounded: Vec<Part>,
 }

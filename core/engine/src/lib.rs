@@ -6,7 +6,7 @@ pub use rates::{InvalidRates, Rates};
 mod api;
 mod preferences;
 pub use api::*;
-use std::sync::OnceLock;
+use std::sync::{Arc, OnceLock};
 pub use unitcast_catalog::{BundledZones, language_code, language_codes, locale_of};
 use unitcast_catalog::{Catalog, Language};
 use unitcast_converter::Families;
@@ -15,11 +15,11 @@ use unitcast_parser::Parser;
 pub use unitcast_parser::{Cancellation, DateOrder, LocaleData, Span, ZoneResolver};
 
 pub struct Engine {
-    catalog: Catalog,
+    catalog: Arc<Catalog>,
     parser: Parser,
     /// The shown language alone, if the queries have others.
     shown_parser: OnceLock<Option<Box<Parser>>>,
-    shown: Language,
+    shown: Arc<Language>,
     /// The first active language, unless it is the shown one.
     other_typed: Option<Box<Language>>,
     words: buttons::ButtonWords,
@@ -86,12 +86,12 @@ impl Engine {
         let parser = Parser::new(data, unitcast_rules::rules()).map_err(|_| Reason::Internal)?;
         let families = Families::load(&catalog).ok_or(Reason::Internal)?;
         Ok(Self {
-            catalog,
+            catalog: Arc::new(catalog),
             parser,
             shown_parser: OnceLock::new(),
             other_typed,
             words,
-            shown,
+            shown: Arc::new(shown),
             families,
         })
     }

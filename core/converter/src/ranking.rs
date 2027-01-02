@@ -205,6 +205,7 @@ impl Ranking<'_> {
                 value,
             }],
             rounded: false,
+            unrounded: vec![],
         })
     }
 

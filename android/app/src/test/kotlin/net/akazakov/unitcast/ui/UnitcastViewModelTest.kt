@@ -433,6 +433,8 @@ class UnitcastViewModelTest {
     fun `an internal failure has its own message without blaming the text`() = runTest(dispatcher) {
         val model = model(SavedStateHandle())
         model.onTextChange("fault")
+        assertNull(model.state.value.problem)
+        model.onDone()
         assertEquals(Problem("fault", Span(0, 0), Problem.Kind.Internal), model.state.value.problem)
         model.onTextChange("1")
         assertNull(model.state.value.problem)

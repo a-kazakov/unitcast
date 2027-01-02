@@ -203,7 +203,7 @@ class ScreenActionsTest {
         screen.show(complex, 310, actions = actions)
         screen.longPress(rule.onNodeWithTag(Tags.ANSWER))
         rule.onNodeWithTag(Tags.COPY).assertDoesNotExist()
-        assertEquals(complex.answers.first().text, copied())
+        assertEquals("11 - 2i", copied())
         assertEquals(1, events.size)
     }
 

@@ -42,7 +42,7 @@ const NANOS: i64 = 1_000_000_000;
 fn nanos(value: &Fraction) -> Calc<i128> {
     value
         .mul(BigInt::from(NANOS))
-        .floor()
+        .round()
         .to_integer()
         .to_i128()
         .ok_or(OutOfDomain)
@@ -113,14 +113,15 @@ impl Evaluator<'_> {
             })
         }
     }
+    /// The length in days of a fraction of a month.
+    fn month_length(&self) -> Calc<&Fraction> {
+        let month = self.catalog.unit(&self.catalog.month);
+        let length = month.and_then(|u| u.length.as_ref());
+        Ok(&length.ok_or(OutOfDomain)?.days)
+    }
     pub(super) fn split_months(&self, span: &CalendarSpan) -> Calc<(Fraction, Fraction)> {
         let months = span.months.trunc();
-        let length = &self
-            .catalog
-            .unit(&self.catalog.month)
-            .and_then(|u| u.length.as_ref())
-            .ok_or(OutOfDomain)?
-            .days;
+        let length = self.month_length()?;
         let days = (&span.months).sub(&months).mul(length).add(&span.days);
         Ok((months, days))
     }
@@ -140,6 +141,58 @@ impl Evaluator<'_> {
     pub(super) fn at_zone(&self, ts: Timestamp, zone: &NamedZone) -> Calc<PointInTime> {
         let tz = self.zones.resolve(&zone.id).ok_or(OutOfDomain)?;
         PointInTime::new(ts.to_zoned_datetime(tz), zone.clone())
+    }
+
+    /// How many of a unit lead from one moment to another, counted the way `shift` adds them. For
+    /// some moments no such number exists, such as 30.5 days after a day before a month of 31.
+    /// For others it cannot be written with decimals: a third of a year is four months, and
+    /// anything less is three months and up to 30 days.
+    pub fn distance(
+        &self,
+        from: &ZonedDateTime,
+        to: &ZonedDateTime,
+        unit: &str,
+    ) -> Option<Fraction> {
+        let units = [UnitFactor::new(unit, 1, Span::default())];
+        let Some(one) = self.calendar(&integer(1), &units) else {
+            let nanos = to.duration_since(from).as_nanos();
+            let size = &self.catalog.unit(unit)?.scale.factor;
+            return Fraction::new(nanos.into(), NANOS.into()).checked_div(size);
+        };
+        let largest = if one.months.is_zero() {
+            jiff::Unit::Day
+        } else {
+            jiff::Unit::Month
+        };
+        let whole = from.until((largest, to)).ok()?;
+        let (months, days) = (whole.get_months(), whole.get_days());
+        let civil = from
+            .checked_add(jiff::Span::new().try_months(months).ok()?)
+            .and_then(|at| at.checked_add(jiff::Span::new().try_days(days)?))
+            .ok()?;
+        let rest = to.duration_since(&civil).as_nanos();
+        let day = BigInt::from(NANOS).mul(86_400);
+        let days = integer(days.into()).add(Fraction::new(rest.into(), day));
+        let count = if one.months.is_zero() {
+            days.checked_div(&one.days)?
+        } else {
+            days.checked_div(self.month_length().ok()?)?
+                .add(integer(months.into()))
+                .checked_div(&one.months)?
+        };
+        let lands = |count: &Fraction| {
+            let start = PointInTime::new(from.clone(), self.here.clone()).ok()?;
+            let end = self.shift(Value::Moment(start), one.scale(count)).ok()?;
+            let Value::Moment(end) = end else { return None };
+            Some(to.duration_since(&end.at).abs())
+        };
+        let step = BigInt::from(10u8).pow(10);
+        let is_written = count.clone().mul(&step).is_integer();
+        let last = Fraction::new(BigInt::from(1), step);
+        let is_near = |count: Fraction| lands(&count).is_some_and(|d| d.as_secs() < 1);
+        let is_found = lands(&count)?.is_zero()
+            && (is_written || is_near((&count).sub(&last)) && is_near((&count).add(&last)));
+        is_found.then_some(count)
     }
 
     pub(super) fn shift(&self, value: Value, span: CalendarSpan) -> Calc<Value> {
