@@ -81,7 +81,7 @@ data class Problem(val text: String, val span: Span, val kind: Kind) {
 internal sealed interface Outcome {
     data object Nothing : Outcome
 
-    /** Not about the result: other units may follow the text now. */
+    /** Not about the result: the units that may follow the text. */
     class Offer(val units: List<UnitWord>) : Outcome
 
     class Success(val result: Result) : Outcome

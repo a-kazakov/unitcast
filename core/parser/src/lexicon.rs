@@ -48,6 +48,11 @@ pub(crate) enum Sense {
 pub(crate) type Weights = BTreeMap<String, f64>;
 
 impl Parser {
+    /// Whether a target of a conversion can follow this word.
+    pub fn introduces_target(&self, word: &str) -> bool {
+        self.role_in(&folded_key(word), |p| matches!(p, Production::Target))
+    }
+
     pub fn new(data: ParserData, rules: Vec<Rule>) -> Result<Self, ConfigError> {
         let mut roles = registry(&rules)?;
         if !data.angles.contains(&data.circular) {

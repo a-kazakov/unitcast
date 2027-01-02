@@ -35,7 +35,7 @@ class InterpreterTest {
         if (text == "1 lb in kg") {
             calculated(text)
         } else {
-            Calculation(Response.Failure("syntax", Span(0, 1)), today, today, units = null)
+            Calculation(Response.Failure("syntax", Span(0, 1)), today, today, units = emptyList())
         }
     }
 

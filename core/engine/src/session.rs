@@ -93,7 +93,7 @@ impl Engine {
         if span.end > 20_000 {
             return Response::failure(Reason::TooComplex, span);
         }
-        std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| self.run(text, r)))
+        std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| self.read(text, r).0))
             .unwrap_or_else(|_| Response::failure(Reason::Internal, span))
     }
 
@@ -103,17 +103,16 @@ impl Engine {
             .with_cancellation(r.cancelled.as_deref())
     }
 
-    fn run(&self, text: &str, r: &Request) -> Response {
+    /// The response to a text and what it means.
+    pub(crate) fn read(&self, text: &str, r: &Request) -> (Response, Option<Node>) {
         let (q, mut prefs) = self.settings(text, r);
         let stopped = || q.is_cancelled();
         let interrupted = || {
-            Response::failure(
-                Reason::TooComplex,
-                Span {
-                    start: 0,
-                    end: text.encode_utf16().count(),
-                },
-            )
+            let span = Span {
+                start: 0,
+                end: text.encode_utf16().count(),
+            };
+            (Response::failure(Reason::TooComplex, span), None)
         };
         if stopped() {
             return interrupted();
@@ -135,8 +134,12 @@ impl Engine {
             Ok(p) => p,
             Err(e) => {
                 let mut response = Response::failure(e.reason.into(), e.span);
-                response.buttons = self.buttons(&q, &prefs, None, None, &response);
-                return if stopped() { interrupted() } else { response };
+                response.buttons = self.buttons(&q, &prefs, r, None, None, &response);
+                return if stopped() {
+                    interrupted()
+                } else {
+                    (response, None)
+                };
             }
         };
         let mut parsed = parsed;
@@ -183,11 +186,16 @@ impl Engine {
         response.buttons = self.buttons(
             &q,
             &prefs,
+            r,
             Some(&parsed.tree),
             result.as_ref().ok(),
             &response,
         );
-        if stopped() { interrupted() } else { response }
+        if stopped() {
+            interrupted()
+        } else {
+            (response, Some(parsed.tree.clone()))
+        }
     }
 }
 

@@ -51,7 +51,7 @@ internal class CurrentInput(private val saved: SavedStateHandle) {
 }
 
 /** The units that may follow the [text] of the [input], and what its formula means for the screen, or else the text. */
-internal suspend fun Calculator.read(input: Input, text: String): Pair<List<UnitWord>?, Outcome> {
+internal suspend fun Calculator.read(input: Input, text: String): Pair<List<UnitWord>, Outcome> {
     val typed = calculate(text, if (input.formula == null) input.picks else emptyList())
     val interpreted = input.formula?.let { outcomeOf(it, calculate(it, input.picks), isInterpreted = true) }
     // The user may have switched off a language that the formula needs.

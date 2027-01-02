@@ -174,7 +174,7 @@ fn combined_units_and_numeric_spans() {
     assert_eq!(a.units, ["foot"]);
     assert_eq!(a.kind, Kind::Combined);
     assert_eq!(a.text, "5 ft");
-    assert_eq!(response.buttons, Some(vec![]));
+    assert_eq!(response.buttons, vec![]);
     e.prefer(&[]);
     assert_eq!(
         e.main("176 cm to ft+in").units,
@@ -213,13 +213,7 @@ fn combined_units_and_numeric_spans() {
     e.prefer(&["foot+inch", "foot"]);
     let response = e.answer("176 cm");
     assert_eq!(response.answers[0].text, "5 ft 9.29 in");
-    assert!(
-        response
-            .buttons
-            .unwrap()
-            .iter()
-            .all(|word| word.key != "foot+inch")
-    );
+    assert!(response.buttons.iter().all(|word| word.key != "foot+inch"));
 }
 
 #[test]
@@ -655,7 +649,6 @@ fn units_of_the_query_and_its_targets() {
     let buttons = |q: &str| {
         e.answer(q)
             .buttons
-            .unwrap()
             .into_iter()
             .map(|b| b.key)
             .collect::<BTreeSet<_>>()

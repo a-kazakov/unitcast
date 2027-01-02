@@ -38,12 +38,7 @@ fn answers(e: &Engine, text: &str, r: &Request) -> Vec<String> {
 }
 
 fn starters(e: &Engine, r: &Request) -> Vec<String> {
-    e.answer("", r)
-        .buttons
-        .unwrap()
-        .into_iter()
-        .map(|b| b.key)
-        .collect()
+    e.answer("", r).buttons.into_iter().map(|b| b.key).collect()
 }
 
 #[test]
@@ -120,7 +115,7 @@ fn buttons_disambiguate_for_the_current_scores() {
         let mut r = home("US", "USD", &[("imperial-gallon", n), ("gallon", 0.5)]);
         r.local.clear();
         std::sync::Arc::make_mut(&mut r.rates).values.clear();
-        let buttons = e.answer("5 ", &r).buttons.unwrap();
+        let buttons = e.answer("5 ", &r).buttons;
         let button = buttons.iter().find(|b| b.key == "gallon").unwrap();
         assert_eq!(button.text, "US gal");
     }

@@ -23,6 +23,6 @@ class Calculation(
     val ratesDate: LocalDate,
     /** The date of the calculation where the user is. */
     val today: LocalDate,
-    /** The units that may follow the text, best first; `null` if the text does not say. */
-    val units: List<UnitWord>?,
+    /** The units that may follow the text, best first. */
+    val units: List<UnitWord>,
 )

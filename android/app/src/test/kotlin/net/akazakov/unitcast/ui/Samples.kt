@@ -71,7 +71,7 @@ internal fun unitsAt(
     text: String,
     favourites: Map<String, Double> = emptyMap(),
     language: String = "en",
-): List<UnitWord> = calculated(text, favourites = favourites, language = language).units.orEmpty()
+): List<UnitWord> = calculated(text, favourites = favourites, language = language).units
 
 internal fun result(
     text: String,
