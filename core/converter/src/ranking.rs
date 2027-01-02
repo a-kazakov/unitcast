@@ -2,7 +2,7 @@ use super::*;
 use crate::families::{Family, Uses, single};
 use std::ops::{Mul, Sub};
 use unitcast_catalog::{Catalog, Conversion, Turning, key, policy};
-use unitcast_number::{CheckedDiv, One, Signed, ToPrimitive};
+use unitcast_number::{CheckedDiv, One, Precision, Signed, ToPrimitive};
 use unitcast_parser::score;
 
 /// A ratio can have the same physical dimension as a named quantity.
@@ -178,7 +178,9 @@ impl Ranking<'_> {
             .clone()
             .mul(self.conversion.turn_factor(source, expr)?);
         if form.units.len() > 1 {
-            return split(&self.conversion, &value, &form.units, |_, n| n.clone());
+            return split(&self.conversion, &value, &form.units, |_, n| {
+                Precision::Quantity.round(n)
+            });
         }
         let factor = self.conversion.factor_of(expr)?;
         let value = if form.dimension == self.amount.dimension {

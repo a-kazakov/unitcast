@@ -147,10 +147,10 @@ class ScreenActionsTest {
         screen.longPress(rule.onNodeWithTag(Tags.ANSWER))
         screen.waitForWays(6)
         val names = listOf(
-            "1256.637061" to "Number only",
+            "1256.64" to "Number only",
             "400π" to "Exact value",
-            "1256.637061 rad" to "Number with units",
-            "1,256.637061 rad" to "Formatted",
+            "1256.64 rad" to "Number with units",
+            "1,256.64 rad" to "Formatted",
             "1256.6370614359" to "10 decimal places",
             "1256.637061435917…" to "100 digits",
         )
@@ -201,6 +201,8 @@ class ScreenActionsTest {
         val complex = result("(3 + 4i) * (1 - 2i)")
         screen.show(complex, 310, actions = actions)
         screen.longPress(rule.onNodeWithTag(Tags.ANSWER))
+        // Whether the answer has more digits is calculated in the background.
+        rule.waitUntil(5_000) { events.isNotEmpty() }
         rule.onNodeWithTag(Tags.COPY).assertDoesNotExist()
         assertEquals("11 - 2i", copied())
         assertEquals(1, events.size)

@@ -24,7 +24,7 @@ The examples in `engine.rs` use the original fixed instant, Pacific zone and two
 | each answer in calendar units says how long they are, even next to their full name | `printed_assumptions` |
 | a sum of several currencies is in the first of them | `rates_and_dimensions` |
 | an inverse function returns an angle | `preferred_angles` |
-| an amount in several units is also shown in one of them | `least_written_part` |
+| an amount in several units is also shown in one of them | `one_precision_for_every_amount` |
 | the user chooses the unit of an angle that the query leaves open | `preferred_angles` |
 | an angle without a unit gets the same one whatever its number is | `preferred_angles` |
 | a unit that people use is not hidden by another one that only moves the decimal point | `rates_and_dimensions` |
@@ -52,7 +52,7 @@ The examples in `engine.rs` use the original fixed instant, Pacific zone and two
 | a unit is typed by its short name unless that means another one | `buttons::a_button_types_the_right_unit` |
 | a unit's word is a target after an amount of its kind | `buttons::a_button_types_the_right_unit` |
 | a word with two roles is the unit if it ends the query and fits | `units_of_the_query_and_its_targets` |
-| the main answer shows the smallest part that the user wrote | `least_written_part` |
+| a number with a unit looks the same in every row and for every unit | `one_precision_for_every_amount` |
 | complex and infinite numbers are written as people type them | `complex_and_infinite` |
 | errors have a type and a place | `error_reasons_and_spans` |
 | rates matter whenever there is money | `rates_and_dimensions` |

@@ -392,11 +392,6 @@ impl<'a> Render<'a> {
     }
     pub(crate) fn precision(&self, unit: &[Factor]) -> Precision {
         let catalog = &self.engine.catalog;
-        if let [(id, 1)] = unit
-            && id == &catalog.circular
-        {
-            return Precision::Plain;
-        }
         let currency = unit.iter().find(|(name, n)| {
             *n > 0
                 && catalog
@@ -447,27 +442,16 @@ impl<'a> Render<'a> {
         answer.annotate(&self.request.locale.with_numbers_of(&notes.join("; "), true));
     }
     /// The number and the unit of an amount, alone or as a part of a sum.
-    fn written(
-        &self,
-        value: &Fraction,
-        unit: &[Factor],
-        step: Option<&Fraction>,
-    ) -> (WrittenNumber, String) {
-        let n = self.numbers.write(value, self.precision(unit), step);
+    fn written(&self, value: &Fraction, unit: &[Factor]) -> (WrittenNumber, String) {
+        let n = self.numbers.write(value, self.precision(unit));
         let place = UnitPlace::After(Some(&n.value));
         let symbol = self.engine.unit_text(&self.engine.shown, unit, place, true);
         (n, symbol)
     }
 
-    pub fn single(
-        &self,
-        kind: Kind,
-        value: &Scalar,
-        unit: &[Factor],
-        step: Option<&Fraction>,
-    ) -> Option<Answer> {
+    pub fn single(&self, kind: Kind, value: &Scalar, unit: &[Factor]) -> Option<Answer> {
         match value.real() {
-            Some(shown) => self.rounded_to(kind, value, shown, unit, step),
+            Some(shown) => self.rounded_to(kind, value, shown, unit),
             None if kind == Kind::Percent => None,
             None => self.unusual(value, unit),
         }
@@ -480,13 +464,12 @@ impl<'a> Render<'a> {
         value: &Scalar,
         shown: &Fraction,
         unit: &[Factor],
-        step: Option<&Fraction>,
     ) -> Option<Answer> {
         let (n, symbol) = if kind == Kind::Quantity {
-            self.written(shown, unit, step)
+            self.written(shown, unit)
         } else {
             let sign = if kind == Kind::Percent { "%" } else { "" };
-            let n = self.numbers.write(shown, Precision::Plain, step);
+            let n = self.numbers.write(shown, Precision::Plain);
             (n, sign.to_owned())
         };
         let mut a = Answer::new(kind, n.text);
@@ -514,7 +497,7 @@ impl<'a> Render<'a> {
     ) -> Option<Answer> {
         let written = values
             .iter()
-            .map(|v| Some(self.numbers.write(v.real()?, precision, None)))
+            .map(|v| Some(self.numbers.write(v.real()?, precision)))
             .collect::<Option<Vec<_>>>()?;
         let text = |part: fn(&WrittenNumber) -> &str| {
             layout(
@@ -543,10 +526,10 @@ impl<'a> Render<'a> {
         let has_unit = !unit.is_empty();
         let place = UnitPlace::After(None);
         let symbol = self.engine.unit_text(&self.engine.shown, unit, place, true);
-        let (kind, way) = if has_unit {
-            (Kind::Quantity, Way::WithUnits)
+        let (kind, way, precision) = if has_unit {
+            (Kind::Quantity, Way::WithUnits, self.precision(unit))
         } else {
-            (Kind::Number, Way::Number)
+            (Kind::Number, Way::Number, Precision::Plain)
         };
         let suffix = amount("", &symbol);
         let mut a = if value.is_infinite() {
@@ -558,7 +541,7 @@ impl<'a> Render<'a> {
             let part = |f: Function| f.apply(std::slice::from_ref(value)).ok();
             let parts = vec![part(Function::Re)?, part(Function::Im)?];
             let end = suffix.clone();
-            self.composed(kind, way, parts, Precision::Plain, move |n| {
+            self.composed(kind, way, parts, precision, move |n| {
                 complex(n, has_unit) + &end
             })?
         };
@@ -641,7 +624,7 @@ impl<'a> Render<'a> {
         let parts = signed(&row.parts, row.negative);
         let mut a = if let [part] = parts.as_slice() {
             let value = eval.converted(amount, &part.unit)?;
-            let mut a = self.rounded_to(Kind::Quantity, &value, &part.value, &part.unit, None)?;
+            let mut a = self.rounded_to(Kind::Quantity, &value, &part.value, &part.unit)?;
             a.kind = Kind::Combined;
             a.key = None;
             a
@@ -664,7 +647,7 @@ impl<'a> Render<'a> {
         let units = parts.iter().map(|p| p.unit.clone()).collect::<Vec<_>>();
         let mut written = parts
             .iter()
-            .map(|p| self.written(&p.value, &p.unit, None))
+            .map(|p| self.written(&p.value, &p.unit))
             .collect::<Vec<_>>();
         let names = self.distinguish(&units, &written);
         for (((n, symbol), name), unit) in written.iter_mut().zip(&names).zip(&units) {
@@ -703,7 +686,7 @@ impl<'a> Render<'a> {
             .map(|p| (p.value.clone().into(), p.value.abs()))
             .chain([(
                 rest.magnitude(),
-                self.written(&last.value, &last.unit, None).0.value,
+                self.written(&last.value, &last.unit).0.value,
             )])
             .collect();
         let name_of = |unit: &Expression| {

@@ -4,11 +4,10 @@ use crate::{
     render::{Render, amount},
 };
 use std::ops::Mul;
-use unitcast_catalog::Factor;
 use unitcast_converter::{self as display, Preferences};
 use unitcast_evaluator::{Amount, Evaluation, Evaluator, factors};
+use unitcast_number::Signed;
 use unitcast_number::{BigInt, Fraction, Function, Precision, Scalar};
-use unitcast_number::{CheckedDiv, Signed};
 use unitcast_parser::{Target, UnitPlace};
 
 impl Render<'_> {
@@ -42,7 +41,7 @@ impl Render<'_> {
         let target = a.target.as_ref().or(a.source.as_ref());
         let answer = match target {
             Some(Target::Percent) => {
-                self.single(Kind::Percent, &a.value.mul(&100.into()).ok()?, &[], None)?
+                self.single(Kind::Percent, &a.value.mul(&100.into()).ok()?, &[])?
             }
             Some(Target::Roman(_)) => {
                 use unitcast_number::{ToPrimitive, roman};
@@ -63,7 +62,7 @@ impl Render<'_> {
             }
             Some(Target::NumberBase(radix)) => self.digits(&a.value, *radix)?,
             None if a.dimension.is_none() => {
-                let mut rows = vec![self.single(Kind::Number, &a.value, &[], None)?];
+                let mut rows = vec![self.single(Kind::Number, &a.value, &[])?];
                 if a.value.real().is_none() && !a.value.is_infinite() {
                     rows.extend(self.polar(&a.value, eval, prefs));
                 }
@@ -71,12 +70,7 @@ impl Render<'_> {
             }
             Some(Target::Unit(u)) if a.target.is_some() => {
                 let unit = factors(u);
-                self.single(
-                    Kind::Quantity,
-                    &eval.number_of(&a.value, &unit)?,
-                    &unit,
-                    self.step(a, eval, &unit).as_ref(),
-                )?
+                self.single(Kind::Quantity, &eval.number_of(&a.value, &unit)?, &unit)?
             }
             Some(Target::Units(units)) => {
                 let units = units.iter().map(|u| factors(u)).collect::<Vec<_>>();
@@ -84,10 +78,10 @@ impl Render<'_> {
                     // Only a real number has a whole part.
                     let unit = units.first()?;
                     let value = eval.number_of(&a.value, unit)?;
-                    return Some(vec![self.single(Kind::Quantity, &value, unit, None)?]);
+                    return Some(vec![self.single(Kind::Quantity, &value, unit)?]);
                 };
                 let row = display::split(&eval.conversion, value, &units, |unit, n| {
-                    self.numbers.write(n, self.precision(unit), None).value
+                    self.numbers.write(n, self.precision(unit)).value
                 })?;
                 self.combined(a, eval, &row)?
             }
@@ -120,36 +114,18 @@ impl Render<'_> {
                 return rows
                     .iter()
                     .filter(|row| is_real || row.parts.len() == 1)
-                    .enumerate()
-                    .map(|(i, row)| {
+                    .map(|row| {
                         if row.key.contains('+') {
                             return self.combined(a, eval, row);
                         }
                         let part = row.parts.first()?;
                         let scalar = eval.converted(a, &part.unit)?;
-                        let step = if i == 0 {
-                            self.step(a, eval, &part.unit)
-                        } else {
-                            None
-                        };
-                        self.single(Kind::Quantity, &scalar, &part.unit, step.as_ref())
+                        self.single(Kind::Quantity, &scalar, &part.unit)
                     })
                     .collect();
             }
         };
         Some(vec![answer])
-    }
-
-    // A displayed total should still show a change of one of the smallest
-    // written parts, even when ordinary quantity rounding would hide it.
-    fn step(&self, a: &Amount, eval: &Evaluator<'_>, unit: &[Factor]) -> Option<Fraction> {
-        let part = a.parts.last()?;
-        if eval.catalog.dimension(unit)? != a.dimension {
-            return None;
-        }
-        eval.conversion
-            .factor_of(&[(part.unit.clone(), 1)])?
-            .checked_div(&eval.conversion.factor_of(unit)?)
     }
 
     fn digits(&self, number: &Scalar, radix: u32) -> Option<Answer> {

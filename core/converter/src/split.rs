@@ -1,7 +1,7 @@
 use crate::{Expression, Part, Row};
 use std::ops::{Add, Mul, Sub};
 use unitcast_catalog::{Conversion, key};
-use unitcast_number::{CheckedDiv, Fraction, Signed, Zero, finite_decimal, integer};
+use unitcast_number::{CheckedDiv, Fraction, Signed, Zero};
 
 fn divide(value: &Fraction, sizes: &[(Expression, Fraction)]) -> Option<Vec<Part>> {
     let mut rest = value.clone();
@@ -20,13 +20,6 @@ fn divide(value: &Fraction, sizes: &[(Expression, Fraction)]) -> Option<Vec<Part
         value: rest.checked_div(&last.1)?,
     });
     Some(parts)
-}
-
-fn round_part(value: &Fraction) -> Option<Fraction> {
-    if finite_decimal(value).is_some_and(|s| s.replace('.', "").trim_matches('0').len() <= 6) {
-        return Some(value.clone());
-    }
-    value.mul(integer(100)).round().checked_div(&integer(100))
 }
 
 /// Decompose in descending order. Rounding the last part can carry all
@@ -57,7 +50,7 @@ pub fn split(
         && let Some((_, previous)) = larger.last()
     {
         let (last, whole) = parts.split_last_mut()?;
-        let rest = shown(unit, &round_part(&last.value)?);
+        let rest = shown(unit, &last.value);
         if (&rest).mul(small) >= *previous {
             let carried = magnitude.sub(last.value.clone().mul(small)).add(previous);
             rounded = true;

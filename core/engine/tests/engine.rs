@@ -675,17 +675,35 @@ fn units_of_the_query_and_its_targets() {
 }
 
 #[test]
-fn least_written_part() {
+fn one_precision_for_every_amount() {
     let e = Reader::new();
-    for row in include_str!("fixtures/least_parts.txt").lines() {
-        let (q, want) = row.split_once(" | ").unwrap();
-        assert_eq!(e.main(q).text, want, "{q}");
+    for unit in [
+        "m", "°", "rad", "turns", "h", "kWh", "L/100km", "°C", "mph", "K/s",
+    ] {
+        for (value, number) in [
+            ("1234567/10000", "123.46"),
+            ("12345/1000", "12.345"),
+            ("1/3", "0.33"),
+            ("1/300", "0.00333"),
+        ] {
+            let answer = e.main(&format!("{value} {unit} in {unit}"));
+            assert_eq!(answer.number, number, "{value} {unit}");
+        }
+    }
+    assert_eq!(e.main("1234567/10000 * i * (1 m)").text, "123.46i m");
+    // The form of the query and the place of the row say nothing about the digits.
+    for (q, main) in [
+        ("1 h + 2 s", "1 h"),
+        ("3602/3600 * 1 h", "1 h"),
+        ("20deg + 2m + 3s in deg", "20.03°"),
+        ("40deg21m3s", "40.35°"),
+        ("5 h 20 min", "5.33 h"),
+        ("1.23456789 in in ft+in", "1.23 in"),
+        ("5 ft + 1.23456789 in in ft+in", "5 ft 1.23 in"),
+    ] {
+        assert_eq!(e.main(q).text, main, "{q}");
     }
     assert_eq!(e.texts("1 h + 2 s")[1], "60.03 min");
-    for q in ["40deg21m3s", "40 deg 21 min 3 sec", "40°21'3\""] {
-        assert_eq!(e.main(q).text, "40.3508°");
-    }
-    assert_eq!(e.main("-40°21'3\"").text, "−40.3508°");
     let texts = e.texts("5 ft 3 in");
     assert_eq!(texts[0], "1.6002 m");
     assert!(texts.iter().any(|s| s == "5.25 ft"));

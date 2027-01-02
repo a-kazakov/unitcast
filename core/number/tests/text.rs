@@ -41,24 +41,15 @@ fn precision_follows_what_the_number_counts() {
         (Plain, "1e-7", "0.0000001"),
         (Money, "1e25", "1e25"),
     ] {
-        let written = NUMBERS.write(&decimal(value).unwrap(), precision, None);
+        let written = NUMBERS.write(&decimal(value).unwrap(), precision);
         assert_eq!(written.text, shown, "{value}");
         assert_eq!(written.plain, shown.replace(',', "").replace('−', "-"));
         assert_eq!(written.value, decimal(&written.plain).unwrap().abs());
+        assert_eq!(precision.round(&decimal(value).unwrap()), written.value);
     }
     assert_eq!(
-        NUMBERS.write(&(integer(2) / integer(3)), Plain, None).text,
+        NUMBERS.write(&(integer(2) / integer(3)), Plain).text,
         "0.6666666667"
-    );
-    assert_eq!(
-        NUMBERS
-            .write(
-                &(integer(1801) / integer(1800)),
-                Quantity,
-                Some(&(integer(1) / integer(3600)))
-            )
-            .text,
-        "1.0006"
     );
 }
 
@@ -88,7 +79,7 @@ fn bases_and_places() {
             decimal: ',',
             group,
         };
-        assert_eq!(format.write(&value, Plain, None).text, text);
+        assert_eq!(format.write(&value, Plain).text, text);
         assert_eq!(format.ungrouped(&value), "1234567,5");
     }
 }
@@ -160,10 +151,7 @@ fn precise_counts_terminate() {
 #[test]
 fn long_plain_numbers_keep_all_the_digits_before_the_separator() {
     let value = integer(2) * (integer(8) / integer(3)).pow(40);
-    assert_eq!(
-        NUMBERS.write(&value, Plain, None).text,
-        "218,665,006,083,828,236"
-    );
+    assert_eq!(NUMBERS.write(&value, Plain).text, "218,665,006,083,828,236");
 }
 
 #[test]
