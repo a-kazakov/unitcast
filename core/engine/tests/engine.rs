@@ -401,6 +401,33 @@ fn rates_and_dimensions() {
 }
 
 #[test]
+fn a_number_after_a_unit_has_its_part() {
+    let e = engine(&["en"], "en");
+    let r = request("en");
+    for (q, parsed) in [
+        ("5 ft 11", "5 feet + 11 inches"),
+        ("1 m 80", "1 meter + 80 centimeters"),
+        ("1 kg 500", "1 kilogram + 500 grams"),
+        ("11 st 4", "11 stone + 4 pounds"),
+        ("1 week 2", "1 week + 2 days"),
+        ("1 day 5", "1 day + 5 hours"),
+        ("40 deg 21", "40 degrees + 21 arcminutes"),
+        ("5 usd 50", "5 USD + 50 US cents"),
+        ("5 gbp 50", "5 GBP + 50 pence"),
+        ("5 mxn 50", "5 MXN + 50 Mexican centavos"),
+        ("5 kwd 250", "5 KWD + 250 Kuwaiti fils"),
+        ("10 pesos 50 centavos", "10 MXN + 50 Mexican centavos"),
+        ("5 dirhams 50 fils", "5 AED + 50 UAE fils"),
+    ] {
+        assert_eq!(e.answer(q, &r).parsed.unwrap().text, parsed, "{q}");
+    }
+    // Neither a currency without a part nor a unit without a smaller one of its own takes a number.
+    for q in ["500 jpy 50", "5 btc 50", "5 gal 2"] {
+        assert!(e.answer(q, &r).error.is_some(), "{q}");
+    }
+}
+
+#[test]
 fn preferred_angles() {
     let mut e = Reader::new();
     assert_eq!(e.texts("asin(1) deg"), ["90°"]);
@@ -725,7 +752,7 @@ fn complex_and_infinite() {
         ),
         ("2i A", &["2i A", "2,000i mA"]),
         ("e^(i*pi)", &["−1"]),
-        ("5 km / 0 h", &["∞ km/h", "∞ ft/s"]),
+        ("5 km / 0 h", &["∞ km/h", "0 min/km"]),
         ("ln(0)", &["−∞"]),
         ("tan(90 deg)", &["∞"]),
     ] {

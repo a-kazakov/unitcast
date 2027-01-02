@@ -40,28 +40,28 @@ fn starters_and_edits() {
             "kilogram",
             "fahrenheit",
             "celsius",
-            "foot",
-            "meter",
-            "inch",
-            "centimeter",
-            "ounce",
-            "gram",
             "gallon",
             "liter",
             "mile/hour",
+            "kilometer/hour",
             "hour",
             "minute",
             "JPY",
+            "foot",
+            "meter",
+            "ounce",
+            "gram",
+            "milliliter",
+            "inch",
+            "centimeter",
             "yard",
-            "kilometer/hour",
-            "milliliter"
         ]
     );
     r.locale.region = "DE".into();
     assert_eq!(keys(&e, "", &r)[2], "kilometer");
     let ignored = liked(&[("@Europe/Paris", 9.), ("~thousand", 9.), ("no-unit", 9.)]);
     assert_eq!(keys(&e, "", &ignored), us);
-    for (uses, rank) in [(0., 9), (1., 2), (1.5, 1), (3., 0)] {
+    for (uses, rank) in [(0., 16), (1., 2), (1.5, 1), (3., 0)] {
         assert_eq!(keys(&e, "", &liked(&[("meter", uses)]))[rank], "meter");
     }
     let habits = liked(&[("CHF", 9.), ("nautical-mile", 8.)]);

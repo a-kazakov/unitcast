@@ -306,7 +306,7 @@ fn data_vocabularies() {
             }
         }
     }
-    for name in ["std", "Item", "rev", "rem", "dyn"] {
+    for name in ["std", "Item", "rev", "rem"] {
         assert!(
             filter.source(&format!("let r#{name} = 1;")).contains(name),
             "{name}"

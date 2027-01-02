@@ -226,7 +226,12 @@ fn single_numbers_infinity_and_polar_forms() {
         ("gigabyte*second/megabit", "hour"),
     ] {
         let rows = answers(Scalar::infinity(false), Some(unit(key)), None, &[]);
-        assert!(rows.iter().all(|row| row.number == "∞"));
+        // The inverse of an infinite speed is a pace of zero.
+        assert!(
+            rows.iter()
+                .all(|row| ["∞", "0"].contains(&row.number.as_str()))
+        );
+        assert_eq!(rows[0].number, "∞");
         assert_eq!(rows[0].key.as_deref(), Some(expected));
     }
     // An explicit conversion sets the evaluated source to the destination.

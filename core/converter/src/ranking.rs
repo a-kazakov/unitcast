@@ -218,13 +218,17 @@ impl Ranking<'_> {
             .factor_of(a.first())?
             .checked_div(&self.conversion.factor_of(b.first())?)
     }
+    /// Whether every number of `b` has only a different decimal point from that of `a`.
     fn shifted(&self, a: &Form, b: &Form) -> bool {
         fn power(s: &str) -> bool {
             s.strip_prefix('1')
                 .is_some_and(|s| s.bytes().all(|b| b == b'0'))
         }
-        self.ratio(a, b)
-            .is_some_and(|r| power(&r.numer().to_string()) && power(&r.denom().to_string()))
+        b.units.iter().all(|unit| {
+            Form::from(self.catalog, vec![unit.clone()])
+                .and_then(|b| self.ratio(a, &b))
+                .is_some_and(|r| power(&r.numer().to_string()) && power(&r.denom().to_string()))
+        })
     }
 
     fn candidate(&self, p: Place, form: Form, old: Option<&Form>) -> Candidate {
@@ -336,14 +340,18 @@ impl Ranking<'_> {
         let mut open = self.candidates();
         // A number that reads badly tells against its unit if another one of the same scale reads
         // better. For a result, a unit of another scale, such as another currency, is judged like
-        // the unit of the result.
+        // the unit of the result. An inverse, such as the pace of a speed, is compared with all.
         let mut best = BTreeMap::<Scale, f64>::new();
         for c in &open {
             let best = best.entry(c.scale.clone()).or_insert(c.readability);
             *best = best.max(c.readability);
         }
         for c in &mut open {
-            c.readability -= best.get(&c.scale).copied().unwrap_or_default();
+            c.readability -= if c.form.dimension == self.amount.dimension {
+                best.get(&c.scale).copied().unwrap_or_default()
+            } else {
+                best.values().copied().fold(f64::NEG_INFINITY, f64::max)
+            };
         }
         let source = self
             .source
@@ -368,7 +376,11 @@ impl Ranking<'_> {
         let mut seen = BTreeSet::new();
         open.retain(|item| seen.insert(item.form.key.clone()));
         let written = self.amount.written && self.amount.parts.is_empty();
-        let mut known = self.source.clone().filter(|_| written);
+        // An unusual unit, such as a hectoliter, does not stand in for the usual ones.
+        let mut known = self
+            .source
+            .clone()
+            .filter(|form| written && self.families.listed.contains(&form.key));
         let mut rows = vec![];
         while rows.len() < count && !open.is_empty() {
             if let Some(f) = &known {

@@ -91,7 +91,7 @@ fn two_unit_targets_use_whole_larger_units_and_the_remainder() {
     let mut stream = stream::Stream::new();
     let mut seen = BTreeSet::new();
     let mut pairs = vec![];
-    for i in 0..10_000 {
+    for i in 0..20_000 {
         let g = &kinds[i % kinds.len()];
         let (a, b) = (stream.pick(g), stream.pick(g));
         let ratio = &a.scale.factor / &b.scale.factor;
@@ -104,7 +104,7 @@ fn two_unit_targets_use_whole_larger_units_and_the_remainder() {
         Value::Quantity(a, _) => a.real().cloned(),
         _ => None,
     };
-    let clashes = ["R", "sb", "pm", "MN", "mN", "م.ب", "Gs", "TK", "Grad"];
+    let clashes = ["R", "sb", "am", "pm", "MN", "mN", "م.ب", "Gs", "TK", "Grad"];
     let mut failures = vec![];
     for (a, b) in pairs {
         let amount = format!("{}.37 {}", 1 + stream.next(9), name(a));

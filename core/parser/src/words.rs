@@ -1601,7 +1601,7 @@ impl Parser {
                 {
                     continue;
                 }
-                // Discarded filler cannot promote a competing language.
+                // A discarded word cannot promote a competing language.
                 let key = folded_key(&other.token.text);
                 if self.words.get(&key).is_some_and(|words| {
                     (words.iter().any(|w| w.lang.is_none())

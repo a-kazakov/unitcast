@@ -50,7 +50,7 @@ newton||N|~N
 pound-force||lbf|lbf
 kilogram-force||kgf|kgf
 poundal||pdl|
-dyne||dyn|dyn
+dyne||dyn|~dyn
 newton-meter||N·m|!Nm,!N·m,N-m
 pound-foot||lbf·ft|lb-ft,lbf-ft
 inch-pound||in·lbf|in-lb,in-lbs,in-lbf
@@ -58,11 +58,11 @@ ounce-inch||ozf·in|oz-in
 kilogram-force-centimeter||kgf·cm|kgf-cm
 joule||J|~J
 watt-hour||Wh|~Wh
-calorie||cal|cal
+calorie||cal|~cal
 kilocalorie||kcal|kcal
 electronvolt||eV|~eV
 btu||BTU|btu
-erg||erg|
+erg||erg|~erg
 foot-pound||ft·lbf|ft-lb,ft-lbs,ft-lbf
 horsepower-hour||hp·h|hph
 ton-of-oil||toe|toe
@@ -73,7 +73,7 @@ ton-of-refrigeration||TR|!TR
 pascal||Pa|~Pa
 bar||bar|~bar
 atmosphere||atm|atm
-torr||Torr|
+torr||Torr|~Torr
 millimeter-mercury||mmHg|mmHg,mm Hg
 inch-mercury||inHg|inHg,in Hg
 byte||B|%B
@@ -107,7 +107,7 @@ nit||nt|
 stilb||sb|
 foot-lambert||fL|!fL
 diopter||dpt|
-jansky||Jy|!Jy
+jansky||Jy|~Jy
 liter-per-100-km||L/100 km|L/100km,L/100 km,L / 100 km
 kilowatt-hour-per-100-km||kWh/100 km|kWh/100km,kWh/100 km,kWh / 100 km
 decibel||dB|!dB

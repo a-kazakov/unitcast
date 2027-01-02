@@ -35,7 +35,18 @@ fn each_set_can_be_listed_requested_retyped_and_preferred() {
     };
     let mut checked = 0;
     let mut rivals = 0;
-    for set in &c.sets {
+    // A decimal set only has a different decimal point from the amount in its first unit, and goes last.
+    let (decimal_sets, sets): (Vec<_>, Vec<_>) = c.sets.iter().partition(|set| {
+        let ratio = factor(&set.units[0]) / factor(&set.units[1]);
+        ratio.to_string().trim_end_matches('0') == "1"
+    });
+    for (set, query) in decimal_sets.iter().zip(["5 ft 9 in", "5 lb 3 oz"]) {
+        let rows = answers(&e, query, &BTreeMap::new());
+        let place = rows.iter().position(|a| belongs(a, set));
+        assert!(place.unwrap() > 3, "{query}: {place:?}");
+    }
+    assert_eq!(decimal_sets.len(), 2);
+    for set in sets {
         let dimension = &c.unit(&set.units[0]).unwrap().dimension;
         let base = c.base_units(dimension).unwrap_or_default();
         let base = if let [(unit, _)] = base.as_slice() {
@@ -129,7 +140,7 @@ fn each_set_can_be_listed_requested_retyped_and_preferred() {
             ));
         }
     }
-    assert!(rivals > 0 && checked >= 4 * c.sets.len());
+    assert!(rivals > 0 && checked >= 4 * (c.sets.len() - decimal_sets.len()));
 }
 
 #[test]

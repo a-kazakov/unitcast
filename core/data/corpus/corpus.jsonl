@@ -1327,7 +1327,7 @@
 {"id": "41-28", "domain": "luggage weights", "query": "23 kg + 158 cm", "expect": "error", "error": "incompatible_units", "note": "both limits added together"}
 {"id": "41-29", "domain": "luggage weights", "query": "2 bags * 23 kg", "expect": "error", "error": "unknown_word", "note": "objects are not units"}
 {"id": "41-30", "domain": "luggage weights", "query": "my suitcase - 23 kg", "expect": "error", "error": "unknown_word", "note": "extra words"}
-{"id": "41-31", "domain": "luggage weights", "query": "23 kg 3", "expect": "error", "error": "missing_operator", "note": "number after a quantity"}
+{"id": "41-31", "domain": "luggage weights", "query": "23 kg 3", "expect": "ok", "parsed": "23 kilograms + 3 grams", "value": "23.003", "unit": "kg", "note": "a number after a unit has its part"}
 {"id": "41-32", "domain": "luggage weights", "query": "23 kg +", "expect": "error", "error": "incomplete", "note": "second operand is missing"}
 {"id": "41-33", "domain": "luggage weights", "query": "$75 / 0 kg", "expect": "ok", "parsed": "75 USD ÷ 0 kilograms", "value": "inf", "unit": "USD/kg", "note": "fee for an empty bag"}
 {"id": "41-34", "domain": "luggage weights", "query": "23.5.1 kg in lb", "expect": "error", "error": "invalid_number", "note": "two decimal points"}

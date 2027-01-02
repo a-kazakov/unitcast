@@ -53,7 +53,6 @@ impl Source {
                     // contain tokens that are trade codes. Bindings, fields
                     // and declarations of the same names are still checked.
                     let rust_syntax = match id.to_string().as_str() {
-                        "dyn" => true,
                         "std" => after.starts_with("::"),
                         "Item" => before.ends_with("Iterator<") && after.starts_with('='),
                         "rev" | "rem_euclid" => before.ends_with('.') && after.starts_with('('),

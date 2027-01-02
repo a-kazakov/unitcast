@@ -92,7 +92,10 @@ gram|one=gram;grams|g|~g
 ounce|one=ounce;ounces|oz|oz
 pound|one=pound;pounds|lb|lb,lbs
 stone|stone|st|stones,st
-tonne|one=metric ton;metric tons|t|tonne,tonnes,metric tonne,metric tonnes,t
+tonne|one=metric ton;metric tons|t|+tonne,+tonnes,metric tonne,metric tonnes,t
+kilotonne|one=kilotonne;kilotonnes||
+megatonne|one=megatonne;megatonnes||
+gigatonne|one=gigatonne;gigatonnes||
 short-ton|one=short ton;short tons||ton,tons,us ton,us tons,net ton,net tons
 long-ton|one=long ton;long tons||uk ton,uk tons,imperial ton,imperial tons,gross ton,gross tons
 troy-ounce|one=troy ounce;troy ounces|troy oz|troy oz,ozt
@@ -182,7 +185,7 @@ pound-force|one=pound-force;pounds-force|lbf|lbf,pound,pounds,lb,lbs
 kilogram-force|one=kilogram-force;kilograms-force|kgf|kgf
 kip|one=kip;kips||kilopound-force,kilopounds-force
 poundal|one=poundal;poundals|pdl|
-dyne|one=dyne;dynes|dyn|dyn
+dyne|one=dyne;dynes|dyn|~dyn
 newton-meter|one=newton-meter;newton-meters|N·m|!Nm,!N·m,N-m
 pound-foot|one=pound-foot;pound-feet|lbf·ft|lb-ft,lbf-ft
 inch-pound|one=inch-pound;inch-pounds|in·lbf|in-lb,in-lbs,in-lbf
@@ -190,13 +193,13 @@ ounce-inch|one=ounce-inch;ounce-inches|ozf·in|oz-in
 kilogram-force-centimeter|one=kilogram-force-centimeter;kilogram-force-centimeters|kgf·cm|kgf-cm
 joule|one=joule;joules|J|~J,!j
 watt-hour|one=watt-hour;watt-hours|Wh|~Wh
-calorie|one=calorie;calories|cal|cal,small calories,small calorie
+calorie|one=calorie;calories|cal|~cal,small calories,small calorie
 kilocalorie|one=kilocalorie;kilocalories|kcal|kcal,!Cal,!Calorie,!Calories
 electronvolt|one=electronvolt;electronvolts|eV|electron volt,electron volts,~eV
 btu|one=British thermal unit;British thermal units|BTU|btu,btus
 therm|one=US therm;US therms|therm|therm,therms
 quad|one=quad;quads||
-erg|one=erg;ergs|erg|
+erg|one=erg;ergs|erg|~erg
 foe|one=foe;foes||
 foot-pound|one=foot-pound;foot-pounds|ft·lbf|ft-lb,ft-lbs,ft-lbf
 horsepower-hour|one=horsepower-hour;horsepower-hours|hp·h|hph
@@ -210,7 +213,7 @@ ton-of-refrigeration|one=ton of refrigeration;tons of refrigeration|TR|!TR
 pascal|one=pascal;pascals|Pa|~Pa
 bar|one=bar;bars|bar|~bar
 atmosphere|one=atmosphere;atmospheres|atm|atm
-torr|torr|Torr|
+torr|torr|Torr|~Torr
 millimeter-mercury|one=millimeter-mercury;millimeters-mercury|mmHg|mmHg,mm Hg
 inch-mercury|one=inch-mercury;inches-mercury|inHg|inHg,in Hg
 # --- data
@@ -253,7 +256,7 @@ nit|one=nit;nits|nt|
 stilb|one=stilb;stilbs|sb|
 foot-lambert|one=foot-lambert;foot-lamberts|fL|!fL
 diopter|one=diopter;diopters|dpt|
-jansky|one=jansky;janskys|Jy|!Jy
+jansky|one=jansky;janskys|Jy|~Jy
 # --- fuel use
 liter-per-100-km|one=liter/100 kilometers;liters/100 kilometers|L/100 km|L/100km,L/100 km,L / 100 km
 # --- energy use
@@ -271,7 +274,7 @@ EUR-cent|one=euro cent;euro cents||cent,cents,eurocent,eurocents
 penny|one=penny;pence|p|pennies,!p
 jiao|jiao||
 CNY-cent|fen||
-CHF-cent|one=Swiss centime;Swiss centimes||rappen
+CHF-cent|one=Swiss centime;Swiss centimes||rappen,centime,centimes
 AUD-cent|one=Australian cent;Australian cents||cent,cents
 CAD-cent|one=Canadian cent;Canadian cents||cent,cents
 HKD-cent|one=Hong Kong cent;Hong Kong cents||cent,cents
@@ -280,7 +283,8 @@ paisa|one=paisa;paise||
 SEK-cent|Swedish öre||
 NZD-cent|one=New Zealand cent;New Zealand cents||cent,cents
 NOK-cent|Norwegian øre||
-BRL-cent|one=Brazilian centavo;Brazilian centavos||
+MXN-cent|one=Mexican centavo;Mexican centavos||centavo,centavos
+BRL-cent|one=Brazilian centavo;Brazilian centavos||centavo,centavos
 ZAR-cent|one=South African cent;South African cents||
 PLN-cent|one=grosz;groszy||grosze
 DKK-cent|Danish øre||
@@ -288,7 +292,7 @@ TRY-cent|kurus||kuruş
 THB-cent|satang||
 ILS-cent|one=agora;agorot||
 CZK-cent|one=haler;halers||
-PHP-cent|one=Philippine centavo;Philippine centavos||sentimo,sentimos
+PHP-cent|one=Philippine centavo;Philippine centavos||sentimo,sentimos,centavo,centavos
 MYR-cent|Malaysian sen||
 RON-cent|one=Romanian ban;Romanian bani||
 BGN-cent|one=stotinka;stotinki||
@@ -305,6 +309,92 @@ BYN-cent|one=Belarusian kopeck;Belarusian kopecks||
 KGS-cent|tyiyn||
 GEL-cent|tetri||
 BAM-cent|one=fening;fenings||
+TWD-cent|one=Taiwanese cent;Taiwanese cents||
+IDR-cent|Indonesian sen||sen
+HUF-cent|Hungarian fillér||fillér,filler
+COP-cent|one=Colombian centavo;Colombian centavos||centavo,centavos
+AED-cent|UAE fils||fils
+SAR-cent|one=Saudi halala;Saudi halalas||halala,halalas
+PEN-cent|one=Peruvian centimo;Peruvian centimos||centimo,centimos,céntimo,céntimos
+ARS-cent|one=Argentine centavo;Argentine centavos||centavo,centavos
+BHD-cent|Bahraini fils||fils
+NGN-cent|Nigerian kobo||kobo
+ETB-cent|Ethiopian santim||santim
+CDF-cent|one=Congolese centime;Congolese centimes||centime,centimes
+EGP-cent|one=Egyptian piastre;Egyptian piastres||piastre,piastres,piaster,piasters
+TZS-cent|one=Tanzanian cent;Tanzanian cents||
+KES-cent|one=Kenyan cent;Kenyan cents||
+SDG-cent|one=Sudanese piastre;Sudanese piastres||piastre,piastres
+DZD-cent|one=Algerian centime;Algerian centimes||centime,centimes
+MAD-cent|one=Moroccan centime;Moroccan centimes||centime,centimes
+AOA-cent|one=Angolan centimo;Angolan centimos||centimo,centimos
+GHS-cent|one=Ghanaian pesewa;Ghanaian pesewas||pesewa,pesewas
+MZN-cent|one=Mozambican centavo;Mozambican centavos||centavo,centavos
+VES-cent|one=Venezuelan centimo;Venezuelan centimos||centimo,centimos
+LKR-cent|one=Sri Lankan cent;Sri Lankan cents||
+MWK-cent|Malawian tambala||tambala
+ZMW-cent|Zambian ngwee||ngwee
+GTQ-cent|one=Guatemalan centavo;Guatemalan centavos||centavo,centavos
+ZWG-cent|one=Zimbabwean cent;Zimbabwean cents||
+KHR-cent|Cambodian sen||sen
+JOD-cent|Jordanian fils||fils
+SSP-cent|one=South Sudanese piastre;South Sudanese piastres||piastre,piastres
+BOB-cent|one=Bolivian centavo;Bolivian centavos||centavo,centavos
+TND-cent|one=Tunisian millime;Tunisian millimes||millime,millimes
+HTG-cent|one=Haitian centime;Haitian centimes||centime,centimes
+CUP-cent|one=Cuban centavo;Cuban centavos||centavo,centavos
+DOP-cent|one=Dominican centavo;Dominican centavos||centavo,centavos
+TJS-cent|one=Tajikistani diram;Tajikistani dirams||diram,dirams
+PGK-cent|Papua New Guinean toea||toea
+HNL-cent|one=Honduran centavo;Honduran centavos||centavo,centavos
+SLE-cent|one=Sierra Leonean cent;Sierra Leonean cents||
+LYD-cent|one=Libyan dirham;Libyan dirhams||
+NIO-cent|one=Nicaraguan centavo;Nicaraguan centavos||centavo,centavos
+ERN-cent|one=Eritrean cent;Eritrean cents||
+TMT-cent|Turkmenistani tenge||
+LRD-cent|one=Liberian cent;Liberian cents||
+CRC-cent|one=Costa Rican centimo;Costa Rican centimos||centimo,centimos
+PAB-cent|one=Panamanian centesimo;Panamanian centesimos||centesimo,centesimos
+OMR-cent|Omani baisa||baisa
+MDL-cent|one=Moldovan ban;Moldovan bani||
+UYU-cent|one=Uruguayan centesimo;Uruguayan centesimos||centesimo,centesimos
+MNT-cent|Mongolian mongo||
+KWD-cent|Kuwaiti fils||fils
+AMD-cent|Armenian luma||luma
+JMD-cent|one=Jamaican cent;Jamaican cents||
+NAD-cent|one=Namibian cent;Namibian cents||
+QAR-cent|one=Qatari dirham;Qatari dirhams||
+GMD-cent|one=Gambian butut;Gambian bututs||butut,bututs
+BWP-cent|Botswanan thebe||thebe
+LSL-cent|one=Lesotho sente;Lesotho lisente||sente,lisente
+MKD-cent|Macedonian deni||deni
+TTD-cent|one=Trinidad and Tobago cent;Trinidad and Tobago cents||
+MUR-cent|one=Mauritian cent;Mauritian cents||
+SZL-cent|one=Swazi cent;Swazi cents||
+FJD-cent|one=Fijian cent;Fijian cents||
+BTN-cent|Bhutanese chhertum||chhertum,chetrum
+GYD-cent|one=Guyanaese cent;Guyanaese cents||
+SBD-cent|one=Solomon Islands cent;Solomon Islands cents||
+SRD-cent|one=Surinamese cent;Surinamese cents||
+MOP-cent|one=Macanese avo;Macanese avos||avo,avos
+XCD-cent|one=East Caribbean cent;East Caribbean cents||
+CVE-cent|one=Cape Verdean centavo;Cape Verdean centavos||centavo,centavos
+BND-cent|one=Brunei cent;Brunei cents||
+BZD-cent|one=Belize cent;Belize cents||
+BSD-cent|one=Bahamian cent;Bahamian cents||
+MVR-cent|Maldivian laari||laari
+BBD-cent|one=Barbadian cent;Barbadian cents||
+STN-cent|one=Sao Tomean centimo;Sao Tomean centimos||centimo,centimos
+WST-cent|Samoan sene||sene
+XCG-cent|one=Caribbean guilder cent;Caribbean guilder cents||
+AWG-cent|one=Aruban cent;Aruban cents||
+TOP-cent|Tongan seniti||seniti
+SCR-cent|one=Seychellois cent;Seychellois cents||
+BMD-cent|one=Bermudian cent;Bermudian cents||
+KYD-cent|one=Cayman Islands cent;Cayman Islands cents||
+GIP-cent|one=Gibraltar penny;Gibraltar pence||
+SHP-cent|one=St. Helena penny;St. Helena pence||
+FKP-cent|one=Falkland Islands penny;Falkland Islands pence||
 satoshi|one=satoshi;satoshis||
 gwei|gwei||
 # --- compound spellings: `>` count and written factors | forms
