@@ -113,7 +113,7 @@ hand|dorë||
 +day|dita,ditës,ditën,ditësh,ditëve,ditët
 +week|java,javës,javën,javësh,javëve,javët
 +month|muaji,muajit,muajin,muajsh,muajve,muajt
-+year|vite,viti,vitit,vitin,vitesh,viteve,vitet,vjetsh,vjetve
++year|vite,viti,vitit,vitin,vitesh,viteve,vitet,vjetsh,vjetve,vjetësh
 +kilowatt-hour|kilovat-ora,kilovat-orës,kilovat-orën,kilovat-orësh,kilovat-orëve,kilovat-orët,kilovatorë,kilovatora,kilovatorës,kilovatorën,kilovatorësh,kilovatorëve,kilovatorët
 +watt|+vatë,+vati,+vatit,+vatin,+vatësh,+vatëve,+vatët
 +joule|+xhaul,+xhaulë,+xhauli,+xhaulit,+xhaulin,+xhaulësh,+xhaulëve,+xhaulët,+zhulë,+zhuli,+zhulit,+zhulin,+zhulësh,+zhulëve,+zhulët

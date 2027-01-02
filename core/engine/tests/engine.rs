@@ -431,15 +431,12 @@ fn preferred_angles() {
             );
             assert_eq!(shown, expected, "{q} with {keys:?}");
         }
-        for q in [
-            "asin(1)",
-            "asin(0.5)",
-            "atan(10)",
-            "atan(0.001)",
-            "-atan(1)",
-            "atan(10) / 2",
-        ] {
+        for q in ["asin(1)", "atan(10)", "atan(10) * 2"] {
             assert_eq!(e.main(q).unit, if use_degrees { "°" } else { "rad" }, "{q}");
+        }
+        // As for every other amount, a small number leads with a smaller unit.
+        for (q, unit) in [("asin(0.5)", "°"), ("-atan(1)", "°"), ("atan(0.001)", "′")] {
+            assert_eq!(e.main(q).unit, unit, "{q}");
         }
     }
 }
@@ -704,14 +701,31 @@ fn complex_and_infinite() {
     for (q, want) in [
         ("(3 + 4i) * (1 - 2i)", &["11 − 2i", "11.18 ∠ −10.3°"][..]),
         ("1/i", &["−i", "1 ∠ −90°"]),
-        ("(3 + 4i) ohm", &["(3 + 4i) Ω"]),
-        ("2i A", &["2i A"]),
+        (
+            "(3 + 4i) ohm",
+            &["(3 + 4i) Ω", "(3,000 + 4,000i) mΩ", "(0.003 + 0.004i) kΩ"],
+        ),
+        ("2i A", &["2i A", "2,000i mA"]),
         ("e^(i*pi)", &["−1"]),
-        ("5 km / 0 h", &["∞ km/h"]),
+        ("5 km / 0 h", &["∞ km/h", "∞ ft/s"]),
         ("ln(0)", &["−∞"]),
         ("tan(90 deg)", &["∞"]),
     ] {
-        assert_eq!(e.texts(q), want, "{q}");
+        let texts = e.texts(q);
+        assert_eq!(&texts[..want.len()], want, "{q}");
+    }
+    // The value of an amount does not choose its units. Only a set needs a real number.
+    for unit in [
+        "m", "ohm", "N", "USD", "km/h", "L/100km", "deg", "rad", "N*m",
+    ] {
+        let keys = |number: &str| {
+            let rows = e.answer(&format!("{number} * (1 {unit})")).answers;
+            let keys = rows.into_iter().filter_map(|a| a.key);
+            keys.filter(|key| !key.contains('+'))
+                .collect::<BTreeSet<_>>()
+        };
+        assert_eq!(keys("(3 + 4i)"), keys("5"), "{unit}");
+        assert_eq!(keys("inf"), keys("1"), "{unit}");
     }
 }
 
@@ -759,7 +773,44 @@ fn answer_kinds() {
         let a = e.main(q);
         assert_eq!((a.kind, a.text.as_str()), (kind, want), "{q}");
     }
-    assert_eq!(e.texts("now + 3 h")[2], "in 3 h");
+    // Three days would be read as a date, and `in 72 h` is what the query says.
+    assert!(
+        e.answer("now + 72 h")
+            .answers
+            .iter()
+            .all(|a| a.kind != Kind::FromNow)
+    );
+}
+
+#[test]
+fn the_same_moment_has_the_same_distances() {
+    let e = Reader::new();
+    let far = ["Friday, January 5, 2035", "in 2,929 days", "in 8.02 yr"];
+    for q in ["jan 5 2035", "jan 5 2034 + 365 days", "in 2929 days"] {
+        let mut want = far.to_vec();
+        want.retain(|row| q.replace("2929", "2,929") != *row);
+        assert_eq!(e.texts(q), want, "{q}");
+    }
+    let near = ["Tuesday, January 19, 2027", "in 21 days"];
+    for (q, rows) in [
+        ("jan 19", 2),
+        ("in 3 weeks", 2),
+        ("in 21 days", 1),
+        ("today + 21 d", 1),
+        ("21 days from today", 1),
+    ] {
+        assert_eq!(e.texts(q), near[..rows], "{q}");
+    }
+    // Only a query that says so means today on every day.
+    assert_eq!(e.texts("dec 29")[1], "today");
+    assert_eq!(e.texts("today").len(), 1);
+    for (q, has_distance) in [("now + 2 hours", false), ("dec 29 11:36 pm", true)] {
+        assert_eq!(
+            e.texts(q).contains(&"in 2 h".to_owned()),
+            has_distance,
+            "{q}"
+        );
+    }
 }
 
 #[test]

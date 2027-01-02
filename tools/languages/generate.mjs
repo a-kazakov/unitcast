@@ -36,7 +36,33 @@ const FIXED = {
   // A nanometre.
   af: { 'after-noon': 'nm., PM' },
   // July is also written like the joule.
-  bn: { 'month 7': 'জুলাই' },
+  // Distances in time in words that are read again: after an ending the name alone is an amount.
+  bn: {
+    'month 7': 'জুলাই',
+    'ahead year': '{0} বছরের মধ্যে',
+    'ahead hour': '{0} ঘণ্টার মধ্যে',
+    'ahead minute': '{0} মিনিটের মধ্যে',
+    'ahead second': '{0} সেকেন্ডের মধ্যে',
+  },
+  kn: {
+    'ahead year': 'one={0} ವರ್ಷದ ನಂತರ;{0} ವರ್ಷಗಳ ನಂತರ',
+    'ahead day': 'one={0} ದಿನದ ನಂತರ;{0} ದಿನಗಳ ನಂತರ',
+    'ahead hour': 'one={0} ಗಂಟೆಯ ನಂತರ;{0} ಗಂಟೆಗಳ ನಂತರ',
+    'ahead minute': 'one={0} ನಿಮಿಷದ ನಂತರ;{0} ನಿಮಿಷಗಳ ನಂತರ',
+    'ahead second': 'one={0} ಸೆಕೆಂಡ್ ನಂತರ;{0} ಸೆಕೆಂಡುಗಳ ನಂತರ',
+  },
+  mr: {
+    'ahead hour': 'one=येत्या {0} तासामध्ये;येत्या {0} तासांमध्ये',
+    'ahead minute': 'one=येत्या {0} मिनिटामध्ये;येत्या {0} मिनिटांमध्ये',
+    'ahead second': 'one=येत्या {0} सेकंदामध्ये;येत्या {0} सेकंदांमध्ये',
+  },
+  ta: {
+    'ahead year': 'one={0} ஆண்டு கழித்து;{0} ஆண்டுகள் கழித்து',
+    'ahead day': 'one={0} நாள் கழித்து;{0} நாட்கள் கழித்து',
+    'ahead hour': '{0} மணிநேரம் கழித்து',
+    'ahead minute': 'one={0} நிமிடம் கழித்து;{0} நிமிடங்கள் கழித்து',
+    'ahead second': 'one={0} விநாடி கழித்து;{0} விநாடிகள் கழித்து',
+  },
   // People write 24-hour times.
   gl: { locale: 'ES , . day 24' },
   // CLDR has the names of the lunar months.

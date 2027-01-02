@@ -475,7 +475,11 @@ impl<'a> Render<'a> {
         unit: &[Factor],
         step: Option<&Fraction>,
     ) -> Option<Answer> {
-        self.rounded_to(kind, value, value.real()?, unit, step)
+        match value.real() {
+            Some(shown) => self.rounded_to(kind, value, shown, unit, step),
+            None if kind == Kind::Percent => None,
+            None => self.unusual(value, unit),
+        }
     }
 
     /// The value shown can be rounded already, as in what is left of a sum.
@@ -544,7 +548,7 @@ impl<'a> Render<'a> {
     }
 
     /// An infinite or a complex number.
-    pub fn unusual(&self, value: &Scalar, unit: &[Factor]) -> Option<Answer> {
+    fn unusual(&self, value: &Scalar, unit: &[Factor]) -> Option<Answer> {
         let place = UnitPlace::After(None);
         let symbol = self.engine.unit_text(&self.engine.shown, unit, place, true);
         let in_brackets = |number: &str| {

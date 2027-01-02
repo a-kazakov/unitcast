@@ -52,11 +52,11 @@ after-noon: PM
 date: {day} {month}, {year}
 day: {weekday}, {date}
 time: {time} {half}
-ahead year: one={0} ஆண்டில்;{0} ஆண்டுகளில்
-ahead day: one={0} நாளில்;{0} நாட்களில்
-ahead hour: {0} மணிநேரத்தில்
-ahead minute: one={0} நிமிடத்தில்;{0} நிமிடங்களில்
-ahead second: one={0} விநாடியில்;{0} விநாடிகளில்
+ahead year: one={0} ஆண்டு கழித்து;{0} ஆண்டுகள் கழித்து
+ahead day: one={0} நாள் கழித்து;{0} நாட்கள் கழித்து
+ahead hour: {0} மணிநேரம் கழித்து
+ahead minute: one={0} நிமிடம் கழித்து;{0} நிமிடங்கள் கழித்து
+ahead second: one={0} விநாடி கழித்து;{0} விநாடிகள் கழித்து
 passed year: one={0} ஆண்டிற்கு முன்;{0} ஆண்டுகளுக்கு முன்
 passed day: one={0} நாளுக்கு முன்;{0} நாட்களுக்கு முன்
 passed hour: {0} மணிநேரம் முன்

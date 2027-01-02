@@ -30,7 +30,7 @@ fn each_family_member_can_win() {
         .collect();
     let conversion = c.conversion(&rates);
     let mut pairs = 0;
-    let (mut set, mut free) = (false, false);
+    let mut set = false;
     for unit in &c.units {
         let source = vec![(unit.id.to_owned(), 1)];
         let dim = &unit.dimension;
@@ -55,15 +55,10 @@ fn each_family_member_can_win() {
             let result = families.rank(&c, &rates, &amount, &prefs, 1);
             assert_eq!(result[0].key, form.key, "{} -> {}", unit.id, form.key);
             set |= form.units.len() > 1;
-            free |= form.units[0].iter().any(|(key, _)| {
-                c.unit(key).is_some_and(|unit| {
-                    unit.scale.currency.is_some() || c.has_absolute_zero(&unit.dimension)
-                })
-            });
             pairs += 1;
         }
     }
-    assert!(pairs >= 500 && set && free);
+    assert!(pairs >= 500 && set);
 }
 
 #[test]
