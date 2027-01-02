@@ -15,6 +15,7 @@ The shared engine and native library guidance was checked on 2027-01-01.
 | [AGP 9.5](https://developer.android.com/build/releases/agp-9-5-0-release-notes) and [built-in Kotlin](https://developer.android.com/build/migrate-to-built-in-kotlin) | 2026-12-28, 2026-12-14 | No `kotlin-android` plugin, `optimization { enable = true }` for R8 and resource shrinking |
 | [Kotlin 2.5.0](https://kotlinlang.org/docs/whatsnew25.html) and [Gradle compatibility](https://kotlinlang.org/docs/gradle-configure-project.html) | read 2026-12-30 | Strict equality checks for structural classes in JVM modules |
 | [Compose](https://developer.android.com/jetpack/androidx/releases/compose) and [Material 3](https://developer.android.com/jetpack/androidx/releases/compose-material3) releases | read 2026-12-30 | Stable BOM only. Expressive APIs are stable in Material 3 1.5.0 |
+| [ApplicationExitInfo](https://developer.android.com/reference/android/app/ApplicationExitInfo) and [retrace](https://developer.android.com/topic/performance/app-optimization/troubleshoot-the-optimization) | 2026-12-17, 2026-12-01 | Android's reasons for the end of a process, with the traces of native crashes from Android 12 on. The mapping file of every release is published |
 | Skills in `.claude/skills` | see [SOURCES.md](../.claude/skills/SOURCES.md) | All of them, with the deviations below |
 
 ## Shared engine

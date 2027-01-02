@@ -412,16 +412,16 @@ pub struct Vocabulary {
 
 impl Catalog {
     pub fn parser_data(&self, codes: &[String], shown: &str) -> Result<ParserData> {
-        self.parser_data_for(codes, shown, None)
+        self.parser_data_for(codes, shown, &[])
     }
 
-    /// A caller that renders editable names already has one active language.
-    /// Reuse its tables while generating the parser's spelling index.
+    /// A caller that renders names already has some of the languages.
+    /// Reuse their tables while generating the parser's spelling index.
     pub fn parser_data_for(
         &self,
         codes: &[String],
         shown: &str,
-        loaded: Option<&Language>,
+        loaded: &[&Language],
     ) -> Result<ParserData> {
         let shared = Shared::load()?;
         let mut languages = vec![];
@@ -429,7 +429,7 @@ impl Catalog {
         for code in codes {
             let files = language_files(code)?;
             let prepared;
-            let language = match loaded.filter(|l| l.code == code) {
+            let language = match loaded.iter().find(|l| l.code == code) {
                 Some(existing) => existing,
                 None => {
                     prepared = Language::new(self, files)?;

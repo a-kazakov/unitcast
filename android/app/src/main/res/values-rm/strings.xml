@@ -71,4 +71,10 @@
     <string name="places">Lieus</string>
     <string name="names_of_units">Nums d\'unitads e da datums</string>
     <string name="libraries">Bibliotecas</string>
+
+    <string name="crashed">L\'app è sa serrada nunspetgadamain</string>
+    <string name="save_report">Memorisar il rapport</string>
+    <string name="share_report">Parter il rapport</string>
+    <string name="dismiss">Serrar</string>
+    <string name="with_last_query">Cun l\'ultima dumonda: %1$s</string>
 </resources>

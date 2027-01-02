@@ -35,6 +35,17 @@
             </intent-filter>
         </activity>
 
+        <!-- For another app that the user shares a crash report with. -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.reports"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/shared_files" />
+        </provider>
+
         <!-- The work manager starts when it is needed, and not with the app. -->
         <provider
             android:name="androidx.startup.InitializationProvider"

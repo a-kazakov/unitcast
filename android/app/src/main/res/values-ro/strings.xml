@@ -72,4 +72,10 @@
     <string name="places">Locuri</string>
     <string name="names_of_units">Numele unităților și ale datelor</string>
     <string name="libraries">Biblioteci</string>
+
+    <string name="crashed">Aplicația s-a închis neașteptat</string>
+    <string name="save_report">Salvează raportul</string>
+    <string name="share_report">Distribuie raportul</string>
+    <string name="dismiss">Închide</string>
+    <string name="with_last_query">Cu ultima expresie: %1$s</string>
 </resources>

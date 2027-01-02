@@ -103,7 +103,7 @@ internal val rootForm = result("cos(30 deg)")
 /** What an empty field offers at the start with this [number], in the language of the app and in the United States. */
 internal fun examples(number: Int = 1): List<Example> {
     val context = RuntimeEnvironment.getApplication()
-    return runBlocking { ExampleFiles(context) { "USD" }.draw(listOf(context.getString(R.string.language)), number) }
+    return runBlocking { ExampleFiles(context) { "USD" }.draw(context.getString(R.string.language), number) }
 }
 
 /** More answers than one query has, to fill large windows. */

@@ -22,4 +22,5 @@ internal object Tags {
     const val UNIT = "unit"
     const val EXAMPLE = "example"
     const val EXPLANATION = "explanation"
+    const val CRASH = "crash"
 }

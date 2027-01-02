@@ -72,4 +72,10 @@
     <string name="places">Места</string>
     <string name="names_of_units">Називи јединица и датума</string>
     <string name="libraries">Библиотеке</string>
+
+    <string name="crashed">Апликација се неочекивано затворила</string>
+    <string name="save_report">Сачувај извештај</string>
+    <string name="share_report">Подели извештај</string>
+    <string name="dismiss">Затвори</string>
+    <string name="with_last_query">Са последњим упитом: %1$s</string>
 </resources>

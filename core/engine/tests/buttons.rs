@@ -200,6 +200,47 @@ fn a_button_types_the_right_unit() {
     }
 }
 
+/// The order of the active languages decides, and the shown one only names
+/// the answers, even if it is active too.
+#[test]
+fn buttons_are_in_the_first_language_of_the_queries() {
+    let r = request("en");
+    let catalog = unitcast_catalog::Catalog::load().unwrap();
+    for ([a, b], outside, amount, source, target) in [
+        (["de", "es"], "ar", "5 h", "hour", "minute"),
+        (["ar", "ko"], "ja", "5 km", "kilometer", "meter"),
+        (["ja", "en"], "de", "5 h", "hour", "minute"),
+    ] {
+        for active @ [first, second] in [[a, b], [b, a]] {
+            let typed = catalog.language(first).unwrap();
+            let other = catalog.language(second).unwrap();
+            for shown in [first, second, outside] {
+                let e = engine(&active, shown);
+                for (text, key) in [("", source), (amount, target)] {
+                    let place = unitcast_parser::UnitPlace::After(None);
+                    let word = typed.symbol_of(key, place);
+                    assert_ne!(word, other.symbol_of(key, place));
+                    let row = e.answer(text, &r).buttons.unwrap();
+                    let button = row.iter().find(|b| b.key == key).unwrap();
+                    assert_eq!(button.text, word, "{active:?} {shown} {text}");
+                    let start = if text.is_empty() { "5" } else { text };
+                    let full = format!("{start} {}", button.text);
+                    assert_ne!(e.answer(&full, &r).answers, [], "{full}");
+                }
+                let line = e.answer(amount, &r).parsed.unwrap().text;
+                assert_eq!(
+                    line,
+                    engine(&[shown], shown)
+                        .answer(amount, &r)
+                        .parsed
+                        .unwrap()
+                        .text
+                );
+            }
+        }
+    }
+}
+
 #[test]
 fn shared_engine_keeps_each_readers_row() {
     let e = engine(&["en", "de"], "en");

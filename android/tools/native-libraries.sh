@@ -19,9 +19,11 @@ build() {
     fi
     local variable
     variable=$(printf '%s' "$target" | tr '[:lower:]-' '[:upper:]_')
+    # The lines stay in the file under target/, which every release publishes for crash reports.
     env "CARGO_TARGET_${variable}_LINKER=$linker" \
+        CARGO_PROFILE_RELEASE_DEBUG=line-tables-only CARGO_PROFILE_RELEASE_STRIP=none \
         cargo rustc --locked --release --target "$target" -p unitcast-bindings --lib --crate-type cdylib \
-        -- -C link-arg=-Wl,-z,max-page-size=16384
+        -- -C link-arg=-Wl,-z,max-page-size=16384 -C link-arg=-Wl,--build-id
     mkdir -p "$out/$abi"
     "$bin/llvm-strip" --strip-unneeded -o "$out/$abi/libunitcast_bindings.so" \
         "${CARGO_TARGET_DIR:-target}/$target/release/libunitcast_bindings.so"

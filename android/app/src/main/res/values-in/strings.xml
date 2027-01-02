@@ -70,4 +70,10 @@
     <string name="places">Tempat</string>
     <string name="names_of_units">Nama satuan dan tanggal</string>
     <string name="libraries">Pustaka</string>
+
+    <string name="crashed">Aplikasi tertutup secara tak terduga</string>
+    <string name="save_report">Simpan laporan</string>
+    <string name="share_report">Bagikan laporan</string>
+    <string name="dismiss">Tutup</string>
+    <string name="with_last_query">Dengan kueri terakhir: %1$s</string>
 </resources>

@@ -13,6 +13,7 @@ import net.akazakov.unitcast.bindings.languageFor
 import net.akazakov.unitcast.calculation.Calculator
 import net.akazakov.unitcast.calculation.EngineCalculator
 import net.akazakov.unitcast.data.CoreUsage
+import net.akazakov.unitcast.data.CrashReports
 import net.akazakov.unitcast.data.ExampleFiles
 import net.akazakov.unitcast.data.ExampleSource
 import net.akazakov.unitcast.data.Languages
@@ -42,7 +43,8 @@ open class UnitcastApplication :
         services = createServices()
     }
 
-    protected open fun createServices(): Services = Services(this)
+    protected open fun createServices(): Services =
+        Services(this, crashes = CrashReports(this).also(CrashReports::install))
 }
 
 /** The objects that live as long as the process. */
@@ -53,6 +55,7 @@ class Services(
     val supported: () -> List<String> = { net.akazakov.unitcast.bindings.languages() },
     usage: StoredUsage = CoreUsage,
     examples: ExampleSource? = null,
+    val crashes: CrashReports = CrashReports(application),
     calculatorFor: ((Languages, UserData) -> Calculator)? = null,
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
@@ -62,14 +65,16 @@ class Services(
         scope,
         usage,
     )
-    val languages = Languages(userData, languageOf, { keyboardTags(application) }, ::systemTags)
+    private val shownLanguage = { application.getString(R.string.language) }
+
+    val languages = Languages(userData, languageOf, shownLanguage, { keyboardTags(application) }, ::systemTags)
 
     val examples: ExampleSource = examples ?: ExampleFiles(application)
 
-    val calculator: Calculator = calculatorFor?.invoke(languages, userData) ?: EngineCalculator(
+    private val engine: Calculator = calculatorFor?.invoke(languages, userData) ?: EngineCalculator(
         scope,
         activeLanguages = languages.active,
-        shownLanguage = { application.getString(R.string.language) },
+        shownLanguage,
         home = { systemLocale(application) },
         rates::current,
         is24Hour = { DateFormat.is24HourFormat(application) },
@@ -77,7 +82,13 @@ class Services(
         languageScores = { userData.languageScores.first() },
     )
 
+    val calculator: Calculator = Calculator { text, picks ->
+        crashes.remember(text)
+        engine.calculate(text, picks)
+    }
+
     init {
+        crashes.find()
         // The engine waits for the languages.
         languages.setUp()
     }

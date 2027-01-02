@@ -70,4 +70,10 @@
     <string name="places">နေရာများ</string>
     <string name="names_of_units">ယူနစ်နှင့် ရက်စွဲအမည်များ</string>
     <string name="libraries">လိုက်ဘရီများ</string>
+
+    <string name="crashed">အက်ပ် မမျှော်လင့်ဘဲ ပိတ်သွားသည်</string>
+    <string name="save_report">အစီရင်ခံစာ သိမ်းရန်</string>
+    <string name="share_report">အစီရင်ခံစာ မျှဝေရန်</string>
+    <string name="dismiss">ပိတ်ရန်</string>
+    <string name="with_last_query">နောက်ဆုံး ထည့်သွင်းချက်နှင့်အတူ- %1$s</string>
 </resources>

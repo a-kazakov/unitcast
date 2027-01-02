@@ -10,6 +10,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.rememberTextFieldState
@@ -39,6 +40,7 @@ import kotlinx.coroutines.delay
 import net.akazakov.unitcast.R
 import net.akazakov.unitcast.calculation.PickedReading
 import net.akazakov.unitcast.calculation.ShownAnswer
+import net.akazakov.unitcast.data.CrashReports
 import net.akazakov.unitcast.data.HistoryEntry
 import net.akazakov.unitcast.rates.RefreshResult
 
@@ -50,7 +52,12 @@ private const val TURN_MILLIS = 700L
 
 /** The app, connected to its view models. */
 @Composable
-fun UnitcastScreen(viewModel: UnitcastViewModel, settingsViewModel: SettingsViewModel, modifier: Modifier = Modifier) {
+fun UnitcastScreen(
+    viewModel: UnitcastViewModel,
+    settingsViewModel: SettingsViewModel,
+    crashes: CrashReports,
+    modifier: Modifier = Modifier,
+) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val field = rememberTextFieldState()
     LaunchedEffect(field, viewModel) {
@@ -83,6 +90,7 @@ fun UnitcastScreen(viewModel: UnitcastViewModel, settingsViewModel: SettingsView
         modifier,
         // Read only while a page needs them.
         settings = { settingsViewModel.state.collectAsStateWithLifecycle().value },
+        notice = { CrashNotice(crashes) },
     )
 }
 
@@ -125,6 +133,8 @@ internal fun UnitcastContent(
     actions: ScreenActions,
     modifier: Modifier = Modifier,
     settings: @Composable () -> SettingsState? = { null },
+    /** Above the examples, so it is there only while the field is empty, and typing is not disturbed. */
+    notice: @Composable () -> Unit = {},
 ) {
     var page by rememberSaveable { mutableStateOf(Page.Main) }
     val transition = rememberTransition(pageTransition(page) { page = it })
@@ -147,6 +157,7 @@ internal fun UnitcastContent(
                 },
                 onSettingsClick = { page = Page.Settings },
                 isActive = page == Page.Main,
+                notice,
             )
 
             Page.History -> HistoryScreen(
@@ -193,6 +204,7 @@ private fun MainScreen(
     onHistoryClick: () -> Unit,
     onSettingsClick: () -> Unit,
     isActive: Boolean,
+    notice: @Composable () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val guard = remember { MenuGuard() }
@@ -222,14 +234,20 @@ private fun MainScreen(
             answers = { isAlone -> Answers(shown, copy, isAlone) },
             rest = { Rest(shown, copy) },
             examples = {
-                if (isEmpty && state.examples != null) {
-                    Examples(
-                        state.examples,
-                        onClick = { query ->
-                            actions.onExample(query)
-                            field.setTextAndPlaceCursorAtEnd(query)
-                        },
-                    )
+                if (isEmpty) {
+                    Column {
+                        notice()
+                        if (state.examples != null) {
+                            Examples(
+                                state.examples,
+                                onClick = { query ->
+                                    actions.onExample(query)
+                                    field.setTextAndPlaceCursorAtEnd(query)
+                                },
+                                Modifier.weight(1f),
+                            )
+                        }
+                    }
                 }
             },
             keys = { Keys(state.units, field) },

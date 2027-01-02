@@ -31,7 +31,7 @@ class MainActivity : ComponentActivity() {
             val state = viewModel.state.collectAsStateWithLifecycle()
             val languages by remember { derivedStateOf { state.value.languages.orEmpty() } }
             UnitcastTheme(languages) {
-                UnitcastScreen(viewModel, settingsViewModel)
+                UnitcastScreen(viewModel, settingsViewModel, (application as UnitcastApplication).services.crashes)
             }
         }
         lifecycleScope.launch {

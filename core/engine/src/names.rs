@@ -100,7 +100,7 @@ impl PrintedWords for Names<'_> {
         if self.matches(id, &name, self.style != Style::Preferred) != Some(false) {
             return name;
         }
-        let mut spellings = self.engine.spellings(&[(id.to_owned(), 1)]);
+        let mut spellings = self.engine.spellings(self.language, &[(id.to_owned(), 1)]);
         if self.style != Style::Preferred {
             let symbol = self.language.symbol_of(id, UnitPlace::After(None));
             spellings.sort_by_key(|s| *s != symbol);

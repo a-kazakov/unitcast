@@ -136,6 +136,14 @@ class UnitcastViewModelTest {
     }
 
     @Test
+    fun `half of an emoji does not reach the library, which would throw`() = runTest(dispatcher) {
+        val model = model()
+        model.onTextChange("")
+        model.onTextChange("5 km \uD83D")
+        assertEquals("5 km ?", asked.last().first)
+    }
+
+    @Test
     fun `a query counts each of its units once, when it is finished`() = runTest(dispatcher) {
         val data = userData()
         val model = sampleModel(data)
@@ -258,28 +266,29 @@ class UnitcastViewModelTest {
         assertEquals(2, numbers.distinct().size)
     }
 
+    /** The language of the app in this test is English. */
     @Test
-    fun `the examples follow the language of the app and the active ones`() = runTest(dispatcher) {
-        var shown = "de"
-        val asked = mutableListOf<List<String>?>()
-        val source = ExampleSource { active, _ ->
-            asked += active
-            listOf(Example(1, shown))
+    fun `the examples are in the first language of the queries`() = runTest(dispatcher) {
+        val drawn = mutableListOf<String>()
+        val source = ExampleSource { language, _ ->
+            drawn += language
+            listOf(Example(1, language))
         }
         val data = userData()
         val languages = languagesFor(data)
         val model = model(data = data, languages = languages, examples = source)
         runCurrent()
-        assertNull("the files are read before the languages are known", asked.single())
         assertNull(model.state.value.examples)
-        languages.setUp()
-        runCurrent()
-        assertEquals(listOf(Example(1, "de")), model.state.value.examples)
-        assertEquals(listOf("en"), asked.last())
-        shown = "ja"
-        model.onStart()
-        runCurrent()
-        assertEquals(listOf(Example(1, "ja")), model.state.value.examples)
+        assertEquals("nothing is drawn that may change", emptyList<String>(), drawn)
+        val pairs = listOf(listOf("de", "es"), listOf("ar", "ko"), listOf("ja", "en"))
+        for (pair in pairs) {
+            for (order in listOf(pair, pair.reversed())) {
+                languages.choose(order)
+                runCurrent()
+                assertEquals(listOf(Example(1, order.first())), model.state.value.examples)
+            }
+        }
+        assertEquals(pairs.flatten(), drawn.distinct())
     }
 
     private fun UnitcastViewModel.tapExample() {

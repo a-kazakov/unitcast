@@ -72,6 +72,14 @@ fn tags_aliases_and_fallback() {
     let engine = Engine::new(vec!["de".into()], "es").unwrap();
     assert_eq!(engine.typed().code, "de");
     assert_eq!(engine.shown.code, "es");
+    for [a, b] in [["de", "es"], ["ar", "ko"], ["ja", "en"]] {
+        for [first, second] in [[a, b], [b, a]] {
+            let active = vec![first.into(), second.into()];
+            let engine = Engine::new(active, second).unwrap();
+            assert_eq!(engine.typed().code, first);
+            assert_eq!(engine.shown.code, second);
+        }
+    }
 }
 
 #[test]

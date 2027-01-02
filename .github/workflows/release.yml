@@ -122,9 +122,19 @@ jobs:
           # jarsigner accepts a file with no signature, so check its output instead.
           jarsigner -verify "unitcast-$TAG.aab" | grep "jar verified"
 
+      - name: Collect what makes a crash report readable
+        run: |
+          gzip -9 -c android/app/build/outputs/mapping/release/mapping.txt > "unitcast-$TAG-mapping.txt.gz"
+          mkdir symbols
+          for target in aarch64-linux-android armv7-linux-androideabi x86_64-linux-android i686-linux-android; do
+            install -D "core/target/$target/release/libunitcast_bindings.so" "symbols/$target/libunitcast_bindings.so"
+          done
+          tar -czf "unitcast-$TAG-native-symbols.tar.gz" -C symbols .
+
       - name: Tag and publish the release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "$TAG" "unitcast-$TAG.apk" "unitcast-$TAG.aab" \
+            "unitcast-$TAG-mapping.txt.gz" "unitcast-$TAG-native-symbols.tar.gz" \
             --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "One-Line Unit Converter $TAG" --generate-notes

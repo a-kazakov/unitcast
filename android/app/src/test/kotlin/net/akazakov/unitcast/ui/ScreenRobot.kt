@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -68,6 +69,7 @@ internal class ScreenRobot(private val rule: ComposeContentTestRule) {
         units: List<UnitWord> = unitsAt(result?.text.orEmpty()),
         history: List<HistoryEntry> = earlier,
         examples: List<Example> = examples(),
+        notice: @Composable () -> Unit = {},
     ) {
         this.keyboard = keyboard
         state = ScreenState(
@@ -82,7 +84,7 @@ internal class ScreenRobot(private val rule: ComposeContentTestRule) {
             DeviceConfigurationOverride(DeviceConfigurationOverride.WindowInsets(insets())) {
                 UnitcastTheme(state.languages.orEmpty(), darkTheme = dark) {
                     Box {
-                        UnitcastContent(state, field, actions, settings = { settings })
+                        UnitcastContent(state, field, actions, settings = { settings }, notice = notice)
                         // In screenshots, this hides what a real keyboard would hide.
                         Box(
                             Modifier.align(BottomCenter).fillMaxWidth().height(this@ScreenRobot.keyboard.dp).background(

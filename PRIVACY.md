@@ -1,6 +1,6 @@
 # Privacy policy of One-Line Unit Converter
 
-Effective from 30 December 2026.
+Effective from 2 January 2027.
 
 The app has no accounts, no ads and no analytics. The developer receives no data from it. Your queries never leave
 your device, except in a backup that you have turned on in Android.
@@ -12,6 +12,9 @@ your device, except in a backup that you have turned on in Android.
   first. Clearing the history does not change this.
 - **Settings**: the languages of your queries.
 - **Exchange rates**: the last ones that were downloaded.
+- **Crash reports**: the last text in the field and, if the app crashes, the technical reason. For one day after a crash
+  the app offers you a report, which you can save or share yourself. It is never sent by itself, and your last query is
+  in it only if you leave it ticked. The app deletes this data when it starts after a day.
 
 At its first launch, the app asks Android which keyboards and languages are turned on, to choose the languages of your
 queries. It stores only these, never asks again, and sends none of it. Uninstalling the app, or clearing its
@@ -20,7 +23,7 @@ storage in the Android settings, deletes everything on the device.
 ## Backup
 
 If Android backup is on, Android includes the history, the units and the settings in your device backup and
-copies them to a new one. The exchange rates are not in it. The backup belongs to you and the provider of the backup,
+copies them to a new one. The exchange rates and the crash reports are not in it. The backup belongs to you and the provider of the backup,
 usually Google; the developer has no access to it.
 
 ## Network

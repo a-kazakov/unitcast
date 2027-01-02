@@ -15,8 +15,8 @@ class ExampleFilesTest {
     private val files = ExampleFiles(RuntimeEnvironment.getApplication()) { null }
 
     /** The folder of the file with most of the drawn lines. */
-    private fun languageOf(active: List<String>?): String {
-        val drawn = runBlocking { (0 until 20).flatMap { files.draw(active, it) } }.map { "${it.group} ${it.query}" }
+    private fun folderOf(language: String): String {
+        val drawn = runBlocking { (0 until 20).flatMap { files.draw(language, it) } }.map { "${it.group} ${it.query}" }
         return File("src/main/res").list().orEmpty().filter { it.startsWith("raw") }
             .maxBy { folder -> linesOf(folder).count { it in drawn } }
     }
@@ -24,24 +24,23 @@ class ExampleFilesTest {
     private fun linesOf(folder: String) = File("src/main/res/$folder/examples.txt").readLines().drop(1).toSet()
 
     @Test
-    fun `the examples are in the language of the app if it is active, and otherwise in the first active one`() {
-        assertEquals("raw", languageOf(null))
-        assertEquals("raw", languageOf(listOf("ja", "en")))
-        assertEquals("raw-ja", languageOf(listOf("ja", "de")))
-        assertEquals("raw", languageOf(listOf("en")))
-    }
-
-    @Test
     fun `every language has its own file`() {
         val old = mapOf("en" to "raw", "he" to "raw-iw", "id" to "raw-in")
-        supportedLanguages().forEach { assertEquals(old[it] ?: "raw-$it", languageOf(listOf(it))) }
+        supportedLanguages().forEach { assertEquals(old[it] ?: "raw-$it", folderOf(it)) }
     }
 
     @Test
     @Config(qualifiers = "b+zh+Hant+TW")
-    fun `Chinese has examples in both scripts`() = assertEquals("raw-b+zh+Hant", languageOf(listOf("zh")))
+    fun `Chinese has examples in both scripts`() = assertEquals("raw-b+zh+Hant", folderOf("zh"))
+
+    @Test
+    @Config(qualifiers = "b+zh+Hant+TW")
+    fun `the language of the app plays no part`() {
+        assertEquals("raw", folderOf("en"))
+        assertEquals("raw-ja", folderOf("ja"))
+    }
 
     @Test
     @Config(qualifiers = "b+sr+Latn")
-    fun `Serbian has examples in both scripts`() = assertEquals("raw-b+sr+Latn", languageOf(listOf("en", "sr")))
+    fun `Serbian has examples in both scripts`() = assertEquals("raw-b+sr+Latn", folderOf("sr"))
 }
