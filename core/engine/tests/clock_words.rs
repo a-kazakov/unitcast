@@ -115,7 +115,7 @@ fn a_form_marking_a_target_can_follow_a_zero_divisor() {
     let e = engine(&["en", "lv"], "en");
     let r = request("en");
     let source = "(5 pm - 9 am) / 0";
-    let buttons = e.answer(source, &r).buttons.unwrap();
+    let buttons = e.answer(source, &r).buttons;
     assert!(
         buttons
             .iter()

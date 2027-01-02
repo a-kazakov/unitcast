@@ -191,7 +191,7 @@ class UnitcastViewModel(
 
     private suspend fun FlowCollector<Outcome>.outcomes(input: Input) {
         val calculation = calculator.calculate(input.text ?: return, input.picks)
-        calculation.units?.let { emit(Outcome.Offer(it)) }
+        emit(Outcome.Offer(calculation.units))
         val outcome = outcomeOf(input.text, calculation)
         val isEntered = input.stage == Stage.Entered
         when {

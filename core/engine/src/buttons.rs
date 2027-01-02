@@ -1,6 +1,6 @@
 //! A button is an edit to the query. Offer it only if parsing the edited
 //! text selects the intended unit and leaves the original amount intact.
-use crate::{Engine, Kind, Response, UnitWord, preferences::usual};
+use crate::{Engine, Kind, Request, Response, UnitWord, preferences::usual};
 use std::collections::{BTreeMap, BTreeSet};
 use std::sync::{
     Arc, Mutex,
@@ -8,10 +8,10 @@ use std::sync::{
 };
 use unitcast_catalog::{Catalog, Factor, Language};
 use unitcast_converter::Preferences;
-use unitcast_evaluator::{Evaluation, factors};
+use unitcast_evaluator::{Amount, Evaluation, factors};
 use unitcast_number::One;
 use unitcast_parser::{Expr, Node, Query, Target, UnitPlace, UnitSpelling};
-use unitcast_parser::{LocaleData, Reading, ZoneResolver};
+use unitcast_parser::{LocaleData, Reading, Span, ZoneResolver};
 
 const ROW_SIZE: usize = 24;
 
@@ -224,12 +224,15 @@ impl Engine {
         mut understood: impl FnMut(&str) -> bool,
     ) -> Option<UnitWord> {
         let symbol = self.unit_text(self.typed(), unit, UnitPlace::After(None), true);
+        // After a number a bare unit would count that number. An arrow ends the amount before it.
+        let arrow = std::iter::once(format!("→ {symbol}"));
         let mut seen = BTreeSet::new();
         let text = std::iter::once(symbol)
             .chain(std::iter::once_with(|| {
                 self.unit_text(self.typed(), unit, UnitPlace::After(None), false)
             }))
             .chain(std::iter::once_with(|| self.spellings(self.typed(), unit)).flatten())
+            .chain(arrow)
             .find(|s| seen.insert(s.clone()) && understood(s))?;
         Some(UnitWord {
             key: key.to_owned(),
@@ -281,20 +284,15 @@ impl Engine {
         })
     }
 
+    /// The other units of the amount in `tree`, as they can follow `text`.
     fn targets(
         &self,
         q: &Query,
         p: &Preferences,
         tree: &Node,
-        evaluation: &Evaluation,
+        amount: &Amount,
         response: &Response,
     ) -> Vec<UnitWord> {
-        let Evaluation::Amount(amount) = evaluation else {
-            return vec![];
-        };
-        if amount.target.is_some() || matches!(tree.kind, Expr::Convert(..)) {
-            return vec![];
-        }
         let mut seen = response
             .units
             .iter()
@@ -307,8 +305,7 @@ impl Engine {
             .map(|name| self.usual_key(name));
         let mut edited = q.clone();
         // Only the converter knows which reciprocal destinations apply.
-        // Fill remaining space with direct conversions of the same dimension,
-        // including named amounts with an empty physical dimension.
+        // Fill remaining space with direct conversions of the same dimension.
         let source = amount.source.as_ref().map(|_| amount.unit());
         let extra = self.starters(q, p).into_iter().filter(|key| {
             self.catalog.expression(key).is_some_and(|u| {
@@ -326,30 +323,88 @@ impl Engine {
             .collect()
     }
 
+    /// The row of the text before `span`, and that row as it can follow the whole text: after a
+    /// word for a conversion, as in `5 km to`, the amount before it still waits for its target.
+    fn before(&self, q: &Query, r: &Request, span: Span) -> (Vec<UnitWord>, Vec<UnitWord>) {
+        let start = Span {
+            start: 0,
+            end: span.start,
+        };
+        let Some(text) = start.text(&q.text).filter(|s| s.len() < q.text.len()) else {
+            return Default::default();
+        };
+        let (before, tree) = self.read(text, r);
+        let after = tree
+            .filter(|_| before.answers.iter().all(|a| a.kind != Kind::Number))
+            .map(|tree| self.introduced(q, &tree, &before.buttons))
+            .unwrap_or_default();
+        (before.buttons, after)
+    }
+
+    /// The `words` that convert the amount in `tree` when they follow the whole text. If the first
+    /// one does not, the end of the text is not a word for a conversion.
+    fn introduced(&self, q: &Query, tree: &Node, words: &[UnitWord]) -> Vec<UnitWord> {
+        let mut edited = q.clone();
+        let mut after = words.iter().map(|word| {
+            let unit = self.catalog.expression(&word.key)?;
+            self.after_amount(&word.key, &unit, tree, &q.text, &mut edited)
+        });
+        let Some(first) = after.next().flatten() else {
+            return vec![];
+        };
+        std::iter::once(first).chain(after.flatten()).collect()
+    }
+
+    /// The units that may follow a text. They depend on the text and the request only.
     pub(crate) fn buttons(
         &self,
         q: &Query,
         p: &Preferences,
+        r: &Request,
         tree: Option<&Node>,
         evaluation: Option<&Evaluation>,
         response: &Response,
-    ) -> Option<Vec<UnitWord>> {
-        if let Some(first) = response.answers.first() {
-            if first.kind != Kind::Number {
-                return Some(self.targets(q, p, tree?, evaluation?, response));
-            }
-        } else {
-            let text = q.text.trim_end();
-            let digits = text.strip_suffix(['.', ',']).unwrap_or(text);
-            if !text.is_empty() && !digits.ends_with(|c: char| c.is_ascii_digit()) {
-                return None;
-            }
+    ) -> Vec<UnitWord> {
+        let kind = response.answers.first().map(|a| a.kind);
+        if let (Some(tree), Some(Evaluation::Amount(amount))) = (tree, evaluation)
+            && kind.is_some_and(|kind| kind != Kind::Number)
+        {
+            let Expr::Convert(_, Target::Unit(target), _) = &tree.kind else {
+                return if amount.target.is_some() {
+                    vec![]
+                } else {
+                    self.targets(q, p, tree, amount, response)
+                };
+            };
+            // A unit can be a word for a conversion too, as in `5 km in`.
+            let end = q.text.trim_end().encode_utf16().count();
+            return target
+                .iter()
+                .map(|factor| factor.span)
+                .find(|span| span.end == end)
+                .filter(|span| {
+                    let word = span.text(&q.text);
+                    word.is_some_and(|word| self.parser.introduces_target(word))
+                })
+                .map_or_else(Vec::new, |span| self.before(q, r, span).1);
+        }
+        if kind.is_some_and(|kind| kind != Kind::Number) {
+            return vec![];
+        }
+        let text = q.text.trim_end();
+        let digits = text.strip_suffix(['.', ',']).unwrap_or(text);
+        if let Some(error) = &response.error
+            && error.span.start > 0
+            && !digits.ends_with(|c: char| c.is_ascii_digit())
+        {
+            let (before, after) = self.before(q, r, error.span);
+            return if after.is_empty() { before } else { after };
         }
         if let Ok(previous) = self.words.previous.lock()
             && let Some(last) = previous.as_ref().filter(|last| last.matches(q, p))
             && let Some(words) = &last.words
         {
-            return Some(words.clone());
+            return words.clone();
         }
         let (mut edited, zones) = without_choices(q);
         let words = self
@@ -364,7 +419,7 @@ impl Engine {
         {
             last.words = Some(words.clone());
         }
-        Some(words)
+        words
     }
 }
 

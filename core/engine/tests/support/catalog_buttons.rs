@@ -48,7 +48,7 @@ fn cancelling_an_isolated_word_does_not_change_the_next_edit() {
         } else {
             e.versions(&q, &mut prefs);
             q.cancelled = cancelled;
-            e.buttons(&q, &prefs, None, None, &Response::default());
+            e.buttons(&q, &prefs, &r, None, None, &Response::default());
         }
         let (q, mut next) = e.settings("", &r);
         e.versions(&q, &mut next);
@@ -160,7 +160,7 @@ fn all_catalog_and_compound_buttons() {
                     .iter()
                     .filter_map(|a| a.key.as_ref())
                     .any(|answer| e.usual_key(answer) != *key)
-                && result.buttons.unwrap_or_default().is_empty()
+                && result.buttons.is_empty()
             {
                 empty.push(text);
             }

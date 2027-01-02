@@ -47,6 +47,19 @@ pub(crate) enum Sense {
 pub(crate) type Weights = BTreeMap<String, f64>;
 
 impl Parser {
+    pub(crate) fn has_role(&self, word: &str, role: impl Fn(Production) -> bool) -> bool {
+        self.words.get(&folded_key(word)).is_some_and(|entries| {
+            entries
+                .iter()
+                .any(|w| matches!(w.sense, Sense::Role(p, _) if role(p)))
+        })
+    }
+
+    /// Whether a target of a conversion can follow this word.
+    pub fn introduces_target(&self, word: &str) -> bool {
+        self.has_role(word, |p| matches!(p, Production::Target))
+    }
+
     pub fn new(data: ParserData, rules: Vec<Rule>) -> Result<Self, ConfigError> {
         let mut known = BTreeSet::new();
         let mut roles: BTreeMap<_, Vec<_>> = BTreeMap::new();

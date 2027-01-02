@@ -190,8 +190,8 @@ pub struct Response {
     pub units: Vec<String>,
     pub languages: Vec<String>,
     pub readings: Vec<Pick>,
-    /// None keeps the previous row while an unfinished query is edited.
-    pub buttons: Option<Vec<UnitWord>>,
+    /// The units that may follow the text, whatever was typed before it.
+    pub buttons: Vec<UnitWord>,
 }
 
 pub struct Record {

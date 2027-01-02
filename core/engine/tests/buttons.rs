@@ -2,6 +2,7 @@
 #![allow(clippy::unwrap_used, clippy::indexing_slicing)]
 
 mod support;
+use std::collections::BTreeSet;
 use support::*;
 use unitcast::*;
 
@@ -18,7 +19,6 @@ fn liked(entries: &[(&str, f64)]) -> Request {
 fn keys(e: &Engine, text: &str, r: &Request) -> Vec<String> {
     e.answer(text, r)
         .buttons
-        .unwrap()
         .into_iter()
         .map(|button| button.key)
         .collect()
@@ -82,8 +82,81 @@ fn starters_and_edits() {
     ] {
         assert_eq!(keys(&e, text, &habits), best, "{text}");
     }
-    for text in ["50 kilom", "50 CHF in", "50 CHF +"] {
-        assert_eq!(e.answer(text, &habits).buttons, None, "{text}");
+    assert_eq!(keys(&e, "50 kilom", &habits), best);
+}
+
+#[test]
+fn an_unfinished_text_has_the_units_of_the_amount_before_the_rest() {
+    let e = engine(&["en"], "en");
+    let r = request("en");
+    for (amount, rest) in [
+        ("20 deg", &["i", "in", "to", "converted to", "+"][..]),
+        ("5 km", &["in", "to", "t", "foo bar"]),
+        ("100 USD", &["in", "to", "*"]),
+        ("30 mpg", &["in", "to"]),
+        ("(3 m)^2", &["to"]),
+    ] {
+        let targets = keys(&e, amount, &r);
+        assert!(!targets.is_empty(), "{amount}");
+        for rest in rest {
+            let text = format!("{amount} {rest}");
+            assert_eq!(keys(&e, &text, &r), targets, "{text}");
+        }
+        for button in e.answer(&format!("{amount} to"), &r).buttons {
+            let full = format!("{amount} to {}", button.text);
+            let after = e.answer(&full, &r);
+            assert_eq!(after.answers[0].key, Some(button.key), "{full}");
+        }
+    }
+    // The target is there, and it is not a word for a conversion after another one.
+    for text in ["5 km in mi", "30 cm to in"] {
+        assert!(keys(&e, text, &r).is_empty(), "{text}");
+    }
+}
+
+#[test]
+fn a_text_has_the_same_buttons_however_it_arrives() {
+    let r = request("en");
+    let row = |e: &Engine, text: &str| e.answer(text, &r).buttons;
+    let typed = engine(&["en"], "en");
+    for text in [
+        "20 deg in",
+        "5 km + 3 mi to",
+        "100 USD in EUR",
+        "9 am to 5 pm",
+    ] {
+        let steps: Vec<_> = text
+            .char_indices()
+            .map(|(i, c)| &text[..i + c.len_utf8()])
+            .map(|part| (part, row(&typed, part)))
+            .collect();
+        assert_eq!(
+            row(&engine(&["en"], "en"), text),
+            row(&typed, text),
+            "{text}"
+        );
+        for (part, buttons) in steps.iter().rev() {
+            assert_eq!(&row(&typed, part), buttons, "{part}");
+        }
+    }
+}
+
+#[test]
+fn the_form_of_a_calculation_does_not_change_the_buttons() {
+    let e = engine(&["en"], "en");
+    let r = request("en");
+    for amount in [
+        "5 km", "750 ml", "30°", "100 USD", "60 mph", "3 m^2", "30 mpg",
+    ] {
+        let row = keys(&e, amount, &r).into_iter().collect::<BTreeSet<_>>();
+        for text in [
+            format!("{amount} * 2"),
+            format!("2 * {amount}"),
+            format!("({amount}) * 2"),
+        ] {
+            let other = keys(&e, &text, &r).into_iter().collect::<BTreeSet<_>>();
+            assert_eq!(other, row, "{text}");
+        }
     }
 }
 
@@ -105,7 +178,7 @@ fn targets_follow_answers_without_changing_the_amount() {
     for (text, own) in [("50 CHF", "CHF"), ("5 km + 3 mi", "kilometer")] {
         assert!(!keys(&e, text, &habits).iter().any(|s| s == own));
     }
-    for text in ["50 CHF in USD", "now", "750 ml * 12"] {
+    for text in ["50 CHF in USD", "now"] {
         assert!(keys(&e, text, &habits).is_empty(), "{text}");
     }
     for text in ["5 GB", "60 mph", "3 h", "200 kWh", "1 acre", "20 °C"] {
@@ -121,9 +194,15 @@ fn targets_follow_answers_without_changing_the_amount() {
     assert_eq!(keys(&e, "", &heights)[0], "foot");
     let r = request("en");
     assert_eq!(keys(&e, "5 cm", &r)[0], "inch");
-    for text in ["750 ml * 12", "17:00 - 8:20", "10 kg / 4", "5 km + 3 mi"] {
+    for text in [
+        "750 ml * 12",
+        "(3 m)^2",
+        "17:00 - 8:20",
+        "10 kg / 4",
+        "5 km + 3 mi",
+    ] {
         let before = e.answer(text, &r);
-        for button in before.buttons.unwrap() {
+        for button in before.buttons {
             let full = format!("{text} {}", button.text);
             let after = e.answer(&full, &r);
             let main = after.answers.first().unwrap();
@@ -150,7 +229,7 @@ fn a_button_types_the_right_unit() {
         ("USD/hour", "USD/h"),
         ("nanometer", "nm"),
     ] {
-        let row = e.answer("", &liked(&[(key, 9.)])).buttons.unwrap();
+        let row = e.answer("", &liked(&[(key, 9.)])).buttons;
         assert_eq!(
             row.iter().find(|b| b.key == key).unwrap().text,
             word,
@@ -161,17 +240,13 @@ fn a_button_types_the_right_unit() {
         ("nautical-mile", "nanometer", "nanometers"),
         ("fluid-ounce", "ounce", "oz avdp"),
     ] {
-        let row = e
-            .answer("", &liked(&[(fav, 5.), (key, 2.)]))
-            .buttons
-            .unwrap();
+        let row = e.answer("", &liked(&[(fav, 5.), (key, 2.)])).buttons;
         assert_eq!(row.iter().find(|b| b.key == key).unwrap().text, word);
     }
     let r = liked(&[("/month", 5.)]);
     let button = e
         .answer("", &r)
         .buttons
-        .unwrap()
         .into_iter()
         .find(|b| b.key == "/month")
         .unwrap();
@@ -189,7 +264,7 @@ fn a_button_types_the_right_unit() {
         ("20 °C", "fahrenheit"),
     ] {
         let r = liked(&[(key, 9.)]);
-        let row = e.answer(amount, &r).buttons.unwrap();
+        let row = e.answer(amount, &r).buttons;
         let button = row.iter().find(|b| b.key == key).unwrap();
         let full = format!("{amount} {}", button.text);
         assert_eq!(
@@ -220,7 +295,7 @@ fn buttons_are_in_the_first_language_of_the_queries() {
                     let place = unitcast_parser::UnitPlace::After(None);
                     let word = typed.symbol_of(key, place);
                     assert_ne!(word, other.symbol_of(key, place));
-                    let row = e.answer(text, &r).buttons.unwrap();
+                    let row = e.answer(text, &r).buttons;
                     let button = row.iter().find(|b| b.key == key).unwrap();
                     assert_eq!(button.text, word, "{active:?} {shown} {text}");
                     let start = if text.is_empty() { "5" } else { text };
@@ -255,11 +330,7 @@ fn shared_engine_keeps_each_readers_row() {
             let shared = &e;
             scope.spawn(move || {
                 for text in ["", "5", "500", "1/2", "50", ""] {
-                    assert_eq!(
-                        shared.answer(text, r).buttons.as_ref(),
-                        want.as_ref(),
-                        "{text}"
-                    );
+                    assert_eq!(&shared.answer(text, r).buttons, want, "{text}");
                 }
             });
         }
@@ -270,7 +341,6 @@ fn shared_engine_keeps_each_readers_row() {
 fn appended_targets_respect_the_last_number_and_conversion_words() {
     let e = engine(&["en"], "en");
     let r = request("en");
-    assert!(keys(&e, "(3 m)^2", &r).is_empty());
     for (text, key, word) in [
         ("5 pm - 9 am", "hour", "h"),
         ("tomorrow at midnight - now", "hour", "h"),
@@ -285,7 +355,7 @@ fn appended_targets_respect_the_last_number_and_conversion_words() {
         ("80 € 20% off", "USD", "USD"),
         ("5 m * asin(0.5)", "foot", "ft"),
     ] {
-        let buttons = e.answer(text, &r).buttons.unwrap();
+        let buttons = e.answer(text, &r).buttons;
         assert!(
             buttons.iter().any(|b| b.key == key && b.text == word),
             "{text} → {buttons:?}"
@@ -307,7 +377,7 @@ fn a_target_after_a_call_can_convert_the_whole_sum() {
         ("$80 + 20% of $50 * sinh(1)", "EUR"),
     ] {
         let before = e.answer(input, &r);
-        let buttons = before.buttons.unwrap();
+        let buttons = before.buttons;
         let word = buttons.iter().find(|entry| entry.key == unit);
         assert!(word.is_some(), "{input} → {buttons:?}");
         let edited = e.answer(&format!("{input} {}", word.unwrap().text), &r);
@@ -356,7 +426,7 @@ fn additional_targets_preserve_the_expression_and_displayed_amount() {
         let r = request(format);
         let before = e.answer(text, &r);
         let line = before.parsed.unwrap().text;
-        let row = before.buttons.unwrap();
+        let row = before.buttons;
         assert!(row.iter().any(|b| b.key == required), "{text}: {row:?}");
         for button in row {
             let query = format!("{text} {}", button.text);
@@ -381,7 +451,7 @@ fn inverse_targets_after_a_leading_symbol_keep_the_original_currency() {
     let r = request("en");
     for text in ["1 / USD 10", "1 / $10", "cosh(i*pi) / 15% off $89"] {
         let result = e.answer(text, &r);
-        let buttons = result.buttons.unwrap();
+        let buttons = result.buttons;
         assert_eq!(buttons[0].key, "/USD", "{text}");
         for suffix in ["USD⁻¹", "USD^-1"] {
             let edit = format!("{text} {suffix}");
@@ -401,7 +471,7 @@ fn a_scale_before_a_unit_stays_a_scale_when_a_target_is_added() {
     let e = engine(&["en"], "en");
     let r = request("en");
     let answer = e.answer("5k miles", &r);
-    let buttons = answer.buttons.unwrap();
+    let buttons = answer.buttons;
     let target = buttons.iter().find(|b| b.key == "inch").unwrap();
     assert_eq!(target.text, "in");
     let converted = e.answer(&format!("5k miles {}", target.text), &r);
@@ -420,7 +490,7 @@ fn a_bare_denominator_can_be_followed_by_a_compound_target() {
         ("$20/h for TeV", "USD/hour/joule"),
     ] {
         let original = e.answer(text, &r);
-        let buttons = original.buttons.unwrap();
+        let buttons = original.buttons;
         let word = buttons.iter().find(|button| button.key == key).unwrap();
         let converted = e.answer(&format!("{text} {}", word.text), &r);
         assert_eq!(converted.answers[0].key.as_deref(), Some(key));
@@ -448,7 +518,7 @@ fn a_target_after_a_divisor_converts_the_entire_quotient() {
         let e = engine(&[code], code);
         let r = request("en");
         let original = e.answer(amount, &r);
-        let buttons = original.buttons.unwrap();
+        let buttons = original.buttons;
         assert!(
             buttons.iter().any(|b| b.key == key && b.text == target),
             "{amount} → {buttons:?}"
@@ -489,7 +559,7 @@ fn a_number_suffix_may_already_be_a_duration_in_another_active_language() {
         let e = engine(&[language, "en"], "en");
         let amount = e.answer(text, &r);
         assert_eq!(amount.parsed.unwrap().text, original);
-        let buttons = amount.buttons.unwrap();
+        let buttons = amount.buttons;
         let option = buttons.iter().find(|b| b.key == target);
         assert!(option.is_some(), "{language} {text} → {buttons:?}");
         let converted = e.answer(&format!("{text} {}", option.unwrap().text), &r);
@@ -512,7 +582,7 @@ fn an_implicit_part_can_have_a_target_that_doubles_as_a_conversion_word() {
         let r = request("en");
         for amount in ["5 ft 11", "1 m 80"] {
             let original = e.answer(amount, &r);
-            let buttons = original.buttons.unwrap();
+            let buttons = original.buttons;
             assert!(
                 buttons
                     .iter()
@@ -537,7 +607,7 @@ fn an_implicit_part_can_have_a_target_that_doubles_as_a_conversion_word() {
 }
 
 #[test]
-fn retained_buttons_complete_a_conversion_in_every_language() {
+fn buttons_complete_a_conversion_in_every_language() {
     let mut failures = Vec::new();
     for code in language_codes() {
         let words = unitcast_catalog::language_files(code).unwrap().words;
@@ -550,13 +620,8 @@ fn retained_buttons_complete_a_conversion_in_every_language() {
             .unwrap();
         let e = engine(&[code], code);
         let r = request(code);
-        let amount = e.answer("20°", &r);
         let pending = format!("20° {marker}");
-        let row = e
-            .answer(&pending, &r)
-            .buttons
-            .or(amount.buttons)
-            .unwrap_or_default();
+        let row = e.answer(&pending, &r).buttons;
         if row.is_empty() {
             failures.push(format!("{code} {pending} has no buttons"));
         }

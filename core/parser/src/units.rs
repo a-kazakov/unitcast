@@ -424,18 +424,11 @@ impl<'a> Reader<'a> {
     }
 
     fn has_role(&self, token: &Token, role: impl Fn(Production) -> bool) -> bool {
-        self.parser
-            .words
-            .get(&folded_key(&token.text))
-            .is_some_and(|entries| {
-                entries
-                    .iter()
-                    .any(|w| matches!(w.sense, Sense::Role(p, _) if role(p)))
-            })
+        self.parser.has_role(&token.text, role)
     }
 
     pub fn converts(&self, token: &Token) -> bool {
-        self.has_role(token, |p| matches!(p, Production::Target))
+        self.parser.introduces_target(&token.text)
     }
 
     pub fn divides(&self, token: &Token) -> bool {

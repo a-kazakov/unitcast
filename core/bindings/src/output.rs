@@ -172,7 +172,7 @@ pub struct Output {
     pub units: Vec<String>,
     pub languages: Vec<String>,
     pub readings: Vec<String>,
-    pub buttons: Option<Vec<Button>>,
+    pub buttons: Vec<Button>,
     pub record: Option<Recorded>,
 }
 impl Output {
@@ -233,14 +233,14 @@ impl Output {
             uses_rates: result.uses_rates,
             many_targets: result.many_targets,
             readings: result.readings.iter().map(Pick::encode).collect(),
-            buttons: result.buttons.map(|list| {
-                list.into_iter()
-                    .map(|b| Button {
-                        key: b.key,
-                        text: b.text,
-                    })
-                    .collect()
-            }),
+            buttons: result
+                .buttons
+                .into_iter()
+                .map(|b| Button {
+                    key: b.key,
+                    text: b.text,
+                })
+                .collect(),
         }
     }
 }

@@ -101,7 +101,7 @@ class UnitcastViewModelTest {
             )
         }
         val today = LocalDate.of(2026, 12, 29)
-        return Calculation(response, today, today, units = null)
+        return Calculation(response, today, today, units = emptyList())
     }
 
     /** With the prepared answers for the units that the user prefers. */

@@ -83,24 +83,23 @@ impl Engine {
         if span.end > 20_000 {
             return Response::failure(Reason::TooComplex, span);
         }
-        std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| self.run(text, r)))
+        std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| self.read(text, r).0))
             .unwrap_or_else(|_| Response::failure(Reason::Internal, span))
     }
 
-    fn run(&self, text: &str, r: &Request) -> Response {
+    /// The response to a text and what it means.
+    pub(crate) fn read(&self, text: &str, r: &Request) -> (Response, Option<Node>) {
         let stopped = || {
             r.cancelled
                 .as_ref()
                 .is_some_and(|cancelled| cancelled.load(std::sync::atomic::Ordering::Relaxed))
         };
         let interrupted = || {
-            Response::failure(
-                Reason::TooComplex,
-                Span {
-                    start: 0,
-                    end: text.encode_utf16().count(),
-                },
-            )
+            let span = Span {
+                start: 0,
+                end: text.encode_utf16().count(),
+            };
+            (Response::failure(Reason::TooComplex, span), None)
         };
         if stopped() {
             return interrupted();
@@ -118,8 +117,8 @@ impl Engine {
             Ok(p) => p,
             Err(e) => {
                 let mut response = Response::failure(e.reason.into(), e.span);
-                response.buttons = self.buttons(&q, &prefs, None, None, &response);
-                return response;
+                response.buttons = self.buttons(&q, &prefs, r, None, None, &response);
+                return (response, None);
             }
         };
         let here = self.parser.data.zones.name_of(&r.zone);
@@ -167,11 +166,12 @@ impl Engine {
         response.buttons = self.buttons(
             &q,
             &prefs,
+            r,
             Some(&parsed.tree),
             result.as_ref().ok(),
             &response,
         );
-        response
+        (response, Some(parsed.tree.clone()))
     }
 }
 

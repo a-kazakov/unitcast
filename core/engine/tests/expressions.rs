@@ -178,7 +178,7 @@ fn implicit_conversion_preserves_the_price_and_its_duration() {
     let r = request("en");
     let result = e.answer("$30/h for 30m", &r);
     assert_eq!(result.menus.len(), 2);
-    assert_eq!(result.buttons.unwrap().len(), 5);
+    assert_eq!(result.buttons.len(), 5);
     for (target, expected) in [("USD", "15.00 USD"), ("EUR", "14.06 EUR")] {
         let response = e.answer(&format!("$30/h for 30m {target}"), &r);
         assert_eq!(response.answers.first().unwrap().text, expected);

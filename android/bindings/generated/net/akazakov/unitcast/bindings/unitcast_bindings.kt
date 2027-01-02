@@ -3144,7 +3144,7 @@ data class Output (
     , 
     var `readings`: List<kotlin.String>
     , 
-    var `buttons`: List<Button>?
+    var `buttons`: List<Button>
     , 
     var `record`: Recorded?
     
@@ -3190,7 +3190,7 @@ public object FfiConverterTypeOutput: FfiConverterRustBuffer<Output> {
             FfiConverterSequenceString.read(buf),
             FfiConverterSequenceString.read(buf),
             FfiConverterSequenceString.read(buf),
-            FfiConverterOptionalSequenceTypeButton.read(buf),
+            FfiConverterSequenceTypeButton.read(buf),
             FfiConverterOptionalTypeRecorded.read(buf),
         )
     }
@@ -3205,7 +3205,7 @@ public object FfiConverterTypeOutput: FfiConverterRustBuffer<Output> {
             FfiConverterSequenceString.allocationSize(value.`units`) +
             FfiConverterSequenceString.allocationSize(value.`languages`) +
             FfiConverterSequenceString.allocationSize(value.`readings`) +
-            FfiConverterOptionalSequenceTypeButton.allocationSize(value.`buttons`) +
+            FfiConverterSequenceTypeButton.allocationSize(value.`buttons`) +
             FfiConverterOptionalTypeRecorded.allocationSize(value.`record`)
     )
 
@@ -3219,7 +3219,7 @@ public object FfiConverterTypeOutput: FfiConverterRustBuffer<Output> {
             FfiConverterSequenceString.write(value.`units`, buf)
             FfiConverterSequenceString.write(value.`languages`, buf)
             FfiConverterSequenceString.write(value.`readings`, buf)
-            FfiConverterOptionalSequenceTypeButton.write(value.`buttons`, buf)
+            FfiConverterSequenceTypeButton.write(value.`buttons`, buf)
             FfiConverterOptionalTypeRecorded.write(value.`record`, buf)
     }
 }
@@ -4159,38 +4159,6 @@ public object FfiConverterOptionalTypeSavedEntry: FfiConverterRustBuffer<SavedEn
         } else {
             buf.put(1)
             FfiConverterTypeSavedEntry.write(value, buf)
-        }
-    }
-}
-
-
-
-
-/**
- * @suppress
- */
-public object FfiConverterOptionalSequenceTypeButton: FfiConverterRustBuffer<List<Button>?> {
-    override fun read(buf: ByteBuffer): List<Button>? {
-        if (buf.get().toInt() == 0) {
-            return null
-        }
-        return FfiConverterSequenceTypeButton.read(buf)
-    }
-
-    override fun allocationSize(value: List<Button>?): ULong {
-        if (value == null) {
-            return 1UL
-        } else {
-            return 1UL + FfiConverterSequenceTypeButton.allocationSize(value)
-        }
-    }
-
-    override fun write(value: List<Button>?, buf: ByteBuffer) {
-        if (value == null) {
-            buf.put(0)
-        } else {
-            buf.put(1)
-            FfiConverterSequenceTypeButton.write(value, buf)
         }
     }
 }
