@@ -18,3 +18,8 @@
 3 glims by 4 glims	3 glims × 4 glims
 now by 3	IncompatibleUnits: now by 3
 3 by	Incomplete: by
+3 by 4 glims	3 glims × 4 glims
+3 parme 2 blips in bloops	3 × 2 blips → bloops
+3 pote 4 blips	3 blips × 4 blips
+3 pote 4 glims	3 × 4 glims
+20% by 5 blorps	20% × 5 blorps

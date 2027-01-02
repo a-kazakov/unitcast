@@ -152,3 +152,4 @@ sin(30 степени) | sin(30 degrees)
 курс на доларот | 1 USD
 2026 со римски броеви | 2026 → Roman numerals
 колку дена има 2028 | January 1, 2029 − January 1, 2028 → days
+4 по 5 m | 4 meters × 5 meters

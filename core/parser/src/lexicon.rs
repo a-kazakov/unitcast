@@ -7,6 +7,7 @@ use unitcast_number::finite_decimal;
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum ConfigError {
     DuplicateRule(String),
+    InvalidRelation(String),
     UnknownRole(String),
     MissingUnit(String),
     InvalidSpelling(String),
@@ -48,16 +49,7 @@ pub(crate) type Weights = BTreeMap<String, f64>;
 
 impl Parser {
     pub fn new(data: ParserData, rules: Vec<Rule>) -> Result<Self, ConfigError> {
-        let mut known = BTreeSet::new();
-        let mut roles: BTreeMap<_, Vec<_>> = BTreeMap::new();
-        for rule in rules {
-            if !known.insert(rule.id) {
-                return Err(ConfigError::DuplicateRule(rule.id.into()));
-            }
-            for (tag, part) in rule.roles {
-                roles.entry(tag).or_default().push(part)
-            }
-        }
+        let mut roles = registry(&rules)?;
         if !data.angles.contains(&data.circular) {
             return Err(ConfigError::MissingUnit(data.circular.clone()));
         }

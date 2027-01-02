@@ -23,4 +23,4 @@ noon home far away	Dudeka 29, 2026, 12:00 late home in region far away
 now unix	now → unix
 255 base 16	255 → base 16
 20% on 5	5 + 20% × 5
-20% on 5%	IncompatibleUnits: 20% on 5%
+20% on 5%	(5 + 20% × 5)%

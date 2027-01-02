@@ -90,3 +90,5 @@ kg당 5000원 | 5000 KRW/kilogram
 달러 환율 | 1 USD
 2026 로마 숫자로 | 2026 → Roman numerals
 32.12345 도를 도+분+초로 | 32.12345 degrees → degrees + arcminutes + arcseconds
+4 곱하기 5 m | 4 × 5 meters
+3 m 곱하기 4 m | 3 meters × 4 meters

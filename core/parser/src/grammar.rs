@@ -31,6 +31,7 @@ pub(crate) struct Reader<'a> {
     pub words: Vec<WordAt<'a>>,
     pub at: usize,
     pub penalty: i32,
+    pub attachment: Attachment,
     pub alternate_suffixes: usize,
     pub literal_units: std::collections::BTreeSet<Span>,
     pub depth: u8,
@@ -53,6 +54,7 @@ impl<'a> Reader<'a> {
             words,
             at: 0,
             penalty: 0,
+            attachment: Attachment::default(),
             alternate_suffixes: 0,
             literal_units: Default::default(),
             depth: 0,
@@ -140,7 +142,7 @@ impl<'a> Reader<'a> {
             self.span(),
         )
     }
-    pub fn finish(&mut self) -> Result<(Node, i32, bool)> {
+    pub fn finish(&mut self) -> Result<(Node, i32, bool, bool)> {
         let first = self.read_sentence();
         if first.is_ok()
             || self.words.len() > 64
@@ -172,6 +174,7 @@ impl<'a> Reader<'a> {
             if let Ok(result) = other.read_sentence() {
                 self.literal_units = other.literal_units;
                 self.alternate_suffixes = other.alternate_suffixes;
+                self.attachment = other.attachment;
                 return Ok(result);
             }
         }
@@ -194,6 +197,7 @@ impl<'a> Reader<'a> {
             if let Ok(result) = other.read_sentence() {
                 self.literal_units = other.literal_units;
                 self.alternate_suffixes = other.alternate_suffixes;
+                self.attachment = other.attachment;
                 return Ok(result);
             }
         }
@@ -219,6 +223,7 @@ impl<'a> Reader<'a> {
             {
                 self.literal_units = other.literal_units;
                 self.alternate_suffixes = other.alternate_suffixes;
+                self.attachment = other.attachment;
                 return Ok(result);
             }
         }
@@ -267,7 +272,7 @@ impl<'a> Reader<'a> {
         result
     }
 
-    fn read_sentence(&mut self) -> Result<(Node, i32, bool)> {
+    fn read_sentence(&mut self) -> Result<(Node, i32, bool, bool)> {
         let mut value = self.sentence_value().map_err(|mut e| {
             if e.reason == Reason::IncompatibleUnits
                 && let Some(first) = self.words.first()
@@ -335,6 +340,7 @@ impl<'a> Reader<'a> {
             *value.node,
             self.penalty,
             self.parser.dimensions.contains(&value.shape.dim),
+            value.reciprocal,
         ))
     }
     // A single implied count belongs to the numerator alone.
@@ -450,7 +456,7 @@ impl<'a> Reader<'a> {
                 && self.at != first
                 && (self.operator() == Some(Operator::Divide) && !self.fraction_bar()
                     || w.multiplies() && self.unit_after(1).is_none()
-                    || w.alt.has(|p| matches!(p, Infix(PRODUCT, ..))))
+                    || w.alt.has(|p| p.infix_level() == Some(PRODUCT)))
             {
                 break;
             }
@@ -466,7 +472,7 @@ impl<'a> Reader<'a> {
                         || next.alt.has(|p| {
                             matches!(
                                 p,
-                                JoinUnits | Infix(..) | Production::Target | SuffixRelation(..)
+                                JoinUnits | Infix(..) | Production::Target | Postposed(..)
                             )
                         })
                 })
@@ -539,7 +545,9 @@ impl<'a> Reader<'a> {
                     && self.get(1).is_some_and(|n| n.alt.unit.is_some())
                     && !self.next_target())
             {
-                if !w.alt.has(|r| matches!(r, Infix(CONVERSION | PRODUCT, ..)))
+                if !w
+                    .alt
+                    .has(|r| matches!(r.infix_level(), Some(CONVERSION | PRODUCT)))
                     || !self.get(1).is_some_and(|n| n.numeric())
                 {
                     return Err(self.failure(Reason::Syntax));
@@ -568,7 +576,7 @@ impl<'a> Reader<'a> {
                         .get(start)
                         .is_some_and(|t| t.alt.has(|p| matches!(p, DecreasePrefix))))
                 && !self.has(|p| matches!(p, ScalePart))
-                && self.has(|p| matches!(p, Infix(CONVERSION | PRODUCT | SUM, ..)))
+                && self.has(|p| matches!(p.infix_level(), Some(CONVERSION | PRODUCT | SUM)))
             {
                 left = self.remaining_percent(left)?;
                 break;
@@ -654,13 +662,16 @@ impl<'a> Reader<'a> {
                         })
                 })
             {
+                // A partitive suffix completes its preceding measurement.
+                if w.alt.has(|p| matches!(p, PartSuffix)) {
+                    self.penalty = self.penalty.saturating_sub(weights::SHARED_CONJUNCTION);
+                }
                 left = self.suffix_time(left)?;
                 continue;
             }
             if min <= PHRASE
                 && !left.moment()
-                && w.alt
-                    .has(|p| matches!(p, SuffixRelation(..) | RangeStartSuffix))
+                && w.alt.has(|p| matches!(p, Postposed(..) | RangeStartSuffix))
                 && self.get(1).is_some_and(|v| v.numeric())
                 && (2..=3).any(|offset| {
                     self.get(offset).is_some_and(|t| {
@@ -728,7 +739,6 @@ impl<'a> Reader<'a> {
                 continue;
             }
             if let Some(operator) = self.operator()
-                && !(left.plain() && self.has(|p| matches!(p, Sides)))
                 && !self.has(|p| matches!(p, LeadingRate))
                 && !(left.plain() && self.has(|p| matches!(p, ScalePart)))
             {
@@ -819,6 +829,11 @@ impl<'a> Reader<'a> {
                     }
                 }
                 let span = left.span().union(self.previous());
+                if operator == Operator::Multiply
+                    && (left.article.is_some() || rhs.article.is_some())
+                {
+                    self.score_articles(&left, &rhs, Action::Multiply);
+                }
                 let result = self.binary(operator, left, rhs);
                 left = result.map_err(|mut e| {
                     if e.reason == Reason::IncompatibleUnits {
@@ -886,18 +901,11 @@ impl<'a> Reader<'a> {
                 left = self.per_unit(left, units.list)?;
                 continue;
             }
-            let operation = w.alt.roles().find_map(|(part, _)| {
-                if let Infix(level, right, apply) = part {
-                    Some((level, right, apply))
-                } else {
-                    None
-                }
-            });
-            if let Some((level, right, apply)) = operation {
+            if let Some(row) = w.alt.relation(Position::Between) {
                 let (level, right) = if self.alternate_scope == Some(self.at) {
                     (CONVERSION, SUM)
                 } else {
-                    (level, right)
+                    (row.level, row.right_level())
                 };
                 if level < min
                     && !(min == PHRASE
@@ -928,70 +936,34 @@ impl<'a> Reader<'a> {
                     && (left.plain() || left.kind() == Kind::Angle)
                     && self.unit().is_some()
                     && self.get(1).is_none();
-                let bare_rate = w.alt.has(|r| matches!(r, Lasting))
-                    && left.shape.rate()
+                // Between bare units a shared connector joins the units.
+                // A written denominator also admits an implied multiplier.
+                let implicit = w.alt.has(|r| matches!(r, Lasting))
                     && self.unit().is_some()
-                    && self.has_at(1, |p| matches!(p, JoinUnits))
-                    && self.unit_after(2).is_some();
-                let bare_amount = w.alt.has(|r| matches!(r, Lasting))
-                    && !(w.alt.multiple
-                        && self.get(1).is_none()
-                        && !left.shape.rate()
-                        && self.divides(w.token))
-                    && self.unit().is_some()
-                    && self.get(1).is_none_or(|n| {
-                        n.token.text == ")"
-                            || n.alt.has(|p| matches!(p, Production::Target))
-                            || n.space
-                                && self.default(|r| matches!(r, AdjacentTarget))
-                                && self.unit_after(1).is_some()
-                    })
+                    && (left.shape.rate() || !self.divides(w.token))
                     && !self.converts(w.token);
-                // A connector between two bare units normally joins them.
-                // Supplying an implicit count is the secondary reading.
-                if (bare_amount || bare_rate) && w.alt.multiple {
+                let compound = self
+                    .get(1)
+                    .is_some_and(|n| n.token.text == "/" || n.alt.has(|p| matches!(p, JoinUnits)));
+                let bare_amount = implicit
+                    && (compound
+                        || self.get(1).is_none_or(|n| {
+                            n.token.text == ")"
+                                || n.alt.has(|p| matches!(p, Production::Target))
+                                || n.space
+                                    && self.default(|r| matches!(r, AdjacentTarget))
+                                    && self.unit_after(1).is_some()
+                        }));
+                if bare_amount && w.alt.multiple {
                     self.penalty = self.penalty.saturating_add(weights::IMPLIED_COUNT);
-                }
-                // An ambiguous conversion word cannot supply a count
-                // for an unrelated unit when its target fails to fit.
-                if w.alt.multiple
-                    && !bare_side
-                    && !bare_amount
-                    && !bare_rate
-                    && self.unit().is_some_and(|s| s.reading.count.is_one())
-                    && self.get(1).is_none_or(|n| n.token.value().is_none())
-                {
-                    return Err(self.failure(Reason::Syntax));
                 }
                 if left.kind() == Kind::Percent && w.alt.multiple && level == PHRASE {
                     self.penalty = self.penalty.saturating_sub(weights::PERCENT_PHRASE);
                 }
                 let right_start = self.at;
-                // A unit price can itself be multiplied by a count.
-                // A final monetary unit then converts the total.
-                let count_before_target = (left.each && w.alt.has(|r| matches!(r, Lasting))
-                    || w.alt.has(|r| matches!(r, Sides)) && self.words.iter().take(start)
-                        .any(|prior|prior.alt.has(|r| matches!(r,LeadingRate))))
-                    && self.price(&left) && self.get(2).is_none()
-                    && self.token().is_some_and(|t| t.value().is_some())
-                    && self.unit_after(1).is_some_and(|entry| matches!(entry.reading.factors.as_slice(),
-                        [(id,1)] if self.parser.data.units.get(id).is_some_and(|u|u.standard.is_some())));
-                let mut rhs = if count_before_target {
-                    self.read_number()?
-                        .ok_or_else(|| self.failure(Reason::Syntax))?
-                } else if bare_rate {
+                let mut rhs = if bare_amount && compound {
                     self.implied_rate()?
-                } else if bare_side
-                    || bare_amount
-                    || w.alt.has(|r| matches!(r, Lasting))
-                        && self.unit().is_some()
-                        && self.get(1).is_none()
-                        && (left.shape.rate()
-                            || matches!(&left.node.kind,
-                            Expr::Binary(Operator::Subtract, a, b)
-                                if matches!(a.kind, Expr::Time(..) | Expr::SourceZone(..) | Expr::Moment(..) | Expr::Date(_))
-                                    && matches!(b.kind, Expr::Time(..) | Expr::SourceZone(..) | Expr::Moment(..) | Expr::Date(_))))
-                {
+                } else if bare_side || bare_amount {
                     self.implied_one()?
                 } else {
                     self.expression(right)?
@@ -1025,95 +997,18 @@ impl<'a> Reader<'a> {
                 {
                     rhs = rate;
                 }
-                let at_end = self.word().is_none() || self.is(")");
-                let facts = self.facts(&left, &rhs);
-                if w.alt.multiple
-                    && facts.reverse_cancels
-                    && at_end
-                    && (!facts.left_rate || w.alt.has(|p| matches!(p, LeadingRate)))
-                    && w.alt.has(|r| matches!(r, LeadingRate | Lasting))
-                {
-                    self.penalty = self.penalty.saturating_sub(
-                        if facts.exact_below || w.alt.has(|p| matches!(p, LeadingRate)) {
-                            weights::EXACT_RATE
-                        } else {
-                            weights::COMPATIBLE_RATE
-                        },
-                    );
-                }
-                if (!w.alt.multiple
-                    || w.alt.has(|p| matches!(p, LeadingRate))
-                        && facts.reverse_cancels
-                        && self.has(|p| matches!(p, Production::Target)))
-                    && (facts.cancels
-                        || facts.reverse_cancels
-                        || facts.numerator && w.alt.has(|p| matches!(p, LeadingRate)))
-                    && (!w.alt.has(|p| matches!(p, LeadingRate))
-                        || facts.right_rate
-                        || facts.left_rate)
-                    && (w.alt.has(|p| matches!(p, LeadingRate))
-                        || !self.word().is_some_and(|t| t.alt.multiple))
-                {
-                    let single_rate = (at_end
-                        || self.target_start(false) && self.get(1).is_none_or(|w| w.token.text == ")"))
-                        && min == CONVERSION
-                        && self
-                            .words
-                            .get(start)
-                            .is_some_and(|t| t.token.span.start == left.span().start)
-                        && matches!(left.node.kind, Expr::Quantity(..))
-                        && matches!(rhs.node.kind, Expr::Quantity(..))
-                        && facts.left_rate != facts.right_rate
-                        // An ambiguous denominator can instead convert
-                        // the numerator of the quotient already read.
-                        && !self.words.get(right_start..self.at).unwrap_or_default().iter().any(|term| {
-                            term.alt.multiple && term.alt.has(|r| matches!(r, JoinUnits))
-                        });
-                    let bonus = if (single_rate || self.has(|r| matches!(r, Production::Target)))
-                        && (w.alt.has(|r| matches!(r, Lasting | LeadingRate)))
-                    {
-                        weights::SINGLE_RATE
-                    } else if facts.reverse_cancels && facts.exact_below && at_end {
-                        weights::EXACT_DIVISOR
-                    } else {
-                        weights::CANCELLATION
-                    };
-                    self.penalty = self.penalty.saturating_sub(bonus)
-                }
-                let action = if w.alt.has(|p| matches!(p, ShareJoin))
-                    && facts.left_quantity
-                    && facts.right_quantity
-                    && facts.same
-                {
-                    Action::Divide
-                } else {
-                    apply(&facts)
-                };
-                if action == Action::Skip && w.alt.has(|r| matches!(r, AmountEach)) {
-                    // A number after the marker is a possible count.
-                    // Its unit prevents that reading. A prefix instead
-                    // needs an operator before the amount starts.
-                    if self
+                let whole = min == CONVERSION
+                    && self
                         .words
-                        .get(right_start)
-                        .is_some_and(|w| w.token.value().is_some())
-                    {
-                        let first = rhs.units.first().map_or(self.previous(), |u| u.span);
-                        return Err(error(Reason::Syntax, first));
-                    }
-                    return Err(error(
-                        Reason::MissingOperator,
-                        self.words
-                            .get(right_start)
-                            .map_or(rhs.span(), |w| w.token.span),
-                    ));
-                }
+                        .get(start)
+                        .is_some_and(|t| t.token.span.start == left.span().start);
+                let (facts, action) =
+                    self.score_relation(w.alt, &left, &rhs, whole, right_start..self.at)?;
                 // A rate applied to its written denominator suggests a price
                 // when its numerator can be read as an exchange unit.
-                if action == Action::Multiply
+                if action == Action::ApplyRightRate
                     && facts.denominator
                     && facts.right_rate
-                    && w.alt.has(|r| matches!(r, LeadingRate))
                     && rhs.units.iter().any(|f| {
                         f.exponent > 0
                             && self
@@ -1151,11 +1046,23 @@ impl<'a> Reader<'a> {
                     self.penalty = self.penalty.saturating_add(weights::IMPLAUSIBLE_PRICE);
                 }
                 if w.alt.has(|p| matches!(p, Sides)) {
-                    if facts.right_plain || facts.same && facts.side && !facts.left_plain {
+                    // A word that can also divide joins sides if their
+                    // product has a unit. A multiplication word multiplies.
+                    if facts.side
+                        && !facts.left_percent
+                        && (facts.left_plain || facts.same)
+                        && (self.divides(w.token)
+                            || !self.parser.has_sense(&folded_key(&w.token.text), |s| {
+                                matches!(s, Sense::Operator(Operator::Multiply))
+                            }))
+                    {
                         self.penalty = self.penalty.saturating_sub(weights::SIDES);
+                    } else if action == Action::EqualSides && !left.grouped {
+                        self.penalty = self.penalty.saturating_add(weights::IMPLIED_COUNT);
                     }
                     if facts.right_plain
                         && facts.left_plain
+                        && !facts.left_percent
                         && self.has(|p| matches!(p, Sides))
                         && !left.grouped
                     {
@@ -1245,15 +1152,16 @@ impl<'a> Reader<'a> {
                 left = self.binary(Operator::Divide, left, duration)?;
                 continue;
             }
-            if min <= NEIGHBOUR
+            if let Some(adjacent) =
+                relation(self.parser.defaults.iter().copied(), Position::Implicit)
+                && min <= adjacent.level
                 && (self.starts_value()
                     || self.unit().is_some_and(|u| u.written_before)
                         && self.get(1).is_some_and(|w| w.token.value().is_some()))
                 && !left.grouped
-                && self.default(|p| matches!(p, Adjacent(..)))
             {
                 let saved = self.at;
-                let rhs = self.expression(JOIN)?;
+                let rhs = self.expression(adjacent.right_level())?;
                 if rhs.discount.is_some()
                     || rhs.kind() == Kind::Percent
                         && self.has(|p| matches!(p, OptionalDecrease))
@@ -1299,15 +1207,7 @@ impl<'a> Reader<'a> {
                     continue;
                 }
                 let facts = self.facts(&left, &rhs);
-                let post = self.word().and_then(|w| {
-                    w.alt.roles().find_map(|(p, _)| {
-                        if let SuffixRelation(level, f) = p {
-                            Some((level, f))
-                        } else {
-                            None
-                        }
-                    })
-                });
+                let post = self.word().and_then(|w| w.alt.relation(Position::After));
                 // A case ending followed by a relative marker belongs
                 // to the duration. It cannot also price a preceding sum.
                 if post.is_some()
@@ -1317,12 +1217,12 @@ impl<'a> Reader<'a> {
                         .words
                         .get(saved)
                         .is_some_and(|w| w.alt.number_word().is_some())
-                    && facts.right_duration
                 {
                     self.at = saved;
                     return Err(self.failure(Reason::MissingOperator));
                 }
-                if post.is_some_and(|(level, _)| {
+                if post.is_some_and(|row| {
+                    let level = row.level;
                     min > level && !(in_numerator && level == PRODUCT && facts.same)
                 }) {
                     // A suffix applies at the same level as the corresponding infix.
@@ -1335,7 +1235,7 @@ impl<'a> Reader<'a> {
                 {
                     self.penalty = self.penalty.saturating_sub(weights::DESCENDING_UNITS);
                 }
-                let action = if let Some((_, f)) = post {
+                let action = if let Some(row) = post {
                     let makes_total = self.has(|r| matches!(r, MakesTotal));
                     self.step();
                     suffix_end = Some(self.at);
@@ -1343,15 +1243,8 @@ impl<'a> Reader<'a> {
                         left = self.total_each(left, rhs)?;
                         continue;
                     }
-                    f(&facts)
-                } else if facts.written_cancels
-                    && left
-                        .units
-                        .iter()
-                        .any(|factor| factor.exponent < 0 && factor.span.start == left.span().start)
-                {
-                    // A leading denominator is itself the marker for a rate.
-                    Action::Multiply
+                    row.decide(&facts)
+                        .map_err(|_| self.failure(Reason::Syntax))?
                 } else if w
                     .alt
                     .uses
@@ -1360,17 +1253,9 @@ impl<'a> Reader<'a> {
                 {
                     Action::Skip
                 } else {
-                    self.parser
-                        .defaults
-                        .iter()
-                        .find_map(|part| {
-                            if let Adjacent(_, f) = part {
-                                Some(f(&facts))
-                            } else {
-                                None
-                            }
-                        })
-                        .unwrap_or(Action::Skip)
+                    adjacent
+                        .decide(&facts)
+                        .map_err(|_| self.failure(Reason::Syntax))?
                 };
                 if action == Action::Skip {
                     self.at = saved;
@@ -1440,12 +1325,123 @@ impl<'a> Reader<'a> {
             return Ok(());
         }
         if self.operator().is_some()
-            || self.has(|p| matches!(p, Infix(PRODUCT | PHRASE | SUM, ..)))
+            || self.has(|p| matches!(p.infix_level(), Some(PRODUCT | PHRASE | SUM)))
                 && !self.has(|r| matches!(r, Production::Target))
         {
             return Err(self.failure(Reason::Syntax));
         }
         Ok(())
+    }
+    // Score the semantic pair in the same order for both word orders.
+    fn score_relation(
+        &mut self,
+        word: &Alternative,
+        left: &Value,
+        right: &Value,
+        whole: bool,
+        rhs: std::ops::Range<usize>,
+    ) -> Result<(Facts, Action)> {
+        let facts = self.facts(left, right);
+        let row = word
+            .relation(Position::Between)
+            .ok_or_else(|| self.failure(Reason::Syntax))?;
+        let action = row
+            .decide(&facts)
+            .map_err(|_| self.failure(Reason::Syntax))?;
+        // In a descending sum a suffix attached to the numeral supplies
+        // its unit even when the spelling can also introduce a target.
+        if action == Action::Join
+            && self.words.get(rhs.clone()).is_some_and(|words| {
+                words.windows(2).any(|pair| {
+                    matches!(pair, [number, unit] if number.token.value().is_some() && !unit.space && unit.alt.unit.is_some())
+                })
+            })
+        {
+            self.penalty = self.penalty.saturating_sub(weights::ATTACHED_UNIT_JOIN);
+        }
+        if left.article.is_some() || right.article.is_some() {
+            self.score_articles(left, right, action);
+        } else {
+            let bonus = self.relation_bonus(word, &facts, left, right, whole, rhs);
+            self.penalty = self.penalty.saturating_sub(bonus);
+        }
+        // Where the word has other roles, taking this share of the amount or
+        // reducing the amount by it precedes the quotient of the two.
+        if action == Action::Divide
+            && facts.left_part
+            && word.multiple
+            && word.has(|p| matches!(p, Divisor))
+        {
+            self.penalty = self.penalty.saturating_add(weights::DIVISOR_INFIX);
+        }
+        // A distributive word asks for the amount of a measure. A multiple
+        // that is spelled like a unit gives way to it there.
+        let amount = match action {
+            Action::Divide if word.has(|p| matches!(p, JoinUnits)) => Some(right),
+            Action::ReverseDivide if word.has(|p| matches!(p, UnitFirst)) => Some(left),
+            _ => None,
+        };
+        if let Some(amount) = amount.filter(|a| a.plain())
+            && let end = amount.span().end
+            && let Some(last) = self.words.iter().find(|w| w.token.span.end == end)
+            && self
+                .parser
+                .entries(&folded_key(&last.token.text))
+                .any(|(_, u)| u.written_after)
+        {
+            self.penalty = self.penalty.saturating_add(weights::BARE_DIVISOR);
+        }
+        Ok((facts, action))
+    }
+    fn relation_bonus(
+        &self,
+        word: &Alternative,
+        f: &Facts,
+        left: &Value,
+        right: &Value,
+        whole: bool,
+        rhs: std::ops::Range<usize>,
+    ) -> i32 {
+        let leading = word.has(|p| matches!(p, LeadingRate));
+        let distributes = leading || word.has(|p| matches!(p, Lasting));
+        let end = self.word().is_none() || self.is(")");
+        let target = self.has(|p| matches!(p, Production::Target));
+        if word.multiple && !(leading && f.reverse_cancels && target) {
+            if f.reverse_cancels && end && (!f.left_rate || leading) && distributes {
+                return if f.exact_below || leading {
+                    weights::EXACT_RATE
+                } else {
+                    weights::COMPATIBLE_RATE
+                };
+            }
+            return 0;
+        }
+        let compatible = if leading {
+            (f.right_rate || f.left_rate) && (f.cancels || f.reverse_cancels || f.numerator)
+        } else {
+            (f.cancels || f.reverse_cancels) && !self.word().is_some_and(|t| t.alt.multiple)
+        };
+        if !compatible {
+            return 0;
+        }
+        // A shared denominator can also convert the numerator.
+        let single = whole
+            && (end || self.target_start(false) && self.get(1).is_none_or(|w| w.token.text == ")"))
+            && left.single_amount()
+            && right.single_amount()
+            && !self
+                .words
+                .get(rhs)
+                .unwrap_or_default()
+                .iter()
+                .any(|t| t.alt.multiple && t.alt.has(|r| matches!(r, JoinUnits)));
+        if distributes && (single || target) {
+            weights::SINGLE_RATE
+        } else if f.reverse_cancels && f.exact_below && end {
+            weights::EXACT_DIVISOR
+        } else {
+            weights::CANCELLATION
+        }
     }
     // Continue a quantity through its written denominator. Keep the
     // ordinary left-to-right reading unless the resulting rate fits.
@@ -1507,9 +1503,14 @@ impl<'a> Reader<'a> {
             }
             let facts = self.facts(amount, &rate);
             let fits = if leading {
-                facts.numerator || facts.denominator
+                // A shared connector can relate the completed product
+                // to another operand. A literal divisor instead belongs
+                // to the rate even if the dimensions are incompatible.
+                facts.numerator
+                    || facts.denominator
+                    || facts.right_written && self.word().is_some_and(|w| !w.alt.multiple)
             } else {
-                facts.reverse_cancels && facts.right_written
+                facts.reverse_cancels
             };
             if !fits {
                 return None;
@@ -1653,6 +1654,7 @@ impl<'a> Reader<'a> {
         }
         if self.at_start() && self.has(|r| matches!(r, LeadingRate)) {
             self.step();
+            let rate_start = self.at;
             let rate = self.expression(JOIN)?;
             if rate.each {
                 return Err(incompatible(self.from(span)));
@@ -1660,23 +1662,16 @@ impl<'a> Reader<'a> {
             if self.has(|r| matches!(r, Lasting)) {
                 return Ok(rate);
             }
+            let rate_end = self.at;
+            let separated = self.word().is_some_and(|w| w.space);
             let amount = self.expression(JOIN)?;
-            let facts = self.facts(&rate, &amount);
-            if !facts.left_rate || facts.right_rate || !(facts.cancels || facts.reverse_numerator) {
-                return Err(error(Reason::Syntax, span));
+            // A measured argument can delimit itself in compact notation.
+            if !separated && amount.units.is_empty() {
+                return Err(error(Reason::Syntax, amount.span()));
             }
-            let apply = word
-                .alt
-                .roles()
-                .find_map(|(p, _)| {
-                    if let Infix(_, _, apply) = p {
-                        Some(apply)
-                    } else {
-                        None
-                    }
-                })
-                .ok_or_else(|| incompatible(span))?;
-            return self.apply(apply(&facts), rate, amount);
+            let (_, action) =
+                self.score_relation(word.alt, &amount, &rate, true, rate_start..rate_end)?;
+            return self.apply(action, amount, rate);
         }
         if self.has(|r| matches!(r, LeadingPercentage)) {
             self.step();
@@ -1694,18 +1689,6 @@ impl<'a> Reader<'a> {
                 value.discount = Some(self.previous());
             }
             return Ok(value);
-        }
-        if self
-            .at
-            .checked_sub(1)
-            .and_then(|i| self.words.get(i))
-            .is_some_and(|n| n.alt.has(|p| matches!(p, Lasting)) && !n.alt.multiple)
-            && self.unit_after(0).is_some()
-            && self
-                .get(1)
-                .is_some_and(|w| w.token.text == "/" || w.alt.has(|p| matches!(p, JoinUnits)))
-        {
-            return self.implied_rate();
         }
         if let Some(value) = self.single_factor()? {
             return Ok(value);
@@ -1900,8 +1883,20 @@ impl<'a> Reader<'a> {
                 value = self.per_unit(value, list)?;
             }
         }
-        if self.has(|r| matches!(r, ImpliedOne)) && value.part() {
-            self.step()
+        // Before nothing that the numeral can count, the word is no article
+        // and can be a unit.
+        if value.fractional_component()
+            && (self.unit_after(1).is_some() || self.has_at(1, |p| matches!(p, Percentage)))
+            && let Some(article) = self
+                .word()
+                .filter(|w| w.alt.has(|r| matches!(r, ImpliedOne)))
+        {
+            value.article = Some(if article.alt.rate_article {
+                Article::Rate
+            } else {
+                self.step();
+                Article::Measure
+            });
         }
         if value.plain()
             && let Some(unit) = self.unit()

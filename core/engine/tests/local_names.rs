@@ -960,11 +960,18 @@ fn a_written_rate_target_can_disambiguate_a_numeric_suffix() {
 }
 
 #[test]
-fn a_unit_price_can_be_multiplied_by_a_count_before_conversion() {
+fn a_count_before_conversion_needs_a_target_marker() {
     let e = engine(&["en"], "en");
     let r = request("en");
     assert_eq!(
         e.answer("3 kg at 2 EUR by 80 USD", &r).parsed.unwrap().text,
+        "3 kilograms × ((2 EUR × 80 USD)/kilogram)"
+    );
+    assert_eq!(
+        e.answer("3 kg at 2 EUR by 80 in USD", &r)
+            .parsed
+            .unwrap()
+            .text,
         "3 kilograms × ((2 EUR × 80)/kilogram) → USD"
     );
     assert_eq!(
@@ -974,6 +981,13 @@ fn a_unit_price_can_be_multiplied_by_a_count_before_conversion() {
     let e = engine(&["bs"], "en");
     assert_eq!(
         e.answer("3 kg po 2 eura popust 20% na 80 GBP", &r)
+            .parsed
+            .unwrap()
+            .text,
+        "3 kilograms × ((2 EUR − 20% × 2 EUR)/kilogram) ÷ 80 GBP"
+    );
+    assert_eq!(
+        e.answer("3 kg po 2 eura popust 20% na 80 u GBP", &r)
             .parsed
             .unwrap()
             .text,

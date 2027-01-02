@@ -5,9 +5,8 @@ pub(super) fn rule() -> Rule {
     Rule::new("over", &[])
         .bind("over", WholeSums)
         .bind("over", Divisor)
-        .bind("over", Infix(PRODUCT, PHRASE, apply))
-}
-
-fn apply(f: &Facts) -> Action {
-    f.spread()
+        .bind(
+            "over",
+            Infix(spread!(PRODUCT, ApplyRate, Divide, |f| f.amounts())),
+        )
 }

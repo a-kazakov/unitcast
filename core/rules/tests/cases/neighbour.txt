@@ -41,3 +41,10 @@ bloop kajduono	1 bloop + 0.5 bloops
 3 smidge	3 froblings
 5 FRB 3 drecks	MissingOperator: 3
 5 bloops 3/4 blips	5 bloops + (3 ÷ 4) blips
+5 blips/zork 3 zorks	MissingOperator: 3
+zorkweise 5 blips 3 zorks	5 blips/zork × 3 zorks
+zorkweise 5 blips 3 glims	MissingOperator: 3
+zorkweise 5 glims 3 zorks	5 glims/zork × 3 zorks
+2 bloops and 5%	Syntax: and
+2 bloops and 0.5 in blips	2 bloops + 0.5 bloops → blips
+2 bloops and 1.5	2 bloops + 1.5 bloops

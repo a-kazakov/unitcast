@@ -5,26 +5,16 @@ pub(super) fn rule() -> Rule {
     Rule::new("than", &[])
         .bind(
             "more-than",
-            Infix(PHRASE, UNARY, |f| {
-                if f.left_moment || f.right_moment {
-                    Action::Reject
-                } else if f.left_part {
-                    Action::Increase
-                } else {
-                    Action::ReverseAdd
-                }
-            }),
+            Infix(row!(PHRASE, Left, |f|
+                proportional: f.amounts() && f.left_part => Increase,
+                fixed: f.amounts() && !f.left_part => ReverseAdd,
+            )),
         )
         .bind(
             "less-than",
-            Infix(PHRASE, UNARY, |f| {
-                if f.left_moment || f.right_moment {
-                    Action::Reject
-                } else if f.left_part {
-                    Action::Decrease
-                } else {
-                    Action::ReverseSubtract
-                }
-            }),
+            Infix(row!(PHRASE, Left, |f|
+                proportional: f.amounts() && f.left_part => Decrease,
+                fixed: f.amounts() && !f.left_part => ReverseSubtract,
+            )),
         )
 }

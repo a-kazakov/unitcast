@@ -240,8 +240,6 @@ pub fn data() -> ParserData {
                     angle_group: None,
                     part: part.map(String::from),
                     standard: standard.map(String::from),
-                    receives_share: name == "fizzle",
-                    counted: name == "gizmo",
                     arbitrary_zero: name == "swelter",
                     rate: rate.clone(),
                     usual: None,

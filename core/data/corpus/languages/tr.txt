@@ -86,3 +86,5 @@ dolar kuru | 1 USD
 32,12345 derece derece+dk+sn | 32,12345 degrees → degrees + arcminutes + arcseconds
 2m + 10 | 2.000.000 + 10
 10 + 2M | 10 + 2.000.000
+4 çarpı 5 m | 4 × 5 meters
+3 m çarpı 4 m | 3 meters × 4 meters

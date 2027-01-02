@@ -68,3 +68,5 @@
 32° 7 хв 24 с | 32 degrees + 7 arcminutes + 24 arcseconds
 2м + 10 | 2 000 000 + 10
 10 + 2М | 10 + 2 000 000
+4 на 5 m | 4 meters × 5 meters
+3 m на 4 m | 3 meters × 4 meters

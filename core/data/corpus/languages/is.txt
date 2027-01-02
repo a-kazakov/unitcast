@@ -67,3 +67,5 @@ gengi dollars | 1 USD
 hversu margir dagar eru í 2028 | January 1, 2029 − January 1, 2028 → days
 2m + 10 | 2.000.000 + 10
 10 + 2M | 10 + 2.000.000
+4 sinnum 5 m | 4 × 5 meters
+3 m sinnum 4 m | 3 meters × 4 meters
