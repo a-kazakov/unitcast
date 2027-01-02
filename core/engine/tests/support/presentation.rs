@@ -63,7 +63,7 @@ fn tags_aliases_and_fallback() {
     for codes in [vec![], vec!["tlh".into(), "en".into()]] {
         let engine = Engine::new(codes, "tlh").unwrap();
         assert_eq!(engine.typed().code, "en");
-        assert!(std::ptr::eq(engine.typed(), &engine.shown));
+        assert!(std::ptr::eq(engine.typed(), &*engine.shown));
         assert_eq!(engine.shown.code, "en");
     }
     let engine = Engine::new(vec!["de".into()], "es").unwrap();
@@ -263,6 +263,12 @@ fn clock_answers(
 ) -> Vec<String> {
     let zone = engine.parser.data.zones.name_of(id);
     let tree = Node::number(integer(1), Span::default());
+    let eval = Evaluator::new(
+        &engine.catalog,
+        &req.rates.values,
+        engine.parser.data.zones.name_of(&req.zone),
+        req.zones.as_ref(),
+    );
     let rows = if let Ok(date) = time.parse::<jiff::civil::Date>()
         && !time.contains('T')
     {
@@ -271,7 +277,9 @@ fn clock_answers(
         } else {
             tree
         };
-        Render::new(engine, req, &node, &[]).dates(date).unwrap()
+        Render::new(engine, req, &node, &[])
+            .dates(date, &eval)
+            .unwrap()
     } else {
         let local = time.parse::<jiff::civil::DateTime>().unwrap();
         let at = local
@@ -285,7 +293,7 @@ fn clock_answers(
             _ => tree.kind,
         };
         Render::new(engine, req, &Node::new(kind, Span::default()), &[])
-            .moments(&unitcast_evaluator::PointInTime { at, zone })
+            .moments(&unitcast_evaluator::PointInTime { at, zone }, &eval)
             .unwrap()
     };
     rows.into_iter()

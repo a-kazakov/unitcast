@@ -218,7 +218,7 @@ class UnitcastViewModel(
                 question.ask()
             }
 
-            kind == Problem.Kind.Internal || outcome == Outcome.Nothing || isEntered -> emit(outcome)
+            outcome == Outcome.Nothing || isEntered -> emit(outcome)
 
             else -> emit(Outcome.Stale)
         }

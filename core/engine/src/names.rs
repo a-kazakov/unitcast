@@ -15,7 +15,7 @@ impl Session<'_> {
         let shown = self.eval.with_lengths(tree);
         let engine = self.engine;
         let print = |words: &dyn PrintedWords| engine.parser.print(&shown, &self.q.locale, words);
-        let plain = print(&engine.shown);
+        let plain = print(&*engine.shown);
         if written(&shown).is_empty() {
             return plain;
         }

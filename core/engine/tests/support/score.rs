@@ -207,7 +207,7 @@ fn a_simple_result_is_a_hint() {
         let q = e.settings(text, &r).0;
         let tree = e.parser.parse(&q).unwrap().tree;
         assert_eq!(
-            e.parser.print(&tree, &r.locale, &e.shown).text,
+            e.parser.print(&tree, &r.locale, &*e.shown).text,
             expected,
             "{text}"
         );
@@ -270,8 +270,8 @@ fn local_names_prefer_money_only_among_currencies() {
         q.local.insert(Reading::Unit(UnitReading::single(currency)));
         let local = e.parser.parse(&q).unwrap();
         assert_eq!(
-            e.parser.print(&ordinary.tree, &r.locale, &e.shown).text,
-            e.parser.print(&local.tree, &r.locale, &e.shown).text,
+            e.parser.print(&ordinary.tree, &r.locale, &*e.shown).text,
+            e.parser.print(&local.tree, &r.locale, &*e.shown).text,
             "{text}"
         );
     }
