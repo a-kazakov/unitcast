@@ -3,7 +3,6 @@
     <string name="language">mr</string>
 
     <string name="query">इनपुट</string>
-    <string name="query_hint">रूपांतर करा किंवा हिशोब करा</string>
     <string name="clear">साफ करा</string>
     <string name="more_options">अधिक पर्याय</string>
     <string name="copy">कॉपी करा</string>
@@ -31,8 +30,8 @@
     <string name="rates_of">विनिमय दर\n%1$s</string>
     <string name="unix_time">युनिक्स वेळ</string>
 
-    <string name="how_it_works">जे रूपांतर किंवा हिशोब करायचा आहे तो साध्या शब्दांत लिहा.</string>
-    <string name="try_this">उदाहरणार्थ:</string>
+    <string name="just_type_it">फक्त लिहा</string>
+    <string name="what_to_type">रूपांतर किंवा हिशोब, साध्या शब्दांत</string>
 
     <string name="unfinished">इनपुट अपूर्ण आहे</string>
     <string name="unknown_word">अनोळखी शब्द</string>

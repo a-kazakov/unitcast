@@ -3,7 +3,6 @@
     <string name="language">de</string>
 
     <string name="query">Eingabe</string>
-    <string name="query_hint">Umrechnen oder rechnen</string>
     <string name="clear">Löschen</string>
     <string name="more_options">Weitere Optionen</string>
     <string name="copy">Kopieren</string>
@@ -31,8 +30,8 @@
     <string name="rates_of">Kurse vom\n%1$s</string>
     <string name="unix_time">Unixzeit</string>
 
-    <string name="how_it_works">Schreib in einfachen Worten, was du umrechnen oder rechnen willst.</string>
-    <string name="try_this">Zum Beispiel:</string>
+    <string name="just_type_it">Schreib einfach</string>
+    <string name="what_to_type">eine Umrechnung oder Rechnung, in normalen Worten</string>
 
     <string name="unfinished">Die Eingabe ist nicht vollständig</string>
     <string name="unknown_word">Unbekanntes Wort</string>

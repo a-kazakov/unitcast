@@ -3,7 +3,6 @@
     <string name="language">vi</string>
 
     <string name="query">Truy vấn</string>
-    <string name="query_hint">Quy đổi hoặc tính toán</string>
     <string name="clear">Xóa</string>
     <string name="more_options">Tùy chọn khác</string>
     <string name="copy">Sao chép</string>
@@ -30,8 +29,8 @@
     <string name="rates_of">Tỷ giá ngày\n%1$s</string>
     <string name="unix_time">Thời gian Unix</string>
 
-    <string name="how_it_works">Nhập yêu cầu quy đổi hoặc phép tính bằng lời thông thường.</string>
-    <string name="try_this">Hãy thử:</string>
+    <string name="just_type_it">Chỉ cần nhập</string>
+    <string name="what_to_type">phép quy đổi hoặc phép tính, bằng lời thông thường</string>
 
     <string name="unfinished">Truy vấn chưa hoàn chỉnh</string>
     <string name="unknown_word">Từ không xác định</string>

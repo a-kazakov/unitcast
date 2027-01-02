@@ -3,7 +3,6 @@
     <string name="language">af</string>
 
     <string name="query">Navraag</string>
-    <string name="query_hint">Skakel om of bereken</string>
     <string name="clear">Vee uit</string>
     <string name="more_options">Meer opsies</string>
     <string name="copy">Kopieer</string>
@@ -31,8 +30,8 @@
     <string name="rates_of">Koerse van\n%1$s</string>
     <string name="unix_time">Unix-tyd</string>
 
-    <string name="how_it_works">Tik ’n omskakeling of ’n berekening in gewone woorde.</string>
-    <string name="try_this">Probeer dit:</string>
+    <string name="just_type_it">Tik dit net in</string>
+    <string name="what_to_type">’n omskakeling of berekening, in gewone woorde</string>
 
     <string name="unfinished">Die navraag is nie klaar nie</string>
     <string name="unknown_word">Onbekende woord</string>

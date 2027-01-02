@@ -3,7 +3,6 @@
     <string name="language">uz</string>
 
     <string name="query">So‘rov</string>
-    <string name="query_hint">O‘giring yoki hisoblang</string>
     <string name="clear">Tozalash</string>
     <string name="more_options">Ko‘proq sozlamalar</string>
     <string name="copy">Nusxa olish</string>
@@ -31,8 +30,8 @@
     <string name="rates_of">Kurslar sanasi\n%1$s</string>
     <string name="unix_time">Unix vaqti</string>
 
-    <string name="how_it_works">O‘girish yoki hisobni oddiy so‘zlar bilan yozing.</string>
-    <string name="try_this">Masalan:</string>
+    <string name="just_type_it">Shunchaki yozing</string>
+    <string name="what_to_type">o‘girish yoki hisobni, oddiy so‘zlar bilan</string>
 
     <string name="unfinished">So‘rov tugallanmagan</string>
     <string name="unknown_word">Noma’lum so‘z</string>

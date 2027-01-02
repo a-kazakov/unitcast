@@ -3,7 +3,6 @@
     <string name="language">bg</string>
 
     <string name="query">Заявка</string>
-    <string name="query_hint">Преобразуване или изчисление</string>
     <string name="clear">Изчистване</string>
     <string name="more_options">Още опции</string>
     <string name="copy">Копиране</string>
@@ -31,8 +30,8 @@
     <string name="rates_of">Курсове към\n%1$s</string>
     <string name="unix_time">Unix време</string>
 
-    <string name="how_it_works">Напишете преобразуване или изчисление с обикновени думи.</string>
-    <string name="try_this">Например:</string>
+    <string name="just_type_it">Просто напишете</string>
+    <string name="what_to_type">преобразуване или изчисление, с обикновени думи</string>
 
     <string name="unfinished">Заявката не е завършена</string>
     <string name="unknown_word">Непозната дума</string>

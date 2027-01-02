@@ -3,7 +3,6 @@
     <string name="language">sv</string>
 
     <string name="query">Inmatning</string>
-    <string name="query_hint">Omvandla eller räkna</string>
     <string name="clear">Rensa</string>
     <string name="more_options">Fler alternativ</string>
     <string name="copy">Kopiera</string>
@@ -31,8 +30,8 @@
     <string name="rates_of">Kurser från\n%1$s</string>
     <string name="unix_time">Unixtid</string>
 
-    <string name="how_it_works">Skriv en omvandling eller en beräkning med vanliga ord.</string>
-    <string name="try_this">Prova till exempel:</string>
+    <string name="just_type_it">Skriv bara</string>
+    <string name="what_to_type">en omvandling eller en beräkning, med vanliga ord</string>
 
     <string name="unfinished">Inmatningen är inte klar</string>
     <string name="unknown_word">Okänt ord</string>

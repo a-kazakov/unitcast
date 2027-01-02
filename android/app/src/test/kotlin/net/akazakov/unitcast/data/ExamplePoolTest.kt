@@ -64,14 +64,53 @@ class ExamplePoolTest {
     private fun lettersOf(text: String) = text.count { it.category != CharCategory.NON_SPACING_MARK }
 
     @Test
-    fun `a draw has one example of each group first, and the unique ones before the others`() {
+    fun `a draw has one example of each group first, and then a second one of each`() {
         pools.values.forEach { pool ->
             repeat(50) { number ->
                 val drawn = pool.draw(number, currency = null)
                 assertEquals(MOST_EXAMPLES, drawn.distinct().size)
                 assertEquals(listOf(1, 5, 8), drawn.take(3).map { it.group })
-                assertEquals((1..8).toList(), drawn.take(8).map { it.group }.sorted())
+                drawn.chunked(8).dropLast(1).forEach { round ->
+                    assertEquals((1..8).toList(), round.map { it.group }.sorted())
+                }
+                assertEquals("four different groups", 4, drawn.drop(16).map { it.group }.toSet().size)
             }
+        }
+    }
+
+    /** Each of the eight groups should have half of the draws, as four places are left. */
+    @Test
+    fun `every group gets the places after the whole rounds equally often`() {
+        val pool = pools.getValue("")
+        val last = (0 until 2_000).flatMap { number -> pool.draw(number, "INR").drop(16).map { it.group } }
+        val counts = last.groupingBy { it }.eachCount()
+        assertEquals((1..8).toSet(), counts.keys)
+        assertTrue("$counts", counts.values.all { it in 900..1_100 })
+    }
+
+    @Test
+    fun `two examples of a draw differ in more than their numbers and spaces`() = pools.forEach { (folder, pool) ->
+        repeat(20) { number ->
+            val words = pool.draw(number, "INR")
+                .map { it.query.replace(Regex("""\p{Nd}+([.,:]\p{Nd}+)*|\s"""), "") }
+            assertEquals("$folder, $number", words.distinct(), words)
+        }
+    }
+
+    @Test
+    fun `a number is left out of the comparison in every script, also next to a letter`() {
+        val others = (1..8).flatMap { group ->
+            listOf("m", "kg", "s").map { "$group 5 $it" + "x".repeat(group) }
+        }
+        // One letter of each script.
+        val letters = "aαаաაאاअঅਅઅଅஅఅಅഅඅกກကកአあ一가"
+        val attached = letters.map { "${it}3 * 2" to "${it}10 * 45" }
+        val separate = listOf("1h30 * 4" to "1.5 h * 3", "22/7" to "72 / 7", "-5 °C" to "2.5 °C")
+        (attached + separate).forEach { (one, other) ->
+            val pool = ExamplePool(others, listOf("target: {a} in {b}", "4 $one", "4 $other"), '.')
+            val draws = (0 until 100).map { number -> pool.draw(number, null).map { it.query } }
+            assertTrue("$one and $other are never drawn", draws.any { one in it } && draws.any { other in it })
+            assertTrue("$one and $other", draws.none { one in it && other in it })
         }
     }
 

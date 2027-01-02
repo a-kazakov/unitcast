@@ -3,7 +3,6 @@
     <string name="language">mn</string>
 
     <string name="query">Асуулга</string>
-    <string name="query_hint">Хөрвүүлэх эсвэл тооцоолох</string>
     <string name="clear">Арилгах</string>
     <string name="more_options">Нэмэлт сонголтууд</string>
     <string name="copy">Хуулах</string>
@@ -31,8 +30,8 @@
     <string name="rates_of">Ханшийн огноо\n%1$s</string>
     <string name="unix_time">Unix цаг</string>
 
-    <string name="how_it_works">Хөрвүүлэлт эсвэл тооцооллоо энгийн үгээр бичнэ үү.</string>
-    <string name="try_this">Жишээ нь:</string>
+    <string name="just_type_it">Зүгээр л бичнэ үү</string>
+    <string name="what_to_type">хөрвүүлэлт эсвэл тооцооллоо, энгийн үгээр</string>
 
     <string name="unfinished">Асуулга дуусаагүй байна</string>
     <string name="unknown_word">Үл мэдэгдэх үг</string>

@@ -3,7 +3,6 @@
     <string name="language">ro</string>
 
     <string name="query">Expresie</string>
-    <string name="query_hint">Convertiți sau calculați</string>
     <string name="clear">Ștergeți</string>
     <string name="more_options">Mai multe opțiuni</string>
     <string name="copy">Copiați</string>
@@ -32,8 +31,8 @@
     <string name="rates_of">Cursuri din\n%1$s</string>
     <string name="unix_time">Timp Unix</string>
 
-    <string name="how_it_works">Scrieți o conversie sau un calcul în cuvinte simple.</string>
-    <string name="try_this">De exemplu:</string>
+    <string name="just_type_it">Scrieți pur și simplu</string>
+    <string name="what_to_type">o conversie sau un calcul, în cuvinte obișnuite</string>
 
     <string name="unfinished">Expresia nu este completă</string>
     <string name="unknown_word">Cuvânt necunoscut</string>

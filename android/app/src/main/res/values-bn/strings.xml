@@ -3,7 +3,6 @@
     <string name="language">bn</string>
 
     <string name="query">ইনপুট</string>
-    <string name="query_hint">রূপান্তর বা হিসাব করুন</string>
     <string name="clear">মুছুন</string>
     <string name="more_options">আরও বিকল্প</string>
     <string name="copy">কপি করুন</string>
@@ -31,8 +30,8 @@
     <string name="rates_of">বিনিময় হার\n%1$s</string>
     <string name="unix_time">ইউনিক্স সময়</string>
 
-    <string name="how_it_works">যা রূপান্তর বা হিসাব করতে চান, সাধারণ ভাষায় লিখুন।</string>
-    <string name="try_this">যেমন:</string>
+    <string name="just_type_it">শুধু লিখুন</string>
+    <string name="what_to_type">রূপান্তর বা হিসাব, সাধারণ ভাষায়</string>
 
     <string name="unfinished">লেখাটি অসম্পূর্ণ</string>
     <string name="unknown_word">অজানা শব্দ</string>

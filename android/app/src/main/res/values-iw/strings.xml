@@ -3,7 +3,6 @@
     <string name="language">he</string>
 
     <string name="query">שאילתה</string>
-    <string name="query_hint">המרה או חישוב</string>
     <string name="clear">ניקוי</string>
     <string name="more_options">אפשרויות נוספות</string>
     <string name="copy">העתקה</string>
@@ -32,8 +31,8 @@
     <string name="rates_of">שערים מתאריך\n%1$s</string>
     <string name="unix_time">זמן Unix</string>
 
-    <string name="how_it_works">אפשר להקליד המרה או חישוב במילים רגילות.</string>
-    <string name="try_this">למשל:</string>
+    <string name="just_type_it">פשוט להקליד</string>
+    <string name="what_to_type">המרה או חישוב, במילים רגילות</string>
 
     <string name="unfinished">השאילתה לא הושלמה</string>
     <string name="unknown_word">מילה לא מוכרת</string>

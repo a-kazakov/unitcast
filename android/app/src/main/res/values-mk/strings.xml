@@ -3,7 +3,6 @@
     <string name="language">mk</string>
 
     <string name="query">Барање</string>
-    <string name="query_hint">Претворете или пресметајте</string>
     <string name="clear">Избриши</string>
     <string name="more_options">Повеќе опции</string>
     <string name="copy">Копирај</string>
@@ -31,8 +30,8 @@
     <string name="rates_of">Курсеви на\n%1$s</string>
     <string name="unix_time">Unix-време</string>
 
-    <string name="how_it_works">Напишете претворање или пресметка со обични зборови.</string>
-    <string name="try_this">На пример:</string>
+    <string name="just_type_it">Само напишете</string>
+    <string name="what_to_type">претворање или пресметка, со обични зборови</string>
 
     <string name="unfinished">Барањето не е завршено</string>
     <string name="unknown_word">Непознат збор</string>

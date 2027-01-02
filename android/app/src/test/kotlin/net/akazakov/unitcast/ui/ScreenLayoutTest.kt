@@ -181,13 +181,6 @@ class ScreenLayoutTest {
     }
 
     @Test
-    @Config(qualifiers = PHONE, fontScale = 2f)
-    fun `the whole hint is visible with a large font`() {
-        screen.show(null, keyboard = 310)
-        screen.assertWholeTexts(Tags.FIELD)
-    }
-
-    @Test
     @Config(qualifiers = PHONE)
     fun `the options follow the keyboard and the field keeps the focus`() {
         screen.show(crowded)

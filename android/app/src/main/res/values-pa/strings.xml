@@ -3,7 +3,6 @@
     <string name="language">pa</string>
 
     <string name="query">ਇਨਪੁੱਟ</string>
-    <string name="query_hint">ਬਦਲੋ ਜਾਂ ਹਿਸਾਬ ਕਰੋ</string>
     <string name="clear">ਸਾਫ਼ ਕਰੋ</string>
     <string name="more_options">ਹੋਰ ਵਿਕਲਪ</string>
     <string name="copy">ਕਾਪੀ ਕਰੋ</string>
@@ -31,8 +30,8 @@
     <string name="rates_of">ਦਰਾਂ\n%1$s</string>
     <string name="unix_time">ਯੂਨਿਕਸ ਸਮਾਂ</string>
 
-    <string name="how_it_works">ਜੋ ਬਦਲਣਾ ਜਾਂ ਹਿਸਾਬ ਕਰਨਾ ਹੈ, ਉਸ ਨੂੰ ਆਮ ਸ਼ਬਦਾਂ ਵਿੱਚ ਲਿਖੋ।</string>
-    <string name="try_this">ਜਿਵੇਂ:</string>
+    <string name="just_type_it">ਬੱਸ ਲਿਖੋ</string>
+    <string name="what_to_type">ਜੋ ਬਦਲਣਾ ਜਾਂ ਹਿਸਾਬ ਕਰਨਾ ਹੈ, ਆਮ ਸ਼ਬਦਾਂ ਵਿੱਚ</string>
 
     <string name="unfinished">ਇਨਪੁੱਟ ਅਧੂਰਾ ਹੈ</string>
     <string name="unknown_word">ਅਣਜਾਣ ਸ਼ਬਦ</string>

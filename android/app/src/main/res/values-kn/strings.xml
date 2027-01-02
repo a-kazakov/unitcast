@@ -3,7 +3,6 @@
     <string name="language">kn</string>
 
     <string name="query">ಇನ್‌ಪುಟ್</string>
-    <string name="query_hint">ಪರಿವರ್ತಿಸಿ ಅಥವಾ ಲೆಕ್ಕ ಹಾಕಿ</string>
     <string name="clear">ತೆರವುಗೊಳಿಸಿ</string>
     <string name="more_options">ಇನ್ನಷ್ಟು ಆಯ್ಕೆಗಳು</string>
     <string name="copy">ನಕಲಿಸಿ</string>
@@ -31,8 +30,8 @@
     <string name="rates_of">ದರಗಳು\n%1$s</string>
     <string name="unix_time">ಯುನಿಕ್ಸ್ ಸಮಯ</string>
 
-    <string name="how_it_works">ಪರಿವರ್ತನೆ ಅಥವಾ ಲೆಕ್ಕವನ್ನು ಸರಳ ಪದಗಳಲ್ಲಿ ಬರೆಯಿರಿ.</string>
-    <string name="try_this">ಉದಾಹರಣೆಗೆ:</string>
+    <string name="just_type_it">ಸುಮ್ಮನೆ ಬರೆಯಿರಿ</string>
+    <string name="what_to_type">ಪರಿವರ್ತನೆ ಅಥವಾ ಲೆಕ್ಕ, ಸರಳ ಪದಗಳಲ್ಲಿ</string>
 
     <string name="unfinished">ಇನ್‌ಪುಟ್ ಅಪೂರ್ಣವಾಗಿದೆ</string>
     <string name="unknown_word">ಅಪರಿಚಿತ ಪದ</string>

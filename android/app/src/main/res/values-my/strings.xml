@@ -3,7 +3,6 @@
     <string name="language">my</string>
 
     <string name="query">ထည့်သွင်းချက်</string>
-    <string name="query_hint">ပြောင်းရန် သို့မဟုတ် တွက်ချက်ရန်</string>
     <string name="clear">ရှင်းလင်းရန်</string>
     <string name="more_options">ပိုမိုရွေးချယ်စရာများ</string>
     <string name="copy">ကူးယူရန်</string>
@@ -30,8 +29,8 @@
     <string name="rates_of">ငွေလဲနှုန်း\n%1$s</string>
     <string name="unix_time">Unix အချိန်</string>
 
-    <string name="how_it_works">ပြောင်းလိုသည် သို့မဟုတ် တွက်လိုသည်ကို ရိုးရိုးစကားဖြင့် ရိုက်ထည့်ပါ။</string>
-    <string name="try_this">စမ်းကြည့်ရန်-</string>
+    <string name="just_type_it">ရိုက်ထည့်ရုံပါပဲ</string>
+    <string name="what_to_type">ပြောင်းလိုသည် သို့မဟုတ် တွက်လိုသည်ကို ရိုးရိုးစကားဖြင့်</string>
 
     <string name="unfinished">ထည့်သွင်းချက် မပြည့်စုံသေးပါ</string>
     <string name="unknown_word">မသိသော စကားလုံး</string>

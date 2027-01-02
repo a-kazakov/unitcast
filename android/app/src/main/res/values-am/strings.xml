@@ -3,7 +3,6 @@
     <string name="language">am</string>
 
     <string name="query">ጥያቄ</string>
-    <string name="query_hint">ቀይር ወይም አስላ</string>
     <string name="clear">አጽዳ</string>
     <string name="more_options">ተጨማሪ አማራጮች</string>
     <string name="copy">ቅዳ</string>
@@ -31,8 +30,8 @@
     <string name="rates_of">የምንዛሪ ተመኖች፦\n%1$s</string>
     <string name="unix_time">የዩኒክስ ሰዓት</string>
 
-    <string name="how_it_works">ልወጣ ወይም ስሌት በተራ ቃላት ይጻፉ።</string>
-    <string name="try_this">ይህን ይሞክሩ፦</string>
+    <string name="just_type_it">ዝም ብለው ይጻፉ</string>
+    <string name="what_to_type">ልወጣ ወይም ስሌት፣ በተራ ቃላት</string>
 
     <string name="unfinished">ጥያቄው አልተጠናቀቀም</string>
     <string name="unknown_word">ያልታወቀ ቃል</string>

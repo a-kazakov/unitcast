@@ -11,7 +11,10 @@ import androidx.compose.animation.scaleOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.imeAnimationTarget
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
@@ -21,7 +24,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -31,8 +33,8 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.lifecycle.compose.LifecycleStartEffect
@@ -40,7 +42,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigationevent.NavigationEventInfo
 import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
-import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.withTimeoutOrNull
 import net.akazakov.unitcast.R
 import net.akazakov.unitcast.calculation.PickedReading
 import net.akazakov.unitcast.calculation.ShownAnswer
@@ -51,8 +54,8 @@ import net.akazakov.unitcast.rates.RefreshResult
 private const val FADE_OUT_MILLIS = 90
 private const val FADE_IN_MILLIS = 210
 
-/** After this time, a window that has turned keeps its keyboard. */
-private const val TURN_MILLIS = 700L
+/** A keyboard that is going to open begins earlier than this. */
+internal const val KEYBOARD_MILLIS = 500L
 
 /** The app, connected to its view models. */
 @Composable
@@ -227,6 +230,7 @@ private fun MainScreen(
     val copy = rememberCopyState(guard, actions.onCopy)
     val focus = remember { FocusRequester() }
     Keyboard(isActive, focus)
+    val isKeyboardKnown = isKeyboardKnown()
     val isEmpty = field.text.isEmpty()
     // The state follows the field a moment later. Without a text, nothing may be left of the old one.
     val shown = if (isEmpty) state.copy(result = null, problem = null, isAsking = false) else state
@@ -254,7 +258,7 @@ private fun MainScreen(
                 if (isEmpty) {
                     Column {
                         notice()
-                        if (state.examples != null) {
+                        if (state.examples != null && isKeyboardKnown) {
                             Examples(
                                 state.examples,
                                 onClick = { query ->
@@ -285,6 +289,23 @@ private fun BackCancels(guard: MenuGuard, onCancel: () -> Unit) {
 }
 
 /**
+ * Whether the keyboard has begun to open since the screen is there, or has had the time for it. Examples that are there
+ * earlier would change their places for the keyboard.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun isKeyboardKnown(): Boolean {
+    val keyboard = WindowInsets.imeAnimationTarget
+    val density = LocalDensity.current
+    var isKnown by remember { mutableStateOf(false) }
+    LaunchedEffect(keyboard, density) {
+        withTimeoutOrNull(KEYBOARD_MILLIS) { snapshotFlow { keyboard.getBottom(density) }.first { it > 0 } }
+        isKnown = true
+    }
+    return isKnown
+}
+
+/**
  * Puts the cursor into the field and opens the keyboard each time the screen gets [active][isActive] or its window
  * does. The keyboard closes with the screen.
  */
@@ -292,20 +313,12 @@ private fun BackCancels(guard: MenuGuard, onCancel: () -> Unit) {
 private fun Keyboard(isActive: Boolean, focus: FocusRequester) {
     val hasWindow = LocalWindowInfo.current.isWindowFocused
     val keyboard = LocalSoftwareKeyboardController.current
-    val orientation = LocalConfiguration.current.orientation
-    var lastOrientation by rememberSaveable { mutableIntStateOf(orientation) }
     LaunchedEffect(isActive, hasWindow) {
         if (!isActive) {
             keyboard?.hide()
         } else if (hasWindow) {
             focus.requestFocus()
             keyboard?.show()
-            if (orientation != lastOrientation) {
-                // While the device turns, Android closes the keyboard again. If it is open, this does nothing.
-                delay(TURN_MILLIS)
-                keyboard?.show()
-                lastOrientation = orientation
-            }
         }
     }
 }

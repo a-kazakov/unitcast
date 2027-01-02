@@ -3,7 +3,6 @@
     <string name="language">ja</string>
 
     <string name="query">入力</string>
-    <string name="query_hint">換算または計算</string>
     <string name="clear">消去</string>
     <string name="more_options">その他のオプション</string>
     <string name="copy">コピー</string>
@@ -30,8 +29,8 @@
     <string name="rates_of">レート\n%1$s</string>
     <string name="unix_time">UNIX時間</string>
 
-    <string name="how_it_works">換算や計算をふだんの言葉で入力してください。</string>
-    <string name="try_this">例：</string>
+    <string name="just_type_it">入力するだけ</string>
+    <string name="what_to_type">換算も計算も、ふだんの言葉で</string>
 
     <string name="unfinished">入力が途中です</string>
     <string name="unknown_word">わからない言葉です</string>
