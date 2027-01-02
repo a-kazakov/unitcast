@@ -3,7 +3,6 @@
     <string name="language">hu</string>
 
     <string name="query">Kifejezés</string>
-    <string name="query_hint">Átváltás vagy számítás</string>
     <string name="clear">Törlés</string>
     <string name="more_options">További lehetőségek</string>
     <string name="copy">Másolás</string>
@@ -31,8 +30,8 @@
     <string name="rates_of">Árfolyamok:\n%1$s</string>
     <string name="unix_time">Unix-idő</string>
 
-    <string name="how_it_works">Írjon be egy átváltást vagy számítást egyszerű szavakkal.</string>
-    <string name="try_this">Például:</string>
+    <string name="just_type_it">Csak írja be</string>
+    <string name="what_to_type">az átváltást vagy a számítást, egyszerű szavakkal</string>
 
     <string name="unfinished">A kifejezés nincs befejezve</string>
     <string name="unknown_word">Ismeretlen szó</string>

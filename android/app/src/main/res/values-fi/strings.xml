@@ -3,7 +3,6 @@
     <string name="language">fi</string>
 
     <string name="query">Syöte</string>
-    <string name="query_hint">Muunna tai laske</string>
     <string name="clear">Tyhjennä</string>
     <string name="more_options">Lisää asetuksia</string>
     <string name="copy">Kopioi</string>
@@ -31,8 +30,8 @@
     <string name="rates_of">Kurssit ajalta\n%1$s</string>
     <string name="unix_time">Unix-aika</string>
 
-    <string name="how_it_works">Kirjoita muunnos tai lasku tavallisin sanoin.</string>
-    <string name="try_this">Kokeile esimerkiksi:</string>
+    <string name="just_type_it">Kirjoita vain</string>
+    <string name="what_to_type">muunnos tai lasku, tavallisin sanoin</string>
 
     <string name="unfinished">Syöte on kesken</string>
     <string name="unknown_word">Tuntematon sana</string>

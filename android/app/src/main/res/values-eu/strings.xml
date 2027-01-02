@@ -3,7 +3,6 @@
     <string name="language">eu</string>
 
     <string name="query">Kontsulta</string>
-    <string name="query_hint">Bihurtu edo kalkulatu</string>
     <string name="clear">Garbitu</string>
     <string name="more_options">Aukera gehiago</string>
     <string name="copy">Kopiatu</string>
@@ -31,8 +30,8 @@
     <string name="rates_of">Kanbio-tasak:\n%1$s</string>
     <string name="unix_time">Unix ordua</string>
 
-    <string name="how_it_works">Idatzi bihurketa edo kalkulu bat hitz arruntekin.</string>
-    <string name="try_this">Adibidez:</string>
+    <string name="just_type_it">Idatzi, besterik gabe</string>
+    <string name="what_to_type">bihurketa edo kalkulu bat, hitz arruntekin</string>
 
     <string name="unfinished">Kontsulta ez dago amaituta</string>
     <string name="unknown_word">Hitz ezezaguna</string>

@@ -35,7 +35,7 @@ private val PosterFont = FontFamily(
  *
  * The [locales] choose between the forms that the font has for the same letter, see [posterLocales].
  */
-internal fun posterTypography(locales: LocaleList): Typography = with(Typography()) {
+internal fun posterTypography(locales: LocaleList, isDark: Boolean = false): Typography = with(Typography()) {
     fun TextStyle.poster(size: Int, lineHeight: Int, weight: FontWeight) = copy(
         fontFamily = PosterFont,
         fontSize = size.sp,
@@ -52,13 +52,19 @@ internal fun posterTypography(locales: LocaleList): Typography = with(Typography
         // The other answers, and, emphasized, their numbers and the titles of the pages.
         headlineSmall = headlineSmall.poster(27, 32, FontWeight.SemiBold),
         headlineSmallEmphasized = headlineSmallEmphasized.poster(27, 32, FontWeight.Bold),
-        // The query in a low window, the history, and the sentence about the app with its examples.
+        // The title of the empty screen.
+        headlineMediumEmphasized = headlineMediumEmphasized.poster(30, 34, FontWeight.Bold),
+        // The query in a low window, and the history.
         titleLarge = titleLarge.poster(22, 28, FontWeight.Medium),
-        // The parsed line and the menus of its words, and, emphasized, the titles within a page.
+        // The parsed line, the menus of its words, and the line below the title of the empty screen. Emphasized: the
+        // titles within a page.
         titleMedium = titleMedium.poster(20, 28, FontWeight.Medium),
         titleMediumEmphasized = titleMediumEmphasized.poster(20, 28, FontWeight.Bold),
         // The buttons with units, and notes next to an answer.
         titleSmall = titleSmall.poster(19, 24, FontWeight.SemiBold),
+        // The examples, which are calmer in the light scheme.
+        titleSmallEmphasized =
+        titleSmallEmphasized.poster(19, 24, if (isDark) FontWeight.SemiBold else FontWeight.Medium),
     )
 }
 

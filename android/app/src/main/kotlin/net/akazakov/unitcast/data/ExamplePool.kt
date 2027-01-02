@@ -1,14 +1,18 @@
 package net.akazakov.unitcast.data
 
+import java.lang.Character.UnicodeScript
 import kotlin.random.Random
 
-/** More do not help anybody, even on a tablet. */
-internal const val MOST_EXAMPLES = 10
+/** As many as a phone shows above its keyboard. More do not help anybody, even on a tablet. */
+internal const val MOST_EXAMPLES = 20
 
 /** A [query] that an empty field can be filled with. The [group] is its kind, and its place on the screen. */
 data class Example(val group: Int, val query: String)
 
-/** The groups that always get a row: a plain conversion, a sum of units, and any compound unit as the target. */
+/**
+ * The groups that come first in the first round, for the smallest screens: a plain conversion, a sum of units, and a
+ * compound unit as the target.
+ */
 private val first = listOf(1, 5, 8)
 private val others = listOf(2, 3, 4, 6, 7)
 private val money = setOf(2, 7)
@@ -19,11 +23,29 @@ private const val CHANCES_OF_WORDS = 6
 /** The currency of the country is the most useful one there, but one line must not return at every start. */
 private const val CHANCES_OF_OWN_MONEY = 4
 
+/**
+ * All examples together are at most this wide, in tenths of a narrow letter. So they fit on a phone of 411 dp above its
+ * keyboard, in rows that are not quite full.
+ */
+private const val WIDEST = 2_550
+
+/** So many examples may have any length. */
+private const val FREE_PLACES = 2
+
+/** In a language with long words everywhere, this ends the search for shorter examples. */
+private const val MOST_EXCHANGES = 400
+
 /** What stands between a query and its target in the lines that all languages share. */
 private const val TARGET = " > "
 
 /** The currency of the country of the user in these lines. */
 private const val OWN_CURRENCY = "{currency}"
+
+/**
+ * A number with its sign, also right after a letter, as in `1h30`. So the digit of `m2` is one too: no
+ * rule for all scripts tells it from an amount, and it does no harm if `m2` and `m3` alone make no difference.
+ */
+private val number = Regex("""(?:(?<!\S)-)?\p{Nd}+(?:[.,:]\p{Nd}+)*""")
 
 private val decimalPoint = Regex("""(?<=\d)\.(?=\d)""")
 
@@ -46,18 +68,39 @@ internal class ExamplePool(shared: List<String>, worded: List<String>, private v
             words.values.flatten().map(::inWords)
 
     /**
-     * One example of each group and a second one of some, the most important first: a screen with less room shows the
-     * first ones. The same [number] always gives the same ones. The [currency] is the one of the country, if it
-     * has one.
+     * One example of each group, the most important first, because a screen with less room shows the first ones. Then
+     * come more rounds, each in an order of its own, so that no group has the best chances for the last places. The
+     * same [number] always gives the same ones. The [currency] is the one of the country, if it has one.
      */
     fun draw(number: Int, currency: String?): List<Example> {
         val random = Random(number)
-        val rest = others.shuffled(random)
-        val ones = (first + rest).map { one(it, currency, random) }
-        val more = rest.take(MOST_EXAMPLES - ones.size).map { group ->
-            generateSequence { one(group, currency, random) }.first { it !in ones }
+        val rounds = generateSequence(first + others.shuffled(random)) { it.shuffled(random) }
+        return buildList {
+            rounds.flatten().take(MOST_EXAMPLES).forEach { group ->
+                add(generateSequence { one(group, currency, random) }.first { !it.isLikeOneOf(this) })
+            }
+        }.shortened(currency, random)
+    }
+
+    /**
+     * With a shorter example of the same group at some places, so that there is room for all of them. Without the
+     * places that are free from this, nobody would ever see the longest examples.
+     */
+    private fun List<Example>.shortened(currency: String?, random: Random): List<Example> {
+        val shown = toMutableList()
+        val places = indices.shuffled(random).drop(FREE_PLACES)
+        var width = sumOf { widthOf(it.query) }
+        repeat(MOST_EXCHANGES) {
+            if (width <= WIDEST) return shown
+            val place = places.random(random)
+            val other = one(shown[place].group, currency, random)
+            val change = widthOf(other.query) - widthOf(shown[place].query)
+            if (change < 0 && !other.isLikeOneOf(shown - shown[place])) {
+                shown[place] = other
+                width += change
+            }
         }
-        return ones + more
+        return shown
     }
 
     private fun one(group: Int, currency: String?, random: Random): Example {
@@ -92,6 +135,34 @@ private fun isExample(line: String) = line.firstOrNull()?.isDigit() == true
 private fun groupOf(line: String) = line[0].digitToInt()
 
 private fun queryOf(line: String) = line.substringAfter(' ')
+
+/** Whether it differs from one of the [others] only in its numbers and spaces, or not at all. */
+private fun Example.isLikeOneOf(others: List<Example>): Boolean = others.any { it.words() == words() }
+
+/** The query without numbers and spaces: `22/7` and `72 / 7` are alike. */
+private fun Example.words() = query.replace(number, "").filterNot { it.isWhitespace() }
+
+/** About how wide the [query] is on the screen, in tenths of a narrow letter. */
+private fun widthOf(query: String): Int = query.sumOf { letter ->
+    when {
+        letter.category == CharCategory.NON_SPACING_MARK -> 0
+        letter.category != CharCategory.COMBINING_SPACING_MARK && !letter.isLetter() -> NARROW
+        else -> widths[UnicodeScript.of(letter.code)] ?: USUAL
+    }
+}
+
+private const val NARROW = 10
+private const val USUAL = 13
+private const val BROAD = 17
+private const val WIDE = 25
+
+/** The poster font has the narrow ones. */
+private val widths =
+    listOf(UnicodeScript.LATIN, UnicodeScript.GREEK, UnicodeScript.CYRILLIC).associateWith { NARROW } +
+        listOf(UnicodeScript.HAN, UnicodeScript.HIRAGANA, UnicodeScript.KATAKANA, UnicodeScript.HANGUL)
+            .associateWith { WIDE } +
+        listOf(UnicodeScript.TAMIL, UnicodeScript.MALAYALAM, UnicodeScript.MYANMAR, UnicodeScript.SINHALA)
+            .associateWith { BROAD }
 
 /** Not if it converts the [currency] to itself, or if there is none. */
 private fun String.isFor(currency: String?): Boolean = OWN_CURRENCY !in this || (currency != null && currency !in this)

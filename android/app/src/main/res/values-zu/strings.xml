@@ -3,7 +3,6 @@
     <string name="language">zu</string>
 
     <string name="query">Umbuzo</string>
-    <string name="query_hint">Guqula noma ubale</string>
     <string name="clear">Sula</string>
     <string name="more_options">Izinketho ezingaphezulu</string>
     <string name="copy">Kopisha</string>
@@ -31,8 +30,8 @@
     <string name="rates_of">Amazinga angomhla\n%1$s</string>
     <string name="unix_time">Isikhathi se-Unix</string>
 
-    <string name="how_it_works">Bhala ukuguqulwa noma isibalo ngamagama avamile.</string>
-    <string name="try_this">Zama lokhu:</string>
+    <string name="just_type_it">Vele ubhale</string>
+    <string name="what_to_type">ukuguqulwa noma isibalo, ngamagama avamile</string>
 
     <string name="unfinished">Umbuzo awuphelele</string>
     <string name="unknown_word">Igama elingaziwa</string>

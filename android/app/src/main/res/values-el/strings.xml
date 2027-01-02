@@ -3,7 +3,6 @@
     <string name="language">el</string>
 
     <string name="query">Ερώτημα</string>
-    <string name="query_hint">Μετατροπή ή υπολογισμός</string>
     <string name="clear">Διαγραφή</string>
     <string name="more_options">Περισσότερες επιλογές</string>
     <string name="copy">Αντιγραφή</string>
@@ -31,8 +30,8 @@
     <string name="rates_of">Ισοτιμίες της\n%1$s</string>
     <string name="unix_time">Ώρα Unix</string>
 
-    <string name="how_it_works">Γράψτε μια μετατροπή ή έναν υπολογισμό με απλά λόγια.</string>
-    <string name="try_this">Για παράδειγμα:</string>
+    <string name="just_type_it">Απλώς γράψτε</string>
+    <string name="what_to_type">μια μετατροπή ή έναν υπολογισμό, με απλά λόγια</string>
 
     <string name="unfinished">Το ερώτημα δεν έχει ολοκληρωθεί</string>
     <string name="unknown_word">Άγνωστη λέξη</string>

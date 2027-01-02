@@ -7,6 +7,7 @@ import android.os.SystemClock
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.uiautomator.By
 import androidx.test.uiautomator.BySelector
+import androidx.test.uiautomator.StaleObjectException
 import androidx.test.uiautomator.UiDevice
 import androidx.test.uiautomator.UiObject2
 import androidx.test.uiautomator.Until
@@ -50,8 +51,16 @@ class OpenedApp : ExternalResource() {
 /** Waits until something [isThere], and fails with [what] is wrong if it does not come. */
 fun await(what: String, isThere: () -> Boolean) {
     val end = SystemClock.uptimeMillis() + TIMEOUT_MILLIS
-    while (!isThere() && SystemClock.uptimeMillis() < end) SystemClock.sleep(PAUSE_MILLIS)
-    assertTrue(what, isThere())
+    fun isThereNow() = try {
+        isThere()
+    } catch (_: StaleObjectException) {
+        // The screen has changed between finding and reading.
+        false
+    }
+    while (!isThereNow()) {
+        assertTrue(what, SystemClock.uptimeMillis() < end)
+        SystemClock.sleep(PAUSE_MILLIS)
+    }
 }
 
 /** What the [command] prints. It has the rights of adb, but no shell reads it, so there are no quotes and no pipes. */

@@ -3,7 +3,6 @@
     <string name="language">ta</string>
 
     <string name="query">உள்ளீடு</string>
-    <string name="query_hint">மாற்றவும் அல்லது கணக்கிடவும்</string>
     <string name="clear">அழி</string>
     <string name="more_options">மேலும் விருப்பங்கள்</string>
     <string name="copy">நகலெடு</string>
@@ -31,8 +30,8 @@
     <string name="rates_of">விகிதங்கள்\n%1$s</string>
     <string name="unix_time">யூனிக்ஸ் நேரம்</string>
 
-    <string name="how_it_works">மாற்ற வேண்டியதையோ கணக்கையோ சாதாரண சொற்களில் எழுதவும்.</string>
-    <string name="try_this">முயன்று பார்க்கவும்:</string>
+    <string name="just_type_it">எழுதினால் போதும்</string>
+    <string name="what_to_type">மாற்றமோ கணக்கோ, சாதாரண சொற்களில்</string>
 
     <string name="unfinished">உள்ளீடு முழுமையாக இல்லை</string>
     <string name="unknown_word">அறியப்படாத சொல்</string>

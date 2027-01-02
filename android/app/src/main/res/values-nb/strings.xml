@@ -3,7 +3,6 @@
     <string name="language">nb</string>
 
     <string name="query">Inntasting</string>
-    <string name="query_hint">Regn om eller regn ut</string>
     <string name="clear">Tøm</string>
     <string name="more_options">Flere alternativer</string>
     <string name="copy">Kopier</string>
@@ -31,8 +30,8 @@
     <string name="rates_of">Kurser fra\n%1$s</string>
     <string name="unix_time">Unix-tid</string>
 
-    <string name="how_it_works">Skriv en omregning eller en utregning med vanlige ord.</string>
-    <string name="try_this">Prøv for eksempel:</string>
+    <string name="just_type_it">Bare skriv</string>
+    <string name="what_to_type">en omregning eller en utregning, med vanlige ord</string>
 
     <string name="unfinished">Uttrykket er ikke fullført</string>
     <string name="unknown_word">Ukjent ord</string>

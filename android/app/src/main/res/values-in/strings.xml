@@ -3,7 +3,6 @@
     <string name="language">id</string>
 
     <string name="query">Kueri</string>
-    <string name="query_hint">Konversi atau hitung</string>
     <string name="clear">Hapus</string>
     <string name="more_options">Opsi lainnya</string>
     <string name="copy">Salin</string>
@@ -30,8 +29,8 @@
     <string name="rates_of">Kurs per\n%1$s</string>
     <string name="unix_time">Waktu Unix</string>
 
-    <string name="how_it_works">Ketik konversi atau hitungan dengan kata-kata biasa.</string>
-    <string name="try_this">Coba ini:</string>
+    <string name="just_type_it">Ketik saja</string>
+    <string name="what_to_type">konversi atau hitungan, dengan kata-kata biasa</string>
 
     <string name="unfinished">Kueri belum selesai</string>
     <string name="unknown_word">Kata tidak dikenal</string>

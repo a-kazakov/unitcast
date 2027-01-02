@@ -3,7 +3,6 @@
     <string name="language">ar</string>
 
     <string name="query">العملية</string>
-    <string name="query_hint">حوّل أو احسب</string>
     <string name="clear">مسح</string>
     <string name="more_options">المزيد من الخيارات</string>
     <string name="copy">نسخ</string>
@@ -35,8 +34,8 @@
     <string name="rates_of">أسعار\n%1$s</string>
     <string name="unix_time">توقيت يونكس</string>
 
-    <string name="how_it_works">اكتب تحويلا أو عملية حسابية بكلمات عادية.</string>
-    <string name="try_this">جرّب:</string>
+    <string name="just_type_it">فقط اكتب</string>
+    <string name="what_to_type">تحويلا أو عملية حسابية بكلمات عادية</string>
 
     <string name="unfinished">العملية غير مكتملة</string>
     <string name="unknown_word">كلمة غير معروفة</string>

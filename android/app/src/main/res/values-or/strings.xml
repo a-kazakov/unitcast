@@ -3,7 +3,6 @@
     <string name="language">or</string>
 
     <string name="query">ଇନପୁଟ୍</string>
-    <string name="query_hint">ବଦଳାନ୍ତୁ କିମ୍ବା ହିସାବ କରନ୍ତୁ</string>
     <string name="clear">ଖାଲି କରନ୍ତୁ</string>
     <string name="more_options">ଅଧିକ ବିକଳ୍ପ</string>
     <string name="copy">କପି କରନ୍ତୁ</string>
@@ -31,8 +30,8 @@
     <string name="rates_of">ବିନିମୟ ହାର\n%1$s</string>
     <string name="unix_time">ୟୁନିକ୍ସ ସମୟ</string>
 
-    <string name="how_it_works">ଯାହା ବଦଳାଇବାକୁ କିମ୍ବା ହିସାବ କରିବାକୁ ଚାହାଁନ୍ତି, ତାହା ସାଧାରଣ ଭାଷାରେ ଲେଖନ୍ତୁ।</string>
-    <string name="try_this">ଯେପରି:</string>
+    <string name="just_type_it">କେବଳ ଲେଖନ୍ତୁ</string>
+    <string name="what_to_type">ରୂପାନ୍ତର କିମ୍ବା ହିସାବ, ସାଧାରଣ ଭାଷାରେ</string>
 
     <string name="unfinished">ଇନପୁଟ୍ ଅସମ୍ପୂର୍ଣ୍ଣ ଅଛି</string>
     <string name="unknown_word">ଅଜଣା ଶବ୍ଦ</string>

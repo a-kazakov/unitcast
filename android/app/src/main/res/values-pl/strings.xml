@@ -3,7 +3,6 @@
     <string name="language">pl</string>
 
     <string name="query">Zapytanie</string>
-    <string name="query_hint">Przelicz lub oblicz</string>
     <string name="clear">Wyczyść</string>
     <string name="more_options">Więcej opcji</string>
     <string name="copy">Kopiuj</string>
@@ -33,8 +32,8 @@
     <string name="rates_of">Kursy z\n%1$s</string>
     <string name="unix_time">Czas uniksowy</string>
 
-    <string name="how_it_works">Wpisz przeliczenie lub obliczenie zwykłymi słowami.</string>
-    <string name="try_this">Na przykład:</string>
+    <string name="just_type_it">Po prostu wpisz</string>
+    <string name="what_to_type">przeliczenie lub obliczenie, zwykłymi słowami</string>
 
     <string name="unfinished">Zapytanie nie jest dokończone</string>
     <string name="unknown_word">Nieznane słowo</string>

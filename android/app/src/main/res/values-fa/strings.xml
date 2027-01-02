@@ -3,7 +3,6 @@
     <string name="language">fa</string>
 
     <string name="query">عبارت</string>
-    <string name="query_hint">تبدیل یا محاسبه</string>
     <string name="clear">پاک کردن</string>
     <string name="more_options">سایر گزینه‌ها</string>
     <string name="copy">کپی</string>
@@ -31,8 +30,8 @@
     <string name="rates_of">نرخ‌ها\n%1$s</string>
     <string name="unix_time">زمان یونیکس</string>
 
-    <string name="how_it_works">یک تبدیل یا محاسبه را با کلمات معمولی بنویسید.</string>
-    <string name="try_this">امتحان کنید:</string>
+    <string name="just_type_it">فقط بنویسید</string>
+    <string name="what_to_type">یک تبدیل یا محاسبه، با کلمات معمولی</string>
 
     <string name="unfinished">عبارت کامل نیست</string>
     <string name="unknown_word">کلمهٔ ناشناخته</string>

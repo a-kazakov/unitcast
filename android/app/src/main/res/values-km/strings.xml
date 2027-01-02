@@ -3,7 +3,6 @@
     <string name="language">km</string>
 
     <string name="query">សំណួរ</string>
-    <string name="query_hint">បំប្លែងឯកតា ឬគណនា</string>
     <string name="clear">សម្អាត</string>
     <string name="more_options">ជម្រើស​ច្រើន​ទៀត</string>
     <string name="copy">ចម្លង</string>
@@ -30,8 +29,8 @@
     <string name="rates_of">អត្រាប្ដូរប្រាក់គិតត្រឹម\n%1$s</string>
     <string name="unix_time">ម៉ោង Unix</string>
 
-    <string name="how_it_works">វាយបញ្ចូលការបំប្លែង ឬការគណនាជាពាក្យសាមញ្ញ។</string>
-    <string name="try_this">សាកល្បងវាយ៖</string>
+    <string name="just_type_it">គ្រាន់តែវាយបញ្ចូល</string>
+    <string name="what_to_type">ការបំប្លែង ឬការគណនា ជាពាក្យសាមញ្ញ</string>
 
     <string name="unfinished">សំណួរមិនទាន់ពេញលេញ</string>
     <string name="unknown_word">មិនស្គាល់ពាក្យនេះ</string>

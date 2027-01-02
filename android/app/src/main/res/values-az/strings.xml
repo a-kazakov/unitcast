@@ -3,7 +3,6 @@
     <string name="language">az</string>
 
     <string name="query">Sorğu</string>
-    <string name="query_hint">Çevirin və ya hesablayın</string>
     <string name="clear">Sil</string>
     <string name="more_options">Digər seçimlər</string>
     <string name="copy">Kopyala</string>
@@ -31,8 +30,8 @@
     <string name="rates_of">Məzənnə tarixi:\n%1$s</string>
     <string name="unix_time">Unix vaxtı</string>
 
-    <string name="how_it_works">Nəyi çevirmək və ya hesablamaq istədiyinizi adi sözlərlə yazın.</string>
-    <string name="try_this">Məsələn:</string>
+    <string name="just_type_it">Sadəcə yazın</string>
+    <string name="what_to_type">çevirmə və ya hesablama, adi sözlərlə</string>
 
     <string name="unfinished">Sorğu tamamlanmayıb</string>
     <string name="unknown_word">Naməlum söz</string>

@@ -3,7 +3,6 @@
     <string name="language">sl</string>
 
     <string name="query">Vnos</string>
-    <string name="query_hint">Pretvorite ali izračunajte</string>
     <string name="clear">Počisti</string>
     <string name="more_options">Več možnosti</string>
     <string name="copy">Kopiraj</string>
@@ -33,8 +32,8 @@
     <string name="rates_of">Tečaji z dne\n%1$s</string>
     <string name="unix_time">Čas Unix</string>
 
-    <string name="how_it_works">Pretvorbo ali izračun vnesite z običajnimi besedami.</string>
-    <string name="try_this">Na primer:</string>
+    <string name="just_type_it">Preprosto vnesite</string>
+    <string name="what_to_type">pretvorbo ali izračun, z običajnimi besedami</string>
 
     <string name="unfinished">Vnos ni dokončan</string>
     <string name="unknown_word">Neznana beseda</string>
