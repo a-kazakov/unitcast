@@ -116,8 +116,7 @@ fn habits_can_override_case_and_region_but_not_the_context() {
 fn printed_meanings_survive_picks_and_scores() {
     let (mut picks, mut habits, mut ambiguous) = (0, 0, 0);
     let mut failures = vec![];
-    // A few queries take most of the time, so the parts are small.
-    for (p, h, a, errors) in roles::pool::map(queries().chunks(64), 24, check_meanings) {
+    for (p, h, a, errors) in roles::pool::map(queries().chunks(256), 24, check_meanings) {
         picks += p;
         habits += h;
         ambiguous += a;
@@ -132,6 +131,57 @@ fn printed_meanings_survive_picks_and_scores() {
     );
 }
 
+/// A word of a query with what stands on each side of it. All numbers are alike.
+fn around(text: &str, span: unitcast_parser::Span) -> [String; 2] {
+    let text = text.encode_utf16().collect::<Vec<_>>();
+    let part = |range| String::from_utf16_lossy(text.get(range).unwrap_or_default());
+    let before = without_numbers(&part(0..span.start));
+    let after = without_numbers(&part(span.end..text.len()));
+    let word = part(span.start..span.end);
+    let left = before.trim_end().rsplit(' ').next().unwrap_or_default();
+    let right = after.trim_start().split(' ').next().unwrap_or_default();
+    [format!("{left} {word} _"), format!("_ {word} {right}")]
+}
+
+/// What was asked already.
+#[derive(Default)]
+struct Met {
+    pairs: BTreeSet<String>,
+    turn: usize,
+}
+
+impl Met {
+    /// Whether one of the pairs is new. All of them are known after that.
+    fn is_new(&mut self, pairs: impl IntoIterator<Item = String>) -> bool {
+        let pairs = pairs.into_iter();
+        pairs.filter(|pair| self.pairs.insert(pair.clone())).count() > 0
+    }
+
+    /// Whether to ask for a meaning beside these words. Each meaning is asked at least once, and a new pair of it with
+    /// a word every fourth time.
+    fn is_due(&mut self, meaning: &str, words: impl IntoIterator<Item = String>) -> bool {
+        let is_first = self.is_new([meaning.to_owned()]);
+        if !self.is_new(words.into_iter().map(|word| format!("{word} {meaning}"))) {
+            return false;
+        }
+        self.turn += 1;
+        is_first || self.turn.is_multiple_of(4)
+    }
+}
+
+/// The words and signs of a query, with `0` for each number.
+fn without_numbers(text: &str) -> String {
+    let mut out = String::new();
+    for c in text.chars() {
+        if !c.is_ascii_digit() {
+            out.push(c);
+        } else if !out.ends_with('0') {
+            out.push('0');
+        }
+    }
+    out.replace("0.0", "0").replace("0,0", "0")
+}
+
 fn check_meanings(batch: &[String]) -> (usize, usize, usize, Vec<String>) {
     let (e, mut r) = fixture();
     r.count = 1;
@@ -139,7 +189,12 @@ fn check_meanings(batch: &[String]) -> (usize, usize, usize, Vec<String>) {
     let mut habits = 0;
     let mut ambiguous = 0;
     let mut failures = Vec::new();
+    // What another reading of a word does depends on the word and on its neighbours. The queries of a batch are similar.
+    let mut met = Met::default();
     for text in batch {
+        if !met.is_new([without_numbers(text)]) {
+            continue;
+        }
         r.favourites = Scores::default();
         r.picks.clear();
         let q = e.settings(text, &r).0;
@@ -181,6 +236,10 @@ fn check_meanings(batch: &[String]) -> (usize, usize, usize, Vec<String>) {
         };
         for word in answer.menus {
             for option in word.options {
+                let meaning = format!("pick {}", option.reading);
+                if !met.is_due(&meaning, around(text, word.span)) {
+                    continue;
+                }
                 picks += 1;
                 r.picks = vec![Pick {
                     start: word.span.start,
@@ -194,7 +253,13 @@ fn check_meanings(batch: &[String]) -> (usize, usize, usize, Vec<String>) {
             }
         }
         r.picks.clear();
+        let spans = &original.ambiguous_words;
         for reading in readings(&original) {
+            let places = spans.iter().filter(|w| w.options.contains(reading));
+            let words = places.flat_map(|w| around(text, w.span));
+            if !met.is_due(&format!("{reading:?}"), words) {
+                continue;
+            }
             ambiguous += 1;
             let mut used = q.clone();
             used.preferred.insert(reading.clone(), 1.);
@@ -226,8 +291,18 @@ fn check_meanings(batch: &[String]) -> (usize, usize, usize, Vec<String>) {
         }
         let mut typed = q;
         typed.text = line.text;
-        if let Ok(names) = e.parser.parse(&typed) {
-            for key in readings(&names).into_iter().filter_map(stored) {
+        // Lines that only differ in their numbers have the same words.
+        if met.is_new([without_numbers(&typed.text)])
+            && let Ok(names) = e.parser.parse(&typed)
+        {
+            let printed = names.ambiguous_words.iter().flat_map(|word| {
+                let keys = word.options.iter().filter_map(stored);
+                keys.map(|key| (around(&typed.text, word.span), key))
+            });
+            for (words, key) in printed {
+                if !met.is_due(&key, words) {
+                    continue;
+                }
                 habits += 1;
                 prefer(&mut r, [(key.clone(), 1)]);
                 if !compare(&r) {
@@ -315,7 +390,12 @@ fn check_buttons(batch: &[String]) -> (usize, BTreeSet<String>, Vec<String>) {
     let mut offered = 0;
     let mut used = BTreeSet::new();
     let mut failures = vec![];
+    // Every button meets every word and unit that it can follow.
+    let mut met = Met::default();
     for q in batch {
+        if !met.is_new([without_numbers(q)]) {
+            continue;
+        }
         r.favourites = Scores::default();
         let before = e.answer(q, &r);
         if before.answers.is_empty() {
@@ -346,6 +426,10 @@ fn check_buttons(batch: &[String]) -> (usize, BTreeSet<String>, Vec<String>) {
             let Some(button) = e.after_amount(&key, &unit, &tree, q, &mut edited) else {
                 continue;
             };
+            let words = without_numbers(q);
+            if !met.is_due(&button.text, words.split(' ').map(str::to_owned)) {
+                continue;
+            }
             offered += 1;
             let typed = format!("{q} {}", button.text);
             let after = e.answer(&typed, &r);

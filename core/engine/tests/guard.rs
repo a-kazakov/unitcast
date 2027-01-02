@@ -17,6 +17,7 @@ mod support;
 
 use differences::{Case, is_named, problems, rows};
 use std::collections::{BTreeMap, BTreeSet};
+use std::sync::Arc;
 use support::*;
 use unitcast::{Engine, Kind, Request, Response, language_codes};
 use unitcast_catalog::{Catalog, Factor, Language, key, language_files};
@@ -110,7 +111,7 @@ fn phrase(code: &str, key: &str) -> Option<&'static str> {
 
 struct Reader {
     code: &'static str,
-    engine: Engine,
+    engine: Arc<Engine>,
     request: Request,
     words: Language,
 }

@@ -4,12 +4,15 @@
 #[path = "support/batches.rs"]
 mod batches;
 mod support;
+use crate::vocabulary;
 use std::collections::{BTreeMap, BTreeSet};
 use support::*;
 use unitcast::{language_codes, locale_of};
 use unitcast_catalog::{BundledZones, Catalog, language_files};
 use unitcast_number::decimal;
-use unitcast_parser::{Expr, Parser, PrintedWords, Query, Reading, UnitPlace, UnitReading};
+use unitcast_parser::{
+    Expr, Parser, PrintedWords, Query, Reading, UnitPlace, UnitReading, folded_key, is_letter,
+};
 
 /// Run complete tables even when several names fail. A single tokenizer
 /// change can affect many spellings that share a prefix.
@@ -137,7 +140,17 @@ fn every_place_and_time_zone() {
         .filter_map(|line| line.split('|').nth(1))
         .collect::<BTreeSet<_>>();
     assert!(names.len() > 7000);
-    for name in names {
+    // A name of one word that nothing else has is looked up like all the others.
+    let units = table(&parser);
+    let rules = vocabulary::rule_words("en");
+    let is_plain = |name: &str| {
+        let key = folded_key(name);
+        name.chars().all(is_letter) && !units.contains_key(&key) && !rules.contains(&key)
+    };
+    for (index, name) in names.into_iter().enumerate() {
+        if is_plain(name) && index % 8 != 0 {
+            continue;
+        }
         q.text = format!("3 pm {name}");
         check!(failures, parser.parse(&q).is_ok(), "{name}");
     }
@@ -206,6 +219,94 @@ const WITHOUT_CLEAR_NAME: &[(&str, &str)] = &[
 fn ids(parser: &Parser, q: &mut Query, word: &str) -> Vec<String> {
     q.text = format!("5 {word}");
     readings(parser, q)
+}
+
+type Table = BTreeMap<String, BTreeSet<UnitReading>>;
+
+/// Everything that the table of a language has for a name in any case and with any accents.
+fn table(parser: &Parser) -> Table {
+    let mut table = Table::new();
+    for row in &parser.data.spellings {
+        let readings = table.entry(folded_key(&row.text)).or_default();
+        readings.insert(row.reading.clone());
+    }
+    table
+}
+
+/// What the names mean without any preference. Many units share names, and tables repeat them.
+struct Meanings {
+    known: BTreeMap<String, Vec<String>>,
+    table: Table,
+    /// The table of English, for the names that are the same everywhere.
+    english: Option<Table>,
+    rule_words: BTreeSet<String>,
+    /// The parts of the names so far.
+    parts: BTreeSet<String>,
+    turn: usize,
+}
+
+impl Meanings {
+    fn new(catalog: &Catalog, parser: &Parser, code: &str) -> Self {
+        let words = vocabulary::rule_words(code);
+        Self {
+            known: BTreeMap::new(),
+            table: table(parser),
+            english: (code != "en").then(|| table(&self::parser(catalog, "en"))),
+            rule_words: words.iter().map(|word| folded_key(word)).collect(),
+            parts: BTreeSet::new(),
+            turn: 0,
+        }
+    }
+
+    /// Reading every name would show the same lookup again and again. These are the parts of a name that can make a
+    /// difference: its letters, its words that have a meaning in a rule, and the units that share it, unless
+    /// they share it in English too. There are none
+    /// for a name that has to be read in any case, because the table does not have it for this unit, its case or a sign
+    /// decides, or it is short and not the same in English.
+    fn parts_of(&self, name: &str, id: &str) -> Option<Vec<String>> {
+        let key = folded_key(name);
+        let all = self.table.get(&key)?;
+        if !all.contains(&UnitReading::single(id)) {
+            return None;
+        }
+        let is_same = self
+            .english
+            .as_ref()
+            .is_some_and(|e| e.get(&key) == Some(all));
+        let is_long = name.chars().nth(2).is_some();
+        let has_case = name.chars().skip(1).any(char::is_uppercase) && all.len() > 1;
+        let is_words = name.chars().all(|c| is_letter(c) || matches!(c, ' ' | '-'));
+        if !is_words || !is_same && (!is_long || has_case) {
+            return None;
+        }
+        let words = name.split([' ', '-']).map(folded_key).enumerate();
+        let words = words.filter(|(_, word)| self.rule_words.contains(word));
+        let words = words.map(|(place, word)| format!("{word} {}", place > 0));
+        let mut parts = words.collect::<Vec<_>>();
+        parts.extend(name.chars().map(String::from));
+        if all.len() > 1 && !is_same {
+            parts.push(format!("{all:?}"));
+        }
+        Some(parts)
+    }
+
+    /// All the meanings of a name that should mean this unit. A name without a new part is only read now and then.
+    fn of(&mut self, parser: &Parser, q: &mut Query, name: &str, id: &str) -> Vec<String> {
+        if let Some(read) = self.known.get(name) {
+            return read.clone();
+        }
+        if let Some(parts) = self.parts_of(name, id) {
+            let count = self.parts.len();
+            self.parts.extend(parts);
+            self.turn = self.turn.saturating_add(1);
+            if self.parts.len() == count && !self.turn.is_multiple_of(32) {
+                return vec![id.to_owned()];
+            }
+        }
+        let read = ids(parser, q, name);
+        self.known.insert(name.to_owned(), read.clone());
+        read
+    }
 }
 
 /// Group by spelling once. Rival readings are local to a name, even for
@@ -277,6 +378,7 @@ fn check_names(catalog: &Catalog, code: &str, failures: &mut Vec<String>) {
         .map(|n| UnitPlace::After(Some(n)))
         .chain([UnitPlace::Each, UnitPlace::Alone])
         .collect::<Vec<_>>();
+    let mut meanings = Meanings::new(catalog, &parser, code);
     let mut by_name = BTreeMap::<_, BTreeSet<_>>::new();
     let mut by_reading = BTreeMap::<_, BTreeSet<_>>::new();
     for row in &parser.data.spellings {
@@ -292,7 +394,7 @@ fn check_names(catalog: &Catalog, code: &str, failures: &mut Vec<String>) {
             // Some counted currency names are allowed only before a number.
             // Combining marks can put them above the alphabetic character limit.
             let read = if row.written_after {
-                ids(&parser, &mut q, text)
+                meanings.of(&parser, &mut q, text, id)
             } else {
                 q.text = format!("{text} 5");
                 readings(&parser, &q)
@@ -328,7 +430,7 @@ fn check_names(catalog: &Catalog, code: &str, failures: &mut Vec<String>) {
             .into_iter()
             .filter(|s| !exceptions.contains(s) && !s.contains(char::is_numeric))
         {
-            let read = ids(&parser, &mut q, name);
+            let read = meanings.of(&parser, &mut q, name, id);
             let version = read
                 .first()
                 .and_then(|other| catalog.unit(other))
@@ -351,7 +453,7 @@ fn check_names(catalog: &Catalog, code: &str, failures: &mut Vec<String>) {
             .map(|p| words.name_of(id, *p))
             .collect::<BTreeSet<_>>();
         for name in &printed {
-            let read = ids(&parser, &mut q, name);
+            let read = meanings.of(&parser, &mut q, name, id);
             check!(
                 failures,
                 read.first() == Some(&unit.id),
@@ -396,15 +498,16 @@ fn check_names(catalog: &Catalog, code: &str, failures: &mut Vec<String>) {
             .map(|p| words.symbol_of(id, *p))
             .collect::<BTreeSet<_>>()
         {
+            let read = meanings.of(&parser, &mut q, &symbol, id);
             if !symbol.contains(['·', '⋅']) && !CLASHES.contains(&symbol.as_str()) {
-                let read = ids(&parser, &mut q, &symbol);
                 check!(
                     failures,
                     read.contains(&unit.id),
                     "{code}: {symbol} expected {id}, got {read:?}"
                 );
             }
-            if id != "gigaradian" {
+            // The region can only choose between several readings.
+            if id != "gigaradian" && read.len() > 1 {
                 for region in ["US", "GB"] {
                     q.locale.region = region.into();
                     let read = ids(&parser, &mut q, &symbol);

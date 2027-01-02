@@ -46,6 +46,7 @@ android/tools/test-release.sh <signed APK> <APK of the tests>  # every control; 
 # All test suites together on Linux, including workflow tests (Node.js and jq)
 tools/test-all.sh
 UNITCAST_DEVICE_TESTS=1 tools/test-all.sh  # include the connected device
+tools/test-all.sh app  # what one machine of ci does: core, app or device
 ```
 
 The screen suite reads prepared answers without loading Rust. `:bindings:test` checks all of them

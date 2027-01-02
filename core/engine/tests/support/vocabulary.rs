@@ -48,6 +48,11 @@ fn rule_phrases(code: &str) -> Vec<String> {
     phrases.filter(|phrase| phrase.trim() != "-").collect()
 }
 
+pub fn rule_words(code: &str) -> BTreeSet<String> {
+    let phrases = rule_phrases(code).into_iter();
+    phrases.flat_map(|phrase| words_of(&phrase)).collect()
+}
+
 /// The phrases that mean something else in a language than in English, or nothing in English.
 pub struct Phrases(BTreeMap<String, Vec<BTreeSet<String>>>);
 

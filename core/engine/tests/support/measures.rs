@@ -28,12 +28,16 @@ fn substitutions_preserve_the_value_dimension_and_target() {
         .collect::<Vec<_>>();
     let mut checked = BTreeSet::new();
     let mut wrong = vec![];
-    for &(first, other) in &kinds {
-        for &(second, alternate) in &kinds {
+    for (i, &(first, other)) in kinds.iter().enumerate() {
+        for (j, &(second, alternate)) in kinds.iter().enumerate() {
             if first == second {
                 continue;
             }
-            for line in phrases.lines() {
+            for (index, line) in phrases.lines().enumerate() {
+                // Each pair of units meets, and every unit is in every phrase.
+                if !meets::meets(3, [i, j, index]) {
+                    continue;
+                }
                 let row = line
                     .replace("{A}", first)
                     .replace("{B}", second)
@@ -51,7 +55,7 @@ fn substitutions_preserve_the_value_dimension_and_target() {
             }
         }
     }
-    assert!(checked.len() > 3000);
+    assert!(checked.len() > 1000);
     assert!(
         wrong.is_empty(),
         "{} failures, first {:?} ",

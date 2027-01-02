@@ -2,9 +2,7 @@
 use unitcast::*;
 use unitcast_catalog::locale_of;
 
-pub fn engine(active: &[&str], shown: &str) -> Engine {
-    Engine::new(active.iter().map(|s| s.to_string()).collect(), shown).unwrap()
-}
+pub use crate::engines::engine;
 
 pub fn request(language: &str) -> Request {
     Request::new(

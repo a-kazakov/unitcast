@@ -158,26 +158,22 @@ fn thresholds_of_all_ambiguous_spellings() {
                 continue;
             };
             let expected = (best / hints - start).max(0.);
-            let actual = uses_to_win(|n| {
+            // A reading that wins with more uses than that and not with fewer has exactly this threshold.
+            let mut wins = |n: f64| {
                 q.preferred = BTreeMap::from([(reading.clone(), n)]);
                 let parsed = e.parser.parse(&q).unwrap();
                 assert_eq!(parsed.ambiguous_words.len(), 1, "{text} {n}");
                 let current = &parsed.ambiguous_words[0];
                 if matches!(word.selected, Reading::Word(_)) {
                     // Measure the order among units even when a scale ranks first.
-                    current
-                        .options
-                        .iter()
-                        .find(|r| matches!(r, Reading::Unit(_)))
-                        == Some(reading)
+                    let mut units = current.options.iter();
+                    units.find(|r| matches!(r, Reading::Unit(_))) == Some(reading)
                 } else {
                     current.selected == *reading
                 }
-            });
-            if (actual - expected).abs() >= 0.001 {
-                errors.push(format!(
-                    "{text}: {reading:?} wins at {actual:.5}, expected {expected:.5}"
-                ));
+            };
+            if !wins(expected + 0.001) || expected > 0. && wins((expected - 0.001).max(0.)) {
+                errors.push(format!("{text}: {reading:?} does not win at {expected:.5}"));
             }
         }
     }

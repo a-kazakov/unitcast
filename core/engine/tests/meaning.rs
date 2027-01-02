@@ -10,6 +10,8 @@ use unitcast::{Answer, Kind, Reason, Request};
 use unitcast_catalog::{Catalog, Language, key};
 use unitcast_evaluator::{Evaluation, Evaluator, factors};
 use unitcast_parser::{Expr, Node, ParseError, Parsed, Parser, Query, Reading, Target, UnitFactor};
+#[path = "support/engines.rs"]
+pub mod engines;
 #[path = "support/language_rows.rs"]
 mod localized;
 mod support;

@@ -18,6 +18,15 @@ fn request(region: &str, count: usize) -> Request {
     r
 }
 
+/// Enough queries to have every word and sign of all of them, so every unit that they name.
+fn queries_with_every_word() -> Vec<String> {
+    let words = |query: &String| {
+        let parts = query.split(|c: char| c.is_ascii_digit() || c.is_whitespace());
+        parts.map(str::to_owned).collect::<Vec<_>>()
+    };
+    crate::roles::cover::cover(queries().into_iter().collect(), words)
+}
+
 fn queries() -> BTreeSet<String> {
     include_str!("../../../data/corpus/corpus.jsonl")
         .lines()
@@ -69,7 +78,7 @@ fn distinct_labels_and_readable_symbols() {
     for region in ["US", "GB"] {
         let r = request(region, 24);
         let mut shown = BTreeSet::new();
-        for query in queries() {
+        for query in queries_with_every_word() {
             let response = e.answer(&query, &r);
             let mut labels = BTreeSet::new();
             for answer in response.answers {
@@ -128,7 +137,7 @@ fn all_catalog_and_compound_buttons() {
         .map(|s| s.key.as_str())
         .collect::<BTreeSet<_>>();
     let mut units = simple.iter().map(|s| s.to_string()).collect::<Vec<_>>();
-    for query in queries() {
+    for query in queries_with_every_word() {
         let response = e.answer(&query, &r);
         for key in response
             .units

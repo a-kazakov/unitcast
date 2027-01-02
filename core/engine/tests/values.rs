@@ -420,6 +420,8 @@ fn factorial_error_includes_the_parenthesized_argument() {
 
 #[path = "support/measures.rs"]
 mod measures;
+#[path = "support/meets.rs"]
+mod meets;
 #[path = "support/stream.rs"]
 mod stream;
 

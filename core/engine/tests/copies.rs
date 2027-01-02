@@ -13,7 +13,7 @@ use unitcast::{Answer, Engine, Kind, Request, Way, Way::*};
 use unitcast_number::{Fraction, Signed, decimal, integer};
 
 struct Reader {
-    engine: Engine,
+    engine: std::sync::Arc<Engine>,
     request: Request,
 }
 

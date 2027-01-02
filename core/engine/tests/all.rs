@@ -28,6 +28,8 @@ mod dates;
 mod elapsed_intervals;
 #[path = "engine.rs"]
 mod engine;
+#[path = "support/engines.rs"]
+pub mod engines;
 #[path = "examples.rs"]
 mod examples;
 #[path = "expressions.rs"]
@@ -60,6 +62,8 @@ mod stored_choices;
 mod sums;
 #[path = "values.rs"]
 mod values;
+#[path = "support/vocabulary.rs"]
+pub mod vocabulary;
 #[path = "weekday_intervals.rs"]
 mod weekday_intervals;
 #[path = "zone_endpoints.rs"]
