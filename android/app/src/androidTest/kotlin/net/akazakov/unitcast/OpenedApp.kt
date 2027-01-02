@@ -42,9 +42,10 @@ class OpenedApp : ExternalResource() {
     }
 
     fun find(selector: BySelector): UiObject2 = checkNotNull(device.wait(Until.findObject(selector), TIMEOUT_MILLIS)) {
-        val texts = device.findObjects(By.text(Pattern.compile(".+"))).map { it.text }
-        "$selector is not on the screen with $texts"
+        "$selector is not on the screen with ${texts()}"
     }
+
+    private fun texts() = device.findObjects(By.text(Pattern.compile(".+"))).map { it.text }
 
     /** Waits until no other app is in front: it would receive the keys although the page is already visible. */
     fun awaitFocus() {
@@ -53,12 +54,16 @@ class OpenedApp : ExternalResource() {
 
     /** Finds the [text], which may be below the rows that are on the screen. */
     fun scrollTo(text: String): UiObject2 {
-        await("$text is not in the list") {
-            device.hasObject(By.text(text)).also { isThere ->
-                val x = device.displayWidth / 2
-                val height = device.displayHeight
-                if (!isThere) device.swipe(x, height * 4 / 5, x, height / 3, SWIPE_STEPS)
+        try {
+            await("$text is not in the list") {
+                device.hasObject(By.text(text)).also { isThere ->
+                    val x = device.displayWidth / 2
+                    val height = device.displayHeight
+                    if (!isThere) device.swipe(x, height * 4 / 5, x, height / 3, SWIPE_STEPS)
+                }
             }
+        } catch (failure: AssertionError) {
+            throw AssertionError("$text is not on the screen with ${texts()}", failure)
         }
         device.waitForIdle()
         return find(By.text(text))

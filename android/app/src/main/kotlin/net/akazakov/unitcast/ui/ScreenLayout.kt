@@ -4,10 +4,12 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.imeAnimationSource
 import androidx.compose.foundation.layout.imeAnimationTarget
 import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.MaterialTheme
@@ -135,10 +137,11 @@ internal fun ScreenLayout(
         val lines = lineHeights(arrangement)
         val free = WindowInsets.safeDrawing
         val keyboard = WindowInsets.imeAnimationSource.union(WindowInsets.imeAnimationTarget)
-        val policy = remember(arrangement, lines.row, lines.keys, coversKeys, free, keyboard) {
-            ScreenMeasurePolicy(arrangement, lines, coversKeys) {
-                maxOf(0, keyboard.getBottom(this) - free.getBottom(this))
-            }
+        // Without the place of the keyboard at this moment. Before Android 11, it can still be moving after the end of
+        // its animation, if its height has changed twice.
+        val covered = WindowInsets.systemBars.union(WindowInsets.displayCutout).union(keyboard)
+        val policy = remember(arrangement, lines.row, lines.keys, coversKeys, free, covered) {
+            ScreenMeasurePolicy(arrangement, lines, coversKeys) { covered.getBottom(this) - free.getBottom(this) }
         }
         Layout(
             content = {
@@ -232,7 +235,7 @@ private class ScreenMeasurePolicy(
     private val arrangement: Arrangement,
     private val lines: LineHeights,
     private val coversKeys: Boolean,
-    /** What a moving keyboard will still take of the height, or has only just left. */
+    /** What a moving keyboard will still take of the height, or has only just left. Negative if it covers more. */
     private val moving: Density.() -> Int,
 ) : MeasurePolicy {
     override fun MeasureScope.measure(measurables: List<Measurable>, constraints: Constraints): MeasureResult {

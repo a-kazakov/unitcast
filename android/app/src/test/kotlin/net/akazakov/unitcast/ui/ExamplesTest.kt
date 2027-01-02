@@ -1,6 +1,7 @@
 package net.akazakov.unitcast.ui
 
 import android.graphics.Insets
+import android.view.View
 import android.view.WindowInsets
 import android.view.WindowInsetsAnimation
 import androidx.activity.ComponentActivity
@@ -232,32 +233,48 @@ class ExamplesTest {
     }
 
     /** What Android does when a keyboard opens or closes: it tells the new height first, and then all between. */
+    private inner class Movement {
+        private val step = WindowInsetsAnimation(WindowInsets.Type.ime(), null, 300)
+
+        private fun dispatch(event: View.() -> Unit) {
+            rule.runOnUiThread { rule.activity.window.decorView.event() }
+            rule.waitForIdle()
+        }
+
+        fun start(to: Int) {
+            val limits = WindowInsetsAnimation.Bounds(Insets.NONE, Insets.of(0, 0, 0, maxOf(screen.keyboard, to)))
+            dispatch { dispatchWindowInsetsAnimationPrepare(step) }
+            screen.keyboard = to
+            rule.waitForIdle()
+            dispatch { dispatchWindowInsetsAnimationStart(step, limits) }
+        }
+
+        /** The chips while the keyboard has this [height]. */
+        fun chipsAt(height: Int): List<Pair<String, Rect>> {
+            val insets = WindowInsets.Builder()
+                .setInsets(WindowInsets.Type.ime(), Insets.of(0, 0, 0, height))
+                .setInsets(WindowInsets.Type.navigationBars(), Insets.of(0, 0, 0, NAVIGATION_BAR))
+                .setInsets(WindowInsets.Type.statusBars(), Insets.of(0, STATUS_BAR, 0, 0))
+                .build()
+            dispatch { dispatchWindowInsetsAnimationProgress(insets, listOf(step)) }
+            return chips()
+        }
+
+        fun end() = dispatch { dispatchWindowInsetsAnimationEnd(step) }
+    }
+
     @Test
     @Config(qualifiers = SMALL_PHONE)
     fun `nothing moves while the keyboard opens or closes`() {
-        val window = { rule.activity.window.decorView }
-        val animation = WindowInsetsAnimation(WindowInsets.Type.ime(), null, 300)
         fun move(from: Int, to: Int): Set<List<Pair<String, Rect>>> {
-            rule.runOnUiThread { window().dispatchWindowInsetsAnimationPrepare(animation) }
-            screen.keyboard = to
-            rule.waitForIdle()
-            val limits = WindowInsetsAnimation.Bounds(Insets.NONE, Insets.of(0, 0, 0, maxOf(from, to)))
-            rule.runOnUiThread { window().dispatchWindowInsetsAnimationStart(animation, limits) }
+            val movement = Movement()
+            movement.start(to)
             val keys = mutableListOf<Float>()
             val shown = (0..4).map { step ->
-                val insets = WindowInsets.Builder()
-                    .setInsets(WindowInsets.Type.ime(), Insets.of(0, 0, 0, from + (to - from) * step / 4))
-                    .setInsets(WindowInsets.Type.navigationBars(), Insets.of(0, 0, 0, NAVIGATION_BAR))
-                    .setInsets(WindowInsets.Type.statusBars(), Insets.of(0, STATUS_BAR, 0, 0))
-                    .build()
-                rule.runOnUiThread { window().dispatchWindowInsetsAnimationProgress(insets, listOf(animation)) }
-                rule.waitForIdle()
-                keys += screen.bounds(Tags.KEYS).top
-                chips()
+                movement.chipsAt(from + (to - from) * step / 4).also { keys += screen.bounds(Tags.KEYS).top }
             }.toSet()
             assertTrue("the keys follow the keyboard: $keys", keys.distinct().size > 3)
-            rule.runOnUiThread { window().dispatchWindowInsetsAnimationEnd(animation) }
-            rule.waitForIdle()
+            movement.end()
             return shown
         }
         screen.show(null, keyboard = 0)
@@ -267,6 +284,28 @@ class ExamplesTest {
         assertEquals(few, chips())
         assertEquals(few, move(from = 260, to = 0).single())
         assertEquals(many, chips())
+    }
+
+    /** Before Android 11, each new height has a movement of its own, and the next one does not end it. */
+    @Test
+    @Config(qualifiers = SMALL_PHONE)
+    fun `the examples change once if the keyboard closes in two steps`() {
+        screen.show(null, keyboard = 0)
+        val many = chips()
+        screen.keyboard = 260
+        rule.waitForIdle()
+        val few = chips()
+        val (first, second) = List(2) { Movement() }
+        first.start(200)
+        val shown = mutableListOf(first.chipsAt(230))
+        second.start(0)
+        shown += second.chipsAt(180)
+        first.end()
+        listOf(150, 100, 60, 0).mapTo(shown) { second.chipsAt(it) }
+        second.end()
+        shown += chips()
+        assertEquals(listOf(few, few), shown.take(2))
+        assertEquals(setOf(few, many), shown.toSet())
     }
 
     @Test

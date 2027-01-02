@@ -94,7 +94,9 @@ class CrashReportTest {
     private fun openListOfApps(): UiObject2 {
         app.find(By.text(context.getString(R.string.share_report))).click()
         val device = app.device
-        await("The list does not open") { !device.hasObject(By.clazz("android.widget.EditText")) }
+        // A swipe before the list is there can close it.
+        await("The list does not open") { !app.activity.hasWindowFocus() }
+        device.waitForIdle()
         return app.scrollTo(READER)
     }
 
