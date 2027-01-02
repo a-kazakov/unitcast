@@ -28,7 +28,7 @@ une tasse en ml | 1 US cup → ml (mL)
 180 livres en kilos | 180 pounds → kilograms
 100 divisé par 4 | 100 ÷ 4
 180 °C en °F | 180 degrees Celsius → degrees Fahrenheit
-2,5 litres en gallons | 2,5 liters → US gallons
+2,5 litres en gallons | 2,5 liters → gallons (US gal)
 le 14 juillet 2027 | July 14, 2027
 9h à New York | December 30, 2026, 9:00 Luxembourg at time zone New York
 50 m² en pieds carrés | 50 meters^2 → feet^2

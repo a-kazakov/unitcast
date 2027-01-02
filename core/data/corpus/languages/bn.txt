@@ -5,7 +5,7 @@
 20 ডলারকে ইউরোতে | 20 USD → EUR
 ১ ইঞ্চি সমান কত সেন্টিমিটার | 1 inch → centimeters
 ৫ ফুট ৭ ইঞ্চি সেমিতে | 5 feet + 7 inches → centimeters
-৭০ কেজি কত পাউন্ড | 70 kilograms → pounds
+৭০ কেজি কত পাউন্ড | 70 kilograms → পাউন্ড (lb)
 আড়াই কেজি গ্রামে | 2.5 kilograms → grams
 পাঁচ হাজার টাকা কত ডলার | 5000 BDT → ডলার (USD)
 ১০ লাখ টাকা ইউরোতে | 1,000,000 BDT → EUR

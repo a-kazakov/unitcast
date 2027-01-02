@@ -1,3 +1,20 @@
+# Version qualifiers. The star stands for a plain unit name or symbol.
+# Each @class adds patterns for the members marked with that class in
+# ../../units/versions.txt. @only lists spellings specific to one standard.
+# A name or symbol with a qualifier still prints as written in its row.
+@us|US *,U.S. *,U. S. *
+@uk|UK *,U.K. *,U. K. *,imp *,imp. *,imperial *,Imp. *,* Imp.
+@short|short *
+@long|long *
+@metric|metric *
+@mechanical|mechanical *
+@troy|troy *,* troy
+@avoirdupois|avoirdupois *,* avoirdupois,* avdp
+@only|PS,CV,tn,sh tn,sht,lbm,oz t,ozt,oz tr,oz.tr.
+# Abbreviation marks that can be left out in input.
+@stops|.॰․۔
+# These marks can also be part of the alphabet inside a word.
+@final-stops|ঃ׳
 # The signs of units and currencies, which belong to no language, and the format of the unit files of all languages:
 # `units.txt`, which tools/languages/generate.mjs writes, and `names.txt`, which people write.
 #
@@ -51,18 +68,12 @@
 # The parsed line writes these where the usual names mean something else to the user.
 +ounce|oz avdp
 +pound|lbm
++metric-horsepower|!CV
 +degree|arcdeg
 +kip|klbf
 # Runners write 5k. After a number the letter is a thousand, so this only counts before a conversion.
 +kilometer|!!k
 # Everybody can read the version of a unit that exists in several versions.
-+gallon|US gal
-+pint|US pt
-+imperial-gallon|imp gal
-+imperial-pint|imp pt
-+quart|US qt
-+fluid-ounce|US fl oz
-+hundredweight|US cwt
 >mile/gallon|US mpg
 # The signs of an angle in every language. A denominator keeps its name: `arcsec/year`.
 >degree|=°

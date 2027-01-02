@@ -16,20 +16,20 @@ ounce|aunsi||$aunsi,$wakia
 pound|paundi||$paundi,$ratili,$pauni
 stone|one=jiwe;mawe|st|$jiwe,$mawe
 tonne|tani||$tani,$tani metriki,$tani za metriki
-short-ton|tani fupi||$tani fupi,tani ya Marekani,tani za Marekani,tn
-long-ton|tani ndefu||$tani ndefu,tani ya Uingereza,tani za Uingereza
+short-ton|tani fupi||$tani fupi,tn
+long-ton|tani ndefu||$tani ndefu
 troy-ounce|aunsi ya dhahabu|troy oz|$aunsi ya dhahabu,$aunsi za dhahabu
 carat|karati|ct|$karati
 grain|grain||
 solar-mass|uzito wa jua||
 liter|lita||$lita,$lta
 cup|one=kikombe;vikombe||$kikombe,$vikombe
-gallon|galoni|gal ya Marekani|$galoni,gal ya Marekani
-imperial-gallon|galoni za Uingereza|gal ya Uingereza|gal ya Uingereza
-fluid-ounce|aunsi za ujazo|fl oz ya Marekani|$aunsi za ujazo,fl oz ya Marekani
-pint|painti|pt ya Marekani|$painti,pt ya Marekani
-imperial-pint|painti za Uingereza|pt ya Uingereza|pt ya Uingereza
-quart|kwati|qt ya Marekani|$kwati,qt ya Marekani
+gallon|galoni|gal ya Marekani|$galoni
+imperial-gallon|galoni za Uingereza|gal ya Uingereza|
+fluid-ounce|aunsi za ujazo|fl oz ya Marekani|$aunsi za ujazo
+pint|painti|pt ya Marekani|$painti
+imperial-pint|painti za Uingereza|pt ya Uingereza|
+quart|kwati|qt ya Marekani|$kwati
 tablespoon|one=kijiko kikubwa;vijiko vikubwa||$kijiko kikubwa,$vijiko vikubwa,$vijiko vya chakula,$kijiko cha chakula,$vijiko vya mezani,$kijiko cha mezani,$vijiko,$kijiko,vikubwa,kikubwa,vya chakula,cha chakula,vya mezani
 teaspoon|one=kijiko kidogo;vijiko vidogo||$kijiko kidogo,$vijiko vidogo,$vijiko vya chai,$kijiko cha chai,$vijiko,$kijiko,vidogo,kidogo,vya chai,cha chai
 bushel|busheli||$busheli
@@ -212,4 +212,11 @@ ton-of-oil|tani sawa na mafuta|toe|
 =BTC||$bitcoin,$bitikoini
 +kilogram|kilo
 +GBP|paundi
-+tonne|tani mita
+
+@us|* ya Marekani,* za Marekani
+@uk|* ya Uingereza,* za Uingereza
+@metric|* za metriki,* metriki,* mita
+@short|* fupi
+@long|* ndefu
+@troy|* ya dhahabu,* za dhahabu
+@only|tola aunsi

@@ -22,7 +22,7 @@ fahrenheit|អង្សាហ្វារិនហៃ|°F|ហ្វារិន�
 degree|ដឺក្រេ|°|អង្សា
 metric-horsepower|សេះ|សេះ|!PS,កម្លាំងសេះ
 short-ton|តោនអាមេរិក||tn
-imperial-gallon|អ៊ីមភៀរៀលហ្គាឡុង||gal Imp.,Imp. gal
+imperial-gallon|អ៊ីមភៀរៀលហ្គាឡុង||
 horsepower|សេះអង់គ្លេស|hp|hp
 watt-hour|វ៉ាត់ម៉ោង|Wh|Wh
 kilowatt-hour|គីឡូវ៉ាត់ម៉ោង|kWh|kWh,គីឡូវ៉ាត់-ម៉ោង
@@ -134,3 +134,7 @@ kilowatt-hour-per-100-km|គីឡូវ៉ាត់ម៉ោងក្នុង 
 >1.5 meter|មួយម៉ែត្រកន្លះ
 >1.5 year|មួយឆ្នាំកន្លះ
 +gigabyte|ជីហ្គាបៃ,ហ្គីហ្គាបៃ,ជីហ្គា
+
+@us|*អាមេរិក
+@uk|*អង់គ្លេស,អ៊ីមភៀរៀល*
+@troy|ត្រយ*

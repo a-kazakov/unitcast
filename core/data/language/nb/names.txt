@@ -37,13 +37,13 @@ NOK-cent|øre||ører
 >kilometer/hour|=km/t,km i timen,kmt,kmh,km/time
 >mile/hour|mph,miles i timen,miles per time
 metric-horsepower|one=hestekraft;hestekrefter|hk|hk,hester,hestekraftar
-imperial-gallon|one=britisk gallon;britiske gallon|brit. gal|brit. gal
+imperial-gallon|one=britisk gallon;britiske gallon|brit. gal|
 horsepower|one=britisk hestekraft;britiske hestekrefter|hp|hp
 day|one=dag;dager|d|dags,dagers,dagen,døgn,døgnet,dagar
 cup|one=kopp;kopper|one=kopp;kopper|cup,cups,koppar
 fathom|one=favn;favner|one=favn;favner|
 nautical-mile|one=nautisk mil;nautiske mil|NM|!NM,sjømil
-imperial-pint|one=britisk pint;britiske pint|brit. pt|br. pt,brit. pt
+imperial-pint|one=britisk pint;britiske pint|brit. pt|br. pt
 fortnight|one=fjortendagersperiode;fjortendagersperioder||
 light-speed|lysets hastighet||lyshastighet,lyshastigheten,lysfarten,lysfart
 standard-gravity|g-kraft|G|g-krefter
@@ -122,3 +122,7 @@ diopter|one=dioptri;dioptrier|dpt|
 +NOK|norske
 +NOK|kr
 +degree|gr,gr.
+
+@us|amerikansk *,amerikanske *
+@uk|britisk *,britiske *,brit. *,br. *
++nautical-mile|naut. mil

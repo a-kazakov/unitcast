@@ -45,16 +45,16 @@ grain|one=grain;few=grains;alone=grains;de grains||
 light-speed|one=viteza luminii;few=viteze ale luminii;alone=viteza luminii;de viteze ale luminii|c|
 standard-gravity|one=accelerație gravitațională;few=accelerații gravitaționale;alone=accelerații gravitaționale;de accelerații gravitaționale|G|forță g,forțe g
 fortnight|one=chenzină;few=chenzine;alone=chenzine;de chenzine||
-imperial-pint|one=pintă imperială;few=pinte imperiale;alone=pinte imperiale;de pinte imperiale|pt imp.|imp pt,pt imp.
+imperial-pint|one=pintă imperială;few=pinte imperiale;alone=pinte imperiale;de pinte imperiale|pt imp.|
 kilowatt-hour|one=kilowatt-oră;few=kilowați-oră;alone=kilowați-oră;de kilowați-oră|kWh|kWh,kilowatt oră,kilowați oră,kilowattoră,kilowattore,de kilowattore
 kilowatt-hour-per-100-km|one=kilowatt-oră la 100 km;few=kilowați-oră la 100 km;alone=kilowați-oră la 100 km;de kilowați-oră la 100 km|kWh/100 km|kWh/100km,kWh/100 km,kWh la 100 km
 metric-horsepower|one=cal-putere;few=cai-putere;alone=cai-putere;de cai-putere|CP|!CP,cp,cal,cai,de cai
-gallon|one=galon;few=galoane;alone=galoane;de galoane|gal SUA|gal SUA
-pint|one=pintă;few=pinte;alone=pinte;de pinte|pt SUA|pt SUA
-quart|one=quart;few=quarte;alone=quarte;de quarte|qt SUA|qt SUA
-fluid-ounce|one=uncie lichidă;few=uncii lichide;alone=uncii lichide;de uncii lichide|fl oz SUA|fl oz SUA
+gallon|one=galon;few=galoane;alone=galoane;de galoane|gal SUA|
+pint|one=pintă;few=pinte;alone=pinte;de pinte|pt SUA|
+quart|one=quart;few=quarte;alone=quarte;de quarte|qt SUA|
+fluid-ounce|one=uncie lichidă;few=uncii lichide;alone=uncii lichide;de uncii lichide|fl oz SUA|
 short-ton|one=tonă scurtă;few=tone scurte;alone=tone scurte;de tone scurte||t.s.
-imperial-gallon|one=galon imperial;few=galoane imperiale;alone=galoane imperiale;de galoane imperiale|gal imp.|gal imp.
+imperial-gallon|one=galon imperial;few=galoane imperiale;alone=galoane imperiale;de galoane imperiale|gal imp.|
 horsepower|one=cal-putere britanic;few=cai-putere britanici;alone=cai-putere britanici;de cai-putere britanici|hp|hp
 revolution|one=rotație;few=rotații;alone=rotații;de rotații|rot|rot,rot.,revoluție,revoluții,turație,turații,ture
 turn|one=tură completă;few=ture complete;alone=ture complete;de ture complete||spiră,spire
@@ -125,3 +125,11 @@ diopter|one=dioptrie;few=dioptrii;alone=dioptrii;de dioptrii|dpt|
 =BTC||bitcoin,bitcoini,de bitcoini
 +liter-per-100-km|l la 100 km,litri la 100 km,litri la 100,l la sută,litri la sută,l la suta de km,litri la suta de km,l la 100
 +degree|gr,gr.
+
+@us|* SUA,* american,* americani
+@uk|* imp.,* imperial,* imperiale,* britanic,* britanici,* engleză,* engleze,* imperială
+@short|* scurtă,* scurte
+@long|* lungă,* lungi
+@metric|* metrică,* metrice
+@only|t.s.
+@troy|* monetară,* monetare

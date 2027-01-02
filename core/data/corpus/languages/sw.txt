@@ -1,9 +1,9 @@
 # What a speaker of this language types, and the parsed line in English. The first language of the user is this one.
 kilomita 5 kwa maili | 5 kilometers → miles
 maili 5 ni kilomita ngapi | 5 miles → kilometers
-kilo 75 kwa paundi | 75 kilograms → pounds
+kilo 75 kwa paundi | 75 kilograms → paundi (lb)
 futi 5 na inchi 7 kwa sentimita | 5 feet + 7 inches → centimeters
-kg 50 kwa ratili | 50 kilograms → pounds
+kg 50 kwa ratili | 50 kilograms → ratili (lb)
 dola 20 kwa shilingi | 20 USD → shilingi (TZS)
 dola 100 ni shilingi ngapi za Kenya | 100 USD → KES
 KSh 5000 kwa dola | 5000 KES → dola (USD)
@@ -13,7 +13,7 @@ shilingi 2,500 kwa kilo | 2500 TZS/kilogram
 nyuzi 37 kwa farenheiti | 37 degrees Celsius → degrees Fahrenheit
 nyuzi joto 100 farenheiti kwa selsiasi | 100 degrees Fahrenheit → degrees Celsius
 38 °C kwa farenheiti | 38 degrees Celsius → degrees Fahrenheit
-lita 20 kwa galoni | 20 liters → US gallons
+lita 20 kwa galoni | 20 liters → galoni (US gal)
 vikombe 3 kwa mililita | 3 US cups → milliliters
 vijiko 2 vikubwa kwa ml | 2 US tablespoons → ml (mL)
 mita za mraba 100 kwa futi za mraba | 100 meters^2 → feet^2

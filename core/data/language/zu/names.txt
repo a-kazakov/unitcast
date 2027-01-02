@@ -25,8 +25,8 @@ grain|ama-grain||
 liter|one=ilitha;amalitha||$amalitha,$ilitha,$malitha,$litha
 cup|one=inkomishi;izinkomishi||$izinkomishi,$inkomishi,$zinkomishi,$nkomishi,$cup,$cups
 gallon|one=igaloni;amagaloni||$amagaloni,$igaloni,$magaloni,$galoni
-imperial-gallon|amagaloni aseNgilandi||imp gal
-imperial-pint|ama-pint aseNgilandi||imp pt
+imperial-gallon|amagaloni aseNgilandi||
+imperial-pint|ama-pint aseNgilandi||
 pint|one=i-pint;ama-pint||$ama-pint,$i-pint,$ma-pint,$pint
 tablespoon|one=isipuni;izipuni||$izipuni,$isipuni,$zipuni,$sipuni,$spuni,$amathebulaspuni,$thebulaspuni
 teaspoon|one=ithisipuni;amathisipuni||$amathisipuni,$ithisipuni,$mathisipuni,$thisipuni,izipuni zetiye
@@ -164,3 +164,8 @@ ton-of-oil|amathani kawoyela|toe|
 +gram|grams
 +ZAR-cent|c,cents,cent
 *USD|dollars,dollar
+
+@us|* aseMelika,* laseMelika
+@uk|* aseNgilandi,* laseNgilandi
+@metric|* e-metric
+@troy|* egolide

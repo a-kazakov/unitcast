@@ -1,6 +1,7 @@
 //! Best-first search over lexical readings. Reuse the tokenization, enforce
 //! choices by position, and retain every reading that made a valid expression.
 use super::grammar::{Reader, WordAt};
+use crate::words::Alternative;
 use crate::{
     words::{Sentence, Term},
     *,
@@ -386,21 +387,46 @@ impl Parser {
             let mut choices = Vec::new();
             let mut languages = BTreeSet::new();
             let mut split_powers = 0usize;
+            // Omitting a stop and changing the case or an accent as well is
+            // possible, but the exact spelling of another unit comes first.
+            let mut secondary = 0usize;
             let mut cost = 0i32;
             let mut forced = true;
             let mut skipped = false;
             let mut question = None;
             let mut missing_part = None;
+            let mut covered = 0;
             for (position, (term, slot)) in s.terms.iter().zip(&plan.slots).enumerate() {
                 q.check_cancelled()?;
+                if term.token.span.start < covered {
+                    continue;
+                }
                 let group = slot
                     .groups
                     .get(selected.get(slot.digit).copied().unwrap_or_default())
                     .ok_or(large)?;
                 let index = *group.first().ok_or(large)?;
                 let a = term.options.get(index).ok_or(large)?;
+                let mut token = &term.token;
+                if let Some(first) = &term.first_word {
+                    if a.unit.is_some() {
+                        covered = token.span.end;
+                    } else {
+                        token = first;
+                    }
+                }
                 if a.splits_power {
                     split_powers = split_powers.saturating_add(1);
+                }
+                let exact = |u: &UnitSpelling| phrase_key(&u.text) == phrase_key(&term.token.text);
+                let spelling = |a: &Alternative| self.data.spellings.get(a.unit?);
+                if spelling(a).is_some_and(|u| {
+                    u.abbreviated
+                        && !exact(u)
+                        && (u.exact_alternative
+                            || term.options.iter().filter_map(spelling).any(exact))
+                }) {
+                    secondary = secondary.saturating_add(1);
                 }
                 if let Some(chosen) = slot.pick {
                     forced &= chosen == index
@@ -441,7 +467,12 @@ impl Parser {
                 // An explicit pick identifies a meaning. Without one a
                 // spelling known to all active languages teaches none.
                 if slot.pick.is_some() {
-                    languages.extend(a.languages.iter().cloned());
+                    let evidence = if a.unit.is_some() {
+                        &a.primary
+                    } else {
+                        &a.languages
+                    };
+                    languages.extend(evidence.iter().cloned());
                 } else if term.languages.len() == 1
                     || term.languages.len() < s.language_count && term.options.len() == 1
                 {
@@ -455,9 +486,9 @@ impl Parser {
                     choices.push((term, reading, group));
                 }
                 words.push(WordAt {
-                    token: &term.token,
+                    token,
                     alt: a,
-                    space: term.token.space || skipped,
+                    space: token.space || skipped,
                     skipped_word: skipped,
                 });
                 skipped = false;
@@ -489,7 +520,7 @@ impl Parser {
                     // A direct conversion wins an otherwise equal tie.
                     let rank = (
                         failed,
-                        reader.alternate_suffixes,
+                        reader.alternate_suffixes.saturating_add(secondary),
                         split_powers,
                         cost,
                         reciprocal,
@@ -968,12 +999,18 @@ impl Plan {
                             .is_some_and(|next| !next.token.space && next.token.value().is_some())
                 });
             }
+            // Vary phrase boundaries before spending the budget on
+            // spellings of words those phrases may already cover.
+            order.sort_by_key(|(_, (term, _))| term.first_word.is_some());
             for (position, (term, slot)) in order {
                 q.check_cancelled()?;
                 if slot.groups.len() == 1 {
                     continue;
                 }
-                let separate = short && term.options.iter().any(|a| !a.uses.is_empty());
+                // Identical text can cover different numbers of words.
+                // Sharing the choice would also force the same boundaries.
+                let separate = term.first_word.is_some()
+                    || short && term.options.iter().any(|a| !a.uses.is_empty());
                 // A denominator can rank a grammatical spelling before
                 // the unit that leads after a number. Share a digit only
                 // when the same index would select the same reading.

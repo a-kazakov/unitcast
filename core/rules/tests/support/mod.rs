@@ -137,6 +137,8 @@ pub fn spelling(name: &str, id: &str) -> UnitSpelling {
         written_before: false,
         written_after: true,
         regions: vec![],
+        abbreviated: false,
+        qualified: false,
         unlikely: false,
         exact_alternative: false,
         part: false,

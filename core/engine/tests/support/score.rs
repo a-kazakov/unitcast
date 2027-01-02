@@ -93,13 +93,20 @@ fn scores(text: &str, spellings: &[&UnitSpelling]) -> BTreeMap<Reading, (f64, f6
                 || !s.text.contains(' ') && s.text.chars().filter(|c| c.is_alphabetic()).count() > 1
         })
         .collect::<Vec<_>>();
-    matches.sort_by_key(|s| (s.text != text, s.unlikely));
+    matches.sort_by_key(|s| {
+        let generated = s.abbreviated && s.exact_alternative;
+        (generated, s.text != text, s.unlikely)
+    });
     let mut out = BTreeMap::new();
     for s in matches {
         let place = out.len();
         let hints = if s.text == text { 1. } else { 0.5 } * if s.unlikely { 0.25 } else { 1. };
-        out.entry(Reading::Unit(s.reading.clone()))
-            .or_insert((3. / (1. + place as f64), hints));
+        // A rare printed symbol can have the same reading as an
+        // established spelling in a different case. Both compete.
+        let (_, best) = out
+            .entry(Reading::Unit(s.reading.clone()))
+            .or_insert((3. / (1. + place as f64), 0_f64));
+        *best = best.max(hints);
     }
     out
 }
@@ -138,10 +145,27 @@ fn thresholds_of_all_ambiguous_spellings() {
             .fold(0., f64::max);
         for reading in &word.options {
             if let Reading::Word(_) = reading {
-                // The spelling table below describes units. Check suffixes
-                // against their own vocabulary and select each in turn.
-                let scales = &e.parser.data.languages[0].number_suffixes;
-                assert!(scales.iter().any(|n| plain(&n.text) == plain(text)));
+                // The score table describes units. Check other readings
+                // against their own vocabulary and select each one.
+                let data = &e.parser.data;
+                let language = &data.languages[0];
+                let key = plain(text);
+                let suffix = language
+                    .number_suffixes
+                    .iter()
+                    .any(|n| plain(&n.text) == key);
+                let scale = language.number_words.iter().any(|n| {
+                    n.kind == unitcast_parser::NumberWordKind::Scale && plain(&n.text) == key
+                });
+                let constant = data.constants.iter().any(|c| plain(&c.phrase) == key);
+                let phrase = text.split_once(' ').is_some_and(|(first, _)| {
+                    spellings[&key].iter().any(|s| s.qualified && s.abbreviated)
+                        && language
+                            .roles
+                            .iter()
+                            .any(|r| plain(&r.phrase) == plain(first))
+                });
+                assert!(suffix || scale || constant || phrase, "{text}: {reading:?}");
                 q.choices = vec![unitcast_parser::ReadingChoice {
                     reading: reading.clone(),
                     span: word.span,

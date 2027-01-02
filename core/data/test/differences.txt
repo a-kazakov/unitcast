@@ -33,7 +33,7 @@ line | 12 kg {each} 3 {a} | error | celsius | * -de -es -is | its scale has a ze
 line | 7 {a} + 7 {a}; 20% {off} 7 {a}; 7 {a} {and-half} | error | decibel | * | its scale is a logarithm, so the amounts of two things have no plain sum
 line | 7 {symbol} | n U | farad | en; af; am; as; az; bg; bn; bs; ca; cs; da; de; el; es; et; fi; fil; fr; gl; gu; he; hi; hr; hu; id; is; it; ja; km; kn; ko; lo; lt; lv; mk; ml; ms; my; nb; ne; nl; or; pa; pl; pt; rm; ro; sk; sl; sq; sr; sv; sw; ta; te; tr; ur; uz; vi; zh; zu | its letter is the usual one for a scale of temperature
 line | 7 {symbol} | n U | coulomb | en; af; am; as; az; bg; bn; bs; ca; cs; da; de; el; es; et; fi; fil; fr; gl; gu; he; hi; hr; hu; id; is; it; ja; km; kn; ko; lo; lt; lv; mk; ml; ms; my; nb; ne; nl; or; pa; pl; pt; rm; ro; sk; sl; sq; sr; sv; sw; ta; te; th; tr; ur; uz; vi; zh; zu | its letter is the usual one for a scale of temperature
-line | 7 {symbol} | error; n U | roentgen | * -be -ka -kk -ky -mn -uk | to remove LANG-22: a printed symbol is not read
+line | 7 {symbol} | n U | roentgen | ca; ru; zh | its letter also denotes a revolution or a currency, and both readings are offered
 line | 7 {symbol} | n U | standard-gravity | be; hy; ru; uk | its letter is also the usual one for a gram in the language
 line | 7 {symbol} | n U | gray | ka | its letter is also the usual one for a gram in the language
 line | 5M {a} | n A → A; error; n B → A; n U → A; n U | * | ar; as; be; bg; bn; fa; gu; hi; ka; kk; kn; ko; ky; mk; ml; mn; mr; ms; my; ne; or; pa; ru; si; ta; te; uk; ur; vi | to remove LANG-8: the letter for a million is missing
@@ -101,7 +101,6 @@ marks | units.txt | rare | factor+zero | - | the scale has a zero of its own
 marks | units.txt | rare | &; part | - | to remove ENGINE-9: two lists say which unit follows a unit
 marks | units.txt | rare | dimension;!rate | - | to remove ENGINE-18: "per 100 km" is a part of two units
 marks | units.txt | rare | big; bin | - | a bit has no fractions, and its multiples are also powers of 1,024
-marks | names | rare | @region | - | to remove ENGINE-10: a region changes two units and not their whole system
 marks | names | rare | ? | - | to remove LANG-25: the forms for a question are listed by hand for a few units
 marks | words | rare | ago-before; at-after; exponent-before; for-after; from-after; how-many-unit; in-unit; oclock-before; of-after; of-reversed; off-before; per-after; percent-before; percent-of; percent-off; share-after; source-after; target-after; until-after; zone-after; zone-before | - | the place of a word before or after another one is the grammar of the language
 marks | words | rare | after; and-half; article; before; between; choose; era; for; from; less-than; more-than; of; off; over; place-ending; share-of | - | other languages say it with another role, an ending or nothing at all

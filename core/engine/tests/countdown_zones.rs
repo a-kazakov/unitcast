@@ -25,6 +25,19 @@ fn the_next_clock_reading_is_chosen_in_its_own_zone() {
 }
 
 #[test]
+fn an_abbreviation_keeps_the_surrounding_phrases_intact() {
+    let engine = engine(&["en"], "en");
+    let mut r = request("en");
+    r.now = "2026-12-30T16:00:00Z".parse().unwrap();
+    r.zone = "America/New_York".into();
+    for query in ["time until 5 am PT", "how long until 5 am PT"] {
+        assert_eq!(engine.answer(query, &r).answers[0].text, "21 h", "{query}");
+    }
+    let converted = engine.answer("5 am PT → New York", &r);
+    assert!(converted.answers[0].text.contains("8:00 am"));
+}
+
+#[test]
 fn the_next_local_day_can_cross_a_timezone_transition() {
     let engine = engine(&["en"], "en");
     let mut request = request("en");

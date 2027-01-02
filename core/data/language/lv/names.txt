@@ -50,14 +50,14 @@ square-decameter|one=ārs;āri||āru,āros
 >hour/day|stundas dienā,stundu dienā,h dienā
 >hour/week|stundas nedēļā,stundu nedēļā,h nedēļā
 >minute/day|minūtes dienā,minūšu dienā,min dienā
-tonne|zero=tonnu;one=tonna;tonnas|t|metriskā tonna,metriskās tonnas,metrisko tonnu,metriskajām tonnām
-gallon|zero=galonu;one=galons;galoni|ASV gal|ASV gal
-pint|zero=pinšu;one=pinte;pintes|ASV pt|ASV pt
-quart|zero=kvartu;one=kvarta;kvartas|ASV qt|ASV qt
-fluid-ounce|zero=šķidruma unču;one=šķidruma unce;šķidruma unces|ASV fl oz|ASV fl oz
-imperial-gallon|zero=britu galonu;one=britu galons;britu galoni|britu gal|britu gal
-short-ton|zero=ASV tonnu;one=ASV tonna;ASV tonnas||īsā tonna,īsās tonnas,īso tonnu,sh tn
-long-ton|zero=britu tonnu;one=britu tonna;britu tonnas||garā tonna,garās tonnas,garo tonnu
+tonne|zero=tonnu;one=tonna;tonnas|t|metriskajām tonnām
+gallon|zero=galonu;one=galons;galoni|ASV gal|
+pint|zero=pinšu;one=pinte;pintes|ASV pt|
+quart|zero=kvartu;one=kvarta;kvartas|ASV qt|
+fluid-ounce|zero=šķidruma unču;one=šķidruma unce;šķidruma unces|ASV fl oz|
+imperial-gallon|zero=britu galonu;one=britu galons;britu galoni|britu gal|
+short-ton|zero=ASV tonnu;one=ASV tonna;ASV tonnas||sh tn
+long-ton|zero=britu tonnu;one=britu tonna;britu tonnas||
 metric-horsepower|zero=zirgspēku;one=zirgspēks;zirgspēki|ZS|ZS,zs,z.s.
 horsepower|zero=britu zirgspēku;one=britu zirgspēks;britu zirgspēki|hp|hp
 decade|zero=desmitgažu;one=desmitgade;desmitgades||desmitgadēm,dekāde,dekādes,dekāžu
@@ -66,7 +66,7 @@ fortnight|divas nedēļas||
 light-speed|zero=gaismas ātrumu;one=gaismas ātrums;gaismas ātrumi|c|gaismas ātruma,gaismas ātrumā
 standard-gravity|zero=brīvās krišanas paātrinājumu;one=brīvās krišanas paātrinājums;brīvās krišanas paātrinājumi|G|G
 pound-force|zero=spēka mārciņu;one=spēka mārciņa;spēka mārciņas||
-imperial-pint|zero=britu pinšu;one=britu pinte;britu pintes|britu pt|britu pt
+imperial-pint|zero=britu pinšu;one=britu pinte;britu pintes|britu pt|
 solar-mass|zero=Saules masu;one=Saules masa;Saules masas||
 oil-barrel|zero=barelu;one=barels;bareli|bbl|barela,barelam,barelus,bareliem,barelos,muca,mucas,mucu,mucām
 becquerel|zero=bekerelu;one=bekerels;bekereli||
@@ -204,3 +204,10 @@ grain|zero=granu;one=grans;alone=grans;grana|zero=granu;one=grans;grana|gr.
 +atmosphere|atmosfērā
 +bar|bārā
 +quintal|centnerā
+
+@us|ASV *,amerikāņu *
+@uk|britu *
+@metric|metriskajām *,metrisko *,metriskā *,metriskās *
+@short|īso *,īsā *,īsās *
+@long|garo *,garā *,garās *
+@troy|Trojas *

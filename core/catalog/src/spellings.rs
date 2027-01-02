@@ -143,53 +143,59 @@ impl Language {
                 builder.items.push(item);
             }
         }
+        // Reserve by meaning too. A homonym can hide a printed symbol
+        // from the ordinary prefix expansion, or be valid only before a value.
         let known = builder
             .items
             .iter()
-            .map(|s| s.text.as_str())
-            .collect::<BTreeSet<_>>();
-        let missing = names
-            .units
-            .iter()
-            .flat_map(|line| {
-                line.symbol
-                    .iter()
-                    .flat_map(|forms| forms.all())
-                    .map(move |symbol| (symbol, line.id))
+            .filter_map(|s| match s.reading.factors.as_slice() {
+                [(id, 1)] if s.written_after => Some((s.text.as_str(), id.as_str())),
+                _ => None,
             })
-            .filter(|(symbol, _)| !known.contains(symbol))
-            .collect::<Vec<_>>();
-        for (symbol, id) in missing {
-            builder.add(
-                symbol.into(),
-                id,
-                Flags {
-                    case: true,
-                    ..Flags::default()
-                },
-                false,
-            );
-        }
-        if !names.replaced.is_empty() {
-            let known = builder
-                .items
-                .iter()
-                .map(|s| s.text.to_lowercase())
-                .chain(
-                    self.entries
-                        .iter()
-                        .flat_map(|e| e.phrases())
-                        .map(str::to_lowercase),
-                )
-                .collect::<BTreeSet<_>>();
-            for line in &names.replaced {
-                for text in line.name.all().flat_map(variants) {
-                    if !known.contains(&text.to_lowercase()) && !text.chars().any(char::is_numeric)
-                    {
-                        builder.add(text, line.id, Flags::default(), false);
+            .collect::<BTreeSet<_>>();
+        let taken = builder
+            .items
+            .iter()
+            .map(|item| item.text.as_str())
+            .collect::<BTreeSet<_>>();
+        let mut missing = vec![];
+        for line in &names.units {
+            let Some(forms) = line.symbol else {
+                continue;
+            };
+            let unit = catalog.unit(line.id).ok_or(Error::UnknownUnit)?;
+            for symbol in forms.all() {
+                if !known.contains(&(symbol, line.id)) {
+                    missing.push((
+                        symbol.to_owned(),
+                        line.id.to_owned(),
+                        taken.contains(symbol),
+                    ));
+                }
+                for prefix in &unit.prefixes {
+                    let Some(prefix_name) = names.prefix(prefix.id) else {
+                        continue;
+                    };
+                    if let Some(text) = line.prefixed_symbol(prefix_name, symbol) {
+                        let id = format!("{}{}", prefix.id, line.id);
+                        if !known.contains(&(text.as_str(), id.as_str())) {
+                            missing.push((text, id, true));
+                        }
                     }
                 }
             }
+        }
+        for (text, id, rare) in missing {
+            builder.add(
+                text,
+                &id,
+                Flags {
+                    case: true,
+                    rare,
+                    name: false,
+                },
+                false,
+            );
         }
         for line in &names.units {
             for (mark, latin) in line.forms.iter().filter(|(s, _)| s.starts_with('%')) {
@@ -216,6 +222,31 @@ impl Language {
                 }
             }
         }
+        builder.lengths()?;
+        crate::versions::expand(&mut builder.items, &names.qualifiers, catalog)?;
+        // Do not revive a replaced name that a qualified spelling now covers.
+        if !names.replaced.is_empty() {
+            let known = builder
+                .items
+                .iter()
+                .map(|s| s.text.to_lowercase())
+                .chain(
+                    self.entries
+                        .iter()
+                        .flat_map(|e| e.phrases())
+                        .map(str::to_lowercase),
+                )
+                .collect::<BTreeSet<_>>();
+            for line in &names.replaced {
+                for text in line.name.all().flat_map(variants) {
+                    if !known.contains(&text.to_lowercase()) && !text.chars().any(char::is_numeric)
+                    {
+                        builder.add(text, line.id, Flags::default(), false);
+                    }
+                }
+            }
+        }
+        crate::versions::abbreviations(&mut builder.items, &names.qualifiers, catalog);
         // Expand after local names, international forms and set symbols are known.
         // A contextual spelling never supplies a standalone name or a prefix.
         let original = builder.items.len();
@@ -238,7 +269,6 @@ impl Language {
             }
             builder.items.extend(parts);
         }
-        builder.lengths()?;
         Ok(builder.items)
     }
 }
@@ -253,6 +283,8 @@ impl Builder<'_> {
             written_before: false,
             written_after: true,
             regions: vec![],
+            abbreviated: false,
+            qualified: false,
             unlikely: false,
             exact_alternative: false,
             part: false,

@@ -4,7 +4,7 @@
 ੫ ਮੀਲ ਨੂੰ ਕਿਲੋਮੀਟਰ ਵਿੱਚ ਬਦਲੋ | 5 miles → kilometers
 5 ਫੁੱਟ 8 ਇੰਚ ਸੈਂਟੀਮੀਟਰ ਵਿੱਚ | 5 feet + 8 inches → centimeters
 150 ਪੌਂਡ ਕਿੰਨੇ ਕਿਲੋ | 150 pounds → kilograms
-70 ਕਿਲੋ ਨੂੰ ਪੌਂਡਾਂ ਵਿੱਚ | 70 kilograms → pounds
+70 ਕਿਲੋ ਨੂੰ ਪੌਂਡਾਂ ਵਿੱਚ | 70 kilograms → ਪੌਂਡਾਂ (lb)
 ਢਾਈ ਕਿਲੋ ਗ੍ਰਾਮ ਵਿੱਚ | 2.5 kilograms → grams
 100 ਡਾਲਰ ਕਿੰਨੇ ਰੁਪਏ | 100 USD → ਰੁਪਏ (INR)
 100 ਕੈਨੇਡੀਅਨ ਡਾਲਰ ਦੇ ਕਿੰਨੇ ਰੁਪਏ | 100 CAD → ਰੁਪਏ (INR)

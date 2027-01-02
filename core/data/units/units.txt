@@ -88,6 +88,7 @@ scruple|M|20*grain|-
 slug|M|pound*standard-gravity/foot|-
 blob|M|12*slug|-
 hundredweight|M|100*pound|-
+imperial-hundredweight|M|112*pound|-
 solar-mass|M|1.98841e30|-
 don|M|0.00375|-
 funt|M|0.40951241|-
@@ -105,9 +106,11 @@ cup|L^3|1/16*gallon|-
 gallon|L^3|0.003785411784|-
 imperial-gallon|L^3|0.00454609|-
 fluid-ounce|L^3|1/128*gallon|-
+imperial-fluid-ounce|L^3|1/160*imperial-gallon|-
 pint|L^3|1/8*gallon|-
 imperial-pint|L^3|1/8*imperial-gallon|-
 quart|L^3|1/4*gallon|-
+imperial-quart|L^3|1/4*imperial-gallon|-
 tablespoon|L^3|1/256*gallon|-
 teaspoon|L^3|1/768*gallon|-
 metric-tablespoon|L^3|0.015*liter|-

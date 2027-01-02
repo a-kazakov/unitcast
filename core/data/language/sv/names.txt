@@ -38,12 +38,12 @@ metric-horsepower|one=hästkraft;hästkrafter|hk|hk,hästar
 quart|quart||
 horsepower|one=brittisk hästkraft;brittiska hästkrafter|hp|hp
 day|one=dag;dagar|d|dagen,dygn,dygnet,dygns,dags,dagars,d
-short-ton|one=amerikanskt ton;amerikanska ton||short ton
+short-ton|one=amerikanskt ton;amerikanska ton||
 long-ton|one=brittiskt ton;brittiska ton||
 nautical-mile|one=nautisk mil;nautiska mil|NM|!NM,sjömil,distansminut,distansminuter
 fluid-ounce|one=flytande uns;flytande uns||fluid ounce,fluid ounces,fl oz
-imperial-gallon|one=brittisk gallon;brittiska gallon|br. gal|br. gal
-imperial-pint|one=brittisk pint;brittiska pint|br. pt|br. pt
+imperial-gallon|one=brittisk gallon;brittiska gallon|br. gal|
+imperial-pint|one=brittisk pint;brittiska pint|br. pt|
 acre-foot|acre-fot|ac·ft|
 fortnight|one=tvåveckorsperiod;tvåveckorsperioder||
 light-speed|one=ljushastighet;ljushastigheter||ljusets hastighet,ljushastigheten
@@ -124,3 +124,7 @@ diopter|one=dioptri;dioptrier|dpt|
 +NOK|norska
 +SEK|kr
 +degree|gr,gr.
+
+@us|amerikansk *,amerikanska *,amerikanskt *
+@uk|brittisk *,brittiska *,brittiskt *,br. *
++nautical-mile|naut. mil

@@ -1,0 +1,14 @@
+# One family per line, in fallback order. After the colon come the
+# qualifier classes that select this member. @ adds the regions that prefer it,
+# except for a word that is established for a metric member.
+tonne:metric,short-ton:us:short,long-ton@GB+IE:uk:long
+gallon:us,imperial-gallon@GB+IE:uk
+pint:us,imperial-pint@GB+IE:uk
+quart:us,imperial-quart@GB+IE:uk
+fluid-ounce:us,imperial-fluid-ounce@GB+IE:uk
+hundredweight:us:short,imperial-hundredweight@GB+IE:uk:long
+tablespoon:us,metric-tablespoon:metric
+teaspoon:us,metric-teaspoon:metric
+horsepower:us:uk:mechanical,metric-horsepower:metric
+ounce:avoirdupois,troy-ounce:troy
+pound:avoirdupois,troy-pound:troy

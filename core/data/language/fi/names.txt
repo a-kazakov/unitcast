@@ -28,19 +28,19 @@
 >megabit/second|megabittiä sekunnissa
 >mile/gallon|=mpg-am,mpg,mailia gallonalla
 metric-horsepower|one=hevosvoima;alone=hevosvoimat;hevosvoimaa|hv|hv,heppaa
-gallon|one=am. gallona;alone=am. gallonat;am. gallonaa|am. gal|am. gal
-pint|one=pint;alone=pintit;pinttiä|am. pt|am. pt
-quart|one=neljännesgallona;alone=neljännesgallonat;neljännesgallonaa|am. qt|am. qt
-fluid-ounce|one=nesteunssi;alone=nesteunssit;nesteunssia|one=am. nesteunssi;am. nesteunssia|am. nesteunssi,am. nesteunssia
-imperial-gallon|one=br. gallona;alone=br. gallonat;br. gallonaa|br. gal|br. gal
+gallon|one=amer. gallona;alone=amer. gallonat;amer. gallonaa|amer. gal|
+pint|one=pint;alone=pintit;pinttiä|amer. pt|
+quart|one=neljännesgallona;alone=neljännesgallonat;neljännesgallonaa|amer. qt|
+fluid-ounce|one=nesteunssi;alone=nesteunssit;nesteunssia|one=amer. nesteunssi;amer. nesteunssia|
+imperial-gallon|one=br. gallona;alone=br. gallonat;br. gallonaa|br. gal|
 horsepower|one=brittiläinen hevosvoima;alone=brittiläiset hevosvoimat;brittiläistä hevosvoimaa|hp|hp
 hour|one=tunti;alone=tunnit;tuntia|h|t
 byte|one=tavu;alone=tavut;tavua||
 fathom|one=syli;alone=sylet;syltä|one=syli;syltä|
 cup|one=kuppi;alone=kupit;kuppia|one=kuppi;kuppia|akp,cup,cups
-short-ton|one=amerikkalainen tonni;alone=amerikkalaiset tonnit;amerikkalaista tonnia|am. tn|short ton,am. tn
+short-ton|one=amerikkalainen tonni;alone=amerikkalaiset tonnit;amerikkalaista tonnia|amer. tn|short ton,am. tn
 long-ton|one=brittiläinen tonni;alone=brittiläiset tonnit;brittiläistä tonnia||
-imperial-pint|one=brittiläinen pint;alone=brittiläiset pintit;brittiläistä pinttiä|br. pt|br. pt
+imperial-pint|one=brittiläinen pint;alone=brittiläiset pintit;brittiläistä pinttiä|br. pt|
 fortnight|one=kahden viikon jakso;alone=kahden viikon jaksot;kahden viikon jaksoa||
 decade|one=vuosikymmen;alone=vuosikymmenet;vuosikymmentä||vuosikymmeninä
 light-speed|one=valonnopeus;alone=valonnopeudet;valonnopeutta||valon nopeus,valon nopeutta
@@ -211,3 +211,7 @@ square-decameter|one=aari;alone=aarit;aaria||aarin,aarina,aareina,aareiksi
 >EUR/year|euroina vuodessa,euroiksi vuodessa
 *EUR|e
 +terabyte|tt
+
+@us|amer. *,am. *,amerikkalainen *,amerikkalaista *,amerikkalaiset *,*-am
+@uk|br. *,brittiläinen *,brittiläistä *,brittiläiset *
+@troy|troy-*

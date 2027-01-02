@@ -7,7 +7,7 @@ montako kilometriä on 5 mailia | 5 miles → kilometers
 180 cm jalkoina | 180 centimeters → feet
 6 jalkaa 2 tuumaa senttimetreinä | 6 feet + 2 inches → centimeters
 150 paunaa kiloina | 150 pounds → kilograms
-2,5 kiloa paunoina | 2,5 kilograms → pounds
+2,5 kiloa paunoina | 2,5 kilograms → paunoina (lb)
 3 dl millilitroina | 3 deciliters → milliliters
 2 rkl millilitroina | 2 US tablespoons → milliliters
 65 neliömetriä neliöjalkoina | 65 meters^2 → feet^2
@@ -31,7 +31,7 @@ montako kilometriä on 5 mailia | 5 miles → kilometers
 tuhat euroa dollareina | 1000 EUR → dollareina (USD)
 kaksi miljoonaa euroa dollareina | 2 000 000 EUR → dollareina (USD)
 3,5 milj. euroa dollareina | 3 500 000 EUR → dollareina (USD)
-kaksisataaviisikymmentä grammaa unsseina | 250 grams → ounces
+kaksisataaviisikymmentä grammaa unsseina | 250 grams → unsseina (oz)
 20% alennus 80 eurosta | 80 EUR − 20% × 80 EUR
 80 euroa - 20% | 80 EUR − 20% × 80 EUR
 100 euroa plus 25,5% | 100 EUR + 25,5% × 100 EUR
@@ -79,7 +79,7 @@ puoli tuntia sekunteina | (1 ÷ 2) hours → seconds
 kolme varttia minuutteina | 45 minutes → minutes
 4 x 5 metriä | 4 × 5 meters
 150 hv kilowatteina | 150 metric horsepower → kilowatts
-6 litraa sadalla mpg | 6 liters/100 kilometers → miles/US gallon
+6 litraa sadalla mpg | 6 liters/100 kilometers → mpg (US mpg)
 2 h 45 min minuutteina | 2 hours + 45 minutes → minutes
 montako minuuttia on 2 tuntia | 2 hours → minutes
 montako grammaa on paunassa | 1 pound → grams

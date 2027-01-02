@@ -85,7 +85,7 @@
 שעה ו-20 דקות | 1 hour + 20 minutes
 שעה ועשר דקות | 1 hour + 10 minutes
 דולר אחד בשקלים | 1 USD → ILS
-קילו אחד בפאונד | 1 kilogram → pounds
+קילו אחד בפאונד | 1 kilogram → פאונד (lb)
 שעה אחת בדקות | 1 hour → minutes
 12 ש"ח לק"ג | 12 ILS/kilogram
 150 פאונד לק"ג | 150 pounds → kilograms

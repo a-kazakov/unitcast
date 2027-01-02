@@ -7,7 +7,7 @@
 180 фунти во килограми | 180 pounds → kilograms
 6 стапки 2 инчи во см | 6 feet + 2 inches → centimeters
 6 стапки и 2 инчи во сантиметри | 6 feet + 2 inches → centimeters
-250 грама во унци | 250 grams → ounces
+250 грама во унци | 250 grams → унци (oz)
 половина кило во грама | (1 ÷ 2) kilograms → grams
 литар и половина во мл | 1 liter + 0,5 liters → milliliters
 2 чаши во мл | 2 US cups → milliliters
@@ -136,7 +136,7 @@ sin(30 степени) | sin(30 degrees)
 кило и 200 грама | 1 kilogram + 200 grams
 од 9 до 17 | 17:00 − 9:00
 намалување 20% од 350 | 350 − 20% × 350
-70 кг во либри | 70 kilograms → pounds
+70 кг во либри | 70 kilograms → либри (lb)
 колку е час во минути | 1 hour → minutes
 колку минути има во час | 1 hour → minutes
 колку минути се во еден час | 1 hour → minutes

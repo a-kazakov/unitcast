@@ -95,7 +95,7 @@ fn every_row_and_every_dispute() {
 fn parsed_lines_keep_their_meaning_with_either_clock() {
     let rows = rows().collect::<Vec<_>>();
     let checked = batches::run(&rows, 24, lines_keep_their_meaning);
-    assert_eq!(checked.iter().map(|c| c.0).sum::<usize>(), 3253);
+    assert_eq!(checked.iter().map(|c| c.0).sum::<usize>(), 3254);
     assert!(checked.iter().map(|c| c.1).sum::<usize>() > 200);
 }
 

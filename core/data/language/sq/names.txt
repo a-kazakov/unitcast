@@ -26,8 +26,8 @@ funt|one=funt rus;funtë rusë||
 >gigabit/second|=Gbps
 >kilometer/hour|kmh
 +day|-d
-tonne|one=ton;tonë|t|ton metrik,tonë metrikë
-imperial-gallon|one=gallon imperial;gallonë imperial||gal Imp.
+tonne|one=ton;tonë|t|
+imperial-gallon|one=gallon imperial;gallonë imperial||
 short-ton|one=ton amerikan;tonë amerikanë||sh tn
 long-ton|one=ton anglez;tonë anglezë||
 carat|one=karat;karatë|ct|
@@ -163,3 +163,8 @@ hand|dorë||
 >ALL/piece|lekë copa,lekë copën,lekë copë,lek copa,lek copën,lek copë
 >ALL/meter^2|lekë metri katror,lek metri katror
 >1000 meter^2|dylym,dylymë
+
+@us|* amerikan,* amerikanë,* amerikane
+@uk|* anglez,* anglezë,* imperial,* britanik,* britanikë,* britanike
+@metric|* metrik,* metrikë
+@troy|* troi

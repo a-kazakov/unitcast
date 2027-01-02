@@ -20,7 +20,7 @@ kilo erdi gramotan | 0,5 kilograms → grams
 mila eta bostehun euro dolarretan | 1500 EUR → dolar (USD)
 bi milioi euro dolarretan | 2.000.000 EUR → dolar (USD)
 ehun eta hogeita bost kilometro miliatan | 125 kilometers → miles
-hirurogeita hamabi kilo libratan | 72 kilograms → pounds
+hirurogeita hamabi kilo libratan | 72 kilograms → libra (lb)
 37 gradu fahrenheit-etan | 37 degrees Celsius → degrees Fahrenheit
 350 fahrenheit gradu celsiusetan | 350 degrees Fahrenheit → degrees Celsius
 100 °F °C-tan | 100 degrees Fahrenheit → degrees Celsius

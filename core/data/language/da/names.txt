@@ -38,7 +38,7 @@ DKK-cent|øre||
 >kilometer/hour|=km/t,km i timen,kmt,kmh,km/time
 >mile/hour|mph,miles i timen,miles pr. time
 metric-horsepower|one=hestekraft;hestekræfter|hk|hk,heste
-imperial-gallon|one=engelsk gallon;engelske gallons|eng. gal|eng. gal
+imperial-gallon|one=engelsk gallon;engelske gallons|eng. gal|
 horsepower|one=britisk hestekraft;britiske hestekræfter|hp|hp
 second|one=sekund;sekunder|s|+sekunds,+sekunders,sek,sek.,sekundet
 minute|one=minut;minutter|min|min.,minuttet,minuts,minutters
@@ -54,10 +54,10 @@ cup|one=cup;cups||kop,kopper
 tablespoon|one=spiseske;spiseskeer|spsk|spsk,spsk.
 teaspoon|one=teske;teskeer|tsk|tsk,tsk.
 nautical-mile|sømil|sm|sm,nautisk mil,nautiske mil
-short-ton|one=amerikansk ton;amerikanske tons||short ton
+short-ton|one=amerikansk ton;amerikanske tons||
 long-ton|one=britisk ton;britiske tons||
 troy-ounce|one=troy ounce;troy ounces|oz t|oz t
-imperial-pint|one=britisk pint;britiske pints|br. pt|br. pt,engelsk pint,engelske pints
+imperial-pint|one=britisk pint;britiske pints|br. pt|
 fortnight|one=fjortendagesperiode;fjortendagesperioder||
 decade|one=årti;årtier||
 light-speed|lysets hastighed||lyshastighed,lyshastigheden
@@ -127,3 +127,6 @@ diopter|one=dioptri;dioptrier|dpt|
 +DKK|kr
 +fluid-ounce|engelsk fluid ounce,engelske fluid ounces
 +degree|gr,gr.
+
+@us|amerikansk *,amerikanske *
+@uk|britisk *,britiske *,engelsk *,engelske *,eng. *,br. *

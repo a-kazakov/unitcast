@@ -10,7 +10,7 @@ use std::sync::{
     Arc, Mutex,
     atomic::{AtomicBool, Ordering},
 };
-use unitcast_catalog::{Catalog, Factor, Language};
+use unitcast_catalog::{Catalog, Factor, Language, key};
 use unitcast_converter::Preferences;
 use unitcast_evaluator::{Amount, Evaluation, factors};
 use unitcast_number::One;
@@ -91,25 +91,25 @@ impl ButtonWords {
         }
         let mut shared = BTreeSet::new();
         for (index, row) in rows.iter().enumerate() {
-            let [(id, power)] = row.reading.factors.as_slice() else {
-                continue;
-            };
             if let Some(language) = row.language.as_deref()
                 && (language == typed.code || language == shown)
                 && row.written_after
                 && !row.unlikely
                 && !row.part
-                && *power == 1
                 && row.reading.count.is_one()
             {
                 spellings
                     .entry(language.to_owned())
                     .or_default()
-                    .entry(id.clone())
+                    .entry(key(&row.reading.factors))
                     .or_default()
                     .push(index);
             }
-            if let Some(names) = plain.get(&row.text.to_lowercase())
+            // A qualified name says which version it is, and nothing about
+            // the plain one, even if the table has no other name.
+            if let [(id, _)] = row.reading.factors.as_slice()
+                && !row.qualified
+                && let Some(names) = plain.get(&row.text.to_lowercase())
                 && let Some(other) = catalog.unit(id)
             {
                 for unit in names {
@@ -145,11 +145,10 @@ fn without_choices(query: &Query) -> (Query, Arc<ZoneUse>) {
 
 impl Engine {
     pub(crate) fn spellings(&self, language: &Language, unit: &[Factor]) -> Vec<String> {
-        let [(id, 1)] = unit else { return vec![] };
         self.words
             .spellings
             .get(language.code)
-            .and_then(|units| units.get(id))
+            .and_then(|units| units.get(&key(unit)))
             .into_iter()
             .flatten()
             .filter_map(|&index| self.parser.data.spellings.get(index))

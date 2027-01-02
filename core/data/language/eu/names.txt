@@ -161,15 +161,15 @@
 >gigabit/second|=Gbps
 +week|-ast
 +day|-eg
-tonne|alone=tonak;tona||tona metriko
-gallon|galoi|AEBko gal|AEBko gal
-pint|pinta|AEBko pt|AEBko pt
-quart|galoi-laurden|AEBko qt|AEBko qt
-fluid-ounce|alone=ontza likido;likido-ontza|AEBko fl oz|AEBko fl oz
-short-ton|alone=tona laburrak;tona labur||tn,AEBko tona,tona amerikar
-long-ton|alone=tona luzeak;tona luze||tona britainiar
-imperial-gallon|galoi britainiar|gal brit.|imp gal,galoi brit.,gal brit.
-imperial-pint|pinta britainiar|pt brit.|imp pt,pt brit.
+tonne|alone=tonak;tona||
+gallon|galoi|AEBko gal|
+pint|pinta|AEBko pt|
+quart|galoi-laurden|AEBko qt|
+fluid-ounce|alone=ontza likido;likido-ontza|AEBko fl oz|
+short-ton|alone=tona laburrak;tona labur||tn
+long-ton|alone=tona luzeak;tona luze||
+imperial-gallon|galoi britainiar|gal brit.|
+imperial-pint|pinta britainiar|pt brit.|
 grain|alone=garauak;garau|garau|
 cup|alone=katilukadak;katilukada|katilukada|katilu,kikara,kikarakada,kopa
 fortnight|alone=hamabostaldiak;hamabostaldi|hamabostaldi|
@@ -287,3 +287,9 @@ diopter|dioptria|dpt|
 +hour|ordutan
 +USD|dolarraren
 +EUR|euroaren
+
+@us|AEBko *,* estatubatuar,* amerikar
+@uk|* britainiar,* brit.
+@short|* labur,* laburrak
+@long|* luze,* luzeak
+@metric|* metriko

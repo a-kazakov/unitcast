@@ -8,13 +8,13 @@ decade|one=décennie;décennies||
 foot|one=pied;pieds|one=pied;pieds|pi
 +week|-sem
 metric-horsepower|one=cheval-vapeur;chevaux-vapeur|ch|ch,cv,cheval,chevaux
-gallon|one=gallon;gallons|gal US|gal US
-pint|one=pinte;pintes|pt US|pte,pt US
-imperial-pint|one=pinte impériale;pintes impériales|pt imp.|pt imp.,pint Imp.,pt Imp.
-quart|one=quart;quarts|qt US|qt US
-fluid-ounce|one=once liquide;onces liquides|fl oz US|fl oz US
+gallon|one=gallon;gallons|gal US|
+pint|one=pinte;pintes|pt US|pte
+imperial-pint|one=pinte impériale;pintes impériales|pt imp.|pint Imp.
+quart|one=quart;quarts|qt US|
+fluid-ounce|one=once liquide;onces liquides|fl oz US|
 short-ton|one=tonne courte;tonnes courtes||sh tn
-imperial-gallon|one=gallon impérial;gallons impériaux|gal imp.|gal imp.
+imperial-gallon|one=gallon impérial;gallons impériaux|gal imp.|
 horsepower|one=cheval-vapeur britannique;chevaux-vapeur britanniques|hp|hp
 arcminute|one=minute d'arc;minutes d'arc|arcmin|
 arcsecond|one=seconde d'arc;secondes d'arc|arcsec|
@@ -76,3 +76,10 @@ square-decameter|one=are;ares||
 quintal|one=quintal;quintaux||
 light-speed|one=vitesse de la lumière;vitesses de la lumière||lumière
 +degree|dég,dég.,deg.
+
+@us|* US,* américain,* américains,* américaine,* américaines
+@uk|* imp.,* impérial,* impériaux,* impériale,* impériales,* britannique,* britanniques
+@metric|* métrique,* métriques
+@short|* courte,* courtes
+@long|* longue,* longues
++nautical-mile|mille naut.,milles naut.

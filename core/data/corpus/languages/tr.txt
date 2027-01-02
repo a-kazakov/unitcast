@@ -13,7 +13,7 @@ bir buçuk saat | 1,5 hours
 15.01.2026 | January 15, 2026
 60 km/sa | 60 kilometers/hour
 36,6 derece kaç fahrenheit | 36,6 degrees Celsius → degrees Fahrenheit
-5 kiloyu pounda çevir | 5 kilograms → pounds
+5 kiloyu pounda çevir | 5 kilograms → pound (lb)
 beş bin lira kaç dolar | 5000 TRY → USD
 5 kilometre kaç mildir | 5 kilometers → miles
 10 inç kaç cm | 10 inches → centimeters
@@ -24,7 +24,7 @@ Gürcistan'da saat kaç | now at time zone Tbilisi
 yarım saat kaç dakika | (1 ÷ 2) hours → minutes
 2,5 litre kaç ml | 2,5 liters → ml (mL)
 100 bölü 4 | 100 ÷ 4
-250 gram kaç ons | 250 grams → ounces
+250 gram kaç ons | 250 grams → ons (oz)
 gelecek pazartesi | January 4, 2027
 120 km/s kaç mil/saat | 120 kilometers/hour → miles/hour
 Tokyo saatiyle 15:00 | December 31, 2026, 15:00 Tokyo

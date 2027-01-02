@@ -19,14 +19,14 @@ quintal|one=quintal métrico;quintais métricos||
 >megabit/second|=Mbps
 >gigabit/second|=Gbps
 +day|-d
-gallon|one=galón estadounidense;galóns estadounidenses|gal EUA|gal EUA
-pint|one=pinta;pintas|pt EUA|pt EUA
-fluid-ounce|one=onza líquida;onzas líquidas|fl oz EUA|fl oz EUA
-imperial-gallon|one=galón imperial;galóns imperiais|gal imp.|gal imp.
-short-ton|one=tonelada curta;toneladas curtas||tn,tonelada estadounidense,toneladas estadounidenses,tonelada americana,toneladas americanas
-long-ton|one=tonelada longa;toneladas longas||tonelada británica,toneladas británicas
-imperial-pint|one=pinta imperial;pintas imperiais|pt imp.|imp pt,pt imp.
-quart|one=cuarto de galón;cuartos de galón|qt EUA|qt,qt EUA
+gallon|one=galón estadounidense;galóns estadounidenses|gal EUA|
+pint|one=pinta;pintas|pt EUA|
+fluid-ounce|one=onza líquida;onzas líquidas|fl oz EUA|
+imperial-gallon|one=galón imperial;galóns imperiais|gal imp.|
+short-ton|one=tonelada curta;toneladas curtas||tn
+long-ton|one=tonelada longa;toneladas longas||
+imperial-pint|one=pinta imperial;pintas imperiais|pt imp.|
+quart|one=cuarto de galón;cuartos de galón|qt EUA|qt
 cup|one=cunca;cuncas|one=cunca;cuncas|taza,tazas
 teaspoon|one=culleriña;culleriñas||culleradiña,culleradiñas,culleriña de café,cullña.,cullñs.
 fortnight|one=quincena;quincenas||
@@ -94,3 +94,10 @@ decade|one=década;décadas|one=década;décadas|
 >mile/hour|=mph
 >mile/gallon|=mpg EUA,mpg
 +degree|gr,gr.
+
+@us|* EUA,* estadounidense,* estadounidenses,* americana,* americanas
+@uk|* imperial,* imperiais,* imp.,* británica,* británicas
+@metric|* métrica,* métricas
+@short|* curta,* curtas
+@long|* longa,* longas
++nautical-mile|milla náut.,millas náut.

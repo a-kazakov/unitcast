@@ -33,10 +33,10 @@ square-decameter|one=ar;few=ara;ara||ari
 >revolution/minute|=rpm,okr/min,o/min,okretaja u minuti
 +week|-tj
 +day|-d
-imperial-pint|one=imp. pinta;few=imp. pinte;alone=imp. pinte;imp. pinti|imp. pt|imp. pt,pint Imp.,pt Imp.
+imperial-pint|one=imp. pinta;few=imp. pinte;alone=imp. pinte;imp. pinti|imp. pt|pint Imp.
 imperial-gallon|one=imp. galon;alone=imp. galoni;imp. galona|imp. gal.|imp. gal.
-short-ton|one=kratka tona;few=kratke tone;alone=kratke tone;kratkih tona||američka tona,američkih tona,tona
-long-ton|one=duga tona;few=duge tone;alone=duge tone;dugih tona||engleska tona,engleskih tona,tona
+short-ton|one=kratka tona;few=kratke tone;alone=kratke tone;kratkih tona||
+long-ton|one=duga tona;few=duge tone;alone=duge tone;dugih tona||
 quart|one=kvarta;few=kvarte;alone=kvarte;kvarti||
 acre|one=aker;alone=akeri;akera|ac|ac,akr,akra,akri
 therm|one=therm;alone=thermi;therma||term
@@ -59,7 +59,7 @@ arcsecond|one=kutna sekunda;few=kutne sekunde;alone=kutne sekunde;kutnih sekundi
 watt-hour|one=vatsat;few=vatsata;vatsati|Wh|+vatsat,+vatsata,+vatsati,+vat-sati,+vat-sat
 ampere-hour|one=ampersat;few=ampersata;ampersati|Ah|+ampersat,+ampersata,+ampersati,+amper-sati
 metric-horsepower|one=konjska snaga;few=konjske snage;alone=konjske snage;konjskih snaga|KS|KS,k.s.,konj,konja,konjska snaga
-horsepower|one=britanska konjska snaga;few=britanske konjske snage;alone=britanske konjske snage;britanskih konjskih snaga|hp|KS,konjska snaga,konjske snage,konjskih snaga
+horsepower|one=britanska konjska snaga;few=britanske konjske snage;alone=britanske konjske snage;britanskih konjskih snaga|hp|
 turn|one=puni okret;few=puna okreta;alone=puni okreti;punih okreta||okret,okreta
 revolution|one=okretaj;alone=okretaji;okretaja|okr.|okretajem,okr.
 beat|one=otkucaj;alone=otkucaji;otkucaja||udarac,udaraca
@@ -202,3 +202,9 @@ grain|one=grain;alone=grainovi;graina|one=grain;graina|gr
 +atmosphere|atmosferi
 +bar|baru
 +quintal|kvintalu
+
+@us|američka *,američke *,američkih *
+@uk|britanska *,britanske *,britanskih *,imp. *,engleska *,engleskih *
+@short|kratka *,kratke *,kratkih *
+@long|duga *,duge *,dugih *
++nautical-mile|naut. milja,naut. milje

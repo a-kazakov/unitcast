@@ -19,10 +19,10 @@
 +week|-w
 +day|-d
 tonne|metrieke ton|t|t.
-quart|one=kwartgelling;kwartgellings|VSA-kw.gell.|kw.gell.,VSA-kw.gell.
-fluid-ounce|vloeistofons|VSA-vl.oz.|vl.oz.,VSA-vl.oz.
-short-ton|Amerikaanse ton||sh tn,VSA-ton,kort ton
-long-ton|Britse ton||lang ton
+quart|one=kwartgelling;kwartgellings|VSA-kw.gell.|kw.gell.
+fluid-ounce|vloeistofons|VSA-vl.oz.|vl.oz.
+short-ton|Amerikaanse ton||sh tn
+long-ton|Britse ton||
 pound|pond|lb|lb.
 ounce|one=ons;onse|oz|oz.
 yard|jaart|jt|jt.
@@ -35,10 +35,10 @@ second|one=sekonde;sekondes|s|s.
 week|one=week;weke|w|w.
 newton-meter|newtonmeter|N⋅m|N⋅m
 nanometer|nanometer|nanometer|
-gallon|gelling|VSA-gell.|gell.,gell,VSA-gell.
-imperial-gallon|one=Britse gelling;Britse gellings|Br. gell.|imp gal,Br. gelling,Br. gell.
-imperial-pint|one=Britse pint;Britse pinte|Br. pt.|imp pt,Br. pt.
-pint|one=pint;pinte|VSA-pt.|pt.,pt,VSA-pt.
+gallon|gelling|VSA-gell.|gell.,gell
+imperial-gallon|one=Britse gelling;Britse gellings|Br. gell.|
+imperial-pint|one=Britse pint;Britse pinte|Br. pt.|
+pint|one=pint;pinte|VSA-pt.|pt.,pt
 tablespoon|one=eetlepel;eetlepels|eetl.|eetl.,eetl
 teaspoon|one=teelepel;teelepels|tl|tl.
 fortnight|one=twee weke;alone=twee weke;tydperke van twee weke||
@@ -124,3 +124,11 @@ ZAR-cent|Suid-Afrikaanse sent||
 >mile/gallon|=VSA-mpg,mpg
 >pound-force/inch^2|=psi
 +degree|gr,gr.
+
+@us|Amerikaanse *,VSA *,VSA-*
+@uk|Britse *,Br. *
+@metric|metrieke *
+@short|kort *
+@long|lang *
+@troy|* troois
+@only|oz. ts.

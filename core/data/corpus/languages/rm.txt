@@ -3,9 +3,9 @@
 quants kilometers èn 5 miglias | 5 miles → kilometers
 quants cm èn 5 pes e 7 poleschs | 5 feet + 7 inches → centimeters
 1,80 m en pes | 1,80 meters → feet
-60 kilos en glivras | 60 kilograms → pounds
+60 kilos en glivras | 60 kilograms → glivras (lb)
 2 tonnas en kg | 2 metric tons → kilograms
-500 grams en unzas | 500 grams → ounces
+500 grams en unzas | 500 grams → unzas (oz)
 in mez kilo en grams | (1 ÷ 2) kilograms → grams
 3 deci en ml | 3 deciliters → ml (mL)
 2 liters en ml | 2 liters → ml (mL)

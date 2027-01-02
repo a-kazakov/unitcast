@@ -3,6 +3,8 @@
 
 #[path = "support/batches.rs"]
 mod batches;
+#[path = "support/meets.rs"]
+mod meets;
 mod support;
 use crate::vocabulary;
 use std::collections::{BTreeMap, BTreeSet};
@@ -51,11 +53,9 @@ fn readings(parser: &Parser, q: &Query) -> Vec<String> {
     let Ok(parsed) = parser.parse(q) else {
         return vec![];
     };
-    let Some(Expr::Quantity(_, unit)) = parsed.tree.calculation() else {
-        return vec![];
-    };
     let mut ids = vec![];
-    if let [factor] = unit.as_slice()
+    if let Some(Expr::Quantity(_, unit)) = parsed.tree.calculation()
+        && let [factor] = unit.as_slice()
         && factor.exponent == 1
     {
         ids.push(factor.id.clone());
@@ -329,6 +329,10 @@ fn check_names(catalog: &Catalog, code: &str, failures: &mut Vec<String>) {
         ("mph", "mile/hour"),
         ("mpg", "mile/gallon"),
         ("psi", "pound-force/inch^2"),
+        ("CV", "metric-horsepower"),
+        ("PS", "metric-horsepower"),
+        ("lb avdp", "pound"),
+        ("oz avdp", "ounce"),
     ] {
         q.text = format!("5 {symbol}");
         let found = parser.parse(&q).ok().and_then(|parsed| {
@@ -698,4 +702,281 @@ fn language_order_and_writing_systems() {
             .collect::<Vec<_>>()
     };
     assert_eq!(places(&["en"]), places(&["en", "ar"]));
+}
+
+#[test]
+fn versions_in_sources_and_targets() {
+    let mut errors = vec![];
+    let cases = include_str!("../../data/test/versions.txt");
+    for code in language_codes() {
+        let mut cases = cases
+            .lines()
+            .filter_map(|line| {
+                let (language, case) = line.split_once('|')?;
+                (language == code).then_some(case)
+            })
+            .peekable();
+        if cases.peek().is_none() {
+            continue;
+        }
+        let e = engine(&[code], code);
+        let r = request(code);
+        for case in cases {
+            let mut fields = case.split('|');
+            let kind = fields.next().unwrap();
+            let ids = fields.next().unwrap().split(',').collect::<Vec<_>>();
+            for text in fields {
+                let result = e.answer(text, &r);
+                let correct = match kind {
+                    "menu" => result.menus.first().is_some_and(|m| {
+                        m.selected == format!("1*{}^1", ids[0])
+                            && m.options.iter().map(|o| &o.reading).eq(ids
+                                .iter()
+                                .map(|id| format!("1*{id}^1"))
+                                .collect::<Vec<_>>()
+                                .iter())
+                    }),
+                    "rows" => {
+                        result
+                            .menus
+                            .iter()
+                            .all(|m| text.encode_utf16().count() > m.span.end)
+                            && result
+                                .answers
+                                .iter()
+                                .filter_map(|a| a.key.as_deref())
+                                .eq(ids.iter().copied())
+                            && result
+                                .answers
+                                .iter()
+                                .map(|a| &a.unit)
+                                .collect::<BTreeSet<_>>()
+                                .len()
+                                == ids.len()
+                    }
+                    "one" => {
+                        result.menus.is_empty()
+                            && result
+                                .units
+                                .iter()
+                                .map(String::as_str)
+                                .eq(ids.iter().copied())
+                    }
+                    _ => panic!("{case}"),
+                };
+                check!(
+                    errors,
+                    correct && result.error.is_none(),
+                    "{code} {text}: expected {ids:?}, got {:?} {:?} {:?} {:?}",
+                    result.error,
+                    result.units,
+                    result.menus,
+                    result
+                        .answers
+                        .iter()
+                        .map(|a| &a.key)
+                        .take(3)
+                        .collect::<Vec<_>>()
+                );
+            }
+        }
+    }
+    assert!(errors.is_empty(), "{}", errors.join("\n"));
+}
+
+#[test]
+fn displayed_spellings_as_amounts_and_targets() {
+    in_languages(|catalog, code, errors| {
+        use unitcast_parser::Target;
+        let stops = include_str!("../../data/language/common/units.txt")
+            .lines()
+            .find_map(|line| line.strip_prefix("@stops|"))
+            .unwrap()
+            .chars()
+            .collect::<Vec<_>>();
+        let words = catalog.language(code).unwrap();
+        let p = parser(catalog, code);
+        let mut q = query(code);
+        let language = language_codes().position(|c| c == code).unwrap();
+        let numbers =
+            ["1", "2", "3", "5", "11", "21", "100", "1000000", "1.5"].map(|n| decimal(n).unwrap());
+        for (number, unit) in catalog.units.iter().enumerate() {
+            let id = unit.id.as_str();
+            if id != unit.usual_id() {
+                continue;
+            }
+            let places = numbers
+                .iter()
+                .map(|n| UnitPlace::After(Some(n)))
+                .chain([UnitPlace::Each, UnitPlace::Alone]);
+            let names = places
+                .flat_map(|place| [words.name_of(id, place), words.symbol_of(id, place)])
+                .flat_map(|s| [s.replace(stops.as_slice(), ""), s])
+                .collect::<BTreeSet<_>>();
+            let source = words.name_of(id, UnitPlace::Alone);
+            // Each name has one of the two roles, and the other one in other languages.
+            for (i, name) in names.iter().enumerate() {
+                if meets::meets(2, [language, number, i]) {
+                    // A fractional amount keeps a clock marker from replacing the unit.
+                    q.text = format!("0.5 {name}");
+                    let found = readings(&p, &q);
+                    check!(
+                        errors,
+                        found.iter().any(|s| s == id),
+                        "{code} source {name}: {id} missing in {found:?}"
+                    );
+                    continue;
+                }
+                let prefix = format!("0.5 {source} → ");
+                q.text = format!("{prefix}{name}");
+                let parsed = p.parse(&q);
+                let ok = parsed.as_ref().is_ok_and(|answer| {
+                    matches!(&answer.tree.target, Some(Target::Unit(u)) if matches!(u.as_slice(),[f] if f.id==id && f.exponent==1))
+                    || answer.ambiguous_words.iter().any(|w| w.span.start>=prefix.encode_utf16().count() && w.options.contains(&Reading::Unit(UnitReading::single(id))))
+                });
+                check!(errors, ok, "{code} target {}: {id} missing", q.text);
+            }
+        }
+    });
+}
+
+/// Without its stop an abbreviation can have the letters of another spelling. That one leads in every letter case.
+#[test]
+fn established_spellings_precede_generated_abbreviations() {
+    in_languages(|catalog, code, errors| {
+        let spellings = catalog.language(code).unwrap().spellings(catalog).unwrap();
+        let p = parser(catalog, code);
+        let mut q = query(code);
+        for generated in spellings.iter().filter(|s| {
+            s.abbreviated && s.exact_alternative && s.written_after && !s.text.contains(' ')
+        }) {
+            let [(id, 1)] = generated.reading.factors.as_slice() else {
+                continue;
+            };
+            let key = folded_key(&generated.text);
+            let mut rivals = spellings
+                .iter()
+                .filter(|s| !s.abbreviated && !s.unlikely && s.written_after)
+                .filter(|s| folded_key(&s.text) == key)
+                .peekable();
+            if rivals.peek().is_none() || rivals.any(|s| s.reading == generated.reading) {
+                continue;
+            }
+            q.text = format!("0.5 {}", generated.text);
+            let first = p
+                .parse(&q)
+                .ok()
+                .and_then(|parsed| match parsed.tree.calculation()? {
+                    Expr::Quantity(_, unit) => unit.first().map(|f| f.id.clone()),
+                    _ => None,
+                });
+            check!(
+                errors,
+                first.as_ref() != Some(id),
+                "{code} {}: {id} leads",
+                generated.text
+            );
+        }
+    });
+}
+
+#[test]
+fn all_plain_versions_in_every_language() {
+    in_languages(|catalog, code, errors| {
+        let words = catalog.language(code).unwrap();
+        let spellings = words.spellings(catalog).unwrap();
+        let e = engine(&[code], code);
+        let mut r = request(code);
+        r.count = 5;
+        // The common qualifiers apply in every script, even where the local
+        // version is written after the noun. Collect every noun they qualify.
+        let common = include_str!("../../data/language/common/units.txt")
+            .lines()
+            .filter_map(|line| line.strip_prefix('@')?.split_once('|'))
+            .collect::<BTreeMap<_, _>>();
+        let language = language_codes().position(|c| c == code).unwrap();
+        for (family, line) in include_str!("../../data/units/versions.txt")
+            .lines()
+            .filter(|line| !line.starts_with('#') && !line.is_empty())
+            .enumerate()
+        {
+            let mut forms = BTreeMap::new();
+            for member in line.split(',') {
+                let (unit, tags) = member.split_once(':').unwrap();
+                let id = unit.split('@').next().unwrap();
+                let pattern = common[tags.split(':').next().unwrap()]
+                    .split(',')
+                    .next()
+                    .unwrap();
+                forms.insert(id, pattern.split_once('*').unwrap());
+            }
+            let specific = language_files(code)
+                .unwrap()
+                .names
+                .lines()
+                .filter_map(|s| s.strip_prefix("@only|"))
+                .flat_map(|s| s.split(','))
+                .collect::<BTreeSet<_>>();
+            let mut plain = BTreeSet::new();
+            for spelling in &spellings {
+                if let [(id, 1)] = spelling.reading.factors.as_slice()
+                    && let Some(&(prefix, suffix)) = forms.get(id.as_str())
+                    && let Some(word) = spelling
+                        .text
+                        .strip_prefix(prefix)
+                        .and_then(|s| s.strip_suffix(suffix))
+                    && !specific.contains(word)
+                {
+                    plain.insert(word);
+                }
+            }
+            assert!(!plain.is_empty(), "{code} {line}");
+            // A plain source could also be a currency. Qualify it so
+            // the conversion checks only this family's dimension.
+            let (prefix, suffix) = forms.values().next().unwrap();
+            let reference = format!("{prefix}{}{suffix}", plain.first().unwrap());
+            // The guard asks for every plain name, so one of each family is enough here.
+            let chosen = (language + family) % plain.len();
+            for word in plain.into_iter().skip(chosen).take(1) {
+                let amount = e.answer(&format!("5 {word}"), &r);
+                let options = amount
+                    .menus
+                    .iter()
+                    .flat_map(|menu| menu.options.iter().map(|o| o.reading.as_str()))
+                    .collect::<BTreeSet<_>>();
+                let conversion = e.answer(&format!("5 {reference} → {word}"), &r);
+                let rows = conversion
+                    .answers
+                    .iter()
+                    .filter_map(|a| a.key.as_deref())
+                    .collect::<Vec<_>>();
+                let labels = conversion
+                    .answers
+                    .iter()
+                    .map(|a| &a.unit)
+                    .collect::<BTreeSet<_>>();
+                check!(
+                    errors,
+                    forms
+                        .keys()
+                        .all(|id| options.contains(format!("1*{id}^1").as_str())),
+                    "{code} {word}: menu {options:?} for {line}"
+                );
+                check!(
+                    errors,
+                    forms.keys().all(|id| rows.contains(id)) && labels.len() == rows.len(),
+                    "{code} {reference} → {word}: rows {rows:?} {labels:?} for {line}"
+                );
+                if let [selected] = amount.units.as_slice()
+                    && forms.contains_key(selected.as_str())
+                {
+                    check!(
+                        errors,
+                        rows.first().copied() == Some(selected.as_str()),
+                        "{code} {word} chose {selected}, rows {rows:?}"
+                    );
+                }
+            }
+        }
+    });
 }

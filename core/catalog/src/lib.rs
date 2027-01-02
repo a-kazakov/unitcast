@@ -27,6 +27,7 @@ fn list(text: &str) -> impl Iterator<Item = &str> {
 mod names;
 mod plural;
 mod spellings;
+mod versions;
 mod words;
 pub use names::Language;
 pub use words::*;

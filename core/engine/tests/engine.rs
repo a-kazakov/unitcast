@@ -242,6 +242,9 @@ fn versioned_symbols() {
     assert_eq!(e.main("5 L").unit, "US gal");
     assert_eq!(e.symbols("5 L in gal"), ["US gal", "imp gal"]);
     assert_eq!(e.main("4 oz in ml").label, "118.29 mL");
+    for text in ["1 cup to tbsp+tsp", "1 cup to tsp+tbsp"] {
+        assert_eq!(e.texts(text), ["16 tbsp", "15 metric tbsp 2.35 tsp"]);
+    }
     for q in ["1 GB in mb", "5 L in gallons"] {
         assert!(
             e.answer(q).answers.iter().all(|a| !a.label.contains('(')),
@@ -255,10 +258,10 @@ fn versioned_symbols() {
     assert_eq!(e.line("1 US gal 4 US pt"), "1 US gallon + 4 US pints");
     assert_eq!(
         e.symbols("1 gal"),
-        ["L", "US qt", "cups", "US fl oz", "tbsp"]
+        ["L", "imp qt", "cups", "imp fl oz", "tbsp"]
     );
     assert_eq!(e.main("5 L").unit, "imp gal");
-    assert_eq!(e.main("35 L / 50 s in gpm").unit, "US gal/min");
+    assert_eq!(e.main("35 L / 50 s in gpm").unit, "imp gal/min");
     e.r.locale = locale_of("en").unwrap();
     assert_eq!(e.main("100 g to lb+oz").text, "3.53 oz");
     e.prefer(&["fluid-ounce"]);
@@ -950,4 +953,388 @@ fn an_open_group_is_unfinished_even_when_its_operands_do_not_yet_match() {
             "{text}"
         );
     }
+}
+
+#[test]
+fn region_and_history_reorder_plain_versions_only() {
+    let mut e = Reader::new();
+    assert_eq!(e.symbols("5 L to qt"), ["US qt", "imp qt"]);
+    e.r.locale.region = "GB".into();
+    assert_eq!(e.symbols("5 L to qt"), ["imp qt", "US qt"]);
+    assert_eq!(e.symbols("5 L to US qt"), ["US qt"]);
+    e.prefer(&["long-ton"]);
+    assert_eq!(e.line("5 t"), "5 long tons");
+    assert_eq!(e.symbols("5 kg to t"), ["UK t", "t", "US t"]);
+    assert_eq!(e.symbols("5 kg to short tons"), ["US t"]);
+}
+
+#[test]
+fn a_button_can_use_another_spelling_of_a_compound_target() {
+    for (code, amount, key) in [("af", "7 acre", "foot^2"), ("te", "7 నా.", "mile/hour")] {
+        let engine = engine(&[code], code);
+        let r = request(code);
+        let response = engine.answer(amount, &r);
+        let button = response.buttons.into_iter().find(|b| b.key == key).unwrap();
+        let edited = engine.answer(&format!("{amount} {}", button.text), &r);
+        assert_eq!(edited.answers[0].key.as_deref(), Some(key));
+    }
+}
+
+#[test]
+fn a_secondary_abbreviation_does_not_displace_an_attached_multiplier() {
+    let e = engine(&["hr"], "en");
+    let r = request("en");
+    let a = e.answer("5M G", &r);
+    let b = e.answer("5000000 G", &r);
+    assert_eq!(a.parsed.unwrap().text, b.parsed.unwrap().text);
+}
+
+#[test]
+fn an_exact_spelling_precedes_an_abbreviation_without_its_stop_and_accent() {
+    let mut e = Reader::new();
+    for languages in [["en", "pt"], ["pt", "en"], ["gl", "en"], ["id", "en"]] {
+        e.engine = engine(&languages, "en");
+        for (text, expected) in [("60 sec in min", "1 min"), ("sec in min", "0.0167 min")] {
+            assert_eq!(e.main(text).text, expected, "{languages:?}: {text}");
+        }
+    }
+    for language in ["bs", "hr", "sr"] {
+        e.engine = engine(&[language], "en");
+        for text in ["7 s → G", "7 G → s"] {
+            assert!(e.line(text).contains("365 days"), "{language}: {text}");
+        }
+    }
+}
+
+#[test]
+fn an_established_spelling_precedes_a_generated_one_in_any_case() {
+    let mut e = Reader::new();
+    for (language, text, units, other) in [
+        ("sr", "220 v", "volt", "century"),
+        ("ru", "220 в", "volt", "century"),
+        ("uk", "5 мкв", "microvolt", "meter^2"),
+        ("hr", "5 dn", "decinewton", "day"),
+        ("sl", "5 sv", "sievert", "light-speed"),
+        ("lv", "5 gg", "gigagram", "light-year"),
+        ("af", "5 dm²", "decimeter^2", "inch^2"),
+        ("pl", "5 stop", "foot", "degree"),
+        ("es", "90 grad", "degree", "gigaradian"),
+    ] {
+        e.engine = engine(&[language], "en");
+        let answer = e.engine.answer(text, &e.r);
+        assert_eq!(answer.units, [units], "{language}: {text}");
+        let options = answer.menus.iter().flat_map(|m| &m.options);
+        let other = other.split_once('^').unwrap_or((other, "1"));
+        let other = format!("1*{}^{}", other.0, other.1);
+        assert!(
+            options.clone().any(|o| o.reading == other),
+            "{language}: {text} without {other}"
+        );
+    }
+    e.engine = engine(&["af"], "en");
+    assert_eq!(e.main("5 dm² in cm²").text, "500 cm²");
+    // Each special length of a month would be another entry next to the meter.
+    e.engine = engine(&["es"], "en");
+    let answer = e.engine.answer("5 m", &e.r);
+    let options = answer.menus[0].options.iter().map(|o| o.reading.as_str());
+    let months = options.filter(|o| o.contains("month")).collect::<Vec<_>>();
+    assert_eq!(months, ["1*month^1"]);
+    e.engine = engine(&["sr"], "en");
+    assert_eq!(e.main("220 v / 10 A").text, "22 Ω");
+}
+
+#[test]
+fn a_derived_rate_leaves_a_unit_with_its_ending_after_a_number() {
+    let mut e = Reader::new();
+    for (language, text, expected) in [
+        ("ml", "100 കിമീക്ക് മൈൽ", "62.14 mi"),
+        ("kn", "5 ಕಿ.ಮೀಗೆ", "3.11 mi"),
+        ("th", "12 กก ละ", "26.46 lb"),
+        ("th", "20 EUR กกละ", "25.00 USD/kg"),
+    ] {
+        e.engine = engine(&[language], "en");
+        assert_eq!(e.main(text).text, expected, "{language}: {text}");
+    }
+}
+
+#[test]
+fn a_rate_with_a_spelling_of_its_own_follows_the_region_of_its_unit() {
+    for (language, region, text, answers) in [
+        (
+            "de",
+            "US",
+            "5 l/100km in mpg",
+            &["47.04 US mpg", "56.5 imp mpg"][..],
+        ),
+        ("es", "GB", "30 mi/gal en km/l", &["10.62 km/L"]),
+        ("ar", "GB", "30 US mpg → km/L", &["12.75 km/L"]),
+        ("ko", "IE", "30 gpm → L/min", &["136.38 L/min"]),
+        (
+            "ja",
+            "IE",
+            "100 L/min → gpm",
+            &["22 imp gal/min", "26.42 US gal/min"],
+        ),
+    ] {
+        let mut r = request("en");
+        r.locale.region = region.into();
+        let result = engine(&[language, "en"], "en").answer(text, &r);
+        let texts = result.answers.iter().map(|a| a.text.as_str());
+        assert_eq!(
+            texts.collect::<Vec<_>>(),
+            answers,
+            "{language} {region}: {text}"
+        );
+    }
+    // The common short form of the second precedes a derived one.
+    assert_eq!(
+        engine(&["pt"], "pt").answer("12 sec", &request("en")).units,
+        ["second"]
+    );
+}
+
+#[test]
+fn a_region_chooses_a_ton_only_between_customary_ones() {
+    let mut r = request("en");
+    r.locale.region = "GB".into();
+    for (language, text, unit) in [
+        ("en", "1 ton", "long-ton"),
+        ("en", "1 US ton", "short-ton"),
+        ("en", "1 t", "tonne"),
+        ("es", "1 tonelada", "tonne"),
+        ("ja", "1トン", "tonne"),
+    ] {
+        let answer = engine(&[language], "en").answer(text, &r);
+        assert_eq!(answer.units, [unit], "{language}: {text}");
+    }
+}
+
+#[test]
+fn a_qualified_spelling_can_also_introduce_a_rate() {
+    let mut e = Reader::new();
+    for languages in [["en", "de"], ["de", "fi"]] {
+        e.engine = engine(&languages, "en");
+        for (unit, expected) in [
+            ("gal", "1.32 EUR/L"),
+            ("pt", "10.57 EUR/L"),
+            ("fl oz", "169.07 EUR/L"),
+            ("floz", "169.07 EUR/L"),
+            ("qt", "5.28 EUR/L"),
+        ] {
+            let text = format!("5 EUR am {unit} → EUR/L");
+            assert_eq!(e.main(&text).text, expected, "{languages:?} {text}");
+        }
+        if languages.contains(&"en") {
+            assert_eq!(e.main("5 EUR am fluid ounce → EUR/L").text, "169.07 EUR/L");
+        }
+    }
+}
+
+#[test]
+fn numeric_and_unit_readings_survive_changes_of_case() {
+    let mut e = Reader::new();
+    e.r = request("en");
+    for (language, variants, units) in [
+        (
+            "el",
+            &["τ", "Τ"][..],
+            &["tonne", "short-ton", "long-ton"][..],
+        ),
+        ("nl", &["DZD", "dzd", "Dzd"][..], &["DZD"][..]),
+    ] {
+        e.engine = engine(&[language], "en");
+        for name in variants {
+            let text = format!("5 {name}");
+            let menu = e.menu(&text);
+            assert!(
+                menu.options.iter().any(|o| o.reading.starts_with('~')),
+                "{text}"
+            );
+            for unit in units {
+                let reading = format!("1*{unit}^1");
+                assert!(menu.options.iter().any(|o| o.reading == reading), "{text}");
+                assert!(
+                    e.pick(&text, &menu, &reading)
+                        .units
+                        .contains(&unit.to_string()),
+                    "{text}"
+                );
+            }
+        }
+    }
+}
+
+#[test]
+fn a_connector_after_a_unit_can_resemble_a_longer_spelling() {
+    let mut e = Reader::new();
+    for languages in [&["en"][..], &["en", "pl"], &["ar", "en"], &["ko", "en"]] {
+        e.engine = engine(languages, "en");
+        for (text, expected) in [
+            ("how many oz in a lb", "16 oz"),
+            ("how many oz in one pound", "16 oz"),
+            ("how many oz in a cup", "8 US fl oz"),
+            ("how many oz in a kg", "35.27 oz"),
+            ("ml in a L", "1,000 mL"),
+        ] {
+            assert_eq!(e.main(text).text, expected, "{languages:?}: {text}");
+        }
+    }
+    e.engine = engine(&["en", "es"], "en");
+    assert_eq!(e.main("ml in a L").text, "1,000 mL");
+}
+
+#[test]
+fn a_phrase_menu_uses_the_complete_source_span() {
+    let e = Reader::new();
+    for (text, expected) in [("5 am PT", "2.37 L"), ("5 am PT - 4 am PT", "1 US pt")] {
+        let answer = e.answer(text);
+        assert!(
+            answer
+                .parsed
+                .as_ref()
+                .unwrap()
+                .text
+                .contains("5:00 am Pacific")
+        );
+        let menu = answer
+            .menus
+            .iter()
+            .find(|m| (m.span.start, m.span.end) == (2, 7))
+            .unwrap();
+        let choice = menu
+            .options
+            .iter()
+            .find(|o| o.reading == "1*pint^1")
+            .unwrap();
+        assert_ne!(menu.selected, choice.reading);
+        let measure = e.pick(text, menu, &choice.reading);
+        assert_eq!(measure.answers[0].text, expected);
+        let back = measure.menus.iter().find(|m| m.span == menu.span).unwrap();
+        assert!(back.options.iter().any(|o| o.reading == menu.selected));
+        assert_eq!(
+            e.pick(text, back, &menu.selected).answers[0].text,
+            answer.answers[0].text
+        );
+    }
+}
+
+#[test]
+fn qualified_units_respect_clocks_and_case() {
+    let mut e = Reader::new();
+    assert_eq!(e.main("1 m 80").text, "5.91 ft");
+    assert_eq!(e.main("2 * lb 8").text, "6");
+    assert_eq!(e.main("25 amer pt to L").text, "11.83 L");
+    for (names, product, target, answer) in [
+        (["am gal", "am. gal", "amgal"], "2 US gal", "L", "7.57 L"),
+        (["am pt", "am. pt", "ampt"], "2 US pt", "L", "0.95 L"),
+        (["am t", "am. t", "amt"], "2 US t", "kg", "1,814.37 kg"),
+    ] {
+        for unit in names {
+            let amount = format!("(5 am PT - 4 am PT) * 2 {unit}/h");
+            assert_eq!(e.main(&amount).text, product, "{amount}");
+            assert_eq!(
+                e.main(&format!("{amount} to {target}")).text,
+                answer,
+                "{amount}"
+            );
+            let reversed = format!("2 {unit}/h * (5 am PT - 4 am PT) to {target}");
+            assert_eq!(e.main(&reversed).text, answer, "{reversed}");
+        }
+    }
+    assert_eq!(e.main("5 am pt to L").text, "2.37 L");
+    assert_eq!(e.main("1 mi/am gal to km/L").text, "0.43 km/L");
+    assert_eq!(e.main("1 km/L to mi/am gal").text, "2.35 US mpg");
+    for text in ["5am PT", "5 am PT", "five am PT"] {
+        assert!(e.line(text).contains("5:00 am Pacific"), "{text}");
+    }
+    assert_eq!(e.line("00.30 am PT"), e.line("00:30 am PT"));
+    assert!(e.line("5.30 am PT").contains("5:30 am Pacific"));
+    e.engine = engine(&["fi"], "en");
+    for text in [
+        "5 am PT",
+        "5am PT",
+        "00.30 am PT",
+        "5 am pt",
+        "5am pt",
+        "00.30 am pt",
+    ] {
+        assert!(e.line(text).contains("Pacific"), "{text}");
+    }
+    assert_eq!(e.main("5 amer pt → L").text, "2.37 L");
+    assert_eq!(e.main("5 am pt → L").text, "2.37 L");
+    assert_eq!(e.main("1 am. tn → kg").text, "907.18 kg");
+    e.engine = engine(&["en", "fi"], "en");
+    assert!(e.main("5:30 am PT to ET").text.ends_with("8:30 am Eastern"));
+    assert_eq!(e.main("(5 am pt - 4 am pt) * 2 am pt/h → L").text, "0.95 L");
+    for text in [
+        "5 am gal to am qt",
+        "5 am. gal to am. qt",
+        "5 amgal to amqt",
+    ] {
+        assert_eq!(e.main(text).text, "20 US qt", "{text}");
+    }
+    assert_eq!(e.main("5 am pt → L").text, "2.37 L");
+    for languages in [["fi", "en"], ["en", "de"]] {
+        e.engine = engine(&languages, "en");
+        for (text, expected) in [
+            ("10 am - 8 am PT", "2 h"),
+            ("8 am - 9 am PT", "−1 h"),
+            ("8 am PT - 9 am", "−1 h"),
+            ("5 tons in kg", "4,535.92 kg"),
+        ] {
+            assert_eq!(e.main(text).text, expected, "{text}");
+        }
+    }
+    e.engine = engine(&["en"], "en");
+    assert_eq!(e.main("1 u.s.gal in L").text, "3.79 L");
+    assert_eq!(e.main("1 us gal in l").text, "3.79 L");
+    assert_eq!(e.main("1 us fl oz to ml").text, "29.57 mL");
+    assert_eq!(e.main("1 l in us gal").text, "0.26 US gal");
+    e.prefer(&["troy-pound", "troy-ounce"]);
+    assert_eq!(e.main("1 lb avdp to g").text, "453.59 g");
+    assert_eq!(e.main("1 oz avdp to g").text, "28.35 g");
+    assert_eq!(e.symbols("1 kg to lb avdp"), ["lb"]);
+    e.engine = engine(&["de"], "en");
+    e.prefer(&["horsepower", "kilogram"]);
+    assert_eq!(e.main("100 PS in kW").text, "73.55 kW");
+    assert_eq!(e.main("100 ps in kW").text, "73.55 kW");
+    e.engine = engine(&["es"], "en");
+    for symbol in ["CV", "cv"] {
+        assert_eq!(e.main(&format!("100 {symbol} en kW")).text, "73.55 kW");
+        assert_eq!(
+            e.main(&format!("100 kW en {symbol}")).key.as_deref(),
+            Some("metric-horsepower")
+        );
+    }
+}
+
+#[test]
+fn standard_symbols_keep_their_meaning_beside_a_preferred_unit() {
+    let mut e = Reader::new();
+    e.prefer(&["horsepower", "troy-pound", "troy-ounce"]);
+    let mut failures = vec![];
+    for code in ["es", "ar", "ko", "ja"] {
+        e.engine = engine(&[code], "en");
+        for (name, other, unit) in [
+            ("CV", "kW", "metric-horsepower"),
+            ("PS", "kW", "metric-horsepower"),
+            ("lb avdp", "g", "pound"),
+            ("oz avdp", "g", "ounce"),
+        ] {
+            let source = e.engine.answer(&format!("100 {name} → {other}"), &e.r);
+            let target = e.engine.answer(&format!("100 {other} → {name}"), &e.r);
+            let keys = target
+                .answers
+                .iter()
+                .map(|row| row.key.as_deref())
+                .collect::<Vec<_>>();
+            if source.units.first().map(String::as_str) != Some(unit) || keys != [Some(unit)] {
+                failures.push(format!(
+                    "{code} {name} as source {:?}, as target {keys:?}",
+                    source.units
+                ));
+            }
+        }
+    }
+    assert!(failures.is_empty(), "{}", failures.join("\n"));
 }

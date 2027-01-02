@@ -6,12 +6,12 @@ kilowatt-hour-per-100-km|kilowatt-saat/100 kilometre|kWh/100 km|kWh/100km,kWh/10
 +week|-hf
 +day|-g
 metric-horsepower|beygir gücü|PS|!PS,beygir,bg,metrik beygir gücü
-gallon|galon|ABD gal|ABD gal
-pint|pint|ABD pint|ABD pint
-imperial-pint|İngiliz pinti|İng. pint|İng. pint,pint Imp.,pt Imp.
-quart|quart|ABD qt|ABD qt
-fluid-ounce|sıvı ons|ABD sıvı ons|ABD sıvı ons
-imperial-gallon|İng. galonu|İng. gal|İng. gal
+gallon|galon|ABD gal|
+pint|pint|ABD pint|
+imperial-pint|İngiliz pinti|İng. pint|
+quart|quart|ABD qt|
+fluid-ounce|sıvı ons|ABD sıvı ons|
+imperial-gallon|İng. galonu|İng. gal|
 horsepower|mekanik beygir gücü|hp|hp
 arcminute|yay dakikası|arcmin|
 arcsecond|yay saniyesi|arcsec|
@@ -32,7 +32,7 @@ turn|tur||
 beat|vuruş||
 millennium|binyıl||bin yıl
 angstrom|angström|Å|
-long-ton|İngiliz tonu||uzun ton
+long-ton|İngiliz tonu||
 league|fersah||
 cubit|arşın||
 hand|el||
@@ -93,3 +93,10 @@ light-speed|ışık hızı||ışık
 +minute|dakikaya,kaç dakika
 +hour|saate,kaç saat
 +degree|der,der.
+
+@us|Amerikan *,ABD *
+@uk|İngiliz *,İng. *
+@short|kısa *
+@long|uzun *
+@mechanical|mekanik *
+@metric|metrik *

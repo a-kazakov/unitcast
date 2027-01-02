@@ -25,9 +25,12 @@ impl Parser {
         for (i, t) in tokens.iter().enumerate() {
             q.check_cancelled()?;
             let name = &t.text;
+            let key = folded_key(name);
+            let preceding = i.checked_sub(1).and_then(|p| tokens.get(p));
+            let after_number = preceding.is_some_and(|p| p.value().is_some());
             if t.kind != TokenKind::Word
                 || name.chars().count() > 128
-                || self.known(&folded_key(name))
+                || self.known(&key) && !(after_number && self.derived_before(&key))
                 || self.roman_literal(name).is_some()
                 || !self
                     .data
@@ -39,7 +42,6 @@ impl Parser {
                 continue;
             }
             let tail = tokens.get(i.saturating_add(1)..).unwrap_or_default();
-            let preceding = i.checked_sub(1).and_then(|p| tokens.get(p));
             let numeric = preceding
                 .filter(|p| !t.space && p.value().is_some() && p.text.len() <= 2)
                 .and_then(|p| self.radix_parts(&p.text, name));
@@ -99,13 +101,18 @@ impl Parser {
         let starts = index.saturating_sub(8)..=index;
         starts.into_iter().any(|start| {
             let after = index.saturating_add(1).max(start.saturating_add(2));
+            let after_number = start
+                .checked_sub(1)
+                .and_then(|p| tokens.get(p))
+                .is_some_and(|p| p.value().is_some());
             let last = tokens.len().min(start.saturating_add(9));
             (after..=last).rev().any(|end| {
                 let Some(phrase) = tokens.get(start..end) else {
                     return false;
                 };
                 let name = crate::tokens::key(phrase);
-                self.known(&folded_key(&name))
+                let key = folded_key(&name);
+                self.known(&key) && !(after_number && self.derived_before(&key))
                     || !self
                         .data
                         .zones
@@ -168,6 +175,11 @@ impl Parser {
             .first()
             .is_some_and(|n| !n.space && n.value().is_some());
         let tight = name.chars().any(dense);
+        // The whole of a derived rate is not one of its own parts.
+        let known = |part: &str| {
+            let key = folded_key(part);
+            self.known(&key) && (part.len() < name.len() || !self.derived_before(&key))
+        };
         let mut best = BTreeMap::new();
         best.insert(name.len(), Vec::<String>::new());
         let chars: Vec<_> = name
@@ -196,7 +208,7 @@ impl Parser {
                 let part = name.get(start..*end)?;
                 let key = folded_key(part);
                 let valid = if tight {
-                    self.known(&key)
+                    known(part)
                         || !self
                             .data
                             .zones
@@ -246,7 +258,7 @@ impl Parser {
                     continue;
                 }
                 let core = name.get(a..b)?;
-                if !self.known(&folded_key(core))
+                if !known(core)
                     && !(a > 0 && b == name.len() && self.starts_spelling(core, tail))
                     && !self.data.zones.is_beginning(core)
                     && self

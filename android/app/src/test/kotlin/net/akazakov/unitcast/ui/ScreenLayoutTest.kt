@@ -249,7 +249,7 @@ class ScreenLayoutTest {
         screen.openReadings()
         val parsed = screen.bounds(Tags.PARSED)
         val readings = rule.onAllNodesWithTag(Tags.READING).fetchSemanticsNodes()
-        assertEquals(2, readings.size)
+        assertEquals(4, readings.size)
         val window = rule.onAllNodes(isRoot()).onFirst().fetchSemanticsNode().boundsInRoot
         readings.forEach { reading ->
             val place = Rect(reading.positionOnScreen, reading.size.toSize())

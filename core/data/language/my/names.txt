@@ -11,8 +11,8 @@
 *AED|$ဒါဟမ်
 *SAR|$ရီယယ်
 tonne|မက်ထရစ်တန်|t|t,$မက်ထရစ်တန်,$မက်ထရစ် တန်
-short-ton|အမေရိကန်တန်||tn,တန်
-long-ton|ဗြိတိသျှတန်||တန်
+short-ton|အမေရိကန်တန်||tn
+long-ton|ဗြိတိသျှတန်||
 bushel|ဘူရှယ်||
 knot|နော့||kn
 light-speed|အလင်းအလျင်||
@@ -33,7 +33,7 @@ coulomb|ကူလွန်း|C|~C
 sievert|ဆီးဗတ်|Sv|~Sv
 becquerel|ဘက်ကရယ်|Bq|~Bq
 gallon|အမေရိကန်ဂါလံ||gal,$ဂါလန်,$ဂါလံ
-imperial-gallon|ဗြိတိသျှဂါလံ||imp gal,ယူကေ ဂါလံ,ယူကေဂါလံ
+imperial-gallon|ဗြိတိသျှဂါလံ||
 horsepower|မြင်းကောင်ရေအား|hp|hp,$မြင်းကောင်ရေ,$မြင်းကောင်ရေအား,$ကောင်ရေ
 metric-horsepower|မက်ထရစ်မြင်းကောင်ရေအား|PS|!PS
 watt-hour|ဝပ်နာရီ|Wh|~Wh,+ဝပ်နာရီ,+ဝပ်-နာရီ
@@ -71,7 +71,7 @@ dyne|ဒိုင်း|dyn|
 poundal|ပေါင်ဒယ်|pdl|
 pound-force|ပေါင်စွမ်းအား|lbf|lbf
 pound-foot|ပေါင်-ပေ|lbf·ft|lb-ft,lbf-ft
-imperial-pint|ယူကေပိုင့်||imp pt
+imperial-pint|ယူကေပိုင့်||
 ton-of-tnt|တီအန်တီတန်|t TNT|
 ton-of-oil|ရေနံတန်|toe|toe
 diopter|ဒိုင်အော့ပ်တာ|dpt|
@@ -161,3 +161,8 @@ tola|တိုလာ||
 =QAR||$ကာတာရီယယ်,$ရီယယ်
 =BTC||$ဘစ်ကွိုင်,$ဘစ်ကွိုင်း
 +celsius|ဆဲလ်စီးယပ်စ်,ဒီဂရီ ဆဲလ်စီးယပ်စ်,ဒီဂရီ ဆဲလ်စီးယပ်
+
+@us|အမေရိကန်*
+@uk|ဗြိတိသျှ*,ယူကေ *,ယူကေ*
+@metric|မက်ထရစ်*,မက်ထရစ် *
+@troy|ထရို*

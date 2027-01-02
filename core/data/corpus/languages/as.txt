@@ -8,7 +8,7 @@
 ১০ লাখ টকা ইউৰোলৈ | 1,000,000 INR → EUR
 ১ ইঞ্চি কিমান ছেণ্টিমিটাৰ | 1 inch → centimeters
 ৫ ফুট ৭ ইঞ্চি ছেণ্টিমিটাৰত | 5 feet + 7 inches → centimeters
-৭০ কেজি কিমান পাউণ্ড | 70 kilograms → pounds
+৭০ কেজি কিমান পাউণ্ড | 70 kilograms → পাউণ্ড (lb)
 আঢ়ৈ কেজি কিমান গ্ৰাম | 2.5 kilograms → grams
 ২ টন কিমান কেজি | 2 metric tons → kilograms
 ১০২ ডিগ্ৰী ফাৰেনহাইট চেলচিয়াছলৈ | 102 degrees Fahrenheit → degrees Celsius

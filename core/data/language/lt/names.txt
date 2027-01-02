@@ -29,18 +29,18 @@ square-decameter|one=aras;few=arai;arų||aro,arą,arui,aru,are,arus,arams,arais,
 >meter/second|metrais per sekundę
 >mile/hour|=mph,my/val.,myliomis per valandą
 >mile/gallon|=my/JAV gal,mpg,mylių už galoną
-tonne|one=tona;few=tonos;many=tonos;alone=tonos;tonų|t|+toną,+tonai,+tonoje,+tonas,+tonoms,+tonomis,+tonose,metrinė tona,metrinės tonos,metrinių tonų
-gallon|one=galonas;few=galonai;many=galono;alone=galonai;galonų|JAV gal|JAV gal
-pint|one=pinta;few=pintos;many=pintos;alone=pintos;pintų|JAV pt|JAV pt
-quart|one=kvorta;few=kvortos;many=kvortos;alone=kvortos;kvortų|JAV qt|JAV qt
-fluid-ounce|one=skysčio uncija;few=skysčio uncijos;many=skysčio uncijos;alone=skysčio uncijos;skysčio uncijų|JAV fl oz|skysčio oz,JAV fl oz
-short-ton|one=trumpoji tona;few=trumposios tonos;many=trumposios tonos;alone=trumposios tonos;trumpųjų tonų||trumposios tonose,sh tn,JAV tona
-long-ton|one=britų tona;few=britų tonos;many=britų tonos;alone=britų tonos;britų tonų||britų toną,britų tonai,britų tonoje,britų tonas,britų tonoms,britų tonomis,britų tonose
+tonne|one=tona;few=tonos;many=tonos;alone=tonos;tonų|t|+toną,+tonai,+tonoje,+tonas,+tonoms,+tonomis,+tonose
+gallon|one=galonas;few=galonai;many=galono;alone=galonai;galonų|JAV gal|
+pint|one=pinta;few=pintos;many=pintos;alone=pintos;pintų|JAV pt|
+quart|one=kvorta;few=kvortos;many=kvortos;alone=kvortos;kvortų|JAV qt|
+fluid-ounce|one=skysčio uncija;few=skysčio uncijos;many=skysčio uncijos;alone=skysčio uncijos;skysčio uncijų|JAV fl oz|skysčio oz
+short-ton|one=trumpoji tona;few=trumposios tonos;many=trumposios tonos;alone=trumposios tonos;trumpųjų tonų||sh tn
+long-ton|one=britų tona;few=britų tonos;many=britų tonos;alone=britų tonos;britų tonų||
 nautical-mile|one=jūrmylė;few=jūrmylės;many=jūrmylės;alone=jūrmylės;jūrmylių|NM|jūrmylę,jūrmylei,jūrmyle,jūrmylėje,jūrmyles,jūrmylėms,jūrmylėmis,jūrmylėse,jūrinė mylia,jūrinės mylios,jūrinių mylių,jūrmylias
 mile|one=mylia;few=mylios;many=mylios;alone=mylios;mylių||mylią,myliai,mylioje,mylias,mylioms,myliomis,myliose
 inch|one=colis;few=coliai;many=colio;alone=coliai;colių||colį,coliui,coliu,colyje,colius,coliams,coliais,coliuose,cole
 cup|one=JAV puodelis;few=JAV puodeliai;many=JAV puodelio;alone=JAV puodeliai;JAV puodelių|cup|JAV puodelį,JAV puodeliui,JAV puodeliu,JAV puodelyje,JAV puodelius,JAV puodeliams,JAV puodeliais,JAV puodeliuose,puodelis,puodeliai,puodelio,puodelių,puodelį,puodelius,puodeliais,cup,cups
-imperial-pint|one=britų pinta;few=britų pintos;many=britų pintos;alone=britų pintos;britų pintų|britų pt|britų pintą,britų pintai,britų pintoje,britų pintas,britų pintoms,britų pintomis,britų pintose,imp pt,britų pt
+imperial-pint|one=britų pinta;few=britų pintos;many=britų pintos;alone=britų pintos;britų pintų|britų pt|
 carat|one=karatas;few=karatai;many=karato;alone=karatai;karatų||karatą,karatui,karatu,karate,karatus,karatams,karatais,karatuose
 grain|one=granas;few=granai;many=grano;alone=granai;granų||graną,granui,granu,grane,granus,granams,granais,granuose
 knot|one=mazgas;few=mazgai;many=mazgo;alone=mazgai;mazgų|kn|mazgą,mazgui,mazgu,mazge,mazgus,mazgams,mazgais,mazguose,kn
@@ -51,12 +51,12 @@ becquerel|one=bekerelis;few=bekereliai;many=bekerelio;alone=bekereliai;bekereli�
 petabyte|one=petabaitas;few=petabaitai;many=petabaito;alone=petabaitai;petabaitų|PB|petabaitą,petabaitui,petabaitu,petabaite,petabaitus,petabaitams,petabaitais,petabaituose,PB
 therm|one=termas;few=termai;many=termo;alone=termai;termų|thm|termą,termui,termu,terme,termus,termams,termais,termuose,thm
 metric-horsepower|one=arklio galia;few=arklio galios;many=arklio galios;alone=arklio galios;arklio galių|AG|arklio galią,arklio galiai,arklio galioje,arklio galias,arklio galioms,arklio galiomis,arklio galiose,AG,arklių galios,arklių galių,arklių galiomis,arklio jėga,arklio jėgos,arklio jėgų,arklių,arkliai
-horsepower|one=britų arklio galia;few=britų arklio galios;many=britų arklio galios;alone=britų arklio galios;britų arklio galių|hp|britų arklio galią,britų arklio galiai,britų arklio galioje,britų arklio galias,britų arklio galioms,britų arklio galiomis,britų arklio galiose,hp
+horsepower|one=britų arklio galia;few=britų arklio galios;many=britų arklio galios;alone=britų arklio galios;britų arklio galių|hp|hp
 light-speed|one=šviesos greitis;few=šviesos greičiai;many=šviesos greičio;alone=šviesos greitis;šviesos greičių|c|šviesos greitį,šviesos greičiui,šviesos greičiu,šviesos greityje,šviesos greičius,šviesos greičiams,šviesos greičiais,šviesos greičiuose
 standard-gravity|one=laisvojo kritimo pagreitis;few=laisvojo kritimo pagreičiai;many=laisvojo kritimo pagreičio;alone=laisvojo kritimo pagreičiai;laisvojo kritimo pagreičių|g₀|laisvojo kritimo pagreitį,laisvojo kritimo pagreičiui,laisvojo kritimo pagreičiu,laisvojo kritimo pagreityje,laisvojo kritimo pagreičius,laisvojo kritimo pagreičiams,laisvojo kritimo pagreičiais,laisvojo kritimo pagreičiuose
 fortnight|one=dviejų savaičių laikotarpis;few=dviejų savaičių laikotarpiai;many=dviejų savaičių laikotarpio;alone=dviejų savaičių laikotarpiai;dviejų savaičių laikotarpių||
 millimeter-mercury|one=gyvsidabrio stulpelio milimetras;few=gyvsidabrio stulpelio milimetrai;many=gyvsidabrio stulpelio milimetro;alone=gyvsidabrio stulpelio milimetrai;gyvsidabrio stulpelio milimetrų|mm Hg|mm Hg
-imperial-gallon|one=britų galonas;few=britų galonai;many=britų galono;alone=britų galonai;britų galonų|britų gal|britų galoną,britų galonui,britų galonu,britų galone,britų galonus,britų galonams,britų galonais,britų galonuose,imperinis galonas,imperiniai galonai,imperinių galonų,britų gal
+imperial-gallon|one=britų galonas;few=britų galonai;many=britų galono;alone=britų galonai;britų galonų|britų gal|
 arcminute|one=kampo minutė;few=kampo minutės;many=kampo minutės;alone=kampo minutės;kampo minučių|arcmin|kampo minutę,kampo minutei,kampo minute,kampo minutėje,kampo minutes,kampo minutėms,kampo minutėmis,kampo minutėse
 arcsecond|one=kampo sekundė;few=kampo sekundės;many=kampo sekundės;alone=kampo sekundės;kampo sekundžių|arcsec|kampo sekundę,kampo sekundei,kampo sekunde,kampo sekundėje,kampo sekundes,kampo sekundėms,kampo sekundėmis,kampo sekundėse
 revolution|one=apsisukimas;few=apsisukimai;many=apsisukimo;alone=apsisukimai;apsisukimų|aps.|apsisukimą,apsisukimui,apsisukimu,apsisukime,apsisukimus,apsisukimams,apsisukimais,apsisukimuose,aps.,sūkis,sūkiai,sūkių
@@ -171,3 +171,9 @@ funt|one=rusų svaras;few=rusų svarai;many=rusų svaro;alone=rusų svarai;rusų
 +atmosphere|atmosferoje
 +bar|bare
 +quintal|centneryje
+
+@us|JAV *,amerikietiškas *
+@uk|britų *,imperiniai *,imperinis *,imperinių *
+@short|trumpoji *,trumposios *,trumpųjų *
+@metric|metrinių *,metrinė *,metrinės *
+@troy|Trojos *

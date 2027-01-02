@@ -15,18 +15,18 @@ astronomical-unit|astronomik birlik|AU|a.b.
 parsec|parsek|pc|pk
 nautical-mile|dengiz mili|nmi|den. mili
 tonne|tonna|t|
-gallon|gallon|AQSH gal|AQSH gal
-pint|pint|AQSH pt|AQSH pt
-quart|kvart|AQSH qt|AQSH qt
-fluid-ounce|suyuq unsiya|AQSH fl oz|AQSH fl oz
-short-ton|amerika tonnasi||amer. t,tn
+gallon|gallon|AQSH gal|
+pint|pint|AQSH pt|
+quart|kvart|AQSH qt|
+fluid-ounce|suyuq unsiya|AQSH fl oz|
+short-ton|amerika tonnasi||tn
 long-ton|ingliz tonnasi||
 stone|stoun|st|
 carat|karat|ct|kar
 troy-ounce|troya unsiyasi|oz t|oz t
 centimeter|santimetr|sm|cm,santi
-imperial-gallon|ingliz galloni|ingliz gal|imp. gallon,imp. gal.,imp gal,ingliz gal
-imperial-pint|ingliz pintasi|ingliz pt|imp pt,ingliz pt
+imperial-gallon|ingliz galloni|ingliz gal|imp. gal.
+imperial-pint|ingliz pintasi|ingliz pt|
 acre-foot|akr-fut|ac ft|akrofut
 second|soniya|son.|son,sekund,sek,sek.
 minute|daqiqa|daq.|daq,minut,min.
@@ -149,7 +149,7 @@ UZS-cent|tiyin||
 +gram|грамм,грам,г,гр
 +stone|тош,стоун
 +tonne|тонна,т
-+short-ton|америка тоннаси,амер. т
++short-ton|америка тоннаси
 +troy-ounce|троя унсияси
 +carat|карат,кар
 +grain|гран
@@ -157,10 +157,10 @@ UZS-cent|tiyin||
 +solar-mass|қуёш массаси
 +cup|пиёла,финжон,чашка
 +gallon|галлон
-+imperial-gallon|имп. галлон,имп. гал.,инглиз галлони
++imperial-gallon|имп. гал.,инглиз галлони
 +fluid-ounce|суюқ унсия
 +pint|пинт
-+imperial-pint|пинт Имп.,пт Имп.,инглиз пинтаси
++imperial-pint|пт Имп.,инглиз пинтаси
 +quart|кварт
 +tablespoon|ош қошиқ,ошқошиқ
 +teaspoon|чой қошиқ,чойқошиқ
@@ -194,7 +194,7 @@ UZS-cent|tiyin||
 +electronvolt|электронволт
 +btu|Британия иссиқлик бирлиги
 +watt|ватт,Вт
-+horsepower|от кучи,инглиз от кучи
++horsepower|от кучи
 +pascal|паскал
 +bar|бар
 +atmosphere|атмосфера
@@ -447,3 +447,7 @@ UZS-cent|tiyin||
 +second|sekundga,sekundlarda
 +minute|minutga,minutlarda,daqiqaga,daqiqalarda
 +hour|soatga,soatlarda
+
+@us|AQSH *,АҚШ *,amerika *,америка *,амер. *,amer. *
+@uk|ingliz *,imp. *,инглиз *,имп. *,* Имп.
+@troy|troya *,tr. *,тр. *,троя *

@@ -110,9 +110,23 @@ fn two_unit_targets_use_whole_larger_units_and_the_remainder() {
     };
     let clashes = ["R", "sb", "pm", "MN", "mN", "م.ب", "Gs", "TK", "Grad"];
     let mut failures = vec![];
+    let versions = w.words.spellings(&c).unwrap();
+    // A plain name can select several standards of the same measure.
+    let readings = |unit: &Unit| {
+        let written = name(unit);
+        let ids = versions
+            .iter()
+            .filter(|s| s.text == written)
+            .filter_map(|s| match s.reading.factors.as_slice() {
+                [(id, 1)] if compatible(unit, c.unit(id)?) => Some(id),
+                _ => None,
+            })
+            .collect::<BTreeSet<_>>();
+        c.variants(&unit.id).count().max(ids.len())
+    };
     for (a, b) in pairs {
         let amount = format!("{}.37 {}", 1 + stream.next(9), name(a));
-        let n = match (c.variants(&a.id).count(), c.variants(&b.id).count()) {
+        let n = match (readings(a), readings(b)) {
             (1, n) | (n, 1) => n,
             _ => 5,
         };
@@ -150,6 +164,14 @@ fn two_unit_targets_use_whole_larger_units_and_the_remainder() {
             continue;
         }
         let q = format!("5 {} in {} + {}", name(a), name(a), name(b));
+        // The plain source may also name a measure of the second
+        // dimension. Pin the intended reading for the incompatibility check.
+        r.picks = vec![unitcast::Pick {
+            start: 2,
+            end: 2 + name(a).encode_utf16().count(),
+            reading: format!("1*{}^1", a.id),
+            default: false,
+        }];
         assert_eq!(
             e.answer(&q, &r).error.map(|e| e.reason),
             Some(unitcast::Reason::IncompatibleUnits),

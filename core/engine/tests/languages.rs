@@ -451,7 +451,7 @@ fn either_side_of_a_rate_can_cancel_a_source_unit() {
 fn language_choices_distinguish_words_from_shared_formulas() {
     let e = engine(&["en", "am"], "en");
     let r = request("en");
-    for text in ["50 lb - 2 * 3.5 kg in lb", "sh(1)"] {
+    for text in ["50 lbm - 2 * 3.5 kg in lb", "sh(1)"] {
         assert!(e.answer(text, &r).menus.is_empty(), "{text}");
     }
     for text in ["one hundred and five * 2", "10 km / 4 in miles"] {
@@ -480,9 +480,16 @@ fn a_bilingual_menu_has_distinct_readings_in_either_order() {
             );
         }
         let a = e.answer("8oz/2 in g", &r);
-        assert_eq!(a.menus.len(), 1);
-        assert_eq!(a.menus[0].options.len(), 2);
-        assert_eq!(a.menus[0].options[0].name, a.parsed.unwrap().text);
+        assert_eq!(a.menus.len(), 2);
+        assert!(
+            a.menus[0]
+                .options
+                .iter()
+                .any(|o| o.reading == "1*troy-ounce^1")
+        );
+        let choice = &a.menus[1];
+        assert_eq!(choice.options.len(), 2);
+        assert_eq!(choice.options[0].name, a.parsed.unwrap().text);
         let a = e.answer("2 PB / 330000000 in MB", &r);
         let line = a.parsed.unwrap();
         let m = a.menus.iter().find(|m| m.span.start == 17).unwrap();
@@ -742,7 +749,7 @@ fn borrowed_symbols_do_not_displace_a_local_spelling() {
             ("5 mw", "5 milliwatts"),
             ("95 kb", "95 kilobytes"),
             ("95 Kb", "95 kilobits"),
-            ("3 kg * 4 in lb", "3 kilograms × 4 → pounds"),
+            ("3 kg * 4 in lb", "3 kilograms × 4 → lb"),
             ("8oz/2 in g", "8 ounces ÷ 2 → grams"),
         ] {
             let a = e.answer(text, &r);

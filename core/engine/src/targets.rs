@@ -304,11 +304,12 @@ impl Session<'_> {
                 open.insert(w.span);
             }
         }
-        let targets = if open.len() > 1 {
-            targets.get(..self.request.count.max(1)).unwrap_or(targets)
+        let limit = if open.len() > 1 {
+            self.request.count.max(1)
         } else {
-            targets
+            targets.len()
         };
+        let mut labels = BTreeSet::new();
         let mut counts = BTreeMap::new();
         for a in targets {
             let count = counts.entry(&a.symbols).or_insert(0u32);
@@ -355,8 +356,10 @@ impl Session<'_> {
                 // Replace a single-answer duration hint. Only rows
                 // sharing a symbol still need that hint here.
                 answer.annotate(&names.join("; "));
-                Some(answer)
+                // Different targets may omit the same zero remainder.
+                labels.insert(answer.label.clone()).then_some(answer)
             })
+            .take(limit)
             .collect()
     }
 }

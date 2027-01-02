@@ -4,20 +4,20 @@
 *IRR|リアル
 degree|角度||度,度角
 metric-horsepower|仏馬力|PS|!PS,馬力
-gallon|ガロン|米ガロン|米ガロン
-pint|パイント|米パイント|米パイント
-quart|クォート|米クォート|米クォート
-fluid-ounce|液量オンス|米液量オンス|米液量オンス
+gallon|ガロン|米ガロン|
+pint|パイント|米パイント|
+quart|クォート|米クォート|
+fluid-ounce|液量オンス|米液量オンス|
 short-ton|米トン||s/t
-imperial-gallon|英ガロン|英ガロン|gal Imp.
-horsepower|英馬力|hp|hp,馬力
+imperial-gallon|英ガロン|英ガロン|
+horsepower|英馬力|hp|hp
 cup|米カップ||
 *metric-tablespoon|大さじ,<大さじ,テーブルスプーン
 *metric-teaspoon|小さじ,<小さじ,ティースプーン
 tablespoon|米大さじ|米大さじ|テーブルスプーン
 teaspoon|米小さじ|米小さじ|ティースプーン
-metric-tablespoon|大さじ|大さじ|<大さじ,テーブルスプーン,計量大さじ
-metric-teaspoon|小さじ|小さじ|<小さじ,ティースプーン,計量小さじ
+metric-tablespoon|大さじ|大さじ|<大さじ,テーブルスプーン
+metric-teaspoon|小さじ|小さじ|<小さじ,ティースプーン
 >mile/gallon|=米mpg
 >0.2 liter|カップ
 celsius|摂氏度|°C|摂氏,<摂氏,度,℃,セ氏
@@ -60,7 +60,7 @@ ton-of-oil|石油換算トン|toe|
 diopter|ジオプトリー|dpt|
 fortnight|二週間||
 decade|十年||
-imperial-pint|英パイント|英パイント|imp pt
+imperial-pint|英パイント|英パイント|
 light-speed|光速|c|
 standard-gravity|標準重力加速度|G|
 ken|間||
@@ -120,3 +120,9 @@ tatami|畳||帖
 +second|秒に,秒で,は何秒,何秒
 +minute|分に,分で,は何分,何分
 +hour|時間に,時間で,は何時間,何時間
+
+@us|米*,米国*,米制*
+@uk|英*,英国*,英制*,* Imp.
+@metric|仏*,メートル*,計量*
+@only|s/t
+@troy|トロイ*

@@ -48,9 +48,9 @@ square-decameter|one=ar;few=ara;ari||arima
 +day|-d
 decade|one=decenija;few=decenije;alone=decenije;decenija||deceniju,decenijama
 hour|one=sat;few=sata;alone=sati;each=sat;sati||satima,sahat,sahata,sahati,satu,сату
-tonne|one=tona;few=tone;alone=tone;tona|t|+tonu,+tonama,metrička tona,metričke tone,metričkih tona
+tonne|one=tona;few=tone;alone=tone;tona|t|+tonu,+tonama
 short-ton|one=američka tona;few=američke tone;alone=američke tone;američkih tona||sh tn
-long-ton|one=britanska tona;few=britanske tone;alone=britanske tone;britanskih tona||engleska tona,engleske tone,engleskih tona
+long-ton|one=britanska tona;few=britanske tone;alone=britanske tone;britanskih tona||
 pound|one=funta;few=funte;alone=funte;funti|lb|lbs
 acre|one=aker;few=akera;alone=akeri;akera|ac|ac,akere,akerima,akra,akri,jutro zemlje
 inch|one=inč;few=inča;alone=inči;inča||inče,inčima,inči,palac,palca,palci,palaca,cola,colova,col
@@ -60,7 +60,7 @@ stone|stone|st|st
 item|one=stavka;few=stavke;alone=stavke;stavki||artikal,artikla,artikala
 quart|one=kvart;few=kvarta;alone=kvarti;kvarta||kvarte
 cup|one=američka šolja;few=američke šolje;alone=američke šolje;američkih šolja|cup|šolja,šolje,šolju,šoljama,šolji,šalica,šalice,šalicu,cup,cups
-imperial-pint|one=britanska pinta;few=britanske pinte;alone=britanske pinte;britanskih pinti||imp pt
+imperial-pint|one=britanska pinta;few=britanske pinte;alone=britanske pinte;britanskih pinti||
 imperial-gallon|one=britanski galon;few=britanska galona;alone=britanski galoni;britanskih galona||
 arcminute|one=ugaona minuta;few=ugaone minute;alone=ugaone minute;ugaonih minuta|arcmin|
 arcsecond|one=ugaona sekunda;few=ugaone sekunde;alone=ugaone sekunde;ugaonih sekundi|arcsec|
@@ -276,7 +276,7 @@ kiloliter|one=kilolitar;few=kilolitra;alone=kilolitri;kilolitara|kl|kl,kilolitri
 =BAM||марака
 =BTC||bitcoin,bitcoina,bitcoini,bitcoine,bitkoin,bitkoina
 +hour|сат,сата,сати,сатима,сахат,сахата,сахати,сат времена,сата времена,сати времена
-+tonne|тона,тоне,+тону,+тонама,метричка тона,метричке тоне,метричких тона,toni,тони
++tonne|тона,тоне,+тону,+тонама,toni,тони
 +pound|фунта,фунте,фунти,фунту,фунтама
 +acre|акер,акера,акери,акере,акерима,акра,акри,јутро земље,akere,akerima,akru,акру
 +inch|инч,инча,инчи,инче,инчима,палац,палца,палци,палаца,цола,цолова,цол,inče,inčima,inču,инчу
@@ -344,3 +344,9 @@ kiloliter|one=kilolitar;few=kilolitra;alone=kilolitri;kilolitara|kl|kl,kilolitri
 +atmosphere|atmosferi,атмосфери
 +bar|baru,бару
 +quintal|kvintalu,квинталу
+
+@us|američka *,američke *,američkih *,SAD *,америчка *,америчке *,америчких *,САД *
+@uk|britanska *,britanske *,britanskih *,britanski *,engleska *,engleske *,engleskih *,британска *,британске *,британских *,британски *,енглеска *,енглеске *,енглеских *
+@metric|metrička *,metričke *,metričkih *,метричка *,метричке *,метричких *
+@troy|fina *,fine *,finih *,фина *,фине *,финих *
++nautical-mile|naut. milja,naut. milje,наут. миља,наут. миље

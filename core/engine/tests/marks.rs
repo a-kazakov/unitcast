@@ -62,7 +62,13 @@ fn marks_of_names(text: &str) -> BTreeSet<&str> {
                 .starts_with('&')
                 .then(|| line.rsplit_once('|').map(|(_, style)| style))
                 .flatten();
-            let region = line.contains('@').then_some("@region");
+            // A leading mark introduces a qualifier. A mark on a
+            // spelling gives its regional preference.
+            let region = line
+                .strip_prefix('@')
+                .unwrap_or(line)
+                .contains('@')
+                .then_some("@region");
             [sign, style, region].into_iter().flatten()
         })
         .collect()
@@ -116,6 +122,21 @@ fn marks_of_the_data_are_common() {
         found.is_empty(),
         "see core/data/test/differences.txt:\n{}",
         found.join("\n")
+    );
+}
+
+#[test]
+fn a_qualifier_cannot_mask_a_rare_region_suffix() {
+    let names = count(
+        ["@group|word *", "@group|word *\nsample|name@XX"]
+            .into_iter()
+            .flat_map(|text| marks_of_names(text)),
+    );
+    let all = cases("names", names, 2);
+    let found = problems(&all, std::iter::empty());
+    assert_eq!(
+        found,
+        ["marks | names | rare | @region | - | (the others are `common`)"]
     );
 }
 

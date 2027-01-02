@@ -11,12 +11,12 @@ quintal|tạ||
 >kilometer^2|km vuông
 >centimeter^2|cm vuông
 tonne|tấn|t|
-gallon|gallon|gal Mỹ|gal Mỹ
-imperial-pint|pint Anh|pt Anh|pt Anh,pint Imp.,pt Imp.
-quart|quart|qt Mỹ|qt Mỹ
-imperial-gallon|gallon Anh|gal Anh|gal Anh
-short-ton|tấn Mỹ||tn,tấn thiếu
-long-ton|tấn Anh||tấn dư
+gallon|gallon|gal Mỹ|
+imperial-pint|pint Anh|pt Anh|
+quart|quart|qt Mỹ|
+imperial-gallon|gallon Anh|gal Anh|
+short-ton|tấn Mỹ||tn
+long-ton|tấn Anh||
 acre|mẫu Anh|ac|ac,acre
 celsius|độ C||độ Celsius,Celsius,độ xê,độ
 fahrenheit|độ F||độ Fahrenheit,Fahrenheit,độ ép,độ
@@ -27,9 +27,9 @@ metric-horsepower|mã lực|PS|!PS,ngựa,sức ngựa
 horsepower|mã lực Anh|hp|hp
 ounce|ounce||aoxơ,ao-xơ
 troy-ounce|ounce troy|ozt|ozt,aoxơ troy
-fluid-ounce|ounce chất lỏng|fl oz Mỹ|aoxơ chất lỏng,fl oz Mỹ
+fluid-ounce|ounce chất lỏng|fl oz Mỹ|aoxơ chất lỏng
 foot|feet||foot,bộ,bộ Anh
-pint|pint|pt Mỹ|panh,pt Mỹ
+pint|pint|pt Mỹ|panh
 light-year|năm ánh sáng|năm ánh sáng|
 ngan|ngan Thái|ngan Thái|
 ton-of-refrigeration|tấn lạnh|tấn lạnh|
@@ -111,4 +111,10 @@ ton-of-oil|tấn dầu tương đương|toe|
 =VND|₫|đồng,đ,tiền Việt,tiền Việt Nam,Việt Nam đồng,vnđ,vnd,dong
 =BTC||bitcoin
 +liter-per-100-km|lít trên 100 km,lít cho 100 km,lít/100 km,lít/100km
-+tonne|tấn hệ mét
+
+@us|* Mỹ
+@uk|* Anh
+@short|* thiếu
+@long|* dư
+@metric|* hệ mét
+@troy|troi *
