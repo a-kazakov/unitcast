@@ -86,3 +86,4 @@
 100 ريال في اليوم لمدة أسبوع | 100 SAR/day × 1 week
 (500 غرام ب10 دولار للكيلو) / 2 | 500 grams × 10 USD/kilogram ÷ 2
 5 ساعات بسعر 20 ريال للساعة | 5 hours × 20 SAR/hour
+12 كم في الساعة في دقيقة/كم | 12 kilometers/hour → minutes/kilometer

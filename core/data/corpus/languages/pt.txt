@@ -110,3 +110,4 @@ quantos dias tem 2028 | January 1, 2029 − January 1, 2028 → days
 20 ms em Hz | 20 milliseconds → hertz
 5 horas a 30 euros por hora em dólares | 5 hours × 30 EUR/hour → dólares (USD)
 5 horas a 30 euros por hora | 5 hours × 30 EUR/hour
+12 km por hora em min/km | 12 kilometers/hour → minutes/kilometer

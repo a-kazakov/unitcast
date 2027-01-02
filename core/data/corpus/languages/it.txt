@@ -31,11 +31,13 @@ il 15% su 200 | 15% × 200
 80 euro con il 20% di sconto | 80 EUR − 20% × 80 EUR
 80 euro scontato del 20% | 80 EUR − 20% × 80 EUR
 80 € + 22% | 80 EUR + 22% × 80 EUR
+130 km/h in mph | 130 kilometers/hour → miles/hour
 100 km all'ora in m/s | 100 kilometers/hour → meters/second
 1,50 € l'etto in euro al kg | 1,50 EUR/hectogram → EUR/kilogram
 10 euro l'ora per 8 ore | 10 EUR/hour × 8 hours
 1500 euro al mese in euro all'anno | 1500 EUR/30 days → EUR/365 days (EUR/yr)
 240 km a 80 km/h | 240 kilometers ÷ 80 kilometers/hour
+6 litri ogni 100 km in km/l | 6 liters/100 kilometers → kilometers/liter
 100 euro in 5 persone | 100 EUR ÷ 5 people
 100 cavalli in kW | 100 metric horsepower → kilowatts
 2 ore e mezza in minuti | 2 hours + 0,5 hours → minutes
@@ -111,3 +113,4 @@ quanti giorni ha il 2028 | January 1, 2029 − January 1, 2028 → days
 5 ore a 30 euro all'ora in dollari | 5 hours × 30 EUR/hour → dollari (USD)
 (10 euro l'ora per 8 ore) / 2 | 10 EUR/hour × 8 hours ÷ 2
 5 ore a 30 euro all'ora | 5 hours × 30 EUR/hour
+12 km all'ora in min/km | 12 kilometers/hour → minutes/kilometer

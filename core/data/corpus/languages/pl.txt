@@ -47,6 +47,7 @@ zniżka 20% na 80 zł | 80 PLN − 20% × 80 PLN
 80 zł z rabatem 20% | 80 PLN − 20% × 80 PLN
 80 zł minus 20% | 80 PLN − 20% × 80 PLN
 100 km na godzinę w m/s | 100 kilometers/hour → meters/second
+120 km/h w mph | 120 kilometers/hour → miles/hour
 5 zł za kilo | 5 PLN/kilogram
 15 zł za kg za 300 g | 15 PLN/kilogram × 300 grams
 35 zł za kg * 300 g | 35 PLN/kilogram × 300 grams
@@ -55,6 +56,7 @@ zniżka 20% na 80 zł | 80 PLN − 20% × 80 PLN
 240 km z prędkością 80 km/h | 240 kilometers ÷ 80 kilometers/hour
 240 km przy 80 km/h | 240 kilometers ÷ 80 kilometers/hour
 100 zł na 5 osób | 100 PLN ÷ 5 people
+6 litrów na 100 km w km/l | 6 liters/100 kilometers → kilometers/liter
 100 podzielone przez 4 | 100 ÷ 4
 100 KM w kW | 100 metric horsepower → kilowatts
 100 koni w kW | 100 metric horsepower → kilowatts
@@ -156,3 +158,4 @@ ile litrów w baryłce | 1 oil barrel → liters
 20 ms w Hz | 20 milliseconds → hertz
 40 godzin na tydzień w godzinach na dzień | 40 hours/week → hours/day
 5 godzin po 20 zł za godzinę | 5 hours × 20 PLN/hour
+12 km na godzinę w min/km | 12 kilometers/hour → minutes/kilometer

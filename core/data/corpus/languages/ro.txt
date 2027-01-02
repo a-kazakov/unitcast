@@ -48,6 +48,7 @@ reducere 20% la 80 de lei | 80 RON − 20% × 80 RON
 80 lei minus 20% | 80 RON − 20% × 80 RON
 100 lei + 21% | 100 RON + 21% × 100 RON
 100 km pe oră în m/s | 100 kilometers/hour → meters/second
+120 km/h în mph | 120 kilometers/hour → miles/hour
 90 de kilometri la oră în mile pe oră | 90 kilometers/hour → miles/hour
 12 lei kilogramul | 12 RON/kilogram
 12 lei pe kg pentru 300 g | 12 RON/kilogram × 300 grams
@@ -58,6 +59,7 @@ reducere 20% la 80 de lei | 80 RON − 20% × 80 RON
 35 lei pe ora pentru 8 ore | 35 RON/hour × 8 hours
 4500 de lei pe lună în euro pe an | 4500 RON/30 days → EUR/365 days (EUR/yr)
 240 km cu 80 km/h | 240 kilometers ÷ 80 kilometers/hour
+6 litri la 100 km în km/l | 6 liters/100 kilometers → kilometers/liter
 7 l la suta de km | 7 liters/100 kilometers
 100 de lei la 5 persoane | 100 RON ÷ 5 people
 100 de lei împărțit la 5 persoane | 100 RON ÷ 5 people

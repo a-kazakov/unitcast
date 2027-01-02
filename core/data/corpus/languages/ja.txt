@@ -85,3 +85,4 @@
 時速60キロで3時間 | 60 kilometers/hour × 3 hours
 (時給1000円で5時間) / 2 | 1000 JPY/hour × 5 hours ÷ 2
 時給1000円で5時間 | 1000 JPY/hour × 5 hours
+12 km/hを分/kmに | 12 kilometers/hour → minutes/kilometer

@@ -129,3 +129,4 @@
 20 мс у Гц | 20 milliseconds → hertz
 5 годин по 100 гривень за годину в доларах | 5 hours × 100 UAH/hour → USD
 5 годин по 100 гривень за годину | 5 hours × 100 UAH/hour
+12 км за годину у хв/км | 12 kilometers/hour → minutes/kilometer

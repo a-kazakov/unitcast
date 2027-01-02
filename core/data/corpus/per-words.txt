@@ -1,0 +1,78 @@
+# Language | query | parsed line in English or error code
+am | 10 mg/kg በ h | incompatible_units
+ar | 60 كيلو في الساعة * 2 ساعة | 60 kilometers/hour × 2 hours
+ar | 60 كيلو بالساعة * 2 ساعة | 60 kilometers/hour × 2 hours
+ar | 5 مل/كغ في الساعة | incompatible_units
+ar,fr | 100 ريال في الساعة في ريال/دقيقة | 100 SAR/hour → ريال/minute
+ar,fr | 12 كم في الساعة في دقيقة/كم | 12 kilometers/hour → minutes/kilometer
+be | 60 км/г у м/с | 60 kilometers/hour → meters/second
+be | 5 км у гадзіну | 5 kilometers/hour
+be | 5 км у USD | 5 kilometers/USD
+bg | 20 EUR / 50 GB в USD/кг | incompatible_units
+bg | 5 км в кг | 5 kilometers/kilogram
+bg | 3 лв/кг в ден | incompatible_units
+bs | 5 km na kg | 5 kilometers/kilogram
+bs | 45° u g | 45 degrees/gram
+cs | 10 liber na čtvereční palec/s v Pa/s | incompatible_units
+cs | 10 lbf na čtvereční palec/s v Pa/s | incompatible_units
+cs | 50 g v litru | 50 grams/liter
+da | 10 mg/(kg) i timen | incompatible_units
+da | 100 km i 10 timer | 100 kilometers ÷ 10 hours
+de | 20 EUR / 50 GB in USD/kg | incompatible_units
+de | 5 km pro kg | 5 kilometers/kilogram
+de | 10 mg/kg pro Tag | 10 milligrams/kilogram/day
+de,es | 10 Meter pro Sekunde zum Quadrat/s in m/s³ | 10 meters/second^2/second → meters/second^3
+de,es | 100 Euro pro Stunde in €/min | 100 EUR/hour → EUR/minute
+en | 20 EUR / 50 GB in USD/kg | incompatible_units
+en | 5 km per kg | 5 kilometers/kilogram
+en | 10 mg/kg per day | 10 milligrams/kilogram/day
+es | 20 EUR / 50 GB en USD/kg | incompatible_units
+es,de | 10 metros por segundo al cuadrado/s en m/s³ | 10 meters/second^2/second → meters/second^3
+es,de | 100 euros por hora en €/min | 100 EUR/hour → EUR/minute
+fr | 20 EUR / 50 GB en USD/kg | incompatible_units
+gl | 10 mg/kg a h | incompatible_units
+he | 100 מגהביט לשנייה/משתמש | incompatible_units
+he | 100 Mb לשנייה/משתמש | incompatible_units
+hr | 20 EUR / 50 GB u kg | 20 EUR ÷ 50 gigabytes/kilogram
+hr | 10 litara u minuti | 10 liters/minute
+hr | 10 mg/kg na dan | incompatible_units
+is | 8571 kg á 10 evrur og 50 sent | 8571 kilograms × ((10 EUR + 50 euro cents)/kilogram)
+is | 10 pund á fertommu/s → Pa/s | incompatible_units
+is | 100 bit á tommu | 100 bits/inch
+ja,ko | 12 km/hを分/kmに | 12 kilometers/hour → minutes/kilometer
+ja,ko | 時速60キロをm/sに | 60 kilometers/hour → meters/second
+ko,ja | 12 km/h를 분/km로 | 12 kilometers/hour → minutes/kilometer
+ko,ja | 시속 60km를 m/s로 | 60 kilometers/hour → meters/second
+lv | 10 mārciņu uz kvadrātcollu/s uz Pa/s | incompatible_units
+lv | 10 lbf uz kvadrātcollu/s uz Pa/s | incompatible_units
+lv | 10 Pa/s uz mārciņu uz kvadrātcollu/s | incompatible_units
+nb | 10 mg/kg i timen | incompatible_units
+nb | 100 m / (10 s i min) | 100 meters ÷ (10 seconds → minutes)
+pl | 20 EUR / 50 GB na USD/kg | incompatible_units
+pl | 60 obrotów na minutę | 60 revolutions/minute
+pl | 10 metrów na sekundę do kwadratu/s w m/s³ | incompatible_units
+pl,cs | 12 km na godzinę w min/km | 12 kilometers/hour → minutes/kilometer
+ro | 5 km la kg | 5 kilometers/kilogram
+ro | 5 km la h/kg | incompatible_units
+ru | 20 EUR / 50 GB в USD/кг | incompatible_units
+ru | 10 мг/кг в сутки | incompatible_units
+ru,sr | 10 метров на секунду в квадрате/с в м/с³ | 10 meters/second^2/second → meters/second^3
+sk | 5 km na hodinu | 5 kilometers/hour
+sk | 10 mg/kg na deň | incompatible_units
+sk | 100 EUR na deň v EUR/h | 100 EUR/day → EUR/hour
+sl | 10 metrov na kvadratno sekundo/s v m/s³ | incompatible_units
+sl | 10 m na kvadratno sekundo/s v m/s³ | incompatible_units
+sl | 5 km na uro | 5 kilometers/hour
+sq | 5 km në kg | 5 kilometers/kilogram
+sq | 5 km në min/kg | incompatible_units
+sr | 20 EUR / 50 GB u USD/kg | incompatible_units
+sr | 10 mg/kg na dan | incompatible_units
+sv | 60 km/h i m/s | 60 kilometers/hour → meters/second
+sv | 10 mg/kg i timmen | incompatible_units
+sw | 10 mita kwa kila sekunde/s → m/s² | 10 meters/second/second → meters/second^2
+sw | 10 mita kwa kila s/s → m/s² | 10 meters/second/second → meters/second^2
+sw | 10 m/s² → mita kwa kila sekunde/s | 10 meters/second^2 → meters/second/second
+uk | 20 EUR / 50 GB в USD/кг | incompatible_units
+uk | 5 км у хвилинах | 5 kilometers/minute
+uk | 5 км за годину | 5 kilometers/hour
+zu | 10 mg/kg ngehora | incompatible_units

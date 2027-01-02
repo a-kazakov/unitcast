@@ -63,6 +63,7 @@ sin(30 градусов) | sin(30 degrees)
 3 кг в день в граммах в час | 3 kilograms/day → grams/hour
 5 дней по 8 часов в день | 5 days × 8 hours/day
 8 часов в день за 5 дней в часах | 8 hours/day × 5 days → hours
+12 км в ч в мин/км | 12 kilometers/hour → minutes/kilometer
 100 метров в минуту в секундах на 100 метров | 100 meters/minute → seconds/100 meters
 100 евро в час на 5 человек в долларах | 100 EUR/hour ÷ 5 people → USD/hour/person
 5 м в с | 5 meters/second
@@ -70,6 +71,7 @@ sin(30 градусов) | sin(30 degrees)
 20 мс в Гц | 20 milliseconds → hertz
 10 дней по 15 минут в день в часах | 10 days × 15 minutes/day → hours
 40 часов в неделю в часах в день | 40 hours/week → hours/day
+40 ч/нед в минутах в день | 40 hours/week → minutes/day
 15 минут в день в часах | 15 minutes/day → hours/day
 2 часа в день по 500 долларов в час в евро | 2 hours/day × 500 USD/hour → EUR/day
 5 килограммов в граммах | 5 kilograms → grams

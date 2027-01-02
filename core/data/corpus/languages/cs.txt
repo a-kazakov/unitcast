@@ -64,6 +64,7 @@ pětadvacet eur v korunách | 25 EUR → CZK
 1000 Kč + 21 % | 1000 CZK + 21% × 1000 CZK
 130 km/h v m/s | 130 kilometers/hour → meters/second
 100 km za hodinu v m/s | 100 kilometers/hour → meters/second
+120 km/h v mph | 120 kilometers/hour → miles/hour
 35 Kč za kilo | 35 CZK/kilogram
 35 Kč/kg * 300 g | 35 CZK/kilogram × 300 grams
 35 Kč za kg za 300 g | 35 CZK/kilogram × 300 grams
@@ -75,6 +76,7 @@ pětadvacet eur v korunách | 25 EUR → CZK
 240 km při 80 km/h | 240 kilometers ÷ 80 kilometers/hour
 5 kg po 35 Kč za kg | 5 kilograms × 35 CZK/kilogram
 100 km za 2 hodiny | 100 kilometers ÷ 2 hours
+6 litrů na 100 km v km/l | 6 liters/100 kilometers → kilometers/liter
 1000 Kč na 5 lidí | 1000 CZK ÷ 5 people
 1000 Kč děleno 5 | 1000 CZK ÷ 5
 100 koní v kW | 100 metric horsepower → kilowatts
@@ -211,3 +213,4 @@ kolik litrů je v barelu | 1 oil barrel → liters
 60 Hz v ms | 60 hertz → ms (ms)
 100 Kč za hodinu v dolarech | 100 CZK/hour → USD/hour
 20 ms v Hz | 20 milliseconds → hertz
+12 km za hodinu v min/km | 12 kilometers/hour → minutes/kilometer

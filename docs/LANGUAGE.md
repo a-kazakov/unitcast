@@ -57,6 +57,7 @@ Complements docs/SPEC.md and docs/ENGINEERING.md. Every case below is a rule or 
 - A name with a hyphen may have a space instead: `5 kilowatt hours`, `5 ft lbs`. A word such as `in` keeps its own meaning first: `3 kg * 4 in lb` converts.
 - A unit or a sign before its number may come before any number: `$2.5 million`, `$1 1/2`, `$(2+3)`, `$-5`.
 - `10 by 12 ft` applies the unit to both.
+- A word that can mean division or conversion can divide a unit only when that unit contains no slash. The source and target are separate units. A word that only means division can follow a slash, as in `10 mg/kg per day`.
 - `/` or `per` before a bare unit works after any expression, a closing parenthesis included, and means for each one unit: `(20 EUR + 10 usd)/mo`. It divides everything to its left in the same product: `300 usd / 2 / mo` = 150 USD/mo, and `5 h 30 min per day` divides both parts.
 - **Currencies** are written by code, sign, price-tag abbreviation (kr, zł, Rp, RM) or name, alone or with the country (`swiss francs`). Codes, signs and abbreviations go on either side of the number, with or without a space, in any case: `₹10`, `Rp 50`, `usd10`, `ca$20`. Names go after it. The table is `currencies.txt` in `core/data/units`.
 - A sign or name of several currencies means the most traded one and offers the others: `kr` is SEK, NOK, DKK, ISK; `peso` starts with MXN, `rupee` with INR, `dinar` with BHD. A code always means its own currency, so `sol` is SOL before it is PEN.

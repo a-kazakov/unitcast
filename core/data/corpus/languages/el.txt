@@ -133,6 +133,7 @@ sin(30 μοίρες) | sin(30 degrees)
 το ένα τρίτο του 90 | 1 ÷ 3 × 90
 4 επί 5 μέτρα | 4 meters × 5 meters
 5 παραγοντικό | factorial(5)
+100 Mbps σε MB/s | 100 megabits/second → MB/second (MB/s)
 150 χιλ. ευρώ σε δολάρια | 150.000 EUR → δολάρια (USD)
 70 κ. σε λίβρες | 70 kilograms → pounds
 100 ελβετικά φράγκα σε ευρώ | 100 CHF → EUR
@@ -147,6 +148,7 @@ sin(30 μοίρες) | sin(30 degrees)
 15:00 ώρα Κύπρου | December 30, 2026, 3:00 pm Nicosia
 15:00 ώρα Νέας Υόρκης στην Αθήνα | December 30, 2026, 3:00 pm New York → Athens, Greece
 σε μισή ώρα | December 30, 2026, 7:00 pm Luxembourg + (1 ÷ 2) hours
+100 mph σε χλμ/ώρα | 100 miles/hour → kilometers/hour
 10 μ. x 4 μ. | 10 meters × 4 meters
 3 φορές το 5 | 3 × 5
 40 λίτρα προς 1,85 ευρώ το λίτρο | 40 liters × 1,85 EUR/liter

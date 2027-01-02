@@ -111,3 +111,5 @@ Kubikwurzel aus 27 | cbrt(27)
 100 Euro pro Tag für eine Woche in USD | 100 EUR/day × 1 week → USD
 (5 Stunden für 20 Euro pro Stunde) / 2 | 5 hours × 20 EUR/hour ÷ 2
 5 Stunden für 20 Euro pro Stunde | 5 hours × 20 EUR/hour
+12 km pro Stunde in min/km | 12 kilometers/hour → minutes/kilometer
+40 h/Woche in Minuten pro Tag | 40 hours/week → minutes/day

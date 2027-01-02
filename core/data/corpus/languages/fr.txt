@@ -101,3 +101,5 @@ racine cubique de 27 | cbrt(27)
 100 euros par jour pendant une semaine | 100 EUR/day × 1 week
 100 euros par jour pendant une semaine en USD | 100 EUR/day × 1 week → USD
 5 heures à 20 euros par heure | 5 hours × 20 EUR/hour
+12 km par heure en min/km | 12 kilometers/hour → minutes/kilometer
+40 h/semaine en minutes par jour | 40 hours/week → minutes/day
