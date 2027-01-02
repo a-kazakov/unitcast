@@ -595,7 +595,7 @@ fn cancellation_discards_answers_menus_and_buttons_at_every_poll() {
                 "{text} {limit}"
             );
             assert!(response.parsed.is_none() && response.answers.is_empty());
-            assert!(response.menus.is_empty() && response.buttons.is_none());
+            assert!(response.menus.is_empty() && response.buttons.is_empty());
             assert!(
                 stop.polls() <= limit + 32,
                 "{text} {limit}: {}",

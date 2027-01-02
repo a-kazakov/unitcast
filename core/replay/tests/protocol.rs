@@ -27,8 +27,12 @@ fn replay_reports_every_visible_and_persisted_field() -> Result<(), Box<dyn std:
         .map(serde_json::from_str::<Value>)
         .collect::<Result<Vec<_>, _>>()?;
     let answer: Value = serde_json::from_str(include_str!("response.json"))?;
-    let error = json!({"buttons":null,"error":{"reason":"UnknownWord","span":{"start":0,"end":5}}});
-    assert_eq!(rows, [answer, error]);
+    let error = json!({"reason":"UnknownWord","span":{"start":0,"end":5}});
+    assert_eq!(rows.len(), 2);
+    assert_eq!(rows[0], answer);
+    assert_eq!(rows[1]["error"], error);
+    // A text without an amount has the units that people start with.
+    assert_eq!(rows[1]["buttons"][0]["key"], "USD");
     assert!(metrics.contains("First including reader, answer and buttons: "));
     assert!(metrics.contains("rows=2 total_ns="));
     Ok(())

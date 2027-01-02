@@ -77,7 +77,7 @@ class EngineCalculator(
                 Response.Failure("too_complex", Span(0, text.length)),
                 rates().date,
                 Instant.now().atZone(ZoneId.systemDefault()).toLocalDate(),
-                null,
+                emptyList(),
             )
         }
 

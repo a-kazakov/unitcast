@@ -1,5 +1,5 @@
-use crate::{lexicon::Sense, *};
-use std::collections::BTreeMap;
+use crate::{lexicon::Sense, tokens::is_letter, *};
+use std::collections::{BTreeMap, BTreeSet};
 use unicode_normalization::char::is_combining_mark;
 
 fn dense(c: char) -> bool {
@@ -132,6 +132,35 @@ impl Parser {
             }
         }
         false
+    }
+
+    /// Where the words of `span` start. In a script without spaces a known word ends one.
+    pub fn word_starts(&self, text: &str, span: Span) -> Vec<usize> {
+        let words = span.text(text).unwrap_or_default();
+        let letters: Vec<_> = words.char_indices().collect();
+        let mut starts = BTreeSet::from([0]);
+        for (i, &(at, c)) in letters.iter().enumerate() {
+            let joins = |(b, c): (char, char)| {
+                is_letter(b) && is_letter(c) || b.is_numeric() && c.is_numeric()
+            };
+            let before = i.checked_sub(1).and_then(|i| letters.get(i));
+            if !c.is_whitespace() && !before.is_some_and(|(_, b)| joins((*b, c))) {
+                starts.insert(at);
+            }
+            if starts.contains(&at) {
+                let pairs = letters.iter().zip(letters.iter().skip(1)).skip(i).take(16);
+                let ends = pairs.filter(|((_, b), (end, c))| {
+                    let word = words.get(at..*end).map(folded_key);
+                    (dense(*b) || dense(*c)) && word.is_some_and(|word| self.known(&word))
+                });
+                starts.extend(ends.map(|(_, (end, _))| *end));
+            }
+        }
+        let units = |end: usize| words.get(..end).unwrap_or_default().encode_utf16().count();
+        let starts = starts.into_iter().map(units);
+        starts
+            .map(|start| span.start.saturating_add(start))
+            .collect()
     }
 
     fn pieces(&self, name: &str, glued: bool, tail: &[Token]) -> Option<Vec<String>> {

@@ -831,12 +831,7 @@ fn a_conversion_button_preserves_scope_across_rate_connectors() {
     let text = "1.5 years over (1 usd + 2 eur)/mo per 1.5 years";
     let r = request("en");
     let a = e.answer(text, &r);
-    let word = a
-        .buttons
-        .unwrap()
-        .into_iter()
-        .find(|w| w.text == "yr/USD")
-        .unwrap();
+    let word = a.buttons.into_iter().find(|w| w.text == "yr/USD").unwrap();
     let edited = e.answer(&format!("{text} {}", word.text), &r);
     assert_eq!(
         edited.parsed.unwrap().text,
@@ -1061,7 +1056,7 @@ fn repeating_a_unit_in_a_rate_preserves_a_compound_target() {
     let text = "300k K * (51.5 lb - 50 lb) at $25/lb";
     let r = request("en");
     let a = e.answer(text, &r);
-    let buttons = a.buttons.unwrap();
+    let buttons = a.buttons;
     assert_eq!(buttons.len(), 7);
     for button in buttons {
         let value = e.answer(&format!("{text} {}", button.text), &r);

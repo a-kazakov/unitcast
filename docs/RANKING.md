@@ -65,7 +65,7 @@ Units that only move the decimal point of each other, such as USD/L and USD/m³,
 
 All lengths of a year or a month are one unit here. The answer has the length of the query, or else the one that the user uses most. Moments keep a fixed order of forms: they are not units.
 
-**Buttons:** after an amount, the units of its answers in their order, then the other likely ones that convert it. Otherwise start + uses, with the place in `starters.txt` for the country and the uses counted as for answers: those of a compound unit that no family lists count for its parts. At most 24.
+**Buttons:** after an amount, and after an amount with an unfinished rest, the units of its answers in their order, then the other likely ones that convert it. Otherwise start + uses, with the place in `starters.txt` for the country and the uses counted as for answers: those of a compound unit that no family lists count for its parts. At most 24.
 
 ## 5. What the user does
 

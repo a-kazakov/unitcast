@@ -80,7 +80,7 @@ class InterpretedQueryTest {
                 hasManyTargets = false,
             )
         }
-        return Calculation(response, today, today, units = null)
+        return Calculation(response, today, today, units = emptyList())
     }
 
     /** What a new process gets. */

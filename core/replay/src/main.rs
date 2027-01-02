@@ -111,12 +111,11 @@ fn answer(a: &Answer) -> Value {
 
 fn output(q: &Input, r: &Request, result: &Response) -> Value {
     let mut fields = serde_json::Map::new();
-    let buttons = result.buttons.as_ref().map(|words| {
-        words
-            .iter()
-            .map(|w| json!({"key":w.key,"text":w.text}))
-            .collect::<Vec<_>>()
-    });
+    let buttons = result
+        .buttons
+        .iter()
+        .map(|w| json!({"key":w.key,"text":w.text}))
+        .collect::<Vec<_>>();
     fields.insert("buttons".into(), json!(buttons));
     if let Some(error) = &result.error {
         fields.insert(

@@ -433,7 +433,7 @@ impl<'a> Reader<'a> {
     }
 
     pub fn converts(&self, token: &Token) -> bool {
-        self.has_role(token, |p| matches!(p, Production::Target))
+        self.parser.introduces_target(&token.text)
     }
 
     pub fn divides(&self, token: &Token) -> bool {

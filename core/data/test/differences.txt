@@ -58,14 +58,9 @@ line | 7 {a} {per} 3 h | error | second | or | to remove LANG-3: prices for one 
 line | {b} {in} 7 {a} | n B ÷ n A | gram | bs; hr; pl; sr | to remove PARSE-15: a target before the amount is checked in another way
 line | {b} {in} 7 {a} | n B ÷ n A | newton; newton-meter | bs; hr; sr | to remove PARSE-15: a target before the amount is checked in another way
 # --- buttons: the units above the keyboard
-buttons | 7 {a} * 2; 7 {a} * 1.5; 7 {a} / 3 | none; some | * | * | to remove ENGINE-2: a formula that ends in a plain number has no buttons
-buttons | 7 {symbol} | some | acre | am; bn; el; gu; hi; kk; ky; mn; mr; ms; nb; or; pa; si; ta; th; ur; uz | to remove ENGINE-1: an answer has no button
-buttons | 7 {a}; -7 {a}; 2 * 7 {a}; 5k {a}; 5M {a} | some | acre | am; bn; el; gu; hi; hu; kk; ky; mn; mr; ms; nb; or; pa; si; ta; th; tr; ur; uz | to remove ENGINE-1: an answer has no button
-buttons | 7 {a} / (30 h) | some | knot | gl; pt | to remove ENGINE-1: an answer has no button
-buttons | 7 {symbol} | none | liter-per-100-km | ar | to remove ENGINE-1: an answer has no button
-buttons | 7 {symbol} | none | byte | te | to remove ENGINE-1: an answer has no button
 buttons | 5M {a} | none | piece | uz | to decide PARSE-4: a letter for a number is read as a unit next to some units
 buttons | 1 / (7 {a}) | none | celsius | is | its name has the word for a rate, and its scale has no multiples
+buttons | 7 {a} * 2; 7 {a} * 1.5; 7 {a} / 3 | some | celsius | is | its name has the word for a rate, and its scale has no multiples
 # --- digits: how the first answer is rounded
 digits | 7 {a} * 1.5 | 10.50 | USD | * | to remove ENGINE-4: money is rounded in its own way
 digits | 7 {a} / 3 | 2.333333333 | radian | * | to remove ENGINE-5: radians have ten digits

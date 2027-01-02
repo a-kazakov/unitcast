@@ -26,6 +26,7 @@ mod interval;
 mod numerals;
 mod percentage;
 mod print;
+pub use print::arrow_in;
 mod questions;
 mod requests;
 mod search;

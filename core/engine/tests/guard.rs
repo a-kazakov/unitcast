@@ -247,7 +247,7 @@ fn buttons(r: &Response) -> Option<&'static str> {
         .collect::<Vec<_>>();
     let offered = keys
         .iter()
-        .filter(|key| r.buttons.iter().flatten().any(|b| b.key == ***key))
+        .filter(|key| r.buttons.iter().any(|b| b.key == ***key))
         .count();
     match offered {
         _ if keys.is_empty() => None,

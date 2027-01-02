@@ -257,12 +257,25 @@ impl Parser {
             pos: 0,
         };
         writer.node(tree, false, false);
-        if writer.line.text.chars().any(|ch|ch.is_alphabetic()&&matches!(ch as u32,0x590..=0x8ff|0xfb1d..=0xfdff|0xfe70..=0xfefc|0x10800..=0x10fff|0x1e800..=0x1eeff)){
-            writer.line.text=writer.line.text.replace('→',"←");
-        }
+        let arrow = arrow_in(&writer.line.text);
+        writer.line.text = writer.line.text.replace('→', arrow);
         writer.line
     }
 }
+
+/// The arrow before a target, in the direction in which the `text` is read.
+pub fn arrow_in(text: &str) -> &'static str {
+    let right_to_left = |c: char| {
+        c.is_alphabetic()
+            && matches!(c as u32,0x590..=0x8ff|0xfb1d..=0xfdff|0xfe70..=0xfefc|0x10800..=0x10fff|0x1e800..=0x1eeff)
+    };
+    if text.chars().any(right_to_left) {
+        "←"
+    } else {
+        "→"
+    }
+}
+
 impl Writer<'_> {
     fn put(&mut self, text: &str) {
         self.pos = self.pos.saturating_add(text.encode_utf16().count());

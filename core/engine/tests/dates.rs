@@ -282,7 +282,7 @@ fn the_supplied_instant_discards_only_the_fraction_of_a_second() {
 fn unit_after_an_interval_with_minutes_selects_the_result_unit() {
     let e = engine(&["en"], "en");
     let r = request("en");
-    assert_eq!(e.answer("9 to 17:30", &r).buttons.unwrap().len(), 10);
+    assert_eq!(e.answer("9 to 17:30", &r).buttons.len(), 10);
     for (q, result) in [
         ("9 to 17:30 h", "8.5 h"),
         ("9:00 to 17:30 min", "510 min"),
