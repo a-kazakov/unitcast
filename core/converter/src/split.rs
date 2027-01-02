@@ -31,7 +31,13 @@ fn round_part(value: &Fraction) -> Option<Fraction> {
 
 /// Decompose in descending order. Rounding the last part can carry all
 /// the way to the first, even when an intervening part would be absent.
-pub fn split(conversion: &Conversion<'_>, value: &Fraction, units: &[Expression]) -> Option<Row> {
+/// `shown` is the value of a number in this unit as it is written.
+pub fn split(
+    conversion: &Conversion<'_>,
+    value: &Fraction,
+    units: &[Expression],
+    shown: impl Fn(&Expression, &Fraction) -> Fraction,
+) -> Option<Row> {
     let reference = units.first()?;
     let mut sizes = units
         .iter()
@@ -46,11 +52,11 @@ pub fn split(conversion: &Conversion<'_>, value: &Fraction, units: &[Expression]
     let magnitude = value.abs();
     let mut parts = divide(&magnitude, &sizes)?;
     let mut rounded = false;
-    if let Some(((_, small), larger)) = sizes.split_last()
+    if let Some(((unit, small), larger)) = sizes.split_last()
         && let Some((_, previous)) = larger.last()
     {
         let (last, whole) = parts.split_last_mut()?;
-        let rest = round_part(&last.value)?;
+        let rest = shown(unit, &round_part(&last.value)?);
         if (&rest).mul(small) >= *previous {
             let carried = magnitude.sub(last.value.clone().mul(small)).add(previous);
             rounded = true;

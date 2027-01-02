@@ -1,6 +1,6 @@
 use crate::{
-    Catalog, Error, LanguageFiles, MalformedTable, Result, UnitSet, language_codes, language_files,
-    lines, list,
+    Catalog, Error, LanguageFiles, MalformedTable, Result, language_codes, language_files, lines,
+    list,
     plural::{Forms, Rules},
     words::Entry,
 };
@@ -12,12 +12,6 @@ use unitcast_number::{finite_decimal, integer, significant};
 use unitcast_parser::{PrintedWords, Singular, UnitPlace};
 
 pub(crate) const LATIN: &str = include_str!("../../data/language/common/latin.txt");
-
-#[derive(Default, Clone)]
-pub struct SetStyle {
-    pub symbols: BTreeMap<String, String>,
-    pub joined: bool,
-}
 
 #[derive(Clone)]
 pub(crate) struct Name {
@@ -93,7 +87,6 @@ pub(crate) struct Names {
     pub replaced: Vec<Name>,
     index: BTreeMap<&'static str, usize>,
     pub prefixes: Vec<PrefixName>,
-    pub sets: Vec<(&'static str, SetStyle)>,
     pub parts: Vec<(&'static str, &'static str)>,
     pub aliases: Vec<(&'static str, &'static str)>,
     pub priorities: Vec<(&'static str, &'static str)>,
@@ -110,7 +103,7 @@ impl Names {
             let Some(mark) = row.chars().next() else {
                 continue;
             };
-            if !"+*>&^=?".contains(mark) {
+            if !"+*>^=?".contains(mark) {
                 names.push(Name::parse(row)?);
                 continue;
             }
@@ -130,25 +123,6 @@ impl Names {
                             .prefixes
                             .push(PrefixName::parse(body, latin.and_then(|l| l.prefix(id)))?);
                     }
-                }
-                '&' => {
-                    let mut symbols = BTreeMap::new();
-                    for entry in list(id) {
-                        let Some((key, symbol)) = entry.split_once(':') else {
-                            continue;
-                        };
-                        if key.is_empty() || symbol.is_empty() || symbol.contains(':') {
-                            return Err(MalformedTable);
-                        }
-                        symbols.insert(key.to_owned(), symbol.to_owned());
-                    }
-                    table.sets.push((
-                        id,
-                        SetStyle {
-                            symbols,
-                            joined: fields == "joined",
-                        },
-                    ));
                 }
                 '?' => {
                     let (kind, forms) = fields
@@ -390,18 +364,6 @@ impl Language {
             .find_map(|(_, forms)| list(forms).find(|s| s.contains('=')))
             .map(|s| crate::spellings::form_text(s.trim_start_matches('=')))
     }
-    pub fn style_of(&self, set: &UnitSet) -> SetStyle {
-        self.names
-            .sets
-            .iter()
-            .find(|(units, _)| {
-                list(units)
-                    .map(|s| s.split_once(':').map_or(s, |(id, _)| id))
-                    .eq(set.units.iter().map(String::as_str))
-            })
-            .map(|(_, s)| s.clone())
-            .unwrap_or_default()
-    }
     fn text(&self, key: &str, arg: &str) -> &'static str {
         self.entries
             .iter()
@@ -511,15 +473,5 @@ impl PrintedWords for Language {
     }
     fn number_base(&self) -> &str {
         self.phrase("base", "")
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::Names;
-
-    #[test]
-    fn a_combined_symbol_has_exactly_one_key() {
-        assert!(Names::parse(["&first:first:local"].into_iter(), None).is_err());
     }
 }

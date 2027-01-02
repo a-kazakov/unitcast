@@ -10,7 +10,6 @@ quintal|tạ||
 >meter^2|m vuông,mét vuông
 >kilometer^2|km vuông
 >centimeter^2|cm vuông
-&week:tuần,day:ngày,hour:giờ,minute:phút,second:giây
 tonne|tấn|t|
 gallon|gallon|gal Mỹ|gal Mỹ
 imperial-pint|pint Anh|pt Anh|pt Anh,pint Imp.,pt Imp.

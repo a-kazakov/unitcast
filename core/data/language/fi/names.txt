@@ -27,7 +27,6 @@
 >liter/hour|litraa tunnissa,l tunnissa
 >megabit/second|megabittiä sekunnissa
 >mile/gallon|=mpg-am,mpg,mailia gallonalla
-&week:vk,day:pv,hour:h,minute:min,second:s
 metric-horsepower|one=hevosvoima;alone=hevosvoimat;hevosvoimaa|hv|hv,heppaa
 gallon|one=am. gallona;alone=am. gallonat;am. gallonaa|am. gal|am. gal
 pint|one=pint;alone=pintit;pinttiä|am. pt|am. pt

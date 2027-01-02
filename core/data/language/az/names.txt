@@ -4,7 +4,7 @@
 *AZN|manat
 *tonne|ton
 *celsius|dərəcə Selsi
-&week:hft,day:g,hour:saat,minute:dəq,second:san
++day|-g
 gram|qram|q|~q,qr
 parsec|parsek|pc|
 nautical-mile|dəniz mili|nmi|deniz mili

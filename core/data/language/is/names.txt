@@ -27,7 +27,8 @@
 >revolution/minute|=sn./mín.,snúningar á mínútu
 >beat/minute|=slög/mín.,slög á mínútu
 >megabit/second|=Mbps
-&week:v,day:d,hour:klst,minute:mín,second:sek
++week|-v
++day|-d
 meter|one=metri;metrar|m|+metra,+metrum,+metrinn,+metrann
 inch|one=tomma;tommur|″|+tommu,+tommum,+tommna,t.
 yard|one=yard;yardar|yd|yarda,yördum,stika,stikur

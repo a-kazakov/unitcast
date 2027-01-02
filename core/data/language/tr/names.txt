@@ -3,7 +3,8 @@
 TRY-cent|kuruş|kr|kr,kurus,krş
 *piece|tane
 kilowatt-hour-per-100-km|kilowatt-saat/100 kilometre|kWh/100 km|kWh/100km,kWh/100 km
-&week:hf,day:g,hour:sa,minute:dk,second:sn|joined
++week|-hf
++day|-g
 metric-horsepower|beygir gücü|PS|!PS,beygir,bg,metrik beygir gücü
 gallon|galon|ABD gal|ABD gal
 pint|pint|ABD pint|ABD pint

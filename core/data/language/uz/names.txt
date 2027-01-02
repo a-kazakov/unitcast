@@ -7,7 +7,6 @@
 *GBP|sterling
 square-decameter|sotix||sotih,sotiq
 quintal|sentner||
-&week:hafta,day:kun,hour:soat,minute:daq,second:son
 ^kilo|kilo|
 gram|gramm|g|~g,gram,gr,gr.
 inch|dyuym|dyuym|duym,dy

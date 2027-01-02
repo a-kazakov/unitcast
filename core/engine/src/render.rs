@@ -1,10 +1,13 @@
 use super::*;
 use std::collections::BTreeSet;
+use std::ops::Neg;
 use std::sync::{Arc, OnceLock};
 use unitcast_catalog::{Factor, key, single_id};
-use unitcast_converter::{Expression, Row};
-use unitcast_number::{Fraction, NumberText, Precision, Scalar, ToPrimitive, integer};
-use unitcast_parser::{Constant, Expr, Function, Node, Operator, PrintedWords, UnitPlace};
+use unitcast_converter::{Expression, Part, Row};
+use unitcast_number::{
+    Fraction, NumberText, Precision, Scalar, ToPrimitive, WrittenNumber, integer,
+};
+use unitcast_parser::{Constant, Expr, Function, Node, Operator, PrintedWords, Query, UnitPlace};
 
 pub(crate) fn amount(number: &str, symbol: &str) -> String {
     // A superscript keeps the spacing of the base symbol.
@@ -254,6 +257,16 @@ impl Engine {
         if symbol && let Some(name) = language.shown_as(&preferences::usual(&self.catalog, expr)) {
             return name.to_owned();
         }
+        self.composed_text(language, expr, place, symbol)
+    }
+
+    fn composed_text(
+        &self,
+        language: &Language,
+        expr: &[Factor],
+        place: UnitPlace<'_>,
+        symbol: bool,
+    ) -> String {
         let render = |id: &str, n: i32, position: UnitPlace<'_>| {
             let single = single_id(id).unwrap_or(id);
             let mut s = if symbol {
@@ -337,7 +350,7 @@ impl<'a> Render<'a> {
             numbers,
         }
     }
-    fn precision(&self, unit: &[Factor]) -> Precision {
+    pub(crate) fn precision(&self, unit: &[Factor]) -> Precision {
         let catalog = &self.engine.catalog;
         if let [(id, 1)] = unit
             && id == &catalog.circular
@@ -393,6 +406,19 @@ impl<'a> Render<'a> {
         }
         answer.annotate(&self.request.locale.with_numbers_of(&notes.join("; "), true));
     }
+    /// The number and the unit of an amount, alone or as a part of a sum.
+    fn written(
+        &self,
+        value: &Fraction,
+        unit: &[Factor],
+        step: Option<&Fraction>,
+    ) -> (WrittenNumber, String) {
+        let n = self.numbers.write(value, self.precision(unit), step);
+        let place = UnitPlace::After(Some(&n.value));
+        let symbol = self.engine.unit_text(&self.engine.shown, unit, place, true);
+        (n, symbol)
+    }
+
     pub fn single(
         &self,
         kind: Kind,
@@ -401,23 +427,27 @@ impl<'a> Render<'a> {
         step: Option<&Fraction>,
         main: bool,
     ) -> Option<Answer> {
-        let precision = if kind == Kind::Quantity {
-            self.precision(unit)
+        self.rounded_to(kind, value, value.real()?, unit, step, main)
+    }
+
+    /// The value shown can be rounded already, as in what is left of a sum.
+    fn rounded_to(
+        &self,
+        kind: Kind,
+        value: &Scalar,
+        shown: &Fraction,
+        unit: &[Factor],
+        step: Option<&Fraction>,
+        main: bool,
+    ) -> Option<Answer> {
+        let (n, symbol) = if kind == Kind::Quantity {
+            self.written(shown, unit, step)
         } else {
-            Precision::Plain
+            let sign = if kind == Kind::Percent { "%" } else { "" };
+            let n = self.numbers.write(shown, Precision::Plain, step);
+            (n, sign.to_owned())
         };
-        let n = self.numbers.write(value.real()?, precision, step);
         let mut a = Answer::new(kind, n.text);
-        let symbol = match kind {
-            Kind::Percent => "%".to_owned(),
-            Kind::Quantity => self.engine.unit_text(
-                &self.engine.shown,
-                unit,
-                UnitPlace::After(Some(&n.value)),
-                true,
-            ),
-            _ => String::new(),
-        };
         a.unit(symbol.clone(), (!unit.is_empty()).then(|| key(unit)));
         a.rounded_at = value.rounded(&n.value).then_some(0);
         a.copy(Way::Number, n.plain.clone());
@@ -453,101 +483,125 @@ impl<'a> Render<'a> {
         a
     }
 
-    pub fn combined(&self, row: &Row, only: Option<&Scalar>, main: bool) -> Answer {
+    /// The parts of a text that are not read as their own unit, or nothing
+    /// if the shown language does not read the text at all.
+    fn misread(
+        &self,
+        units: &[Expression],
+        parts: &[(WrittenNumber, String)],
+    ) -> Option<Vec<usize>> {
+        let mut text = String::new();
+        let mut places = vec![];
+        for (n, symbol) in parts {
+            if !text.is_empty() {
+                text.push(' ');
+            }
+            let start = text.encode_utf16().count();
+            text.push_str(&amount(&n.text, symbol));
+            places.push(start..text.encode_utf16().count());
+        }
+        let query = Query {
+            text,
+            ..Engine::plain_query(self.request)
+        };
+        let tree = self.engine.shown_parser()?.parse(&query).ok()?.tree;
+        let usual = |unit: &[Factor]| preferences::usual(&self.engine.catalog, unit);
+        let found = session::written(&tree);
+        let is_read = |(place, unit): (&std::ops::Range<usize>, &Expression)| {
+            found.iter().any(|factors| {
+                factors
+                    .iter()
+                    .all(|f| place.start <= f.span.start && f.span.end <= place.end)
+                    && usual(&unitcast_evaluator::factors(factors)) == usual(unit)
+            })
+        };
+        let wrong = places.iter().zip(units).enumerate();
+        Some(
+            wrong
+                .filter(|(_, part)| !is_read(*part))
+                .map(|(i, _)| i)
+                .collect(),
+        )
+    }
+
+    /// Each symbol that means something else in this sum gives way to the
+    /// next longer name of its unit, if the sum is read correctly then.
+    fn distinguish(&self, units: &[Expression], parts: &mut [(WrittenNumber, String)]) {
+        let wrong = self.misread(units, parts).unwrap_or_default();
+        if wrong.is_empty() {
+            return;
+        }
+        let mut longer = parts.to_vec();
+        for (i, (unit, part)) in units.iter().zip(&mut longer).enumerate() {
+            if !wrong.contains(&i) {
+                continue;
+            }
+            let place = UnitPlace::After(Some(&part.0.value));
+            let language = &self.engine.shown;
+            let name = [true, false]
+                .map(|short| self.engine.composed_text(language, unit, place, short))
+                .into_iter()
+                .find(|name| *name != part.1);
+            if let Some(name) = name {
+                part.1 = name;
+            }
+        }
+        if self.misread(units, &longer).is_some_and(|w| w.is_empty()) {
+            parts.clone_from_slice(&longer);
+        }
+    }
+
+    /// A sum is written as its parts are alone, with a space between
+    /// them. A single part that is left is an ordinary quantity.
+    pub fn combined(&self, row: &Row, only: Option<&Scalar>, main: bool) -> Option<Answer> {
         let units = row.parts.iter().map(|p| p.unit.clone()).collect::<Vec<_>>();
-        let mut a = Answer::new(Kind::Combined, String::new());
-        a.units = self.engine.unit_keys(&units);
-        let keys = units.iter().map(|u| key(u)).collect::<Vec<_>>();
-        let set = self.engine.catalog.unit_set_of(&keys);
-        let style = set.map(|s| self.engine.shown.style_of(s));
-        let signs = set.is_some_and(|s| s.units.first() == keys.first());
-        let simple = units.iter().all(|u| {
-            matches!(u.as_slice(), [(_, 1)])
-                && !self
-                    .engine
-                    .unit_text(&self.engine.shown, u, UnitPlace::After(None), true)
-                    .contains(['·', '/'])
-        });
-        let default_sep = if simple { " " } else { " + " };
-        let joined = style.as_ref().is_some_and(|s| s.joined);
-        let sep = if joined {
-            ""
-        } else if style.is_some() {
-            " "
-        } else {
-            default_sep
-        };
-        let start = |sep: &str| {
-            if row.negative && sep.contains('+') && units.len() > 1 {
-                "-("
+        let signed = |i: usize, part: &Part| {
+            if i == 0 && row.negative {
+                part.value.clone().neg()
             } else {
-                ""
+                part.value.clone()
             }
         };
-        let mut printed = start(sep).replace('-', "−");
-        let mut plain = start(sep).to_owned();
+        if let ([part], Some(value)) = (row.parts.as_slice(), only) {
+            let shown = signed(0, part);
+            let mut a = self.rounded_to(Kind::Quantity, value, &shown, &part.unit, None, main)?;
+            a.kind = Kind::Combined;
+            a.key = None;
+            a.units = self.engine.unit_keys(&units);
+            return Some(a);
+        }
         let mut rounded = row.rounded;
+        let mut parts = vec![];
         for (i, part) in row.parts.iter().enumerate() {
-            let n = self.numbers.write(&part.value, Precision::Quantity, None);
-            let symbol = style
-                .as_ref()
-                .and_then(|s| s.symbols.get(&key(&part.unit)))
-                .filter(|name| signs || name.chars().any(char::is_alphabetic))
-                .cloned()
-                .unwrap_or_else(|| {
-                    self.engine.unit_text(
-                        &self.engine.shown,
-                        &part.unit,
-                        UnitPlace::After(Some(&n.value)),
-                        true,
-                    )
-                });
+            let value = signed(i, part);
+            let (n, symbol) = self.written(&value, &part.unit, None);
+            rounded |= n.value != part.value;
+            parts.push((n, symbol));
+        }
+        self.distinguish(&units, &mut parts);
+        let mut printed = String::new();
+        let mut plain = String::new();
+        let mut numbers = vec![];
+        for (i, (n, symbol)) in parts.iter().enumerate() {
             if i != 0 {
-                printed.push_str(sep);
-                plain.push_str(sep);
+                printed.push(' ');
+                plain.push(' ');
             }
-            let offset = printed.encode_utf16().count();
-            let negative = i == 0 && row.negative;
-            if negative && start(sep).is_empty() {
-                printed.push('−');
-                plain.push('-');
-            }
-            printed.push_str(&n.text);
-            a.numbers.push(Span {
-                start: offset,
-                end: printed.encode_utf16().count(),
+            let start = printed.encode_utf16().count();
+            numbers.push(Span {
+                start,
+                end: start.saturating_add(n.text.encode_utf16().count()),
             });
-            let suffix = if joined {
-                symbol.clone()
-            } else {
-                amount("", &symbol)
-            };
-            printed.push_str(&suffix);
-            plain.push_str(&n.plain);
-            plain.push_str(&suffix);
-            if let Some(scalar) = only {
-                rounded = scalar.rounded(&n.value);
-                a.rounded_at = rounded.then_some(0);
-                a.copy(
-                    Way::Number,
-                    format!("{}{}", if negative { "-" } else { "" }, n.plain),
-                );
-                if main {
-                    a.exact(scalar, self.tree, &part.unit, &symbol);
-                }
-                a.precision(&self.numbers, scalar, &n.value);
-            }
+            printed.push_str(&amount(&n.text, symbol));
+            plain.push_str(&amount(&n.plain, symbol));
         }
-        if !start(sep).is_empty() {
-            printed.push(')');
-            plain.push(')');
-        }
-        a.number.clone_from(&printed);
-        a.text = printed;
+        let mut a = Answer::new(Kind::Combined, printed);
+        a.numbers = numbers;
+        a.units = self.engine.unit_keys(&units);
         a.rounded_at = rounded.then_some(0);
         a.copy(Way::WithUnits, plain);
         a.formatted();
         self.lengths(&mut a, &units);
-        a
+        Some(a)
     }
 }

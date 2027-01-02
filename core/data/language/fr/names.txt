@@ -6,7 +6,7 @@
 decade|one=décennie;décennies||
 # Answers do not write `pi`, which is the constant after a number.
 foot|one=pied;pieds|one=pied;pieds|pi
-&week:sem,day:j,hour:h,minute:m,second:s|joined
++week|-sem
 metric-horsepower|one=cheval-vapeur;chevaux-vapeur|ch|ch,cv,cheval,chevaux
 gallon|one=gallon;gallons|gal US|gal US
 pint|one=pinte;pintes|pt US|pte,pt US

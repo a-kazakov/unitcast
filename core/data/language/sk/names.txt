@@ -32,7 +32,7 @@ square-decameter|one=ár;few=áre;árov||ároch
 >gigabit/second|=Gbps
 >kilometer/hour|kmh,km za hodinu,km za hod,km/hod,km/hodinu
 >mile/hour|=mph,míľ za hodinu
-&week:týž.,day:d,hour:h,minute:min,second:s
++day|-d
 hour|one=hodina;few=hodiny;many=hodiny;alone=hodiny;each=hodinu;hodín||hodinu,hodinou,hodinám,hodinami,hodinách
 kilosecond|one=kilosekunda;few=kilosekundy;many=kilosekundy;alone=kilosekundy;kilosekúnd||
 inch|one=palec;few=palce;many=palca;alone=palce;palcov||palcoch,col,cól,cola,coly,colov,coloch

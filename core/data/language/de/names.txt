@@ -6,7 +6,8 @@
 *500 gram|Pfund
 *IRR|Rial,Rials
 >mile/gallon|=US mpg
-&week:Wo,day:T,hour:h,minute:m,second:s|joined
++week|-Wo
++day|-T
 metric-horsepower|one=Pferdestärke;Pferdestärken|PS|!PS,ps
 imperial-pint|one=Imp. Pint;Imp. Pints|Imp. pt|Imp. pt,pint Imp.,pt Imp.
 short-ton|one=Short Ton;Short Tons||tn. sh.

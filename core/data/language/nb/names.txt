@@ -36,7 +36,6 @@ NOK-cent|øre||ører
 >gigabit/second|=Gbps
 >kilometer/hour|=km/t,km i timen,kmt,kmh,km/time
 >mile/hour|mph,miles i timen,miles per time
-&week:u,day:d,hour:t,minute:min,second:s
 metric-horsepower|one=hestekraft;hestekrefter|hk|hk,hester,hestekraftar
 imperial-gallon|one=britisk gallon;britiske gallon|brit. gal|brit. gal
 horsepower|one=britisk hestekraft;britiske hestekrefter|hp|hp

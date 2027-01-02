@@ -35,7 +35,7 @@ square-decameter|one=ar;few=ary;arů||aru,arech
 >gigabit/second|=Gbps
 >kilometer/hour|kmh,km za hodinu,km za hod,km/hod,km/hodinu,kilometrů v hodině
 >mile/hour|=mph,mil za hodinu
-&week:týd.,day:d,hour:h,minute:min,second:s
++day|-d
 inch|one=palec;few=palce;many=palce;alone=palce;palců||palcích,palci,coul,couly,coulů,coulu,coulech
 arcminute|one=úhlová minuta;few=úhlové minuty;many=úhlové minuty;alone=úhlové minuty;úhlových minut|arcmin|úhlových minutách
 arcsecond|one=úhlová vteřina;few=úhlové vteřiny;many=úhlové vteřiny;alone=úhlové vteřiny;úhlových vteřin|arcsec|úhlových vteřinách

@@ -184,7 +184,7 @@ impl Ranking<'_> {
             .clone()
             .mul(self.conversion.turn_factor(source, expr)?);
         if form.units.len() > 1 {
-            return split(&self.conversion, &value, &form.units);
+            return split(&self.conversion, &value, &form.units, |_, n| n.clone());
         }
         let factor = self.conversion.factor_of(expr)?;
         let value = if form.dimension == self.amount.dimension {
