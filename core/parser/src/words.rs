@@ -22,6 +22,8 @@ pub(crate) struct Alternative {
     pub shared_join: bool,
     pub list_member: bool,
     pub weaker_word: bool,
+    // Marks an hour and has the spelling of a place.
+    pub or_place: bool,
     pub requires_conversion: bool,
     // A number suffix only competes with a unit in its own language.
     pub scale_language: Option<usize>,
@@ -126,6 +128,26 @@ impl Parser {
 
     pub(crate) fn role_in(&self, name: &str, accepts: impl Fn(Production) -> bool) -> bool {
         self.has_sense(name, |s| matches!(s, Sense::Role(role,_) if accepts(*role)))
+    }
+
+    /// In some languages a question about a number with the word for a day or
+    /// an hour also asks for the date or the time. Then a phrase for the
+    /// present day or moment ends with the same words.
+    pub(crate) fn asks_when(&self, question: &str, unit: &str) -> bool {
+        let joined = format!("{question}{unit}");
+        let spaced = format!("{question} {unit}");
+        self.words.iter().any(|(phrase, words)| {
+            (phrase.ends_with(&joined)
+                || phrase
+                    .strip_suffix(&spaced)
+                    .is_some_and(|rest| rest.is_empty() || rest.ends_with(' ')))
+                && words.iter().any(|w| {
+                    matches!(
+                        w.sense,
+                        Sense::Role(Production::CurrentMoment | Production::RelativeDay, None)
+                    )
+                })
+        })
     }
 
     // Resolve a written divisor in the language of the catalog phrase.
@@ -616,6 +638,16 @@ impl Parser {
                 self.role_in(&folded_key(&p.token.text), |r| matches!(r, RangeEndSuffix))
             }))
         {
+            return true;
+        }
+        // After a bare number the mark of the hour belongs to the number.
+        let marks_hour = || {
+            phrases.last().is_some_and(|p| p.token.value().is_some())
+                && !matches!(phrases, [.., colon, _] if colon.token.text == ":")
+                && self.role_in(&start, |r| matches!(r, ClockSuffix))
+                && self.role_in(&rest(), |r| matches!(r, Target))
+        };
+        if self.role_in(name, |r| matches!(r, ZoneFirst)) && marks_hour() {
             return true;
         }
         if self.role_in(name, |r| matches!(r, ZoneFirst))
@@ -1313,6 +1345,29 @@ impl Parser {
         Self::word_costs(phrase, next, before, before_sign, options);
     }
 
+    // An article can also introduce an amount. Prefer a unit symbol after
+    // the number to a place with the same code, even if a clock would fit.
+    fn amount_after_article(&self, terms: &[Term], phrase: &Phrase, options: &mut [Alternative]) {
+        let [.., article, number] = terms else {
+            return;
+        };
+        let key = folded_key(&article.token.text);
+        // Exclude words for the hour itself: they only introduce a clock.
+        let hour = |unit: &UnitSpelling| matches!(unit.reading.factors.as_slice(), [(id, 1)] if *id == self.data.clock);
+        if number.token.value().is_some()
+            && self.role_in(&key, |r| matches!(r, Production::Ignore))
+            && self.role_in(&key, |r| matches!(r, Production::ClockPrefix))
+            && !self.entries(&key).any(|(_, unit)| hour(unit))
+            && self
+                .entries(&folded_key(&phrase.token.text))
+                .any(|(_, unit)| unit.text == phrase.token.text)
+        {
+            for option in options.iter_mut().filter(|a| a.zone.is_some()) {
+                option.cost = option.cost.saturating_add(weights::AMOUNT_AFTER_ARTICLE);
+            }
+        }
+    }
+
     fn rank_connectors(
         &self,
         terms: &[Term],
@@ -1334,6 +1389,7 @@ impl Parser {
                 option.cost = option.cost.saturating_sub(weights::WRITTEN_QUOTIENT);
             }
         }
+        self.amount_after_article(terms, phrase, options);
         let before = terms.last().is_some_and(|t| t.token.value().is_some());
         if phrase.languages.len() > 1 {
             Self::contested_connector(options, phrase, terms.last(), next);
@@ -2074,11 +2130,17 @@ impl Parser {
                 alt.reading = None;
             }
         }
-        // A number scale changes the value even in a single language.
-        // Other grammatical roles alone do not create a menu.
+        // An article can mark an hour and have the spelling of a place.
+        if !p.zones.is_empty() && self.role_in(&folded, |r| matches!(r, Production::Ignore)) {
+            for (_, alt) in &mut out {
+                alt.or_place = alt.has(|r| matches!(r, Production::ClockPrefix));
+            }
+        }
+        // A number scale or a place changes the value even in a single
+        // language. Other grammatical roles alone do not create a menu.
         if choose_words.len() == 1 && (p.languages.len() < 2 || unit_count == 0) {
             for (_, alt) in out.iter_mut().skip(unit_count) {
-                if unit_count == 0 || alt.scale().is_none() {
+                if (unit_count == 0 || alt.scale().is_none()) && !alt.or_place {
                     alt.reading = None;
                 }
             }
@@ -2189,6 +2251,17 @@ impl Parser {
         names.sort_by(|a, b| b.0.total_cmp(&a.0));
         for (rank, (_, alt)) in names.iter_mut().enumerate() {
             alt.cost = (rank as i32).saturating_mul(weights::ZONE_STEP)
+        }
+        // Past use decides between an article and a place. When it is
+        // equal for both, capitals favor the place.
+        let uses = |alt: &Alternative| alt.reading.as_ref().map_or(0., |r| q.uses(r));
+        let place = names.iter().map(|(_, a)| uses(a)).fold(0., f64::max);
+        let capitals = name.chars().nth(1).is_some() && name.chars().all(char::is_uppercase);
+        for (_, alt) in out.iter_mut().filter(|(_, a)| a.or_place) {
+            let known = uses(alt);
+            if known < place || known <= place && capitals {
+                alt.cost = alt.cost.saturating_add(weights::CLOCK_OR_PLACE);
+            }
         }
         out.extend(names);
         // Sentence penalties are whole numbers. Within a tied class retain

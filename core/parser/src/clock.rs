@@ -375,6 +375,11 @@ impl Reader<'_> {
         let saved = self.at;
         self.at = saved.saturating_add(head.hour_at);
         let (mut before, night, prefix) = (head.before, head.night, head.prefix);
+        // A word that marks an hour can also connect or introduce dates.
+        if prefix.is_some() && self.starts_date()? {
+            self.at = saved;
+            return Ok(None);
+        }
         let mut minute = 0;
         let mut second = 0;
         let mut seconds = None;
@@ -695,8 +700,10 @@ impl Reader<'_> {
             self.penalty = self.penalty.saturating_sub(crate::weights::CLOCK_MARKERS);
         }
         // The introductory word belongs to the colon clock literal.
-        // It is not an extra source zone or an amount in this reading.
-        if saved == 0 && prefix.is_some() && colon {
+        // It is not an extra source zone or an amount in this reading,
+        // unless it is an article with the spelling of a place.
+        let or_place = self.words.get(saved).is_some_and(|w| w.alt.or_place);
+        if saved == 0 && prefix.is_some() && colon && !or_place {
             self.literal_units.insert(start);
         }
         // Break ties between a clock marker and a place sharing its spelling.

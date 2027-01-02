@@ -68,7 +68,7 @@ before-noon: da manhã, da madrugada, horas da manhã, horas da madrugada
 after-noon: da tarde, horas da tarde
 night: da noite, horas da noite, à noite
 oclock: h, horas, hora, hs, em ponto
-oclock-before: às
+oclock-before: às, as, à
 and-half: e meia, e meio, e meio de, e meia de
 past-oclock: min, minutos
 at-zone: no fuso horário

@@ -259,6 +259,12 @@ impl Reader<'_> {
             _ => None,
         })
     }
+    /// Whether a complete date begins at the current word.
+    pub(super) fn starts_date(&self) -> Result<bool> {
+        let mut probe = self.retry()?;
+        probe.at = self.at;
+        Ok(matches!(probe.written_date(), Ok(Some(_))))
+    }
     fn written_date(&mut self) -> Result<Option<Value>> {
         let start = self.span();
         if self.token().is_some_and(|t| t.value().is_some())

@@ -467,12 +467,36 @@ impl<'a> Reader<'a> {
                 })
             })
     }
+    /// After a question about a number the word for a day or an hour is the
+    /// unit to count, not the form of the answer. A part of the question can
+    /// also be silent or a plain connector, so the written words decide.
+    fn asks_to_count(&self, value: Span, word: &Token) -> bool {
+        let name = folded_key(&word.text);
+        if self.parser.entries(&name).next().is_none() {
+            return false;
+        }
+        let between = Span {
+            start: value.end,
+            end: word.span.start,
+        };
+        let text = between.text(&self.query.text).unwrap_or_default();
+        let spaces = text.char_indices().filter(|(_, c)| c.is_whitespace());
+        let tails = std::iter::once(0)
+            .chain(spaces.map(|(i, _)| i))
+            .filter_map(|i| text.get(i..));
+        let before = self.at.checked_sub(1).and_then(|i| self.words.get(i));
+        let question = tails
+            .chain(before.map(|w| w.token.text.as_str()))
+            .map(|tail| folded_key(tail.trim()))
+            .find(|phrase| self.parser.role_in(phrase, |r| matches!(r, CountQuestion)));
+        question.is_some_and(|q| !self.parser.asks_when(&q, &name))
+    }
     pub fn target(&mut self, value: Value, explicit: bool) -> Result<Value> {
         let first = self.span();
         let Some(word) = self.word() else {
             return Err(self.failure(Reason::Incomplete));
         };
-        let temporal = explicit && value.moment();
+        let temporal = explicit && value.moment() && !self.asks_to_count(value.span(), word.token);
         let target = if temporal && self.has(|r| matches!(r, TimeForm)) {
             self.step();
             crate::Target::Time
