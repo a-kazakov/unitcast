@@ -53,7 +53,6 @@ pub enum Target {
     Unit(Vec<UnitFactor>),
     Units(Vec<Vec<UnitFactor>>),
     Zone(NamedZone),
-    Day(Option<NamedZone>),
     Percent,
     NumberBase(u32),
     /// The written phrase is the fallback when the display language lacks this role.

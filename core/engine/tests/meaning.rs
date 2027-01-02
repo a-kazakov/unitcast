@@ -5,10 +5,11 @@
     clippy::arithmetic_side_effects
 )]
 use serde_json::Value;
-use unitcast::{Reason, Request};
-use unitcast_catalog::{Catalog, Language};
-use unitcast_evaluator::{Evaluation, Evaluator};
-use unitcast_parser::{Node, ParseError, Parsed, Parser, Query, Reading};
+use std::collections::{BTreeSet, HashSet};
+use unitcast::{Answer, Kind, Reason, Request};
+use unitcast_catalog::{Catalog, Language, key};
+use unitcast_evaluator::{Evaluation, Evaluator, factors};
+use unitcast_parser::{Expr, Node, ParseError, Parsed, Parser, Query, Reading, Target, UnitFactor};
 mod support;
 
 struct World {
@@ -101,6 +102,71 @@ fn readings(p: &Parsed) -> String {
         })
         .collect::<Vec<_>>()
         .join("; ")
+}
+
+/// The name after the last arrow has to fit the answer. A new kind of target needs a line here.
+fn describes(target: &Target, name: &str, result: &Evaluation, answer: &Answer) -> bool {
+    let units = |u: &[UnitFactor]| key(&factors(u));
+    match target {
+        Target::Unit(u) => answer.units.contains(&units(u)),
+        Target::Units(list) => {
+            let asked = list.iter().map(|u| units(u)).collect::<BTreeSet<_>>();
+            let sets = |key: &String| key.contains('+');
+            answer.units.iter().all(|u| sets(u) || asked.contains(u))
+        }
+        Target::Zone(zone) => match result {
+            Evaluation::PointInTime(p) => {
+                p.zone.id == zone.id && (p.is_day || answer.text.ends_with(&zone.name))
+            }
+            Evaluation::Amount(_) => false,
+        },
+        Target::Percent => answer.kind == Kind::Percent && answer.text.ends_with(name),
+        Target::NumberBase(radix) => {
+            name.ends_with(&radix.to_string())
+                && answer.kind == Kind::Digits
+                && answer
+                    .text
+                    .chars()
+                    .all(|c| "−.,…".contains(c) || c.is_digit(*radix))
+        }
+        Target::Rational(_) => answer
+            .text
+            .trim_start_matches('−')
+            .split('/')
+            .all(|part| part.parse::<u64>().is_ok()),
+        Target::Roman(_) => answer.text.chars().all(|c| "IVXLCDM".contains(c)),
+        Target::Timestamp => answer.kind == Kind::Unix,
+    }
+}
+
+#[test]
+fn what_stands_after_the_last_arrow_describes_the_first_answer() {
+    let world = World::new(&["en"]);
+    let engine = support::engine(&["en"], "en");
+    let eval = world.eval();
+    let mut kinds = HashSet::new();
+    let mut failures = vec![];
+    let searches = include_str!("../../data/corpus/parity.txt")
+        .lines()
+        .filter_map(|line| line.split(" | ").nth(1).map(str::to_owned));
+    let corpus = rows().map(|row| row["query"].as_str().unwrap().to_owned());
+    for q in corpus.chain(searches) {
+        let response = engine.answer(&q, &world.r);
+        let (Some(line), Some(first)) = (response.parsed, response.answers.first()) else {
+            continue;
+        };
+        let tree = world.parse(&q).unwrap().tree;
+        let Expr::Convert(_, target, _) = &tree.kind else {
+            continue;
+        };
+        let (_, name) = line.text.rsplit_once(" → ").unwrap();
+        kinds.insert(std::mem::discriminant(target));
+        if !describes(target, name, &eval.evaluate(&tree).unwrap(), first) {
+            failures.push(format!("{q}: {} gave {}", line.text, first.text));
+        }
+    }
+    assert!(failures.is_empty(), "{failures:#?}");
+    assert_eq!(kinds.len(), 8, "the corpus has every kind of target");
 }
 
 #[test]

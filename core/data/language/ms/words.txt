@@ -1,5 +1,5 @@
 # The Malay words. The header of ../common/words.txt explains the lines.
-silent: berapa, berapakah, itu, ialah, adalah, ada, sama dengan berapa, bersamaan, bersamaan dengan, bersamaan berapa, setara dengan, tukar, tukarkan, tukaran, penukaran, kira, kirakan, tolong, sila, kadar, kadar tukaran, harga, iaitu, ya, lebih kurang, kira-kira, tarikh, gaji, upah, jam, hari, nak, suhu, kadar pertukaran, kadar hari ini
+silent: berapa, berapakah, itu, ialah, adalah, ada, sama dengan berapa, bersamaan, bersamaan dengan, bersamaan berapa, setara dengan, tukar, tukarkan, tukaran, penukaran, kira, kirakan, tolong, sila, kadar, kadar tukaran, harga, iaitu, ya, lebih kurang, kira-kira, tarikh, gaji, upah, jam, hari, nak, suhu, kadar pertukaran, kadar hari ini, hari dalam minggu, hari apa, hari apakah, jatuh pada hari apa
 # --- words of rules
 per: setiap, tiap, tiap-tiap, per, se_, untuk, bagi
 per-after: -
@@ -60,6 +60,7 @@ decimal-mark: perpuluhan
 ordinal: hb, hb.
 era: -
 now: sekarang, saat ini, pukul berapa, pukul berapa sekarang, sekarang pukul berapa, jam berapa, jam berapa sekarang, sekarang jam berapa, waktu, waktu sekarang, waktu tempatan, masa, masa sekarang
+today: tarikh, tarikh sekarang, hari, tarikh hari ini, hari ini hari apa, hari ini berapa hari bulan, hari apa hari ini, apakah tarikh hari ini
 noon: tengah hari, tengahari
 midnight: tengah malam, 12 tengah malam, pukul 12 tengah malam
 before-noon: pagi, subuh, PG
@@ -75,8 +76,6 @@ this: ini, minggu ini
 next: depan, minggu depan, hadapan, minggu hadapan, berikutnya, akan datang, yang akan datang
 last: lalu, yang lalu, lepas, yang lepas, minggu lepas, minggu lalu
 place-ending: -
-which-weekday: hari dalam minggu, hari apa, hari apakah, jatuh pada hari apa
-which-weekday-today: tarikh hari ini, hari ini hari apa, hari ini berapa hari bulan, hari apa hari ini, apakah tarikh hari ini
 zone-difference: perbezaan masa antara, perbezaan masa, perbezaan waktu antara
 place Washington D.C.: Washington
 place Mecca: Makkah, Mekah

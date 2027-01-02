@@ -101,8 +101,8 @@ zľava 20% na 80 | 80 − 20% × 80
 od 22 do 6 | December 31, 2026, 6:00 Berlin − December 30, 2026, 22:00 Berlin
 3 ks po 5 € | 3 pieces × 5 EUR/piece
 koľko percent je 20 z 80 | 20 ÷ 80 → %
-aký deň je 4. júla 2027 | July 4, 2027 → day of the week
-aký je dnes deň | December 30, 2026 → day of the week
+aký deň je 4. júla 2027 | July 4, 2027
+aký je dnes deň | December 30, 2026
 kurz dolára | 1 USD
 2026 rímskymi číslicami | 2026 → Roman numerals
 koľko dní má rok 2028 | January 1, 2029 − January 1, 2028 → days

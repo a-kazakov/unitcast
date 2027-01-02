@@ -1,5 +1,5 @@
 # The German words. The header of ../common/words.txt explains the lines.
-silent: ist, sind, wie viel, wie viele, wieviel, was ist, was sind, das, der, die, den, dem, des, in Worten, umrechnen, bitte, wieviele, rechne, berechne, umgerechnet, wandle, konvertiere, Kurs, Wechselkurs, Währungskurs, aktueller Kurs, aktueller Wechselkurs, Kurs heute, Wechselkurs heute
+silent: ist, sind, wie viel, wie viele, wieviel, was ist, was sind, das, der, die, den, dem, des, in Worten, umrechnen, bitte, wieviele, rechne, berechne, umgerechnet, wandle, konvertiere, Kurs, Wechselkurs, Währungskurs, aktueller Kurs, aktueller Wechselkurs, Kurs heute, Wechselkurs heute, Wochentag, welcher Wochentag ist, welcher Wochentag ist der, welcher Wochentag war der, welcher Wochentag war, welcher Tag ist der, welcher Tag ist, welcher Tag war der, welcher Wochentag, welcher Tag
 # --- words of rules
 per: pro, je, die, der, das
 per-after: -
@@ -60,6 +60,7 @@ decimal-mark: Komma
 ordinal: .
 era: -
 now: jetzt, Uhrzeit, aktuelle Uhrzeit, wie spät ist es, Zeit, wie spät, wie viel Uhr, wieviel Uhr, wie viel Uhr ist es
+today: Datum, aktuelles Datum, Tag, heutiges Datum, Datum heute, welcher Tag ist heute, welches Datum ist heute, welcher Wochentag ist heute, was für ein Tag ist heute, Datum von heute, welches Datum haben wir heute
 noon: Mittag, mittags
 midnight: Mitternacht
 before-noon: vormittags, morgens, Uhr morgens, Uhr vormittags, Uhr früh
@@ -87,8 +88,6 @@ this: dieser, diesen, dieses, diesem, diese
 next: nächster, nächsten, nächstes, nächste, kommenden, kommender
 last: letzter, letzten, letztes, letzte, vergangenen
 place-ending: er>
-which-weekday: Wochentag, welcher Wochentag ist, welcher Wochentag ist der, welcher Wochentag war der, welcher Wochentag war, welcher Tag ist der, welcher Tag ist, welcher Tag war der, welcher Wochentag, welcher Tag
-which-weekday-today: heutiges Datum, Datum heute, welcher Tag ist heute, welches Datum ist heute, welcher Wochentag ist heute, was für ein Tag ist heute, Datum von heute, welches Datum haben wir heute
 zone-difference: Zeitunterschied zwischen, Zeitunterschied, Zeitverschiebung zwischen, Zeitverschiebung, Zeitdifferenz zwischen, Zeitdifferenz
 place Vienna: Wiener
 # --- arithmetic

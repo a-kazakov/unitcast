@@ -196,8 +196,8 @@ sleva 20% na 80 | 80 − 20% × 80
 80 se slevou 20% | 80 − 20% × 80
 5 Kč 50 haléřů | 5 CZK + 50 halers
 kolik procent je 20 z 80 | 20 ÷ 80 → %
-jaký den je 4. července 2027 | July 4, 2027 → day of the week
-jaký je dnes den | December 30, 2026 → day of the week
+jaký den je 4. července 2027 | July 4, 2027
+jaký je dnes den | December 30, 2026
 kurz dolaru | 1 USD
 2026 římskými číslicemi | 2026 → Roman numerals
 kolik dní má rok 2028 | January 1, 2029 − January 1, 2028 → days

@@ -1,5 +1,5 @@
 # The Afrikaans words. The header of ../common/words.txt explains the lines.
-silent: aanstaande, komende, hoeveel is, hoeveel, wat is, wat kos, hoeveel kos, skakel om, skakel, omskakel, om te skakel, omgeskakel, bereken, werk uit, asseblief, asb, die, is, wisselkoers, koers, wisselkoers vandag
+silent: aanstaande, komende, hoeveel is, hoeveel, wat is, wat kos, hoeveel kos, skakel om, skakel, omskakel, om te skakel, omgeskakel, bereken, werk uit, asseblief, asb, die, is, wisselkoers, koers, wisselkoers vandag, dag van die week, weeksdag, watter dag is, watter dag van die week is, watter dag was
 # --- words of rules
 per: per, 'n, die, elke, vir elke
 per-after: -
@@ -60,6 +60,7 @@ decimal-mark: komma
 ordinal: ste, de, e
 era: -
 now: nou, tyd, die tyd, huidige tyd, hoe laat is dit, hoe laat is dit nou, hoe laat, wat is die tyd, wat is die tyd nou
+today: datum, die datum, huidige datum, dag, vandag se datum, datum vandag, watter dag is dit, watter dag is dit vandag, wat is vandag se datum, watter datum is dit vandag
 from-today 1: môreoggend
 noon: 12-uur middag, middaguur, twaalfuur middag, middag
 midnight: middernag
@@ -88,8 +89,6 @@ this: hierdie, dié
 next: volgende
 last: verlede, vorige, afgelope, laaste, laas
 place-ending: -
-which-weekday: dag van die week, weeksdag, watter dag is, watter dag van die week is, watter dag was
-which-weekday-today: vandag se datum, datum vandag, watter dag is dit, watter dag is dit vandag, wat is vandag se datum, watter datum is dit vandag
 zone-difference: tydsverskil, tydsverskil tussen, tydverskil, tydverskil tussen
 place Johannesburg: Suid-Afrikaanse, Joburg, Jozi
 place Cape Town: Kaap

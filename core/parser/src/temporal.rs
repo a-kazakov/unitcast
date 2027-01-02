@@ -16,6 +16,23 @@ impl Reader<'_> {
     pub fn home(&self) -> NamedZone {
         self.parser.data.zones.name_of(&self.query.zone)
     }
+    /// A date has no time of day. A question for an instant assumes midnight,
+    /// and the parsed line has to say so.
+    pub fn start_of_day(&self, node: &mut Node) {
+        if let Expr::Binary(_, point, _) = &mut node.kind {
+            return self.start_of_day(point);
+        }
+        let mut zone = None;
+        let mut day = &*node;
+        while let Expr::Convert(inner, crate::Target::Zone(place), _) = &day.kind {
+            zone.get_or_insert(place);
+            day = inner;
+        }
+        if let Expr::Date(date) = day.kind {
+            let zone = zone.cloned().unwrap_or_else(|| self.home());
+            node.kind = Expr::Moment(date.at(0, 0, 0, 0), zone);
+        }
+    }
     pub fn now_at(&self, zone: &NamedZone) -> Result<ZonedDateTime> {
         let tz = self
             .query
@@ -168,6 +185,22 @@ impl Reader<'_> {
             matches!(r, RelativeDay) || self.at == 0 && matches!(r, RelativePrefix(_))
         }) {
             self.step();
+            // A question for the day adds nothing to `in three days`. Among
+            // other words a unit is that unit, as in `day until noon`.
+            if n.is_none()
+                && matches!(role, RelativeDay)
+                && (self
+                    .parser
+                    .entries(&folded_key(&word.token.text))
+                    .next()
+                    .is_some()
+                    || self.has(|r| matches!(r, RelativePrefix(_)))
+                        && self.get(1).is_some_and(|w| {
+                            w.alt.zone.is_none() && !w.alt.has(|r| matches!(r, Epoch))
+                        }))
+            {
+                return Err(error(Reason::Syntax, start));
+            }
             if let RelativePrefix(after) = role {
                 if self.has(|r| matches!(r, ImpliedOne)) {
                     // A relative phrase with an article can also look

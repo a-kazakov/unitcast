@@ -1,5 +1,5 @@
 # The Norwegian words, also those of Nynorsk. The header of ../common/words.txt explains the lines.
-silent: rabatten, hva er, hva blir, hva koster, hvor mye er, hvor mye blir, hvor mye, hvor mange, hvor langt er, hvor tungt er, det er, er det, blir det, går det, det går, regn ut, regn om, omregn, omregne, omregnet, gjør om, konverter, konvertere, konvertert, veksle, takk, vennligst, den, det, de, på, for, ca., ca, cirka, kva er, kva blir, kva kostar, kor mykje er, kor mykje blir, kor mykje, kor mange, kor langt er, rekn ut, rekn om, antall, hvor lenge, hvor lang tid, er, kurs, valutakurs, vekslingskurs, kursen på, kurs på
+silent: rabatten, hva er, hva blir, hva koster, hvor mye er, hvor mye blir, hvor mye, hvor mange, hvor langt er, hvor tungt er, det er, er det, blir det, går det, det går, regn ut, regn om, omregn, omregne, omregnet, gjør om, konverter, konvertere, konvertert, veksle, takk, vennligst, den, det, de, på, for, ca., ca, cirka, kva er, kva blir, kva kostar, kor mykje er, kor mykje blir, kor mykje, kor mange, kor langt er, rekn ut, rekn om, antall, hvor lenge, hvor lang tid, er, kurs, valutakurs, vekslingskurs, kursen på, kurs på, ukedag, hvilken ukedag er, hvilken dag er, hvilken ukedag var, hvilken dag var, hvilken dag faller
 # --- words of rules
 per: per, pr., pr, i, om, på, hver, hvert, kvar
 per-after: -
@@ -60,6 +60,7 @@ decimal-mark: komma
 ordinal: .
 era: -
 now: nå, no, tid, tiden, klokken, klokka, hva er klokken, hva er klokka, hva er klokken nå, hva er klokka nå, hvor mye er klokken, hvor mye er klokka, hvor mye er klokken nå, hvor mye er klokka nå, akkurat nå, nåværende tid, lokal tid, kva er klokka, kva er klokka no, kor mykje er klokka, kor mykje er klokka no
+today: dato, datoen, gjeldende dato, dag, dagen, dagens dato, dato i dag, hvilken dag er det, hvilken dag er det i dag, hvilken dato er det, hvilken dato er det i dag
 from-today 0: idag
 from-today 1: imorgen, imorgon, i morgon
 from-today 2: overmorgen, iovermorgen, overmorgon, i overmorgon
@@ -99,8 +100,6 @@ this: denne, dette, denne her, førstkommende
 next: neste, kommende, komande
 last: forrige, siste, sist, førre
 place-ending: s>
-which-weekday: ukedag, hvilken ukedag er, hvilken dag er, hvilken ukedag var, hvilken dag var, hvilken dag faller
-which-weekday-today: dagens dato, dato i dag, hvilken dag er det, hvilken dag er det i dag, hvilken dato er det, hvilken dato er det i dag
 zone-difference: tidsforskjell mellom, tidsforskjell, tidsforskjellen mellom
 place Washington D.C.: Washington
 place Oslo: norsk, norske, Norge, Noreg

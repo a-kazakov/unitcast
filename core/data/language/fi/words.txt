@@ -1,5 +1,5 @@
 # The Finnish words. The header of ../common/words.txt explains the lines.
-silent: :een, :iin, :hin, asti, saakka, _sta, _stä, paljonko on, paljonko, paljon on, paljonko maksaa, kuinka paljon on, kuinka paljon, kuinka monta, kuinka pitkä on, kuinka painava on, montako, monta, mitä on, mikä on, mitä, laske, muunna, muuta, muunnos, muunnettuna, vaihda, vaihdettuna, kiitos, noin, n., :sta, :stä, :n, :tä, :ta, luvun, maanantaina, _han, _hän, _ko, _kö, välillä, välissä, välinen, on, ovat, kurssi, valuuttakurssi, vaihtokurssi, kurssi tänään
+silent: :een, :iin, :hin, asti, saakka, _sta, _stä, paljonko on, paljonko, paljon on, paljonko maksaa, kuinka paljon on, kuinka paljon, kuinka monta, kuinka pitkä on, kuinka painava on, montako, monta, mitä on, mikä on, mitä, laske, muunna, muuta, muunnos, muunnettuna, vaihda, vaihdettuna, kiitos, noin, n., :sta, :stä, :n, :tä, :ta, luvun, maanantaina, _han, _hän, _ko, _kö, välillä, välissä, välinen, on, ovat, kurssi, valuuttakurssi, vaihtokurssi, kurssi tänään, viikonpäivä, mikä viikonpäivä on, mikä viikonpäivä, mikä päivä on, mikä viikonpäivä oli
 # --- words of rules
 per: per, joka, jokaista
 per-after: -
@@ -60,6 +60,7 @@ decimal-mark: pilkku
 ordinal: ., :s, :nä, :na
 era: -
 now: nyt, kello, aika, kellonaika, paljonko kello on, paljonko kello on nyt, paljonko kello, paljon kello on, mitä kello on, mitä kello on nyt, mikä kellonaika on, mikä on kellonaika, mikä on kello, tämänhetkinen aika, paikallinen aika
+today: päivämäärä, päiväys, nykyinen päivämäärä, päivä, tämän päivän päivämäärä, mikä päivä tänään on, mikä viikonpäivä tänään on, monesko päivä tänään on, mikä päivä on tänään
 from-today -2: toissapäivänä
 noon: keskipäivä, keskipäivällä
 midnight: keskiyö, keskiyöllä, puoliyö, puoliyöllä
@@ -96,8 +97,6 @@ this: tämä, tänä
 next: ensi, seuraava, seuraavana, tuleva, tulevana
 last: viime, edellinen, edellisenä, viimeisin
 place-ending: ngissa>nki, ngissä>nki, ngin>nki, issa>, issä>, ssa>, ssä>, in>, n>, lla>, llä>, eella>e, een>e, russa>rku, run>rku, dessa>si, den>si, nnissa>nti, nnin>nti
-which-weekday: viikonpäivä, mikä viikonpäivä on, mikä viikonpäivä, mikä päivä on, mikä viikonpäivä oli
-which-weekday-today: tämän päivän päivämäärä, mikä päivä tänään on, mikä viikonpäivä tänään on, monesko päivä tänään on, mikä päivä on tänään
 zone-difference: aikaero, aikaero välillä, kellonaikojen ero
 place Helsinki: Suomen, Suomessa, Suomi
 place New York: New York, New Yorkin, New Yorkissa, New Yorkista

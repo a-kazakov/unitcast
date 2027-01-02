@@ -1,7 +1,7 @@
 # The Filipino words. The header of ../common/words.txt explains the lines.
 # People mix Filipino, Spanish and English, so the everyday English words are here too. A word gets the linker -ng, na or 't
 # before the next one: `limang kilo`, `apat na oras`, `dalawa't kalahati`.
-silent: ang, alas-, ala-, ika-, alas, ala, kailan ang, kailan, ilan, ilang, ilan ang, magkano, magkano ang, ano, ano ang, anong, gaano, gaano karami, gaano karami ang, gaano kabigat ang, gaano kalayo ang, gaano kahaba ang, gaano kalaki ang, gaano katagal ang, gaano katagal, gaano karaming, gaano kabigat, gaano kalayo, gaano kahaba, gaano kalaki, na, ba, po, ho, nga, lang, naman, pala, i-convert, iconvert, convert, i-convert ang, palitan, gawing, gawin, kung, mayroon, mayroong, meron, merong, katumbas, katumbas ng, kung gawing, kalkulahin, kwentahin, kuwentahin, pakiconvert, paki-convert, pwede, please, presyo, presyo ng, halaga, halaga ng, sahod, temperatura, mga, nasa, tig, humigit-kumulang, palitan ng, exchange rate, palitan ngayon
+silent: ang, alas-, ala-, ika-, alas, ala, kailan ang, kailan, ilan, ilang, ilan ang, magkano, magkano ang, ano, ano ang, anong, gaano, gaano karami, gaano karami ang, gaano kabigat ang, gaano kalayo ang, gaano kahaba ang, gaano kalaki ang, gaano katagal ang, gaano katagal, gaano karaming, gaano kabigat, gaano kalayo, gaano kahaba, gaano kalaki, na, ba, po, ho, nga, lang, naman, pala, i-convert, iconvert, convert, i-convert ang, palitan, gawing, gawin, kung, mayroon, mayroong, meron, merong, katumbas, katumbas ng, kung gawing, kalkulahin, kwentahin, kuwentahin, pakiconvert, paki-convert, pwede, please, presyo, presyo ng, halaga, halaga ng, sahod, temperatura, mga, nasa, tig, humigit-kumulang, palitan ng, exchange rate, palitan ngayon, araw ng linggo, anong araw ng linggo ang, anong araw ang, anong araw, anong araw sa
 # --- words of rules
 per: kada, bawat, per, sa bawat
 per-after: -
@@ -62,6 +62,7 @@ decimal-mark: punto, point, tuldok
 ordinal: -
 era: -
 now: ngayon, oras ngayon, ang oras ngayon, anong oras na, anong oras na ngayon, anong oras ngayon, anong oras, ano oras na, ano ang oras, oras na, oras, oras ng, kasalukuyang oras, ngayong oras
+today: petsa, ang petsa, kasalukuyang petsa, araw, petsa ngayon, ang petsa ngayon, anong araw ngayon, anong petsa ngayon, anong araw na ngayon, ano ang petsa ngayon
 from-today 0: ngayong araw na ito
 from-today 1: kinabukasan
 from-today 2: sa makalawa, makalawa
@@ -82,8 +83,6 @@ this: ngayong, ngayon, itong
 next: susunod na, sa susunod na, sa darating na, darating na
 last: nakaraang, noong nakaraang, nagdaang, noong
 place-ending: -
-which-weekday: araw ng linggo, anong araw ng linggo ang, anong araw ang, anong araw, anong araw sa
-which-weekday-today: petsa ngayon, ang petsa ngayon, anong araw ngayon, anong petsa ngayon, anong araw na ngayon, ano ang petsa ngayon
 zone-difference: pagkakaiba ng oras sa pagitan ng, pagkakaiba ng oras ng, pagkakaiba ng oras, diperensya ng oras ng
 place Washington D.C.: Washington
 place Manila: Pilipinas, Maynila, Metro Manila, Kamaynilaan

@@ -117,6 +117,7 @@
 {"text": "5 أميال + 300 متر", "language": "ar"}
 {"text": "5 أميال بالكيلومتر", "language": "ar"}
 {"text": "5 كم", "language": "ar"}
+{"text": "التاريخ في سياتل", "language": "ar"}
 {"text": "5 फुट 3 इंच सेमी में", "language": "hi"}
 {"text": "5 キロ", "active": ["en", "ja"]}
 {"text": "5 キロ"}
@@ -186,6 +187,7 @@
 {"text": "dec 30 2026 19:50 UTC in Tokyo"}
 {"text": "e^(i*pi)"}
 {"text": "jan 5"}
+{"text": "day of week May 1 2030"}
 {"text": "now in Birmingham"}
 {"text": "now in Portland", "picks": ["7:15:@Portland, Oregon:default"], "favourites": {"@Portland, Maine": 2.0}, "spoken": {"en": 2.0}}
 {"text": "now in Portland", "favourites": {"@Portland, Maine": 1.0}, "spoken": {"en": 1.0}}

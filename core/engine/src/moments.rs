@@ -14,7 +14,7 @@ pub(crate) struct Moment<'a> {
 }
 
 impl Render<'_> {
-    fn local_time(&self, at: &ZonedDateTime, name: &NamedZone, day: bool, named: bool) -> Answer {
+    fn local_time(&self, at: &ZonedDateTime, name: &NamedZone, day: bool) -> Answer {
         let kind = if day {
             Expr::Date(at.date())
         } else {
@@ -25,19 +25,15 @@ impl Render<'_> {
             &self.request.locale,
             &self.engine.shown,
         );
-        let text = if named {
+        let text = if day {
             self.engine
                 .shown
                 .name_weekday(&printed.text, at.date().weekday() as i32)
         } else {
-            printed.text
-        };
-        let text = if day && name.source.is_some() {
-            format!("{text} {}", name.name)
-        } else {
-            text
+            printed.text.clone()
         };
         let mut answer = Answer::new(Kind::LocalTime, text);
+        answer.copy(Way::Formatted, printed.text);
         answer.formatted();
         if day {
             answer.copy(Way::Iso, at.date().to_string());
@@ -92,8 +88,7 @@ impl Render<'_> {
             return Some(vec![if matches!(target, Target::Timestamp) {
                 unix
             } else {
-                let named = matches!(target, Target::Day(_));
-                self.local_time(at, point.zone, point.day || named, named)
+                self.local_time(at, point.zone, point.day)
             }]);
         }
         let home = self.request.zones.resolve(&self.request.zone)?;
@@ -109,32 +104,31 @@ impl Render<'_> {
         ));
         let bare = point.day && point.written.is_some();
         let mut rows = Vec::new();
-        if bare {
-            rows.push(self.distance(&days, &catalog.day));
-        }
-        let mut offsets = Vec::new();
-        for (time, zone) in [
-            (at.with_time_zone(home), &here),
-            (at.clone(), point.zone),
-            (at.with_time_zone(TimeZone::UTC), &universal),
-        ] {
-            if offsets.contains(&time.offset()) {
-                continue;
+        if point.day {
+            // A date is not an instant: it has no other zones and no Unix time.
+            rows.push(self.local_time(at, point.zone, true));
+            if bare {
+                rows.push(self.distance(&days, &catalog.day));
             }
-            offsets.push(time.offset());
-            if !bare
-                && offsets.len() > 1
-                && matches!(point.written, Some(Target::Zone(_)))
-                && time.offset() == at.offset()
-            {
-                continue;
+        } else {
+            let mut offsets = Vec::new();
+            for (time, zone) in [
+                (at.with_time_zone(home), &here),
+                (at.clone(), point.zone),
+                (at.with_time_zone(TimeZone::UTC), &universal),
+            ] {
+                if offsets.contains(&time.offset()) {
+                    continue;
+                }
+                offsets.push(time.offset());
+                if offsets.len() > 1
+                    && matches!(point.written, Some(Target::Zone(_)))
+                    && time.offset() == at.offset()
+                {
+                    continue;
+                }
+                rows.push(self.local_time(&time, zone, false));
             }
-            rows.push(self.local_time(
-                &time,
-                zone,
-                point.day && time.datetime() == at.datetime(),
-                false,
-            ));
         }
         let seconds = if point.day {
             days.mul(catalog.unit(&catalog.day)?.scale.factor.clone())
@@ -159,7 +153,7 @@ impl Render<'_> {
                 rows.push(self.distance(&seconds.checked_div(&unit.scale.factor)?, &unit.id));
             }
         }
-        if !matches!(point.written, Some(Target::Timestamp)) {
+        if !point.day && !matches!(point.written, Some(Target::Timestamp)) {
             rows.push(unix);
         }
         Some(rows)
@@ -189,7 +183,7 @@ mod tests {
         let at = r
             .now
             .to_zoned_datetime(BundledZones.resolve(&zone.id).unwrap());
-        let a = render.local_time(&at, &zone, false, false);
+        let a = render.local_time(&at, &zone, false);
         assert_eq!(
             a.copies
                 .iter()
