@@ -1,5 +1,5 @@
 # The Spanish words. The header of ../common/words.txt explains the lines.
-silent: cuánto es, cuánto son, cuánto, cuánta, cuántos, cuántas, convertir, pasar, el, los, las, equivale, equivalen, con un, con el, con una, con, son, es, calcula, calcular, por favor, cuánto vale, convierte, qué es, cuál es, cuál es el, cuál es la, cuanto es, tipo de cambio, tasa de cambio, cotización, cambio, tipo de cambio hoy, cotización del, tipo de cambio del, precio del, día de la semana, qué día de la semana es, qué día de la semana, qué día es, qué día cae, qué día fue, dia de la semana, que dia es, que dia cae
+silent: cuánto es, cuánto son, cuánto, cuánta, cuántos, cuántas, convertir, pasar, el, la, los, las, equivale, equivalen, con un, con el, con una, con, son, es, calcula, calcular, por favor, cuánto vale, convierte, qué es, cuál es, cuál es el, cuál es la, cuanto es, tipo de cambio, tasa de cambio, cotización, cambio, tipo de cambio hoy, cotización del, tipo de cambio del, precio del, día de la semana, qué día de la semana es, qué día de la semana, qué día es, qué día cae, qué día fue, dia de la semana, que dia es, que dia cae
 # --- words of rules
 per: por, al, a la, por cada, el
 per-after: -
@@ -67,7 +67,7 @@ before-noon: de la mañana, de la madrugada
 after-noon: de la tarde
 night: de la noche
 oclock: h, horas, hora, en punto
-oclock-before: a las, a la, las
+oclock-before: a las, a la, las, la
 and-half: y media, y media de, y medio, y medio de
 past-oclock: min, minutos
 at-zone: en la zona horaria

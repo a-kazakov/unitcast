@@ -5,7 +5,7 @@
 mod pool;
 mod support;
 use support::*;
-use unitcast::{Kind, language_codes};
+use unitcast::{Engine, Kind, Request, Scores, language_codes};
 use unitcast_catalog::Catalog;
 use unitcast_parser::{Expr, Operator, Parser, Query};
 
@@ -1211,6 +1211,101 @@ fn the_word_for_the_date_works_like_the_word_for_the_time() {
     for question in ["明日", "明日の日付", "明日の日付は何月何日"] {
         let answers = japanese.answer(question, &request("ja")).answers;
         assert_eq!(answers[0].text, "2026年12月30日水曜日", "{question}");
+    }
+}
+
+#[test]
+fn a_bare_hour_can_open_a_question_with_two_places() {
+    for line in include_str!("fixtures/bare_hours.txt").lines() {
+        let [code, later, one] = line.split(" | ").collect::<Vec<_>>().try_into().unwrap();
+        for (query, hour, day) in [(later, 15, 30), (one, 1, 29)] {
+            let answer = engine(&[code], "en").answer(query, &request(code));
+            // London is nine hours behind Tokyo.
+            let copy = format!("2026-12-{day}T{:02}:00", (hour + 15) % 24);
+            assert!(
+                answer.answers.first().is_some_and(|a| {
+                    a.text.contains("London") && a.copies.iter().any(|c| c.text.starts_with(&copy))
+                }),
+                "{query} {:?} {:?}",
+                answer.parsed,
+                answer.error
+            );
+        }
+    }
+}
+
+/// Capitals favor the place and lowercase letters favor the article. Past
+/// use overrides the letter case, and the menu offers both readings.
+#[test]
+fn an_article_before_an_hour_can_have_the_name_of_a_place() {
+    let place = |e: &Engine, r: &Request, query: &str| {
+        let answer = e.answer(query, r);
+        assert!(answer.menus.iter().any(|m| m.options.len() == 2), "{query}");
+        answer.parsed.unwrap().text.contains("Los Angeles")
+    };
+    for (code, article) in [
+        (
+            "ca",
+            ["la 1:30", "la 1 de la tarda", "de la 1:30 a les 3:00"],
+        ),
+        (
+            "es",
+            ["la 1:30", "la 1 de la tarde", "de la 1:30 a las 3:00"],
+        ),
+    ] {
+        let e = engine(&[code], "en");
+        let mut r = request("en");
+        for query in article {
+            assert!(!place(&e, &r, query), "{query}");
+        }
+        assert!(place(&e, &r, "LA 15:00"));
+        let used = format!("9\t{}\t@Los Angeles", r.now.as_millisecond());
+        r.favourites = Scores::decode(&used);
+        assert!(place(&e, &r, "la 1:30"));
+    }
+}
+
+/// A word that marks an hour can also connect two dates.
+#[test]
+fn a_complete_date_after_a_range_word_is_no_hour() {
+    for (code, query) in [
+        ("el", "5 Ιανουαρίου έως 10 Φεβρουαρίου"),
+        ("es", "5 de enero a las 10/02/2027"),
+        ("gl", "5 de xaneiro a 10 de febreiro"),
+        ("it", "dal 5 gennaio al 10 febbraio"),
+        ("pt", "5 de janeiro a 10 de fevereiro"),
+        ("pt", "5 de janeiro as 10 de fevereiro"),
+        ("rm", "5 da schaner a la 10 da favrer"),
+    ] {
+        let answer = engine(&[code], "en").answer(query, &request(code));
+        assert_eq!(answer.answers[0].text, "36 days", "{query}");
+    }
+}
+
+/// A unit symbol can also be a country code.
+#[test]
+fn an_article_can_introduce_an_amount() {
+    for (code, query, amount) in [
+        ("it", "le 5 GB", true),
+        ("es", "las 5 GB", true),
+        ("el", "οι 5 GB", true),
+        ("it", "alle 5 GB", false),
+        ("id", "jam 5 GB", false),
+    ] {
+        let answer = engine(&[code], "en").answer(query, &request("en"));
+        assert_eq!(answer.answers[0].text.contains("GiB"), amount, "{query}");
+    }
+}
+
+/// With a moment the same words ask which day or what time it is, and with
+/// a length of time how many units it has.
+#[test]
+fn a_question_for_a_number_can_also_ask_for_the_day_or_the_time() {
+    for line in include_str!("fixtures/which_day.txt").lines() {
+        let [code, query, expected] = line.split(" | ").collect::<Vec<_>>().try_into().unwrap();
+        let answers = engine(&[code], "en").answer(query, &request("en")).answers;
+        let first = answers.first().map(|a| a.text.replace('\u{202f}', " "));
+        assert_eq!(first.as_deref().unwrap_or("-"), expected, "{query}");
     }
 }
 
