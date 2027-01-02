@@ -85,6 +85,8 @@ half-past 8: pusė devintos, pusė devynių, pusę devintos, pusę devynių, pus
 half-past 9: pusė dešimtos, pusė dešimties, pusę dešimtos, pusę dešimties, pusiau dešimtos, pusiau dešimties, pusė 10, pusę 10, pusiau 10
 half-past 10: pusė vienuoliktos, pusė vienuolikos, pusę vienuoliktos, pusę vienuolikos, pusiau vienuoliktos, pusiau vienuolikos, pusė 11, pusę 11, pusiau 11
 half-past 11: pusė dvyliktos, pusė dvylikos, pusę dvyliktos, pusę dvylikos, pusiau dvyliktos, pusiau dvylikos, pusė 12, pusę 12, pusiau 12
+at-zone: laiko juostoje
+time-form: laikas
 zone-before: -
 zone-after: laiku, laikas, laiko
 month 1: sausį

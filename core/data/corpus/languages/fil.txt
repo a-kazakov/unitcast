@@ -20,8 +20,8 @@ limandaang piso sa dolyar | 500 PHP → dolyar (USD)
 75 pesos kada oras sa loob ng 8 oras | 75 PHP/hour × 8 hours
 240 km sa takbong 80 kph | 240 kilometers ÷ 80 kilometers/hour
 100 piso ang kilo * 3 kilo | 100 PHP/kilogram × 3 kilograms
-anong oras na sa Tokyo | December 30, 2026, 7:00 pm Berlin → Tokyo
-oras sa New York ngayon | December 30, 2026, 7:00 pm Berlin → New York
+anong oras na sa Tokyo | now at time zone Tokyo
+oras sa New York ngayon | now at time zone New York
 3 pm oras sa Maynila | December 31, 2026, 3:00 pm Manila
 alas tres ng hapon sa Dubai | December 30, 2026, 3:00 pm Dubai
 bukas ng alas-9 ng umaga | December 31, 2026, 9:00 am Berlin
@@ -49,7 +49,7 @@ dec 25 | December 25, 2027
 sangkatlo ng 300 | 1 ÷ 3 × 300
 isandaang piso | 100 PHP
 makalawa | January 1, 2027
-12 nn | December 30, 2026, 12:00 pm Berlin
+12 nn | 12:00 pm
 diskwento 20% sa 80 | 80 − 20% × 80
 20% diskwento sa 80 | 80 − 20% × 80
 2 oras at kalahati ilang minuto | 2 hours + 0.5 hours → minutes

@@ -27,8 +27,12 @@ pub enum Expr {
     Binary(Operator, Box<Node>, Box<Node>),
     Call(Function, Vec<Node>, Option<UnitFactor>),
     Date(Date),
-    Time(Time, Option<NamedZone>),
+    Time(Time),
+    SourceZone(Box<Node>, NamedZone),
     Moment(DateTime, NamedZone),
+    Now(jiff::Timestamp),
+    AtZone(Box<Node>, NamedZone),
+    Interval(Box<Node>, Box<Node>, IntervalKind),
     Timestamp(Box<Node>),
     /// The last field says whether an enclosing operation needs just the number.
     Convert(Box<Node>, Target, bool),
@@ -52,7 +56,8 @@ pub struct NamedZone {
 pub enum Target {
     Unit(Vec<UnitFactor>),
     Units(Vec<Vec<UnitFactor>>),
-    Zone(NamedZone),
+    Date,
+    Time,
     Percent,
     NumberBase(u32),
     /// The written phrase is the fallback when the display language lacks this role.
@@ -159,6 +164,13 @@ impl UnitFactor {
         }
     }
 }
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum IntervalKind {
+    Distance,
+    Forward(jiff::Timestamp, bool),
+    Next,
+}
+type ClockEndpoint<'a> = (&'a Node, (Option<Time>, Option<NamedZone>));
 impl Node {
     pub fn new(kind: Expr, span: Span) -> Self {
         Self { kind, span }
@@ -166,14 +178,88 @@ impl Node {
     pub fn number(n: Fraction, span: Span) -> Self {
         Self::new(Expr::Number(n, None), span)
     }
+    /// Unzoned ranges need dates only if they cross midnight.
+    pub fn clock_interval(
+        (end, (a, az)): ClockEndpoint<'_>,
+        (start, (b, bz)): ClockEndpoint<'_>,
+        reference: IntervalKind,
+        here: &NamedZone,
+        zones: &dyn crate::ZoneResolver,
+    ) -> Option<Expr> {
+        let half = matches!(reference, IntervalKind::Forward(_, true));
+        let b = b.or_else(|| start.kind.abbreviated(a, true, half))?;
+        let a = a.or_else(|| end.kind.abbreviated(Some(b), false, half))?;
+        let (last, first) = if let IntervalKind::Forward(now, _) = reference
+            && (az.is_some() || bz.is_some() || a < b)
+        {
+            let source = bz.unwrap_or_else(|| here.clone());
+            let tz = zones.resolve(&source.id)?;
+            let first = now.to_zoned_datetime(tz.clone()).date().to_datetime(b);
+            let from = first.to_zoned_datetime(tz).ok()?.timestamp();
+            let dest = az.unwrap_or_else(|| here.clone());
+            let last = Self::next_clock(a, from, zones.resolve(&dest.id)?)?;
+            (Expr::Moment(last, dest), Expr::Moment(first, source))
+        } else {
+            (Expr::Time(a.max(b)), Expr::Time(a.min(b)))
+        };
+        let node = |kind, span| Box::new(Node::new(kind, span));
+        Some(Expr::Binary(
+            Operator::Subtract,
+            node(last, end.span),
+            node(first, start.span),
+        ))
+    }
+    pub(super) fn next_clock(
+        t: Time,
+        from: jiff::Timestamp,
+        zone: jiff::tz::TimeZone,
+    ) -> Option<DateTime> {
+        let day = from.to_zoned_datetime(zone.clone()).date();
+        let local = day.to_datetime(t);
+        let passed = local.to_zoned_datetime(zone).ok()?.timestamp() < from;
+        let date = if passed { day.tomorrow().ok()? } else { day };
+        Some(date.to_datetime(t))
+    }
+    pub fn target(&self) -> Option<&Target> {
+        if let Expr::Convert(_, t, _) = &self.kind {
+            Some(t)
+        } else {
+            None
+        }
+    }
+    pub fn date_zone(&self) -> Option<&NamedZone> {
+        match &self.kind {
+            Expr::Binary(_, _, clock) if matches!(clock.kind, Expr::SourceZone(..)) => {
+                clock.date_zone()
+            }
+            Expr::Binary(_, date, _) | Expr::Convert(date, ..) => date.date_zone(),
+            Expr::AtZone(_, zone) | Expr::Moment(_, zone) | Expr::SourceZone(_, zone) => Some(zone),
+            _ => None,
+        }
+    }
+    /// The last change of zone survives a calendar shift or projection.
+    pub fn destination(&self) -> Option<&NamedZone> {
+        match &self.kind {
+            Expr::AtZone(_, z) => Some(z),
+            Expr::Interval(a, b, _) | Expr::Binary(_, a, b) => {
+                a.destination().or_else(|| b.destination())
+            }
+            Expr::Convert(n, Target::Date | Target::Time, _) | Expr::SourceZone(n, _) => {
+                n.destination()
+            }
+            _ => None,
+        }
+    }
     pub fn parts(&self) -> Vec<&Self> {
         match &self.kind {
-            Expr::Binary(_, a, b) => vec![a, b],
+            Expr::Binary(_, a, b) | Expr::Interval(a, b, _) => vec![a, b],
             Expr::Quantity(n, _)
             | Expr::PerUnit(n, _)
             | Expr::Percent(n)
             | Expr::Negate(n)
             | Expr::Factorial(n, _)
+            | Expr::AtZone(n, _)
+            | Expr::SourceZone(n, _)
             | Expr::Timestamp(n)
             | Expr::Convert(n, _, _) => vec![n],
             Expr::Call(_, args, _) => args.iter().collect(),

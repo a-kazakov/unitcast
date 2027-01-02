@@ -74,6 +74,8 @@ oclock: ଟା, _ଟା, ଟାରେ, _ଟାରେ, ଟାବେଳେ, _ଟ�
 oclock-before: -
 and-half: -
 past-oclock: ମିନିଟ୍, ମିନିଟ, ମିନିଟରେ
+at-zone: ସମୟ ମଣ୍ଡଳରେ
+time-form: ସମୟ
 zone-before: -
 zone-after: ସମୟ, _ ସମୟ, _ର ସମୟ, ସମୟରେ, ସମୟ ଅନୁସାରେ, _ ସମୟ ଅନୁସାରେ, ଟାଇମ୍, ଟାଇମ
 month 1: ଜାନୁୟାରୀ, ଜାନୁଆରି

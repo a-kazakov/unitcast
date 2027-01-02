@@ -27,16 +27,16 @@ squareroot(8 swelters)	IncompatibleUnits: squareroot(8 swelters)
 8 dax / 2 dollops	8 wet daxes ÷ 2 dollops
 8 dax / 2 zorks	8 heavy daxes ÷ 2 zorks
 9:00 twin	Dudeka 30, 2026, 9:00 early Twin, Up
-now in twin	Dudeka 29, 2026, 9:36 late home → Twin, Up
-now in twin, down	Dudeka 29, 2026, 9:36 late home → Twin, Down
+now in twin	now in region Twin, Up
+now in twin, down	now in region Twin, Down
 5 in in in	5 blips → blips
 5 in in 2 zorks	5 blips ÷ 2 zorks
-9:00 to far away	Dudeka 29, 2026, 9:00 early home → far away
+9:00 to far away	Dudeka 29, 2026, 9:00 early home in region far away
 9:00 to 17:30 to zorklets	5:30 late − 9:00 early → zorklets
 tomorrow at noon - now at noon	IncompatibleUnits: now at noon
-between sento and kvin zorks ago and now	Dudeka 29, 2026, 9:36 late home − (Dudeka 29, 2026, 9:36 late home − 105 zorks)
-3 zorks from now	Dudeka 29, 2026, 9:36 late home + 3 zorks
-from now to tomorrow	Dudeka 30, 2026 − Dudeka 29, 2026, 9:36 late home
+between sento and kvin zorks ago and now	now − (now − 105 zorks)
+3 zorks from now	now + 3 zorks
+from now to tomorrow	Dudeka 30, 2026, 12:00 early home − now
 ¤2.5 milion	2,500,000 FRB
 ¤1 1/2	(1 + 1 ÷ 2) FRB
 ¤½	(1 ÷ 2) FRB

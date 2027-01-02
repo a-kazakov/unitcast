@@ -586,7 +586,13 @@ fn round_trip() {
                 );
                 last = segment.printed.end;
             }
-            for word in line.text.split(|ch: char| !ch.is_alphabetic()) {
+            // An operator can itself be a phrase. Outside the operator
+            // no connector from the input should survive in the formula.
+            for word in line
+                .text
+                .split(World.temporal().at_zone)
+                .flat_map(|part| part.split(|ch: char| !ch.is_alphabetic()))
+            {
                 assert!(
                     !"per at for in to into of off on by than after before from ago and a each"
                         .split_whitespace()

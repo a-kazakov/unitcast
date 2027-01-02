@@ -14,70 +14,87 @@ pub(crate) fn clock(hour: i32, minute: i32, second: i32) -> Option<Time> {
     )
     .ok()
 }
+pub(super) struct ClockStart {
+    hour_at: usize,
+    before: Option<bool>,
+    night: bool,
+    prefix: Option<i32>,
+}
+
 impl Reader<'_> {
-    pub fn zone(&mut self, iso: bool) -> Result<Option<NamedZone>> {
-        let start = self.span();
-        if self.has(|p| matches!(p, ZoneFirst)) && self.get(1).is_some_and(|w| w.alt.zone.is_some())
+    fn zone_at(&self, mut i: usize, iso: bool) -> Result<Option<(NamedZone, usize)>> {
+        let Some(first) = self.get(i) else {
+            return Ok(None);
+        };
+        let start = first.token.span;
+        let zones = &self.parser.data.zones;
+        let next = i.saturating_add(1);
+        if first.alt.has(|p| matches!(p, ZoneFirst))
+            && self.get(next).is_some_and(|w| w.alt.zone.is_some())
         {
-            self.step()
+            i = next;
         }
-        let initial = self.word().and_then(|w| w.alt.zone.clone());
+        let initial = self.get(i).and_then(|w| w.alt.zone.as_ref());
         if initial.is_some() {
-            self.step();
-            if self.has(|p| matches!(p, ZoneLast)) {
-                self.penalty = self.penalty.saturating_sub(crate::weights::CLOCK_TIE);
-                self.step()
+            i = i.saturating_add(1);
+            if self.has_at(i, |p| matches!(p, ZoneLast)) {
+                i = i.saturating_add(1);
             }
-        } else if iso && self.has(|p| matches!(p, ZeroOffset)) {
-            self.step();
-            return Ok(Some(self.parser.data.zones.name_of("+00:00")));
+        } else if iso && first.alt.has(|p| matches!(p, ZeroOffset)) {
+            return Ok(Some((zones.name_of("+00:00"), next)));
         } else if !iso {
             return Ok(None);
         }
-        if self.word().is_some_and(|w| !w.space)
-            && (self.is("+") || self.is("-"))
+        let digits = i.saturating_add(1);
+        let after = digits.saturating_add(1);
+        if let Some(sign) = self
+            .get(i)
+            .filter(|w| !w.space && matches!(w.token.text.as_str(), "+" | "-"))
             && self
-                .get(1)
+                .get(digits)
                 .is_some_and(|w| !w.space && w.token.text.len() <= 2)
-            && let Some(hour) = self.whole_at(1)
-            && self.get(2).is_none_or(|w| w.alt.unit.is_none())
-        {
-            // A place on zero offset for part of the year still names a
-            // civil zone. Only a fixed zero reference introduces an offset.
-            if let Some(name) = &initial {
-                let now = self.query.now;
-                let universal = self.query.zones.resolve(&name.id).is_some_and(|zone| {
+            && let Some(hour) = self.whole_at(digits)
+            && self.get(after).is_none_or(|w| w.alt.unit.is_none())
+            && initial.is_none_or(|name| {
+                self.query.zones.resolve(&name.id).is_some_and(|zone| {
+                    let now = self.query.now;
                     zone.to_offset(now).seconds() == 0
                         && zone.preceding(now).next().is_none()
                         && zone.following(now).next().is_none()
-                });
-                if !universal {
-                    return Ok(initial);
-                }
-            }
-            let sign = if self.is("-") { "-" } else { "+" };
-            self.step();
-            self.step();
-            let minute = if self.take(":") {
-                let n = self
-                    .whole_at(0)
-                    .ok_or_else(|| self.failure(Reason::Syntax))?;
-                self.step();
+                })
+            })
+        {
+            i = after;
+            let minute = if self.get(i).is_some_and(|w| w.token.text == ":") {
+                i = i.saturating_add(1);
+                let n = self.whole_at(i).ok_or_else(|| {
+                    error(Reason::Syntax, self.get(i).map_or(start, |w| w.token.span))
+                })?;
+                i = i.saturating_add(1);
                 n
             } else {
                 0
             };
             if hour > 18 || minute >= 60 || hour == 18 && minute > 0 {
-                return Err(error(Reason::InvalidNumber, self.from(start)));
+                let end = self
+                    .get(i.saturating_sub(1))
+                    .map_or(start, |w| w.token.span);
+                return Err(error(Reason::InvalidNumber, start.union(end)));
             }
-            return Ok(Some(
-                self.parser
-                    .data
-                    .zones
-                    .name_of(&format!("{sign}{hour:02}:{minute:02}")),
-            ));
+            let id = format!("{}{hour:02}:{minute:02}", sign.token.text);
+            return Ok(Some((zones.name_of(&id), i)));
         }
-        Ok(initial)
+        Ok(initial.map(|name| (name.clone(), i)))
+    }
+    pub fn zone(&mut self, iso: bool) -> Result<Option<NamedZone>> {
+        let Some((zone, end)) = self.zone_at(0, iso)? else {
+            return Ok(None);
+        };
+        if self.has_at(end.saturating_sub(1), |p| matches!(p, ZoneLast)) {
+            self.penalty = self.penalty.saturating_sub(crate::weights::CLOCK_TIE);
+        }
+        self.at = self.at.saturating_add(end);
+        Ok(Some(zone))
     }
     pub(super) fn duration(
         &mut self,
@@ -87,25 +104,15 @@ impl Reader<'_> {
     ) -> Result<Value> {
         let mut output = None;
         let zero = digits.iter().all(Zero::is_zero);
-        let mut unit = self.parser.data.clock.as_str();
-        if short {
-            unit = self
-                .parser
-                .data
-                .units
-                .get(unit)
-                .and_then(|u| u.part.as_deref())
-                .ok_or_else(|| incompatible(span))?
-        }
+        let data = &self.parser.data;
+        let mut unit = data.clock.as_str();
         for (index, n) in digits.iter().enumerate() {
-            if index != 0 {
-                unit = self
-                    .parser
-                    .data
+            if index != 0 || short {
+                unit = data
                     .units
                     .get(unit)
                     .and_then(|u| u.part.as_deref())
-                    .ok_or_else(|| incompatible(span))?
+                    .ok_or_else(|| incompatible(span))?;
             }
             if !n.is_zero() || index == 0 && zero {
                 let amount = self.attach(
@@ -123,35 +130,26 @@ impl Reader<'_> {
         }
         output.ok_or_else(|| incompatible(span))
     }
-    pub fn starts_with_duration(&self, unit: &UnitSpelling) -> bool {
+    pub fn duration_dimension(&self) -> Option<&Dimension> {
         let data = &self.parser.data;
-        let Some((id, 1)) = unit.reading.factors.first() else {
-            return false;
-        };
-        data.units
-            .get(id)
-            .zip(data.units.get(&data.clock))
-            .is_some_and(|(first, clock)| first.dimension == clock.dimension)
+        Some(&data.units.get(&data.clock)?.dimension)
     }
-
-    fn clock_mark(&self) -> Option<bool> {
-        self.word()?.alt.roles().find_map(|(r, _)| {
-            if let Meridiem(before) = r {
-                Some(before)
-            } else {
-                None
-            }
+    pub fn duration_unit(&self, id: &str) -> bool {
+        let unit = self.parser.data.units.get(id);
+        unit.is_some_and(|u| self.duration_dimension() == Some(&u.dimension))
+    }
+    pub fn starts_with_duration(&self, unit: &UnitSpelling) -> bool {
+        matches!(unit.reading.factors.first(),Some((id,1)) if self.duration_unit(id))
+    }
+    fn clock_mark(&self, index: usize) -> Option<bool> {
+        self.get(index)?.alt.roles().find_map(|(r, _)| match r {
+            Meridiem(before) => Some(before),
+            _ => None,
         })
     }
-
     pub fn zone_follows(&self) -> bool {
-        self.get(1).is_some_and(|next| {
-            next.alt.zone.is_some()
-                || next
-                    .alt
-                    .has(|r| matches!(r, Production::Target | ZoneFirst))
-                    && self.get(2).is_some_and(|w| w.alt.zone.is_some())
-        })
+        let place = |n| self.get(n).is_some_and(|w| w.alt.zone.is_some());
+        place(1) || self.has_at(1, |r| matches!(r, Production::Target | ZoneFirst)) && place(2)
     }
 
     /// A question about the time may stand between a moment and its
@@ -161,7 +159,7 @@ impl Reader<'_> {
             && self.has(|p| matches!(p, CurrentMoment))
             && (self.zone_follows()
                 || match &left.node.kind {
-                    Expr::Time(_, Some(_)) | Expr::Convert(..) => true,
+                    Expr::SourceZone(..) | Expr::AtZone(..) => true,
                     Expr::Moment(_, zone) => zone.source.is_some(),
                     _ => false,
                 })
@@ -180,83 +178,34 @@ impl Reader<'_> {
             return self.clock_value(true);
         }
         let standalone = self.at == 0 || following_day;
-        if self.has(|p| matches!(p, ClockPrefix) || standalone && matches!(p, LeadingRate))
+        let leading = standalone && self.has(|p| matches!(p, LeadingRate));
+        let prefix = self.has(|p| matches!(p, ClockPrefix));
+        let weekday = (prefix || leading)
             && self.get(1).is_some_and(|w| {
                 w.alt.has(|p| matches!(p, WeekdayShift(_) | WeekOffset(_)))
                     || w.alt.uses.iter().any(|s| matches!(s, Sense::Weekday(_)))
-            })
-        {
+            });
+        let relative = self.has(|r| matches!(r, RelativePrefix(_)))
+            && self.get(2).is_some_and(|w| w.alt.unit.is_some());
+        let standalone_rate =
+            leading && !prefix && !relative && !self.has(|r| matches!(r, RangeMiddle));
+        if weekday || standalone_rate {
             let start = self.span();
             let at = self.at;
             self.step();
-            if let Some(mut day) = self.calendar()? {
-                day.node.span = self.from(start);
-                return Ok(Some(day));
+            let mut reading = self.calendar()?;
+            if reading.is_none() && standalone_rate {
+                reading = self.clock_value(false)?.filter(|t| t.kind() == Kind::Time);
+            }
+            if let Some(mut value) = reading {
+                value.node.span = self.from(start);
+                return Ok(Some(value));
             }
             self.at = at;
         }
-        if self.at == 0
-            && self.has(|r| matches!(r, CurrentMoment | ZoneFirst))
-            && self.zone_follows()
-        {
-            let start = self.span();
-            let named_now = self.has(|p| matches!(p, CurrentMoment));
-            let mut now = self.reference(start, false)?;
-            self.step();
-            if self.has(|r| matches!(r, Production::Target)) {
-                self.step();
-            }
-            let place = self.span();
-            let zone = self
-                .zone(false)?
-                .ok_or_else(|| self.failure(Reason::Syntax))?;
-            // Two adjacent place names need a conversion word. A
-            // preposition can have the same spelling as the first place.
-            if self.word().is_some_and(|w| w.alt.zone.is_some()) {
-                return Err(error(Reason::UnknownWord, place));
-            }
-            // With an intervening place particle the complete trailing
-            // question supplies the reference instead of a leading word.
-            if self.has(|p| matches!(p, CurrentMoment))
-                && self.get(1).is_none()
-                && (!named_now || self.place_particle(place))
-            {
-                now.node.span = place.union(self.span());
-            }
-            return self
-                .convert(now, crate::Target::Zone(zone), self.from(start))
-                .map(Some);
-        }
-        if self.has(|r| matches!(r, RelativePrefix(_)))
-            && self.get(2).is_some_and(|w| w.alt.unit.is_some())
-        {
-            return Ok(None);
-        }
-        if standalone
-            && self.has(|p| matches!(p, LeadingRate))
-            && !self.has(|p| matches!(p, ClockPrefix | RangeMiddle))
-        {
-            let start = self.span();
-            let at = self.at;
-            self.step();
-            if let Some(mut day) = self.calendar()? {
-                day.node.span = self.from(start);
-                return Ok(Some(day));
-            }
-            if let Some(mut t) = self.clock_value(false)?
-                && t.kind() == Kind::Time
-            {
-                t.node.span = self.from(start);
-                return Ok(Some(t));
-            }
-            self.at = at;
-        }
-        // A relative date can share a name with a part of the day.
-        // A following clock prefix starts a separate time reading.
-        if self.has(|p| matches!(p, RelativeDay))
-            && self
-                .get(1)
-                .is_some_and(|w| w.alt.has(|p| matches!(p, ClockPrefix)))
+        if relative
+            || self.has(|p| matches!(p, RelativeDay))
+                && self.has_at(1, |p| matches!(p, ClockPrefix))
         {
             return Ok(None);
         }
@@ -268,11 +217,7 @@ impl Reader<'_> {
     }
     fn minutes_after_hour(&mut self, marked: bool, part: bool) -> Option<i32> {
         if self.has(|r| matches!(r, PartSuffix))
-            && (marked
-                || part
-                || self
-                    .get(1)
-                    .is_some_and(|w| w.alt.has(|r| matches!(r, Meridiem(_) | Night))))
+            && (marked || part || self.has_at(1, |r| matches!(r, Meridiem(_) | Night)))
         {
             // The written fraction of the preceding hour takes priority
             // over a city with the same name before a destination.
@@ -281,9 +226,7 @@ impl Reader<'_> {
             return Some(30);
         }
         let minute = self.whole_at(0).filter(|m| marked && *m < 60)?;
-        let named = self
-            .get(1)
-            .is_some_and(|w| w.alt.has(|r| matches!(r, ClockMinute)));
+        let named = self.has_at(1, |r| matches!(r, ClockMinute));
         if !named
             && !self
                 .token()
@@ -300,15 +243,6 @@ impl Reader<'_> {
         }
         Some(minute)
     }
-    pub(super) fn place_particle(&self, place: Span) -> bool {
-        Span {
-            start: place.end,
-            end: self.span().start,
-        }
-        .text(&self.query.text)
-        .is_some_and(|s| !s.trim().is_empty())
-    }
-
     // The place suffix can double as the opening of a following
     // question. Include only the shared word in that place's span.
     pub(super) fn shared_zone_suffix(&self) -> Option<Span> {
@@ -317,10 +251,7 @@ impl Reader<'_> {
         (self.has(|p| matches!(p, CurrentMoment))
             && self
                 .parser
-                .words
-                .get(&folded_key(first))?
-                .iter()
-                .any(|w| matches!(w.sense, Sense::Role(ZoneLast, _))))
+                .role_in(&folded_key(first), |p| matches!(p, ZoneLast)))
         .then(|| Span {
             start: token.span.start,
             end: token
@@ -329,53 +260,33 @@ impl Reader<'_> {
                 .saturating_add(first.encode_utf16().count()),
         })
     }
-    pub(super) fn marked_zone(&mut self, iso: bool) -> Result<Option<NamedZone>> {
-        if self.has(|r| matches!(r, ZoneFirst)) && self.get(1).is_some_and(|w| w.alt.zone.is_some())
-        {
-            self.penalty = self.penalty.saturating_sub(crate::weights::EXPLICIT_ZONE);
-        }
-        self.zone(iso)
-    }
-    // A relation followed by two named zones introduces the source. With
-    // only a single zone it usually introduces a conversion instead.
+    /// An introduced place belongs to the clock only when another
+    /// destination follows it. An unmarked place names the source.
     pub(super) fn clock_zone(&mut self, iso: bool) -> Result<(Option<NamedZone>, Span)> {
-        let saved = (self.at, self.penalty);
-        let introduced = self.has(|p| matches!(p, Production::Target)) && self.zone_follows();
-        if introduced {
+        let mut source = false;
+        if self.has(|p| matches!(p, Production::Target))
+            && let Some((_, mut i)) = self.zone_at(1, false)?
+        {
+            while self.has_at(i, |p| {
+                matches!(p, Production::Target | CurrentMoment | ZoneFirst | ZoneLast)
+            }) && self.get(i).is_some_and(|w| w.alt.zone.is_none())
+            {
+                i = i.saturating_add(1);
+            }
+            source = self.get(i).is_some_and(|w| w.alt.zone.is_some());
+        }
+        if source {
             self.step();
         }
-        let mut zone = self.marked_zone(iso)?;
-        if introduced {
-            // Read the complete name, including a possible numeric offset,
-            // before deciding whether a second place follows.
-            let source = zone.is_some()
-                && self.word().is_some_and(|w| {
-                    w.alt
-                        .has(|p| matches!(p, Production::Target | CurrentMoment))
-                        || w.alt.zone.is_some()
-                });
-            if source {
-                self.penalty = self.penalty.saturating_sub(crate::weights::EXPLICIT_ZONE);
-            } else {
-                (self.at, self.penalty) = saved;
-                // The same word can itself mark a source zone.
-                zone = self.marked_zone(iso)?;
-            }
+        if source || self.has(|r| matches!(r, ZoneFirst)) && self.zone_follows() {
+            self.penalty = self.penalty.saturating_sub(crate::weights::EXPLICIT_ZONE);
         }
+        let zone = self.zone(iso)?;
         let mut last = self.previous();
         if zone.is_some()
             && let Some(suffix) = self.shared_zone_suffix()
         {
             last = last.union(suffix);
-        }
-        if zone.is_some()
-            && self.has(|r| matches!(r, CurrentMoment))
-            && self
-                .get(1)
-                .is_some_and(|w| w.alt.has(|r| matches!(r, Production::Target)))
-            && self.get(2).is_some_and(|w| w.alt.zone.is_some())
-        {
-            self.step();
         }
         Ok((zone, last))
     }
@@ -408,23 +319,62 @@ impl Reader<'_> {
         self.step();
         Ok(field)
     }
+    // Periods and prefixes can also be complete words in their own right.
+    // They introduce a clock only together with an hour.
+    pub fn clock_at(&self, index: usize) -> Option<ClockStart> {
+        let before = self.clock_mark(index);
+        let night = self.get(index)?.alt.has(|r| matches!(r, Night));
+        let field = index.saturating_add(usize::from(before.is_some() || night));
+        let prefix = self
+            .get(field)?
+            .alt
+            .roles()
+            .find_map(|(p, n)| matches!(p, ClockPrefix).then_some(n.unwrap_or_default()));
+        let hour_at = field.saturating_add(usize::from(prefix.is_some()));
+        let w = self.get(hour_at)?;
+        let clock = w.numeric() || w.alt.has(|p| matches!(p, ClockHour(_) | HalfClock));
+        clock.then_some(ClockStart {
+            hour_at,
+            before,
+            night,
+            prefix,
+        })
+    }
+    pub fn place_before_clock(&self, index: usize) -> bool {
+        let Ok(Some((_, end))) = self.zone_at(index, false) else {
+            return false;
+        };
+        let joined = self.has_at(end, |p| matches!(p, Infix(..)));
+        self.clock_at(end.saturating_add(usize::from(joined)))
+            .is_some()
+    }
+    pub fn source_clock(&mut self) -> Result<Value> {
+        let start = self.span();
+        let zone = self.zone(false)?;
+        self.skip_role(|p| matches!(p, Infix(..)));
+        let mut value = self
+            .read_clock(true, zone)
+            .map_err(|mut e| {
+                if e.reason == Reason::InvalidNumber {
+                    e.span = start.union(e.span);
+                }
+                e
+            })?
+            .ok_or_else(|| error(Reason::UnknownWord, start))?;
+        value.node.span = self.from(start);
+        Ok(value)
+    }
     pub fn clock_value(&mut self, iso: bool) -> Result<Option<Value>> {
-        if self.word().is_none() {
+        self.read_clock(iso, None)
+    }
+    fn read_clock(&mut self, iso: bool, source: Option<NamedZone>) -> Result<Option<Value>> {
+        let Some(head) = self.clock_at(0) else {
             return Ok(None);
         };
         let start = self.span();
         let saved = self.at;
-        let mut before = self.clock_mark();
-        let night = self.has(|r| matches!(r, Night));
-        if before.is_some() || night {
-            self.step()
-        }
-        let prefix = self
-            .word()
-            .and_then(|w| w.alt.roles().find(|(p, _)| matches!(p, ClockPrefix)));
-        if prefix.is_some() {
-            self.step()
-        }
+        self.at = saved.saturating_add(head.hour_at);
+        let (mut before, night, prefix) = (head.before, head.night, head.prefix);
         let mut minute = 0;
         let mut second = 0;
         let mut seconds = None;
@@ -489,9 +439,7 @@ impl Reader<'_> {
             && self.has(|r| matches!(r, ClockSuffix))
             && self.has(|r| matches!(r, Ordinal))
             && self.get(1).is_some_and(|w| w.token.value().is_some())
-            && self
-                .get(2)
-                .is_some_and(|w| w.alt.has(|r| matches!(r, Percentage)))
+            && self.has_at(2, |r| matches!(r, Percentage))
         {
             self.at = saved;
             return Ok(None);
@@ -511,7 +459,7 @@ impl Reader<'_> {
         }
         if before.is_none()
             && !night
-            && let Some(mark) = self.clock_mark()
+            && let Some(mark) = self.clock_mark(0)
         {
             before = Some(mark);
             self.step()
@@ -526,10 +474,7 @@ impl Reader<'_> {
             self.at = saved;
             return Ok(None);
         }
-        let shift = suffix
-            .and_then(|(_, n)| n)
-            .or_else(|| prefix.and_then(|(_, n)| n))
-            .unwrap_or_default();
+        let shift = suffix.and_then(|(_, n)| n).or(prefix).unwrap_or_default();
         if shift != 0 && (1..=12).contains(&hour) && !leading_zero && !fixed {
             hour = if before.is_some() || night {
                 hour.saturating_add(shift)
@@ -556,9 +501,7 @@ impl Reader<'_> {
         let literal = self.from(start);
         let explicit_target = self.has(|r| matches!(r, Production::Target))
             && !self.has(|r| matches!(r, ZoneFirst))
-            && !self
-                .get(2)
-                .is_some_and(|w| w.alt.has(|r| matches!(r, ZoneLast)))
+            && !self.has_at(2, |r| matches!(r, ZoneLast))
             && self.zone_follows();
         let timestamp = self.words.get(..saved).is_some_and(|prefix| match prefix {
             [.., marker] if marker.alt.has(|p| matches!(p, TimeSeparator)) => true,
@@ -573,14 +516,9 @@ impl Reader<'_> {
         // An elapsed field after a relative duration has no source
         // place. A following place converts the resulting moment.
         let bare = colon && !iso && before.is_none() && prefix.is_none() && suffix.is_none();
-        let (zone, last) = if self.elapsed
-            && bare
-            && self
-                .words
-                .first()
-                .is_some_and(|w| w.alt.has(|p| matches!(p, RelativePrefix(_))))
-        {
-            (None, self.previous())
+        let relative_part = bare && self.relative_amount;
+        let (zone, last) = if source.is_some() || relative_part {
+            (source, self.previous())
         } else {
             self.clock_zone(timestamp)?
         };
@@ -633,9 +571,7 @@ impl Reader<'_> {
         // A list of units after the fields names a compound target.
         // A single unit specifies the scale of the fields themselves.
         let list = stated
-            && self
-                .get(1)
-                .is_some_and(|w| w.alt.has(|r| matches!(r, TargetList)))
+            && self.has_at(1, |r| matches!(r, TargetList))
             && self
                 .unit_after(2)
                 .is_some_and(|s| self.starts_with_duration(s));
@@ -667,12 +603,10 @@ impl Reader<'_> {
         let per = slash
             && !self.has(|p| matches!(p, Production::Target))
             && self.get(1).is_some_and(|w| w.alt.unit.is_some());
-        let target = !(1..=2).any(|i| {
-            self.get(i)
-                .is_some_and(|w| w.alt.has(|p| matches!(p, RangeEndSuffix)))
-        }) && (self.has(|r| matches!(r, TargetForm))
-            || self.has(|r| matches!(r, Production::Target))
-                && self.get(1).is_some_and(|w| w.alt.unit.is_some()));
+        let target = !(1..=2).any(|i| self.has_at(i, |p| matches!(p, RangeEndSuffix)))
+            && (self.has(|r| matches!(r, TargetForm))
+                || self.has(|r| matches!(r, Production::Target))
+                    && self.get(1).is_some_and(|w| w.alt.unit.is_some()));
         let start_duration = previous.is_some_and(|w| {
             matches!(w.token.text.as_str(), "*" | "/")
                 || w.alt.has(|p| matches!(p, Lasting))
@@ -687,7 +621,8 @@ impl Reader<'_> {
         });
         let elapsed = open
             && !day_adjacent
-            && (self.elapsed && !ending_interval && !interval
+            && (relative_part
+                || self.elapsed && !ending_interval && !interval
                 || hour >= 24
                 || per
                 || slash
@@ -738,12 +673,8 @@ impl Reader<'_> {
         }
         let time =
             clock(hour, minute, second).ok_or_else(|| error(Reason::InvalidNumber, clock_span))?;
-        let mut value = Value::new(Expr::Time(time, zone), clock_span, Shape::of(Kind::Time));
-        // With a place already named before the clock, the place
-        // after it is a destination outside the clock's source span.
-        if saved > 0 && self.words.first().is_some_and(|w| w.alt.zone.is_some()) {
-            value.node.span = literal;
-        }
+        let mut value = Value::new(Expr::Time(time), clock_span, Shape::of(Kind::Time))
+            .local(zone, clock_span)?;
         // An initial word asking for the time is outside an
         // interval whose hours are marked by trailing particles.
         if prefix.is_some()
@@ -755,16 +686,11 @@ impl Reader<'_> {
         {
             value.node.span.start = digits.token.span.start;
         }
+        let previous = self.words.get(..saved).unwrap_or_default();
         let repeated_suffix = suffix.is_some()
             && colon
-            && saved
-                .checked_sub(1)
-                .and_then(|i| self.words.get(i))
-                .is_some_and(|w| w.alt.has(|r| matches!(r, RangeMiddle)))
-            && saved
-                .checked_sub(2)
-                .and_then(|i| self.words.get(i))
-                .is_some_and(|w| w.alt.has(|r| matches!(r, ClockSuffix)));
+            && matches!(previous, [.., clock, connector] if clock.alt.has(|r| matches!(r, ClockSuffix))
+                && connector.alt.has(|r| matches!(r, RangeMiddle)));
         if repeated_suffix || prefix.is_some() && (colon || shift != 0) {
             self.penalty = self.penalty.saturating_sub(crate::weights::CLOCK_MARKERS);
         }
@@ -785,22 +711,15 @@ impl Reader<'_> {
 }
 
 fn previous_day(reader: &Reader<'_>, saved: usize) -> bool {
-    if saved
-        .checked_sub(1)
-        .and_then(|i| reader.words.get(i))
-        .is_some_and(|w| matches!(w.token.text.as_str(), "+" | "-" | "*" | "/"))
-    {
+    let prior = reader.words.get(..saved).unwrap_or_default();
+    if matches!(prior, [.., w] if matches!(w.token.text.as_str(), "+" | "-" | "*" | "/")) {
         return false;
     }
-    reader.words.iter().take(saved).rev().take(6).any(|w| {
+    prior.iter().rev().take(6).any(|w| {
         w.alt.has(|p| matches!(p, RelativeDay | TimeSeparator))
             || w.alt
                 .uses
                 .iter()
                 .any(|s| matches!(s, Sense::Month(_) | Sense::Weekday(_)))
-    }) || saved >= 5
-        && saved
-            .checked_sub(2)
-            .and_then(|i| reader.words.get(i))
-            .is_some_and(|w| w.token.text == "-")
+    }) || matches!(prior, [.., _, _, _, mark, _] if mark.token.text == "-")
 }

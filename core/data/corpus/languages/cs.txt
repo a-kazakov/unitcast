@@ -88,19 +88,19 @@ tři čtvrtě hodiny v minutách | (3 ÷ 4) hours → minutes
 1 hodina 20 minut v sekundách | 1 hour + 20 minutes → seconds
 2 dny v hodinách | 2 days → hours
 15:00 tokijského času | December 31, 2026, 15:00 Tokyo
-15:00 pražského času v New Yorku | December 30, 2026, 15:00 Prague → New York
-15:00 v Tokiu | December 30, 2026, 15:00 Berlin → Tokyo
-kolik je hodin v Tokiu | December 30, 2026, 19:00 Berlin → Tokyo
-kolik je teď hodin v New Yorku | December 30, 2026, 19:00 Berlin → New York
-kolik je hodin v Londýně | December 30, 2026, 19:00 Berlin → London, United Kingdom
-čas v Moskvě | December 30, 2026, 19:00 Berlin → Moscow
-aktuální čas v Pekingu | December 30, 2026, 19:00 Berlin → Beijing
-9 ráno v Londýně | December 30, 2026, 9:00 Berlin → London, United Kingdom
-9 hodin ráno v Paříži | December 30, 2026, 9:00 Berlin → Paris
-3 odpoledne | December 30, 2026, 15:00 Berlin
-ve 3 odpoledne | December 30, 2026, 15:00 Berlin
-ve tři odpoledne | December 30, 2026, 15:00 Berlin
-v 15 h v Praze | December 30, 2026, 15:00 Berlin → Prague
+15:00 pražského času v New Yorku | December 30, 2026, 15:00 Prague at time zone New York
+15:00 v Tokiu | December 30, 2026, 15:00 Berlin at time zone Tokyo
+kolik je hodin v Tokiu | now at time zone Tokyo
+kolik je teď hodin v New Yorku | now at time zone New York
+kolik je hodin v Londýně | now at time zone London, United Kingdom
+čas v Moskvě | now at time zone Moscow
+aktuální čas v Pekingu | now at time zone Beijing
+9 ráno v Londýně | December 30, 2026, 9:00 Berlin at time zone London, United Kingdom
+9 hodin ráno v Paříži | December 30, 2026, 9:00 Berlin at time zone Paris
+3 odpoledne | 15:00
+ve 3 odpoledne | 15:00
+ve tři odpoledne | 15:00
+v 15 h v Praze | December 30, 2026, 15:00 Berlin at time zone Prague
 zítra v 15:00 | December 31, 2026, 15:00 Berlin
 v pátek ve 20:00 | January 1, 2027, 20:00 Berlin
 příští pondělí | January 4, 2027
@@ -111,8 +111,8 @@ za 3 dny | December 30, 2026 + 3 days
 před 3 dny | December 30, 2026 − 3 days
 za týden | December 30, 2026 + 1 week
 před dvěma týdny | December 30, 2026 − 2 weeks
-za hodinu | December 30, 2026, 19:00 Berlin + 1 hour
-za 2 hodiny | December 30, 2026, 19:00 Berlin + 2 hours
+za hodinu | now + 1 hour
+za 2 hodiny | now + 2 hours
 3 dny zpátky | December 30, 2026 − 3 days
 od 9:00 do 17:30 | 17:30 − 9:00
 od 1. ledna do 15. března | March 15, 2027 − January 1, 2027
@@ -132,24 +132,24 @@ třetina z 90 | 1 ÷ 3 × 90
 2 mil Kč v eurech | 2 000 000 CZK → EUR
 5 mil. eur v korunách | 5 000 000 EUR → CZK
 kolik eur je 1000 Kč | 1000 CZK → EUR
-kolik je hodin v Bratislavě | December 30, 2026, 19:00 Berlin → Bratislava
-kolik je hodin v Brně | December 30, 2026, 19:00 Berlin → Brno
-kolik je hodin ve Vídni | December 30, 2026, 19:00 Berlin → Vienna
-kolik je hodin ve Varšavě | December 30, 2026, 19:00 Berlin → Warsaw
-kolik je hodin v Los Angeles | December 30, 2026, 19:00 Berlin → Los Angeles
-kolik je hodin v Chicagu | December 30, 2026, 19:00 Berlin → Chicago
-kolik je hodin v Aténách | December 30, 2026, 19:00 Berlin → Athens, Greece
-kolik je hodin v Mnichově | December 30, 2026, 19:00 Berlin → Munich
-kolik je hodin v Ženevě | December 30, 2026, 19:00 Berlin → Geneva
-kolik je hodin v San Franciscu | December 30, 2026, 19:00 Berlin → San Francisco
+kolik je hodin v Bratislavě | now at time zone Bratislava
+kolik je hodin v Brně | now at time zone Brno
+kolik je hodin ve Vídni | now at time zone Vienna
+kolik je hodin ve Varšavě | now at time zone Warsaw
+kolik je hodin v Los Angeles | now at time zone Los Angeles
+kolik je hodin v Chicagu | now at time zone Chicago
+kolik je hodin v Aténách | now at time zone Athens, Greece
+kolik je hodin v Mnichově | now at time zone Munich
+kolik je hodin v Ženevě | now at time zone Geneva
+kolik je hodin v San Franciscu | now at time zone San Francisco
 18:00 moskevského času | December 30, 2026, 18:00 Moscow
-v osm večer | December 30, 2026, 20:00 Berlin
+v osm večer | 20:00
 zitra v 8 rano | December 31, 2026, 8:00 Berlin
 ctvrt hodiny v minutach | (1 ÷ 4) hours → minutes
 1,5 metru ve stopách | 1,5 meters → feet
 sin(30 stupňů) | sin(30 degrees)
 500 kcal na 100 g | 500 kilocalories ÷ 100 grams
-za čtvrt hodiny | December 30, 2026, 19:00 Berlin + (1 ÷ 4) hours
+za čtvrt hodiny | now + (1 ÷ 4) hours
 200 Kč na osobu * 4 osoby | 200 CZK/person × 4 people
 12,5 % z 1 200 Kč | 12,5% × 1200 CZK
 kolik gramů má libra | 1 pound → grams
@@ -161,7 +161,7 @@ kolik metrů je míle | 1 mile → meters
 40 000 Kč měsíčně v eurech za rok | 40 000 CZK/30 days → EUR/365 days (EUR/yr)
 120 Kč za 6 ks | 120 CZK ÷ 6 pieces
 50 km v hodině | 50 kilometers/hour
-v 15 h v Tokiu | December 30, 2026, 15:00 Berlin → Tokyo
+v 15 h v Tokiu | December 30, 2026, 15:00 Berlin at time zone Tokyo
 8 hodin po 200 Kč za hodinu | 8 hours × 200 CZK/hour
 kolik cm má palec | 1 inch → centimeters
 kolik gramů je v libře | 1 pound → grams
@@ -169,10 +169,10 @@ od 9 do 17 hodin | 17:00 − 9:00
 17 hodin | 17 hours
 od 9:00 do 17 hodin | 17:00 − 9:00
 od 9 do 17 h | 17:00 − 9:00
-17 hodin v Tokiu | December 30, 2026, 17:00 Berlin → Tokyo
+17 hodin v Tokiu | December 30, 2026, 17:00 Berlin at time zone Tokyo
 týden v hodinách | 1 week → hours
 24. 12. | December 24, 2027
-půl 8 večer | December 30, 2026, 19:30 Berlin
+půl 8 večer | 19:30
 kolik dní zbývá do 1. června | June 1, 2027 − December 30, 2026 → days
 kolik hodin od 9:30 do 17:15 | 17:15 − 9:30 → hours
 mezi 1. březnem a 15. květnem | May 15, 2027 − March 1, 2027

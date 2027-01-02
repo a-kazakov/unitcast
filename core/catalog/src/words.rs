@@ -452,6 +452,7 @@ impl Catalog {
                 .collect::<BTreeMap<_, _>>(),
             spellings,
             clock: self.clock.clone(),
+            day: self.day.clone(),
             angles: self.angles.clone(),
             circular: self.circular.clone(),
             languages,

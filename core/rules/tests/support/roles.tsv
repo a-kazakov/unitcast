@@ -1,4 +1,5 @@
 kiomzorke	how-many-unit
+kiomzorkage	how-many-unit
 wo kota	share
 kurblips than	more-than
 share	share
@@ -49,6 +50,9 @@ la	silent
 la	per
 poi	from-after
 gise	until-after
+…	until
+…₁₂	range-clock	12
+…₂₄	range-clock	24
 percenta	percent-of
 pote	per
 pote	at
@@ -84,3 +88,5 @@ zorge	for
 zorge	per
 sentaro	decimals-after	1
 in fraction	fraction
+in region	at-zone
+clock	time-form

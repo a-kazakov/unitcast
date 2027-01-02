@@ -6,8 +6,8 @@
 100块换美元 | 100 CNY → USD
 100人民币等于多少美元 | 100 CNY → USD
 明天下午3点 | December 31, 2026, 15:00 Berlin
-東京時間 | December 30, 2026, 19:00 Berlin → Tokyo
-东京现在几点 | December 30, 2026, 19:00 Berlin → Tokyo
+東京時間 | now at time zone Tokyo
+东京现在几点 | now at time zone Tokyo
 北京时间下午3点30分 | December 31, 2026, 15:30 Beijing
 100的20% | 20% × 100
 3天后 | December 30, 2026 + 3 days
@@ -31,11 +31,11 @@
 1万2000日元换人民币 | 12,000 JPY → CNY
 一磅等于多少克 | 1 pound → grams
 10英寸是多少厘米 | 10 inches → centimeters
-纽约现在几点 | December 30, 2026, 19:00 Berlin → New York
+纽约现在几点 | now at time zone New York
 100加20 | 100 + 20
-8小时后 | December 30, 2026, 19:00 Berlin + 8 hours
+8小时后 | now + 8 hours
 100萬日圓等於多少台幣 | 1,000,000 JPY → TWD
-下午三点半 | December 30, 2026, 15:30 Berlin
+下午三点半 | 15:30
 300平方呎是幾平方米 | 300 feet^2 → meters^2
 1公里等于几米 | 1 kilometer → meters
 5元每公斤 | 5 CNY/kilogram
@@ -46,12 +46,12 @@
 100马力等于多少千瓦 | 100 metric horsepower → kilowatts
 每小时六十公里 | 60 kilometers/hour
 每人100元 | 100 CNY/person
-西雅图现在几点 | December 30, 2026, 19:00 Berlin → Seattle
-晚上8点 | December 30, 2026, 20:00 Berlin
+西雅图现在几点 | now at time zone Seattle
+晚上8点 | 20:00
 3块5毛 | 3 CNY + 5 jiao
-晚上12点 | December 30, 2026, 0:00 Berlin
-西雅图下午3点是伦敦几点 | December 30, 2026, 15:00 Seattle → London, United Kingdom
-西雅图下午3点 伦敦几点 | December 30, 2026, 15:00 Seattle → London, United Kingdom
+晚上12点 | 0:00
+西雅图下午3点是伦敦几点 | December 30, 2026, 15:00 Seattle at time zone London, United Kingdom
+西雅图下午3点 伦敦几点 | December 30, 2026, 15:00 Seattle at time zone London, United Kingdom
 时速60英里行驶240英里 | 240 miles ÷ 60 miles/hour
 时速60英里 | 60 miles/hour
 以每小时60公里行驶240公里 | 240 kilometers ÷ 60 kilometers/hour

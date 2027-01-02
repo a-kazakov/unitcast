@@ -36,12 +36,12 @@ mil e quinhentos euros em reais | 1500 EUR → BRL
 100 cavalos em kW | 100 metric horsepower → kilowatts
 1 arroba em kg | 15 kilograms → kilograms
 15h horário de Tóquio | December 31, 2026, 15:00 Tokyo
-10h de Brasília em Lisboa | December 30, 2026, 10:00 Brasilia → Lisbon
-que horas são em Tóquio | December 30, 2026, 19:00 Berlin → Tokyo
-que horas são em Nova York | December 30, 2026, 19:00 Berlin → New York
-que horas são no Rio | December 30, 2026, 19:00 Berlin → Rio de Janeiro
-9 da manhã em Londres | December 30, 2026, 9:00 Berlin → London, United Kingdom
-às três da tarde | December 30, 2026, 15:00 Berlin
+10h de Brasília em Lisboa | December 30, 2026, 10:00 Brasilia at time zone Lisbon
+que horas são em Tóquio | now at time zone Tokyo
+que horas são em Nova York | now at time zone New York
+que horas são no Rio | now at time zone Rio de Janeiro
+9 da manhã em Londres | December 30, 2026, 9:00 Berlin at time zone London, United Kingdom
+às três da tarde | 15:00
 amanhã às 15h | December 31, 2026, 15:00 Berlin
 próxima segunda-feira | January 4, 2027
 15 de janeiro de 2026 | January 15, 2026
@@ -64,9 +64,9 @@ desconto de 20% em 80 reais | 80 BRL − 20% × 80 BRL
 antes de ontem | December 28, 2026
 5 reais e 50 centavos | 5 BRL + 50 Brazilian centavos
 amanhã às 15 | December 31, 2026, 15:00 Berlin
-15h em Seattle que horas são em Londres | December 30, 2026, 15:00 Seattle → London, United Kingdom
+15h em Seattle que horas são em Londres | December 30, 2026, 15:00 Seattle at time zone London, United Kingdom
 a 60 km/h 240 km | 240 kilometers ÷ 60 kilometers/hour
-15h em Seattle são que horas em Londres | December 30, 2026, 15:00 Seattle → London, United Kingdom
+15h em Seattle são que horas em Londres | December 30, 2026, 15:00 Seattle at time zone London, United Kingdom
 2 milhões e meio de reais | 2.500.000 BRL
 2 horas e meia | 2 hours + 0,5 hours
 2 mil e quinhentos reais em dólares | 2500 BRL → dólares (USD)

@@ -21,9 +21,9 @@
 ১২০ টাকা প্রতি কেজি * ৩ কেজি | 120 BDT/kilogram × 3 kilograms
 টোকিওতে বিকেল ৫টা | December 31, 2026, 5:00 pm Tokyo
 বিকেল ৫টা টোকিও | December 31, 2026, 5:00 pm Tokyo
-নিউইয়র্কে এখন কয়টা বাজে | December 30, 2026, 7:00 pm Berlin → New York
-লন্ডনে এখন সময় কত | December 30, 2026, 7:00 pm Berlin → London, United Kingdom
-টোকিওর সময় | December 30, 2026, 7:00 pm Berlin → Tokyo
+নিউইয়র্কে এখন কয়টা বাজে | now at time zone New York
+লন্ডনে এখন সময় কত | now at time zone London, United Kingdom
+টোকিওর সময় | now at time zone Tokyo
 কাল সকাল ৯টায় | December 31, 2026, 9:00 am Berlin
 ২১শে ফেব্রুয়ারি ২০২৭ | February 21, 2027
 ৩ দিন পর | December 30, 2026 + 3 days
@@ -35,11 +35,11 @@
 ১ ভরি কত গ্রাম | 1 tola → grams
 সাড়ে তিন ঘণ্টা মিনিটে | 3.5 hours → minutes
 ৫০০-র ২০% | 20% × 500
-এখন মুম্বইতে কটা বাজে | December 30, 2026, 7:00 pm Berlin → India
-রাত ১২টা | December 30, 2026, 12:00 am Berlin
+এখন মুম্বইতে কটা বাজে | now at time zone India
+রাত ১২টা | 12:00 am
 ঘণ্টায় ৬০ কিমি | 60 kilometers/hour
 কেজিতে ১০০ টাকা | 100 BDT/kilogram
-সিয়াটলে বিকাল ৩টা লন্ডনে কয়টা বাজে | December 30, 2026, 3:00 pm Seattle → London, United Kingdom
+সিয়াটলে বিকাল ৩টা লন্ডনে কয়টা বাজে | December 30, 2026, 3:00 pm Seattle at time zone London, United Kingdom
 ঘণ্টায় ৬০ কিমি বেগে ২৪০ কিমি | 240 kilometers ÷ 60 kilometers/hour
 আড়াই লাখ টাকা | 250,000 BDT
 ১ বিঘা কত শতক | 1 Bengali bigha → acre cents

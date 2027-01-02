@@ -20,16 +20,16 @@
 خمسة وعشرون كيلو بالرطل | 25 kilograms → pounds
 مئة دولار بالجنيه | 100 USD → جنيه (EGP)
 ١٬٢٣٤٫٥٦ يورو بالدولار | 1234.56 EUR → USD
-الوقت في طوكيو | December 30, 2026, 7:00 pm Berlin → Tokyo
+الوقت في طوكيو | now at time zone Tokyo
 يوم الاثنين القادم | January 4, 2027
 100 حصان بالكيلوواط | 100 metric horsepower → kilowatts
 5 كيلو بالباوند | 5 kilograms → pounds
 3 أكواب بالمل | 3 US cups → milliliters
 بعد يومين | December 30, 2026 + 2 days
-قبل ساعتين | December 30, 2026, 7:00 pm Berlin − 2 hours
-بعد ساعة | December 30, 2026, 7:00 pm Berlin + 1 hour
+قبل ساعتين | now − 2 hours
+بعد ساعة | now + 1 hour
 يومين | 2 days
-كم الساعة في نيويورك | December 30, 2026, 7:00 pm Berlin → New York
+كم الساعة في نيويورك | now at time zone New York
 كم سم في 10 بوصة | 10 inches → centimeters
 نصف ساعة بالدقائق | (1 ÷ 2) hours → minutes
 180 باوند بالكيلو | 180 pounds → kilograms
@@ -40,12 +40,12 @@
 100 ريال في اليوم بالدولار | 100 SAR/day → USD/day
 جذر 16 | sqrt(16)
 5 أطنان بالكيلو | 5 metric tons → kilograms
-الوقت في سياتل | December 30, 2026, 7:00 pm Berlin → Seattle
+الوقت في سياتل | now at time zone Seattle
 100 ريال للكيلو | 100 SAR/kilogram
 100 كيلو في الساعة | 100 kilometers/hour
 500 غرام ب10 دولار للكيلو | 500 grams × 10 USD/kilogram
 غدا الساعة 3 | December 31, 2026, 3:00 am Berlin
-الساعة 3 مساء في سياتل كم الساعة في لندن | December 30, 2026, 3:00 pm Seattle → London, United Kingdom
+الساعة 3 مساء في سياتل كم الساعة في لندن | December 30, 2026, 3:00 pm Seattle at time zone London, United Kingdom
 بسرعة 60 كم/س 240 كم | 240 kilometers ÷ 60 kilometers/hour
 2 مليون ونصف دولار | 2,500,000 USD
 كم غرام في الرطل | 1 pound → grams

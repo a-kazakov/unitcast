@@ -70,6 +70,8 @@ oclock: -
 oclock-before: ngo-, ngo_, ngo
 and-half: nohhafu, nengxenye
 past-oclock: -
+at-zone: kuzoni yesikhathi
+time-form: isikhathi
 zone-before: sase_, sase-, isikhathi sase_, isikhathi sase-, ngesikhathi sase_, ngesikhathi sase-, isikhathi sa_, ngesikhathi sa_
 zone-after: -
 weekday 1: Msombuluko, ngoMsombuluko

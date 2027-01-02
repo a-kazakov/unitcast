@@ -79,19 +79,19 @@ háromnegyed óra percben | 0,75 hours → minutes
 2 nap órában | 2 days → hours
 15:00 tokiói idő szerint | December 31, 2026, 15:00 Tokyo
 15:00 tokiói idő | December 31, 2026, 15:00 Tokyo
-15:00 magyar idő szerint New Yorkban | December 30, 2026, 15:00 Budapest → New York
+15:00 magyar idő szerint New Yorkban | December 30, 2026, 15:00 Budapest at time zone New York
 15:00 Londonban | December 30, 2026, 15:00 London, United Kingdom
-hány óra van Tokióban | December 30, 2026, 19:00 Berlin → Tokyo
-hány óra van most New Yorkban | December 30, 2026, 19:00 Berlin → New York
-mennyi az idő Londonban | December 30, 2026, 19:00 Berlin → London, United Kingdom
-mennyi az idő Moszkvában | December 30, 2026, 19:00 Berlin → Moscow
-pontos idő Budapesten | December 30, 2026, 19:00 Berlin → Budapest
-idő Párizsban | December 30, 2026, 19:00 Berlin → Paris
+hány óra van Tokióban | now at time zone Tokyo
+hány óra van most New Yorkban | now at time zone New York
+mennyi az idő Londonban | now at time zone London, United Kingdom
+mennyi az idő Moszkvában | now at time zone Moscow
+pontos idő Budapesten | now at time zone Budapest
+idő Párizsban | now at time zone Paris
 délután 3 órakor Londonban | December 30, 2026, 15:00 London, United Kingdom
-délután 3-kor | December 30, 2026, 15:00 Berlin
+délután 3-kor | 15:00
 reggel 9-kor Londonban | December 30, 2026, 9:00 London, United Kingdom
 este 8 Bécsben | December 30, 2026, 20:00 Vienna
-15 órakor | December 30, 2026, 15:00 Berlin
+15 órakor | 15:00
 holnap 15:00 | December 31, 2026, 15:00 Berlin
 holnap 15:00-kor | December 31, 2026, 15:00 Berlin
 holnap délután 3-kor | December 31, 2026, 15:00 Berlin
@@ -105,7 +105,7 @@ május 1-jén | May 1, 2027
 3 nappal ezelőtt | December 30, 2026 − 3 days
 egy hét múlva | December 30, 2026 + 1 week
 két héttel ezelőtt | December 30, 2026 − 2 weeks
-2 óra múlva | December 30, 2026, 19:00 Berlin + 2 hours
+2 óra múlva | now + 2 hours
 3 napja | December 30, 2026 − 3 days
 9:00-tól 17:30-ig | 17:30 − 9:00
 január 1-től március 15-ig | March 15, 2027 − January 1, 2027
@@ -125,14 +125,14 @@ szinusz 30 fok | sin(30 degrees)
 255 kettes számrendszerben | 255 → base 2
 4 x 5 méter | 4 × 5 meters
 hány perc az 2 óra | 2 hours → minutes
-hány óra van Szegeden | December 30, 2026, 19:00 Berlin → Szeged
-hány óra van Bukarestben | December 30, 2026, 19:00 Berlin → Bucharest
-hány óra van Los Angelesben | December 30, 2026, 19:00 Berlin → Los Angeles
-hány óra van San Franciscóban | December 30, 2026, 19:00 Berlin → San Francisco
-hány óra van Pécsett | December 30, 2026, 19:00 Berlin → Pécs
+hány óra van Szegeden | now at time zone Szeged
+hány óra van Bukarestben | now at time zone Bucharest
+hány óra van Los Angelesben | now at time zone Los Angeles
+hány óra van San Franciscóban | now at time zone San Francisco
+hány óra van Pécsett | now at time zone Pécs
 18:00 New York-i idő szerint | December 30, 2026, 18:00 New York
-18:00 pekingi idő Budapesten | December 31, 2026, 18:00 Beijing → Budapest
-délután háromkor | December 30, 2026, 15:00 Berlin
+18:00 pekingi idő Budapesten | December 31, 2026, 18:00 Beijing at time zone Budapest
+délután háromkor | 15:00
 hány dollár az 5000 forint | 5000 HUF → dollár (USD)
 50 nm négyzetlábban | 50 meters^2 → feet^2
 havi 500 000 Ft euróban | 500 000 HUF/30 days → EUR/30 days

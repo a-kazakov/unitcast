@@ -70,6 +70,8 @@ oclock: η ώρα
 oclock-before: στις, στη
 and-half: και μισή
 past-oclock: λεπτά
+at-zone: στη ζώνη ώρας
+time-form: ώρα
 zone-before: ώρα, τοπική ώρα
 zone-after: -
 this: αυτή η, αυτή την, αυτή τη, αυτό το, αυτός ο, αυτόν τον, αυτή

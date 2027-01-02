@@ -71,6 +71,8 @@ in-unit: saniyeye, kaç saniye, dakikaya, kaç dakika, saate, kaç saat
 oclock-before: saat
 and-half: buçuk
 past-oclock: -
+at-zone: saat diliminde
+time-form: saat
 zone-before: -
 zone-after: saati, saatiyle, saatine göre, yerel saati, zamanı
 this: bu, bu hafta

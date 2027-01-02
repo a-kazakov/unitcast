@@ -41,14 +41,14 @@
 ម៉ោង 3 រសៀលនៅតូក្យូ | December 31, 2026, 3:00 pm Tokyo
 ម៉ោង៣រសៀលម៉ោងតូក្យូ | December 31, 2026, 3:00 pm Tokyo
 ម៉ោង 9 ព្រឹកនៅញូវយ៉ក | December 30, 2026, 9:00 am New York
-ម៉ោង 6 ល្ងាច | December 30, 2026, 6:00 pm Berlin
-ម៉ោង 10 យប់ | December 30, 2026, 10:00 pm Berlin
-ម៉ោង 3 កន្លះរសៀល | December 30, 2026, 3:30 pm Berlin
-ម៉ោងប៉ុន្មាននៅប៉ារីស | December 30, 2026, 7:00 pm Berlin → Paris
-ឥឡូវម៉ោងប៉ុន្មាននៅតូក្យូ | December 30, 2026, 7:00 pm Berlin → Tokyo
-នៅភ្នំពេញម៉ោងប៉ុន្មានហើយ | December 30, 2026, 7:00 pm Berlin → Phnom Penh
-តូក្យូម៉ោងប៉ុន្មាន | December 30, 2026, 7:00 pm Berlin → Tokyo
-ម៉ោងនៅឡុងដ៍ | December 30, 2026, 7:00 pm Berlin → London, United Kingdom
+ម៉ោង 6 ល្ងាច | 6:00 pm
+ម៉ោង 10 យប់ | 10:00 pm
+ម៉ោង 3 កន្លះរសៀល | 3:30 pm
+ម៉ោងប៉ុន្មាននៅប៉ារីស | now at time zone Paris
+ឥឡូវម៉ោងប៉ុន្មាននៅតូក្យូ | now at time zone Tokyo
+នៅភ្នំពេញម៉ោងប៉ុន្មានហើយ | now at time zone Phnom Penh
+តូក្យូម៉ោងប៉ុន្មាន | now at time zone Tokyo
+ម៉ោងនៅឡុងដ៍ | now at time zone London, United Kingdom
 3 ថ្ងៃទៀត | December 30, 2026 + 3 days
 3 ថ្ងៃមុន | December 30, 2026 − 3 days
 កាលពី 3 ថ្ងៃមុន | December 30, 2026 − 3 days

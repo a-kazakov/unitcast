@@ -82,6 +82,8 @@ half-past 8: setengah sembilan, setengah 9
 half-past 9: setengah sepuluh, setengah 10
 half-past 10: setengah sebelas, setengah 11
 half-past 11: setengah dua belas, setengah 12
+at-zone: di zona waktu
+time-form: waktu
 zone-before: waktu
 zone-after: -
 this: ini, minggu ini

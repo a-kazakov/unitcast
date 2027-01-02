@@ -72,6 +72,8 @@ oclock 18: ທຸ່ມ
 oclock-before: ເວລາ
 and-half: ເຄິ່ງ
 past-oclock: ນາທີ
+at-zone: ໃນເຂດເວລາ
+time-form: ເວລາ
 zone-before: ເວລາ, ຕາມເວລາ, ເວລາຢູ່, ເວລາໃນ, ເວລາທີ່, ຢູ່, ທີ່
 zone-after: -
 this: ນີ້, ອາທິດນີ້

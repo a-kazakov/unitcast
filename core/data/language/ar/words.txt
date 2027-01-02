@@ -71,6 +71,8 @@ oclock: -
 oclock-before: الساعة, في الساعة
 and-half: ونصف, والنصف
 past-oclock: دقيقة, دقائق
+at-zone: في المنطقة الزمنية
+time-form: الوقت
 zone-before: بتوقيت, حسب توقيت
 zone-after: -
 this: هذا, هذه

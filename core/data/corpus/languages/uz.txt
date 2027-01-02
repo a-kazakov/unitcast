@@ -35,14 +35,14 @@ soatiga 15 dollar * 8 soat | 15 USD/hour × 8 hours
 240 km 60 km/soat tezlikda | 240 kilometers ÷ 60 kilometers/hour
 100 km ga 8 litr | 8 liters ÷ 100 kilometers
 150 ot kuchi necha kVt | 150 metric horsepower → kilowatts
-Toshkentda soat necha | December 30, 2026, 19:00 Berlin → Tashkent
-hozir Tokioda soat necha | December 30, 2026, 19:00 Berlin → Tokyo
-Nyu-Yorkda soat nechi bo'ldi | December 30, 2026, 19:00 Berlin → New York
+Toshkentda soat necha | now at time zone Tashkent
+hozir Tokioda soat necha | now at time zone Tokyo
+Nyu-Yorkda soat nechi bo'ldi | now at time zone New York
 Tokio vaqti bilan 15:00 | December 31, 2026, 15:00 Tokyo
 Moskva vaqti bilan kechki soat 7 | December 30, 2026, 19:00 Moscow
-ertalab soat 9 | December 30, 2026, 9:00 Berlin
-kechqurun soat 8 | December 30, 2026, 20:00 Berlin
-soat 3 yarim | December 30, 2026, 3:30 Berlin
+ertalab soat 9 | 9:00
+kechqurun soat 8 | 20:00
+soat 3 yarim | 3:30
 ertaga soat 15:00 da | December 31, 2026, 15:00 Berlin
 15-yanvar 2026 | January 15, 2026
 2026-yil 15-yanvar | January 15, 2026
@@ -72,9 +72,9 @@ sinus 30 gradus | sin(30 degrees)
 80 ga 20% chegirma | 80 − 20% × 80
 9 dan 17 gacha | 17:00 − 9:00
 2 soat yarim daqiqaga | 2 hours + 0,5 hours → minutes
-19:30 ga necha soat qoldi | December 30, 2026, 19:30 Berlin − December 30, 2026, 19:00 Berlin → hours
+19:30 ga necha soat qoldi | December 30, 2026, 19:30 Berlin − now → hours
 1 yanvargacha necha kun qoldi | January 1, 2027 − December 30, 2026 → days
-19:30 gacha qancha soat qoldi | December 30, 2026, 19:30 Berlin − December 30, 2026, 19:00 Berlin → hours
+19:30 gacha qancha soat qoldi | December 30, 2026, 19:30 Berlin − now → hours
 20 80 ning necha foizi | 20 ÷ 80 → %
 4-iyul, 2027 haftaning qaysi kuni | July 4, 2027
 bugun haftaning qaysi kuni | December 30, 2026

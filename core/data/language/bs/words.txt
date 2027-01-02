@@ -84,6 +84,8 @@ half-past 8: пола девет, пола 9, у пола девет, у пол�
 half-past 9: пола десет, пола 10, у пола десет, у пола 10, pola deset, pola 10, u pola deset, u pola 10
 half-past 10: пола једанаест, пола 11, у пола једанаест, у пола 11, pola jedanaest, pola 11, u pola jedanaest, u pola 11
 half-past 11: пола дванаест, пола 12, у пола дванаест, у пола 12, pola dvanaest, pola 12, u pola dvanaest, u pola 12
+at-zone: u vremenskoj zoni
+time-form: vrijeme
 zone-before: po, vrijeme u, по, вријеме у
 zone-after: vremenu, vrijeme, po vremenu, времену, вријеме, по времену
 month 1: januara, januaru, januarom, јануар, јануара

@@ -59,7 +59,7 @@ decimal-mark: Komma
 # --- dates and times
 ordinal: .
 era: -
-now: jetzt, Uhrzeit, aktuelle Uhrzeit, wie spät ist es, Zeit, wie spät, wie viel Uhr, wieviel Uhr, wie viel Uhr ist es
+now: jetzt, Uhrzeit, aktuelle Uhrzeit, wie spät ist es, Zeit, wie spät, wie viel Uhr, wieviel Uhr, wie viel Uhr ist es, ist wie viel Uhr, ist wieviel Uhr
 today: Datum, aktuelles Datum, Tag, heutiges Datum, Datum heute, welcher Tag ist heute, welches Datum ist heute, welcher Wochentag ist heute, was für ein Tag ist heute, Datum von heute, welches Datum haben wir heute
 noon: Mittag, mittags
 midnight: Mitternacht
@@ -82,6 +82,8 @@ half-past 8: halb neun, halb 9
 half-past 9: halb zehn, halb 10
 half-past 10: halb elf, halb 11
 half-past 11: halb zwölf, halb 12
+at-zone: in der Zeitzone
+time-form: Uhrzeit
 zone-before: -
 zone-after: Zeit, Ortszeit
 this: dieser, diesen, dieses, diesem, diese

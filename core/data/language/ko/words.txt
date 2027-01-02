@@ -74,8 +74,10 @@ how-many-unit: 며칠
 oclock-before: -
 and-half: 반
 past-oclock: 분
+at-zone: 시간대
+time-form: 시각
 zone-before: -
-zone-after: 시간, 현지 시간, 시각, 시간으로
+zone-after: 시간, 현지 시간, 시각, 시간으로, _에서 몇 시, _에서 몇시
 this: 이번 주, 이번주, 이번
 next: 다음 주, 다음주, 다음, 내주
 last: 지난 주, 지난주, 지난, 저번 주, 저번주, 저번

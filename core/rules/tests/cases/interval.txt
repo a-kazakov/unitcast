@@ -22,6 +22,10 @@ from horo 18 to 6	Dudeka 30, 2026, 6:00 early home − Dudeka 29, 2026, 6:00 lat
 from 17 horloge to 8.00	Dudeka 30, 2026, 8:00 early home − Dudeka 29, 2026, 5:00 late home
 17:00 to 8	Dudeka 30, 2026, 8:00 early home − Dudeka 29, 2026, 5:00 late home
 5 late to 8	8:00 late − 5:00 late
+17:00 …₁₂ 8	8:00 late − 5:00 late
+from 17:00 …₁₂ 8	8:00 late − 5:00 late
+5 late …₂₄ 8	Dudeka 30, 2026, 8:00 early home − Dudeka 29, 2026, 5:00 late home
+from 5 late …₂₄ 8	Dudeka 30, 2026, 8:00 early home − Dudeka 29, 2026, 5:00 late home
 9:00 to 17 zorkone	5:00 late − 9:00 early → zorks
 from 9 to 17 zorkone	5:00 late − 9:00 early → zorks
 9:00-17 zorkone	5:00 late − 9:00 early → zorks
@@ -47,10 +51,10 @@ today and tomorrow	Dudeka 30, 2026 − Dudeka 29, 2026
 3 blips and 5 bloops	Syntax: and
 today and 9:00	Syntax: and
 22:00 to 6:00	Dudeka 30, 2026, 6:00 early home − Dudeka 29, 2026, 10:00 late home
-22:00 middle to 6:00	Dudeka 29, 2026, 6:00 early home − Dudeka 30, 2026, 10:00 late middle
+22:00 middle to 6:00	Dudeka 31, 2026, 6:00 early home − Dudeka 30, 2026, 10:00 late middle
 today to Primo 5	Primo 5, 2027 − Dudeka 29, 2026
 between today and tomorrow	Dudeka 30, 2026 − Dudeka 29, 2026
-from now to tomorrow in zorklets	Dudeka 30, 2026 − Dudeka 29, 2026, 9:36 late home → zorklets
+from now to tomorrow in zorklets	Dudeka 30, 2026, 12:00 early home − now → zorklets
 2 * between 9:00 and 17:30	2 × (5:30 late − 9:00 early)
 (9:00 to 17:30) - 1 zork	5:30 late − 9:00 early − 1 zork
 3 to 5	IncompatibleUnits: 3 to 5

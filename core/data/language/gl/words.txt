@@ -70,6 +70,8 @@ oclock: h, horas, hora, en punto
 oclock-before: ás, á, as
 and-half: e media, e media de, e medio, e medio de
 past-oclock: min, minutos
+at-zone: no fuso horario
+time-form: hora
 zone-before: hora de, hora do, hora da, de, do, da
 zone-after: -
 this: este, esta

@@ -71,6 +71,8 @@ oclock 18: ทุ่ม, ทุ่มตรง
 oclock-before: เวลา
 and-half: ครึ่ง
 past-oclock: นาที
+at-zone: ในเขตเวลา
+time-form: เวลา
 zone-before: เวลา, ตามเวลา, เวลาที่, เวลาใน
 zone-after: -
 this: นี้, สัปดาห์นี้, อาทิตย์นี้

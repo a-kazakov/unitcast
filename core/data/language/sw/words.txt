@@ -71,6 +71,8 @@ oclock-before: -
 oclock-before 6: saa
 and-half: na nusu
 past-oclock: dakika
+at-zone: katika saa za eneo
+time-form: saa
 zone-before: saa za, kwa saa za, majira ya, kwa majira ya, wakati wa
 zone-after: -
 this: hii, huu, hili

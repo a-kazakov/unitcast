@@ -86,6 +86,8 @@ half-past 8: hálf níu, hálf 9
 half-past 9: hálf tíu, hálf 10
 half-past 10: hálf ellefu, hálf 11
 half-past 11: hálf tólf, hálf 12
+at-zone: á tímabeltinu
+time-form: tími
 zone-before: að, að staðartíma í, að tíma í
 zone-after: tíma, að staðartíma, staðartíma, tími, staðartími, að tíma, _tími, _tíma
 weekday 1: mánudaginn, mánudegi, mánudeginum, mánudags, mánudagsins

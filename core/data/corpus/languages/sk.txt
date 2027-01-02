@@ -52,14 +52,14 @@ zľava 20 % na 80 eur | 80 EUR − 20% × 80 EUR
 2,5 hodiny v minútach | 2,5 hours → minutes
 jeden a pol hodiny v minútach | 1,5 hours → minutes
 pol hodiny v sekundách | (1 ÷ 2) hours → seconds
-koľko je hodín v Tokiu | December 30, 2026, 19:00 Berlin → Tokyo
-koľko je hodín v New Yorku | December 30, 2026, 19:00 Berlin → New York
-koľko je hodín v Londýne | December 30, 2026, 19:00 Berlin → London, United Kingdom
-čas v Moskve | December 30, 2026, 19:00 Berlin → Moscow
+koľko je hodín v Tokiu | now at time zone Tokyo
+koľko je hodín v New Yorku | now at time zone New York
+koľko je hodín v Londýne | now at time zone London, United Kingdom
+čas v Moskve | now at time zone Moscow
 15:00 tokijského času | December 31, 2026, 15:00 Tokyo
-15:00 v Bratislave | December 30, 2026, 15:00 Berlin → Bratislava
-o tretej popoludní | December 30, 2026, 15:00 Berlin
-9 ráno v Paríži | December 30, 2026, 9:00 Berlin → Paris
+15:00 v Bratislave | December 30, 2026, 15:00 Berlin at time zone Bratislava
+o tretej popoludní | 15:00
+9 ráno v Paríži | December 30, 2026, 9:00 Berlin at time zone Paris
 zajtra o 15:00 | December 31, 2026, 15:00 Berlin
 v piatok o 20:00 | January 1, 2027, 20:00 Berlin
 budúci pondelok | January 4, 2027
@@ -83,11 +83,11 @@ koľko gramov má libra | 1 pound → grams
 koľko cm je palec | 1 inch → centimeters
 od 9 do 17 hodín | 17:00 − 9:00
 15 hodín | 15 hours
-o pol 8 | December 30, 2026, 7:30 Berlin
+o pol 8 | 7:30
 100 : 8 | 100 ÷ 8
 od 9 do 17 | 17:00 − 9:00
 od 8.15 do 16.45 | 16:45 − 8:15
-o hodinu a pol | December 30, 2026, 19:00 Berlin + 1,5 hours
+o hodinu a pol | now + 1,5 hours
 koľko dní zostáva do 1. mája | May 1, 2027 − December 30, 2026 → days
 štvrťkilo v gramoch | 0,25 kilograms → grams
 koľko je hodina v minútach | 1 hour → minutes

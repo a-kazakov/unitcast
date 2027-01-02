@@ -37,12 +37,12 @@
 200.000đ mỗi giờ x 8 giờ | 200.000 VND/hour × 8 hours
 200k/giờ trong 90 phút | 200.000/hour × 90 minutes
 3 giờ chiều giờ Tokyo | December 31, 2026, 15:00 Tokyo
-mấy giờ ở Tokyo | December 30, 2026, 19:00 Berlin → Tokyo
-bây giờ là mấy giờ ở New York | December 30, 2026, 19:00 Berlin → New York
-ở Paris mấy giờ rồi | December 30, 2026, 19:00 Berlin → Paris
-giờ ở Mỹ | December 30, 2026, 19:00 Berlin → Washington D.C.
-8 giờ sáng giờ Việt Nam ở Paris | December 31, 2026, 8:00 Ho Chi Minh → Paris
-8h30 sáng | December 30, 2026, 8:30 Berlin
+mấy giờ ở Tokyo | now at time zone Tokyo
+bây giờ là mấy giờ ở New York | now at time zone New York
+ở Paris mấy giờ rồi | now at time zone Paris
+giờ ở Mỹ | now at time zone Washington D.C.
+8 giờ sáng giờ Việt Nam ở Paris | December 31, 2026, 8:00 Ho Chi Minh at time zone Paris
+8h30 sáng | 8:30
 17h30 giờ Hà Nội | December 31, 2026, 17:30 Hanoi
 ngày mai lúc 9 giờ sáng | December 31, 2026, 9:00 Berlin
 9 giờ sáng mai | December 31, 2026, 9:00 Berlin
@@ -58,7 +58,7 @@ từ 8 giờ sáng đến 5 giờ chiều | 17:00 − 8:00
 từ 8h đến 17h30 | 17:30 − 8:00
 100 ngày sau 1/1/2026 | January 1, 2026 + 100 days
 2 tiếng rưỡi sang phút | 2 hours + 0,5 hours → minutes
-3 giờ rưỡi chiều | December 30, 2026, 15:30 Berlin
+3 giờ rưỡi chiều | 15:30
 hai triệu rưỡi | 2.500.000
 nửa tiếng sang giây | (1 ÷ 2) hours → seconds
 nửa cân | (1 ÷ 2) kilograms
@@ -84,7 +84,7 @@ bao nhiêu km trong 5 dặm | 5 miles → kilometers
 5 khối bằng bao nhiêu lít | 5 meters^3 → liters
 1 tấn bằng bao nhiêu tạ | 1 metric ton → quintals
 3 yến sang kg | 30 kilograms → kilograms
-ở Paris mấy giờ rồi | December 30, 2026, 19:00 Berlin → Paris
+ở Paris mấy giờ rồi | now at time zone Paris
 9 giờ sáng mai | December 31, 2026, 9:00 Berlin
 hai triệu rưỡi | 2.500.000
 một triệu rưỡi đồng sang đô | 1.500.000 VND → USD
@@ -94,14 +94,14 @@ trăm rưỡi nghìn | 150.000
 5 năm | 5 × 365 days
 20% của 500 nghìn | 20% × 500.000
 800k giảm giá 20% | 800.000 − 20% × 800.000
-12 giờ trưa | December 30, 2026, 12:00 Berlin
+12 giờ trưa | 12:00
 100 tệ bằng bao nhiêu tiền Việt | 100 CNY → VND
 cách đây 3 ngày | December 30, 2026 − 3 days
-3 giờ 15 chiều | December 30, 2026, 15:15 Berlin
-3 giờ 15 phút chiều | December 30, 2026, 15:15 Berlin
+3 giờ 15 chiều | 15:15
+3 giờ 15 phút chiều | 15:15
 3 ngày sau | December 30, 2026 + 3 days
 từ 1/1/2026 đến 30/4/2026 | April 30, 2026 − January 1, 2026
-5 phút nữa | December 30, 2026, 19:00 Berlin + 5 minutes
+5 phút nữa | now + 5 minutes
 180 độ sang radian | 180 degrees → radians
 2 mét vuông | 2 meters^2
 100 km trong 2 giờ | 100 kilometers ÷ 2 hours
@@ -109,7 +109,7 @@ từ 1/1/2026 đến 30/4/2026 | April 30, 2026 − January 1, 2026
 6 giờ tối hôm nay | December 30, 2026, 18:00 Berlin
 từ ngày 1/1/2026 đến ngày 30/4/2026 | April 30, 2026 − January 1, 2026
 1m75 | 1 meter + 75 centimeters
-12 giờ đêm | December 30, 2026, 0:00 Berlin
+12 giờ đêm | 0:00
 2 giờ sang phút | 2 hours → minutes
 giảm 20% của 800k | 800.000 − 20% × 800.000
 với vận tốc 60 km/h 240 km | 240 kilometers ÷ 60 kilometers/hour

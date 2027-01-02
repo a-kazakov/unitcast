@@ -70,6 +70,8 @@ oclock: -
 oclock-before: ב_, שעה, השעה
 and-half: וחצי
 past-oclock: דקות, דקה
+at-zone: באזור הזמן
+time-form: שעה
 zone-before: שעון, לפי שעון, בשעון, לפי, זמן
 zone-after: -
 weekday 1: שני, יום ב'

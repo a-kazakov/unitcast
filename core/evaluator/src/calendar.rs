@@ -38,12 +38,6 @@ impl CalendarSpan {
     }
 }
 
-pub(super) struct Point {
-    at: ZonedDateTime,
-    zone: NamedZone,
-    is_day: bool,
-}
-
 const NANOS: i64 = 1_000_000_000;
 fn nanos(value: &Fraction) -> Calc<i128> {
     value
@@ -53,40 +47,54 @@ fn nanos(value: &Fraction) -> Calc<i128> {
         .to_i128()
         .ok_or(OutOfDomain)
 }
-impl Point {
-    fn new(at: ZonedDateTime, zone: NamedZone, is_day: bool) -> Calc<Self> {
+impl PointInTime {
+    fn new(at: ZonedDateTime, zone: NamedZone) -> Calc<Self> {
         if !(1..=9999).contains(&at.year()) {
             return Err(OutOfDomain);
         }
-        Ok(Self { at, zone, is_day })
+        Ok(Self { at, zone })
     }
-    pub fn finish(self, tree: &Node, target: Option<Target>) -> Calc<PointInTime> {
-        let written_as = match &tree.kind {
-            Expr::Timestamp(n) if matches!(n.kind, Expr::Number(..)) => Some(Target::Timestamp),
-            Expr::Date(_) => Some(Target::Zone(self.zone.clone())),
-            Expr::Moment(local, zone) if *local == self.at.datetime() => {
-                Some(Target::Zone(zone.clone()))
-            }
-            _ => None,
-        };
+    pub(super) fn finish(mut self) -> Calc<Self> {
         let whole = self
             .at
             .timestamp()
             .as_nanosecond()
             .div_euclid(i128::from(NANOS));
-        let ts = Timestamp::from_second(i64::try_from(whole).map_err(|_| OutOfDomain)?)
-            .map_err(|_| OutOfDomain)?;
-        Ok(PointInTime {
-            at: ts.to_zoned_datetime(self.at.time_zone().clone()),
-            zone: self.zone,
-            is_day: self.is_day,
-            target,
-            written_as,
-        })
+        self.at = Timestamp::from_second(i64::try_from(whole).map_err(|_| OutOfDomain)?)
+            .map_err(|_| OutOfDomain)?
+            .to_zoned_datetime(self.at.time_zone().clone());
+        Ok(self)
     }
 }
 
 impl Evaluator<'_> {
+    /// Find the first source date whose adjusted endpoint reaches the reference instant.
+    pub(super) fn occurrence(&self, mut end: Node, now: Timestamp) -> Calc<Value> {
+        let mut low = Date::constant(1, 1, 1);
+        let mut high = Date::MAX;
+        loop {
+            let half = low.duration_until(high).as_secs().div_euclid(2);
+            let mid = low
+                .checked_add(SignedDuration::from_secs(half))
+                .map_err(|_| OutOfDomain)?;
+            match end.kind.calendar_base() {
+                Expr::Date(d) => *d = mid,
+                Expr::Moment(t, _) => *t = mid.to_datetime(t.time()),
+                _ => return Err(OutOfDomain),
+            }
+            let value = self.value(&end).map_err(|e| e.reason)?;
+            let Value::Moment(ref p) = value else {
+                return Err(OutOfDomain);
+            };
+            if p.at.timestamp() < now {
+                low = mid.tomorrow().map_err(|_| OutOfDomain)?;
+            } else if low == high {
+                return Ok(value);
+            } else {
+                high = mid;
+            }
+        }
+    }
     pub(super) fn calendar(&self, n: &Fraction, units: &[UnitFactor]) -> Option<CalendarSpan> {
         let [u] = units else { return None };
         if u.exponent != 1 || !u.count.is_one() {
@@ -116,48 +124,25 @@ impl Evaluator<'_> {
         let days = (&span.months).sub(&months).mul(length).add(&span.days);
         Ok((months, days))
     }
-    pub(super) fn date(&self, date: Date) -> Calc<Point> {
-        let zone = self.zones.resolve(&self.here.id).ok_or(OutOfDomain)?;
-        let at = date.to_zoned_datetime(zone).map_err(|_| OutOfDomain)?;
-        Point::new(at, self.here.clone(), true)
-    }
-    pub(super) fn moment(&self, local: DateTime, zone: &NamedZone) -> Calc<Point> {
+    pub(super) fn moment(&self, local: DateTime, zone: &NamedZone) -> Calc<PointInTime> {
         // Compatible disambiguation selects the earlier repeated time and
         // carries skipped times forward by the size of the gap.
         let tz = self.zones.resolve(&zone.id).ok_or(OutOfDomain)?;
-        Point::new(
+        PointInTime::new(
             local.to_zoned_datetime(tz).map_err(|_| OutOfDomain)?,
             zone.clone(),
-            false,
         )
     }
-    pub(super) fn timestamp(&self, value: &Fraction) -> Calc<Point> {
+    pub(super) fn timestamp(&self, value: &Fraction) -> Calc<PointInTime> {
         let ts = Timestamp::from_nanosecond(nanos(value)?).map_err(|_| OutOfDomain)?;
-        Point::new(
-            ts.to_zoned_datetime(self.zones.resolve(&self.here.id).ok_or(OutOfDomain)?),
-            self.here.clone(),
-            false,
-        )
+        self.at_zone(ts, &self.here)
     }
-    pub(super) fn convert_time(&self, point: Point, target: &Target) -> Calc<Point> {
-        let Target::Zone(zone) = target else {
-            return Ok(point);
-        };
+    pub(super) fn at_zone(&self, ts: Timestamp, zone: &NamedZone) -> Calc<PointInTime> {
         let tz = self.zones.resolve(&zone.id).ok_or(OutOfDomain)?;
-        // A date is the same day everywhere.
-        let at = if point.is_day {
-            point
-                .at
-                .date()
-                .to_zoned_datetime(tz)
-                .map_err(|_| OutOfDomain)?
-        } else {
-            point.at.timestamp().to_zoned_datetime(tz)
-        };
-        Point::new(at, zone.clone(), point.is_day)
+        PointInTime::new(ts.to_zoned_datetime(tz), zone.clone())
     }
 
-    pub(super) fn shift(&self, p: Point, span: CalendarSpan) -> Calc<Point> {
+    pub(super) fn shift(&self, value: Value, span: CalendarSpan) -> Calc<Value> {
         let (months, days) = self.split_months(&span)?;
         let seconds = (&days)
             .sub(days.trunc())
@@ -169,6 +154,19 @@ impl Evaluator<'_> {
         let days = jiff::Span::new()
             .try_days(days.to_integer().to_i64().ok_or(OutOfDomain)?)
             .map_err(|_| OutOfDomain)?;
+        if let Value::Date(date) = value {
+            if !seconds.is_zero() {
+                return Err(OutOfDomain);
+            }
+            let date = date
+                .checked_add(months)
+                .and_then(|x| x.checked_add(days))
+                .map_err(|_| OutOfDomain)?;
+            return Value::date(date);
+        }
+        let Value::Moment(p) = value else {
+            return Err(OutOfDomain);
+        };
         let civil =
             p.at.checked_add(months)
                 .and_then(|x| x.checked_add(days))
@@ -181,20 +179,16 @@ impl Evaluator<'_> {
         let at = Timestamp::from_nanosecond(total)
             .map_err(|_| OutOfDomain)?
             .to_zoned_datetime(civil.time_zone().clone());
-        Point::new(at, p.zone, p.is_day && seconds.is_zero())
+        PointInTime::new(at, p.zone).map(Value::Moment)
     }
 
-    pub(super) fn difference(&self, a: Point, b: Point) -> Calc<Measure> {
-        if a.is_day && b.is_day {
-            let seconds = integer(a.at.date().duration_since(b.at.date()).as_secs());
-            let days = seconds.checked_div(&integer(86_400)).ok_or(OutOfDomain)?;
-            self.quantity(
-                days.into(),
-                &[UnitFactor::new(&self.catalog.day, 1, Span::default())],
-            )
-        } else {
-            self.elapsed(a.at.duration_since(&b.at))
-        }
+    pub(super) fn difference(&self, a: Date, b: Date) -> Calc<Measure> {
+        let seconds = integer(a.duration_since(b).as_secs());
+        let days = seconds.checked_div(&integer(86_400)).ok_or(OutOfDomain)?;
+        self.quantity(
+            days.into(),
+            &[UnitFactor::new(&self.catalog.day, 1, Span::default())],
+        )
     }
     pub(super) fn elapsed(&self, diff: SignedDuration) -> Calc<Measure> {
         let seconds = Fraction::new(diff.as_nanos().into(), NANOS.into());

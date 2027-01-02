@@ -83,6 +83,8 @@ half-past 8: half nege, halfnege, halfpad na nege
 half-past 9: half tien, halftien, halfpad na tien
 half-past 10: half elf, halfelf, halfpad na elf
 half-past 11: half twaalf, halftwaalf, halfpad na twaalf
+at-zone: in tydsone
+time-form: tyd
 zone-before: -
 zone-after: tyd, plaaslike tyd, se tyd, -tyd
 this: hierdie, dié

@@ -82,6 +82,8 @@ half-past 8: пола девет, пола 9, у пола девет, у пол�
 half-past 9: пола десет, пола 10, у пола десет, у пола 10, pola deset, pola 10, u pola deset, u pola 10
 half-past 10: пола једанаест, пола 11, у пола једанаест, у пола 11, pola jedanaest, pola 11, u pola jedanaest, u pola 11
 half-past 11: пола дванаест, пола 12, у пола дванаест, у пола 12, pola dvanaest, pola 12, u pola dvanaest, u pola 12
+at-zone: у временској зони
+time-form: време
 zone-before: по, време у, вријеме у, po, vreme u, vrijeme u
 zone-after: времену, време, по времену, вријеме, vremenu, vreme, po vremenu, vrijeme
 weekday 1: понедељка, понедељком, понедјељак, понедјељка, ponedeljka, ponedeljkom, ponedjeljak, ponedjeljka

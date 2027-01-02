@@ -25,9 +25,9 @@
 පැයට කිලෝමීටර් 60 තත්පරයට මීටර් වලින් | 60 kilometers/hour → meters/second
 කිලෝවට රුපියල් 250 * කිලෝ 3 | 250 LKR/kilogram × 3 kilograms
 පැයට රුපියල් 500 * පැය 8 | 500 LKR/hour × 8 hours
-ටෝකියෝ වෙලාව | December 30, 2026, 19:00 Berlin → Tokyo
-ටෝකියෝ වල වෙලාව කීයද | December 30, 2026, 19:00 Berlin → Tokyo
-නිව්යෝක් වල දැන් වෙලාව කීයද | December 30, 2026, 19:00 Berlin → New York
+ටෝකියෝ වෙලාව | now at time zone Tokyo
+ටෝකියෝ වල වෙලාව කීයද | now at time zone Tokyo
+නිව්යෝක් වල දැන් වෙලාව කීයද | now at time zone New York
 පස්වරු 3 ටෝකියෝ | December 31, 2026, 15:00 Tokyo
 හවස 5ට ඩුබායි | December 30, 2026, 17:00 Dubai
 හෙට උදේ 9ට | December 31, 2026, 9:00 Berlin

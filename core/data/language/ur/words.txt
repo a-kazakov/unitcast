@@ -75,6 +75,8 @@ oclock: بجے, بج کر, بجکر
 oclock-before: -
 and-half: -
 past-oclock: منٹ
+at-zone: ٹائم زون میں
+time-form: وقت
 zone-before: -
 zone-after: وقت, کا وقت, کے وقت, کے وقت کے مطابق, وقت کے مطابق, ٹائم, کا ٹائم
 this: اس, یہ, رواں

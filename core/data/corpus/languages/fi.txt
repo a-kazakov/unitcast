@@ -48,11 +48,11 @@ kaksisataaviisikymmentä grammaa unsseina | 250 grams → ounces
 100 euroa jaettuna 4 hengelle | 100 EUR ÷ 4 people
 klo 15:00 Tokiossa | December 31, 2026, 15:00 Tokyo
 15:00 Tokion aikaa | December 31, 2026, 15:00 Tokyo
-klo 9:00 Suomen aikaa New Yorkissa | December 30, 2026, 9:00 Helsinki → New York
-paljonko kello on Tokiossa | December 30, 2026, 19:00 Berlin → Tokyo
-mitä kello on New Yorkissa | December 30, 2026, 19:00 Berlin → New York
-paljonko kello on Helsingissä | December 30, 2026, 19:00 Berlin → Helsinki
-kello Lontoossa | December 30, 2026, 19:00 Berlin → London, United Kingdom
+klo 9:00 Suomen aikaa New Yorkissa | December 30, 2026, 9:00 Helsinki at time zone New York
+paljonko kello on Tokiossa | now at time zone Tokyo
+mitä kello on New Yorkissa | now at time zone New York
+paljonko kello on Helsingissä | now at time zone Helsinki
+kello Lontoossa | now at time zone London, United Kingdom
 huomenna klo 15:00 | December 31, 2026, 15:00 Berlin
 lauantaina klo 20:00 | January 2, 2027, 20:00 Berlin
 15. tammikuuta 2026 | January 15, 2026
@@ -60,7 +60,7 @@ lauantaina klo 20:00 | January 2, 2027, 20:00 Berlin
 3 päivän päästä | December 30, 2026 + 3 days
 3 päivää sitten | December 30, 2026 − 3 days
 kaksi viikkoa sitten | December 30, 2026 − 2 weeks
-tunnin päästä | December 30, 2026, 19:00 Berlin + 1 hour
+tunnin päästä | now + 1 hour
 ensi maanantaina | January 4, 2027
 viime perjantaina | December 25, 2026
 9:00-17:30 | 17:30 − 9:00
@@ -91,7 +91,7 @@ kello 9–17 | 17:00 − 9:00
 klo 9 - 17 | 17:00 − 9:00
 8:15 - 16:45 tunteina | 16:45 − 8:15 → hours
 8:15 ja 16:45 välillä | 16:45 − 8:15
-tänä iltana klo 8 | December 30, 2026, 20:00 Berlin
+tänä iltana klo 8 | 20:00
 tunti ja vartti | 1 hour + 15 minutes
 tunti ja 15 minuuttia | 1 hour + 15 minutes
 500 mt gt | 500 megabytes → gigabytes

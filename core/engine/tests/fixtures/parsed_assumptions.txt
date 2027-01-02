@@ -6,11 +6,12 @@ usd/day in usd/mo | 1 USD/day → USD/30 days
 10 USD / 1 year | 10 USD/365 days
 sqrt(2) months | sqrt(2) × 30 days
 Jan 31 + 1 month | January 31, 2027 + 1 month
-Jan 31 + 1.5 months | January 31, 2027 + (1 month + 15 days)
-Jan 31 + 1/52 year | January 31, 2027 + (90 ÷ 13) days
-Jan 31 + (0.5 month + 0.5 month) | January 31, 2027 + (0.5 months + 0.5 months)
-Jan 31 - 3 * 0.5 month | January 31, 2027 − (1 month + 15 days)
-Jan 31 + (1.5 months + 2 days) | January 31, 2027 + (1 month + 17 days)
+Jan 31 + 1 day + 3 hours + 1 month | January 31, 2027 + 1 day + 12:00 am Pacific + 3 hours + 1 month
+Jan 31 + 1.5 months | January 31, 2027, 12:00 am Pacific + (1 month + 15 days)
+Jan 31 + 1/52 year | January 31, 2027, 12:00 am Pacific + (90 ÷ 13) days
+Jan 31 + (0.5 month + 0.5 month) | January 31, 2027, 12:00 am Pacific + (0.5 months + 0.5 months)
+Jan 31 - 3 * 0.5 month | January 31, 2027, 12:00 am Pacific − (1 month + 15 days)
+Jan 31 + (1.5 months + 2 days) | January 31, 2027, 12:00 am Pacific + (1 month + 17 days)
 log(100) | log10(100)
 stdev(1, 2) | sample stdev(1, 2)
 asin(1) | asin(1)

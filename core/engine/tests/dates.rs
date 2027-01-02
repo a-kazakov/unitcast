@@ -5,7 +5,7 @@
 mod pool;
 mod support;
 use support::*;
-use unitcast::language_codes;
+use unitcast::{Kind, language_codes};
 use unitcast_catalog::Catalog;
 use unitcast_parser::{Expr, Operator, Parser, Query};
 
@@ -175,7 +175,7 @@ fn place_names_can_coincide_with_calendar_and_clock_words() {
     let e = engine(&["en", "ro"], "en");
     assert_eq!(
         e.answer("cât e ceasul la Tokyo", &r).parsed.unwrap().text,
-        "December 30, 2026, 7:00 pm Berlin → Tokyo",
+        "now at time zone Tokyo",
     );
     assert_eq!(
         e.answer("mâine la 15:00", &r).answers[0].text,
@@ -266,7 +266,7 @@ fn the_supplied_instant_discards_only_the_fraction_of_a_second() {
         r.now.as_second().to_string()
     );
     let relative = e.answer("in 2 hours", &r);
-    assert!(relative.parsed.unwrap().text.contains("4:34:56 am"));
+    assert!(relative.parsed.unwrap().text == "now + 2 hours");
     assert!(
         relative
             .answers
@@ -650,7 +650,11 @@ fn connected_clock_questions_keep_both_destinations() {
     let text = "quina hora és a Nova York quina hora és a Tòquio";
     let result = e.answer(text, &r);
     assert!(
-        result.parsed.unwrap().text.ends_with("→ New York → Tokyo"),
+        result
+            .parsed
+            .unwrap()
+            .text
+            .ends_with("at time zone New York at time zone Tokyo"),
         "{text}"
     );
 }
@@ -667,7 +671,7 @@ fn clocks_with_a_postposed_question_can_name_a_second_destination() {
         let source = format!("{first} {second}");
         let joined = e.answer(&source, &r);
         let parsed = joined.parsed.unwrap();
-        assert_eq!(parsed.text.matches('→').count(), 2, "{source}");
+        assert_eq!(parsed.text.matches("at time zone").count(), 2, "{source}");
         assert_eq!(parsed.segments[0].source.text(&source), Some(first));
         assert_eq!(
             joined.answers[0].text,
@@ -694,7 +698,7 @@ fn a_named_half_hour_completes_an_interval_endpoint() {
     let reply = e.answer(text, &request("en"));
     assert_eq!(
         reply.parsed.unwrap().text,
-        "March 15, 2027, 2:30 am Pacific − January 1, 2027"
+        "March 15, 2027, 2:30 am Pacific − January 1, 2027, 12:00 am Pacific"
     );
 }
 
@@ -849,7 +853,7 @@ fn a_question_for_the_day_has_the_answers_of_its_date() {
         let e = engine(&[code], code);
         let r = request(code);
         let result = e.answer(query, &r);
-        assert_eq!(result.answers[0].kind, unitcast::Kind::LocalTime);
+        assert_eq!(result.answers[0].kind, unitcast::Kind::Date);
         assert_eq!(result.answers[0].text, day);
         for date in [day, "2027-07-04"] {
             let plain = e.answer(date, &r);
@@ -1170,11 +1174,11 @@ fn the_word_for_the_date_works_like_the_word_for_the_time() {
         "what is the {} in Tokyo",
     ] {
         let (line, time) = texts(&query.replace("{}", "time"));
-        assert!(line.ends_with(" → Tokyo"), "{query}: {line}");
+        assert!(line == "now at time zone Tokyo", "{query}: {line}");
         assert_eq!(time, "December 30, 2026, 2:36 pm Tokyo");
         for word in ["date", "day"] {
             let (line, date) = texts(&query.replace("{}", word));
-            assert_eq!(line, "December 30, 2026 → Tokyo", "{query}");
+            assert_eq!(line, "now at time zone Tokyo → date", "{query}");
             assert_eq!(date, "Wednesday, December 30, 2026", "{query}");
         }
     }
@@ -1239,7 +1243,10 @@ fn every_word_for_today_works_alone_with_a_place_and_not_after_a_number() {
             }
             let query = format!("5 {word}");
             if let Some(a) = e.answer(&query, &r).answers.first()
-                && a.kind == unitcast::Kind::LocalTime
+                && matches!(
+                    a.kind,
+                    unitcast::Kind::LocalTime | unitcast::Kind::Date | unitcast::Kind::Time
+                )
             {
                 errors.push(format!("{code} {query}: {}", a.text));
             }
@@ -1248,4 +1255,315 @@ fn every_word_for_today_works_alone_with_a_place_and_not_after_a_number() {
     });
     let errors: Vec<_> = errors.into_iter().flatten().collect();
     assert!(errors.is_empty(), "{}\n{}", errors.len(), errors.join("\n"));
+}
+
+#[test]
+fn zone_operations_compose_with_arithmetic_and_projections() {
+    let e = engine(&["en"], "en");
+    let r = request("en");
+    for (query, line, expected) in [
+        (
+            "time in Seattle",
+            "now at time zone Seattle",
+            "December 29, 2026, 9:36 pm Seattle",
+        ),
+        (
+            "date in Seattle",
+            "now at time zone Seattle → date",
+            "Tuesday, December 29, 2026",
+        ),
+        (
+            "today in Tokyo",
+            "now at time zone Tokyo → date",
+            "Wednesday, December 30, 2026",
+        ),
+        (
+            "3 pm in Tokyo time + 2 hours",
+            "December 29, 2026, 3:00 pm Pacific at time zone Tokyo + 2 hours",
+            "December 30, 2026, 10:00 am Tokyo",
+        ),
+        (
+            "time until 3 pm in Tokyo time",
+            "December 30, 2026, 3:00 pm Pacific at time zone Tokyo − now",
+            "17.4 h",
+        ),
+        (
+            "now in Tokyo - 30 min",
+            "now at time zone Tokyo − 30 minutes",
+            "December 30, 2026, 2:06 pm Tokyo",
+        ),
+        (
+            "now in Tokyo to time",
+            "now at time zone Tokyo → time",
+            "2:36 pm",
+        ),
+        (
+            "hours until jan 5",
+            "January 5, 2027, 12:00 am Pacific − now → hours",
+            "146.4 h",
+        ),
+        (
+            "time until jan 5",
+            "January 5, 2027, 12:00 am Pacific − now",
+            "146.4 h",
+        ),
+    ] {
+        let result = e.answer(query, &r);
+        assert_eq!(result.parsed.unwrap().text, line, "{query}");
+        assert_eq!(result.answers[0].text, expected, "{query}");
+        assert_eq!(e.answer(line, &r).answers[0].text, expected, "{line}");
+    }
+    for (q, kind) in [
+        ("jan 5 + 1 month + 1 week", Kind::Date),
+        ("jan 5 + 1 hour", Kind::LocalTime),
+        ("jan 5 + 3 pm", Kind::LocalTime),
+        ("3 pm", Kind::Time),
+        ("now to time", Kind::Time),
+        ("now to date", Kind::Date),
+    ] {
+        assert_eq!(e.answer(q, &r).answers[0].kind, kind, "{q}");
+    }
+    for q in ["date in Birmingham", "now in Portland - 30 min"] {
+        let answer = e.answer(q, &r);
+        assert!(answer.answers.len() > 1 && answer.menus.is_empty(), "{q}");
+    }
+}
+
+#[test]
+fn every_language_reads_its_own_zone_and_projection_words() {
+    use unitcast_parser::PrintedWords;
+    let catalog = Catalog::load().unwrap();
+    let mut failures = vec![];
+    for code in language_codes() {
+        let language = catalog.language(code).unwrap();
+        let words = language.temporal();
+        let e = engine(&[code], code);
+        let r = request(code);
+        for (target, expected) in [(words.date, Kind::Date), (words.time, Kind::Time)] {
+            let q = format!("{} {} Tokyo → {target}", words.now, words.at_zone);
+            let first = e.answer(&q, &r);
+            let line = first
+                .parsed
+                .as_ref()
+                .map(|p| p.text.as_str())
+                .unwrap_or_default();
+            let repeated = e.answer(line, &r);
+            if first.answers.first().map(|a| a.kind) != Some(expected)
+                || repeated.answers.first().map(|a| &a.text)
+                    != first.answers.first().map(|a| &a.text)
+            {
+                failures.push(format!("{code} {q} gave {line} {:?}", first.error));
+            }
+        }
+    }
+    assert!(failures.is_empty(), "{}", failures.join("\n"));
+}
+
+#[test]
+fn composed_clock_endpoints_keep_their_calendar_and_source() {
+    let e = engine(&["en"], "en");
+    let mut r = request("en");
+    for (query, equivalent) in [
+        ("3 pm today to UTC", "today 3 pm to UTC"),
+        ("today UTC+0 3 pm to UTC", "today UTC 3 pm to UTC"),
+        ("Jan 5 UTC+0 3 pm to UTC", "Jan 5 UTC 3 pm to UTC"),
+        ("3 pm in Tokyo-15:00 UTC", "3 pm in Tokyo - 15:00 UTC"),
+        (
+            "tomorrow in Tokyo 3 pm to UTC",
+            "tomorrow in Tokyo at 3 pm to UTC",
+        ),
+        (
+            "3 pm + (Jan 4 + 1 day) Tokyo to UTC",
+            "3 pm + (Jan 5) Tokyo to UTC",
+        ),
+        (
+            "(3 pm to time) Jan 5 Tokyo to UTC",
+            "3 pm Jan 5 Tokyo to UTC",
+        ),
+        ("1 to 5 pm Pacific", "1 pm to 5 pm Pacific"),
+        ("5 pm Pacific to 8", "5 pm Pacific to 8 pm"),
+        ("1 to (5 pm to time)", "1 pm to 5 pm"),
+        ("(5 pm to time) to 8", "5 pm to 8 pm"),
+        ("(17:00 to time) to 8", "17:00 to 8"),
+        ("1 to (now in Tokyo to time)", "1 pm to 2:36 pm"),
+        ("1 to (now to time) Pacific", "1 pm to 9:36 pm Pacific"),
+        ("from now to (10 pm to time)", "from now to 10 pm"),
+        ("from now to midnight", "time until midnight"),
+        ("from tomorrow to 3 pm", "from tomorrow at midnight to 3 pm"),
+        (
+            "from (tomorrow in Tokyo) to 3 pm Tokyo",
+            "from (tomorrow in Tokyo at midnight) to 3 pm Tokyo",
+        ),
+        ("from 9 pm to (3 am + 1 hour)", "from 9 pm to 4 am"),
+        ("from 9 pm Pacific to 3 am Pacific", "from 9 pm to 3 am"),
+        ("from now in Pacific to midnight", "time until midnight"),
+        ("from now + 0 hours to midnight", "time until midnight"),
+        (
+            "from now in Tokyo to midnight Tokyo",
+            "time until midnight Tokyo",
+        ),
+        (
+            "Jan 5 + (today in Tokyo - today in UTC) to UTC",
+            "Jan 5 to UTC",
+        ),
+        (
+            "Jan 5 + (today in UTC - today in Tokyo) to UTC",
+            "Jan 5 to UTC",
+        ),
+        ("9 pm to (3 am to time)", "9 pm to 3 am"),
+        ("9 am - (5 pm to time)", "9 am - 5 pm"),
+        ("9 pm to (now in Tokyo to time)", "9 pm to 2:36 pm"),
+        ("9 am - (now to time)", "9 am - 9:36 pm"),
+        (
+            "(now to time) Jan 5 Tokyo to UTC",
+            "9:36 pm Jan 5 Tokyo to UTC",
+        ),
+        ("time until 3 pm + 1 month", "time until 3 pm"),
+        ("3 pm Wednesday at time zone UTC", "tomorrow 3 pm to UTC"),
+        ("3 pm December 30 at time zone UTC", "tomorrow 3 pm to UTC"),
+        ("3 pm tomorrow in UTC", "tomorrow 3 pm to UTC"),
+        (
+            "tomorrow in Tokyo at midnight to UTC",
+            "tomorrow in Tokyo + 0 hours to UTC",
+        ),
+        ("(local time tomorrow)", "now + 1 day"),
+        ("local time tomorrow + 1 hour", "now + 1 day + 1 hour"),
+        ("time until Jan 5 d+h", "time until Jan 5 in h+d"),
+        ("time until midnight - 3 hours", "time until 9 pm"),
+        ("time until (3 pm to time)", "time until 3 pm"),
+        ("(today + 3 days) 15:00", "(today + 3 days) at 15:00"),
+        ("3 days ago 3 pm", "3 days ago at 3 pm"),
+        ("local time tomorrow", "now + 1 day"),
+        ("today + 1 megasecond", "today + 1000000 seconds"),
+        (
+            "time until 3 pm in Tokyo time + 2 hours",
+            "time until 5 pm in Tokyo time",
+        ),
+        (
+            "time until 3 pm + 0 minutes in hours",
+            "time until 3 pm in hours",
+        ),
+        ("time until 9 pm + 1 hour", "time until 10 pm"),
+        (
+            "time until tomorrow in days and hours",
+            "2.4 hours in days and hours",
+        ),
+    ] {
+        let actual = e.answer(query, &r);
+        let expected = e.answer(equivalent, &r);
+        assert!(!actual.answers.is_empty(), "{query} {:?}", actual.error);
+        assert_eq!(actual.answers[0].text, expected.answers[0].text, "{query}");
+        let line = actual.parsed.unwrap().text;
+        assert_eq!(
+            e.answer(&line, &r).answers.first().map(|a| &a.text),
+            Some(&actual.answers[0].text),
+            "{line}"
+        );
+    }
+    r.now = "2027-01-01T23:00:00Z".parse().unwrap();
+    for day in ["(Jan 1 + 1 day)", "Jan 2"] {
+        let query = format!("Dec 31 3 pm to ({day} 3 pm) in hours");
+        let shifted = e.answer(&query, &r);
+        assert_eq!(shifted.answers[0].text, "48 h", "{query}");
+        let line = shifted.parsed.unwrap().text;
+        assert_eq!(e.answer(&line, &r).answers[0].text, "48 h", "{line}");
+    }
+    for clock in ["3 pm", "(3 pm to time)", "(now to time)"] {
+        let query = format!("Dec 31 3 pm to ({clock} Jan 1 Pacific)");
+        let result = e.answer(&query, &r);
+        assert_eq!(result.answers[0].text, "24 h", "{query}");
+        let line = result.parsed.unwrap().text;
+        assert_eq!(e.answer(&line, &r).answers[0].text, "24 h", "{line}");
+    }
+    r.now = "2026-12-30T08:30:00Z".parse().unwrap();
+    let early = e.answer("time until 11 pm + 2 hours", &r);
+    assert_eq!(early.answers[0].text, "30 min");
+    let line = early.parsed.unwrap().text;
+    assert_eq!(e.answer(&line, &r).answers[0].text, "30 min", "{line}");
+    let clock = e.answer("1.9 unix to time", &r);
+    assert!(clock.answers[0].copies.iter().any(|c| c.text == "16:00:01"));
+    r.now = "2026-12-01T12:00:00Z".parse().unwrap();
+    for q in [
+        "Tokyo 3 pm - 3 pm UTC",
+        "Tokyo 3 pm - (3 pm UTC)",
+        "3 pm Tokyo - (3 pm UTC)",
+    ] {
+        assert_eq!(
+            e.answer(q, &r).answers.first().map(|a| a.text.as_str()),
+            Some("−9 h"),
+            "{q}"
+        );
+    }
+}
+
+#[test]
+fn each_destination_supplies_its_own_endpoint() {
+    let e = engine(&["en"], "en");
+    let r = request("en");
+    for q in [
+        "time until tomorrow in Birmingham",
+        "from (today in Birmingham at noon) to midnight",
+        "today in Birmingham + 1 hour",
+        "9 pm to (now in Birmingham to time)",
+        "from now to (now in Birmingham to time)",
+        "1 am to (now in Birmingham to time)",
+        "(now in Birmingham to time) to 2 am",
+    ] {
+        let response = e.answer(q, &r);
+        assert!(
+            response.menus.is_empty() && response.answers.len() == 2,
+            "{q}"
+        );
+        let line = response.parsed.unwrap().text;
+        let repeated = e.answer(&line, &r);
+        let rows = |answers: &[unitcast::Answer]| {
+            answers
+                .iter()
+                .map(|a| (a.text.clone(), a.copies.clone()))
+                .collect::<Vec<_>>()
+        };
+        assert_eq!(rows(&response.answers), rows(&repeated.answers), "{line}");
+        for place in ["Birmingham, United Kingdom", "Birmingham, Alabama"] {
+            let answer = e.answer(&q.replace("Birmingham", place), &r);
+            let expected = &answer.answers[0];
+            assert!(
+                response
+                    .answers
+                    .iter()
+                    .any(|a| a.text == expected.text && a.copies == expected.copies),
+                "{q} {place} {:?}",
+                response.answers
+            );
+        }
+    }
+}
+
+#[test]
+fn a_place_introduces_a_clock_with_or_without_a_date() {
+    for line in include_str!("fixtures/place_clocks.txt").lines() {
+        let fields = line.split(" | ").collect::<Vec<_>>();
+        let [code, weekday, tomorrow, afternoon, night]: [&str; 5] = fields.try_into().unwrap();
+        let e = engine(&[code], "en");
+        let mut r = request(code);
+        r.zone = "Asia/Tokyo".into();
+        for (day, date) in [
+            (weekday, "January 4, 2027"),
+            (tomorrow, "December 31, 2026"),
+        ] {
+            for (phrase, time) in [(afternoon, "6:00"), (night, "12:00")] {
+                let q = format!("{day} {phrase}");
+                let answer = e.answer(&q, &r);
+                let when = format!("{date}, {time}");
+                assert!(
+                    answer
+                        .answers
+                        .first()
+                        .is_some_and(|a| a.text.contains(&when) && a.text.contains("London")),
+                    "{q} {:?} {:?}",
+                    answer.parsed,
+                    answer.error
+                );
+            }
+        }
+    }
 }

@@ -20,9 +20,9 @@
 60 کلومیٹر فی گھنٹہ | 60 kilometers/hour
 150 روپے فی کلو * 3 کلو | 150 PKR/kilogram × 3 kilograms
 شام 5 بجے ٹوکیو | December 31, 2026, 5:00 pm Tokyo
-لندن میں کیا وقت ہے | December 30, 2026, 7:00 pm Berlin → London, United Kingdom
-اس وقت نیویارک میں کیا وقت ہوا ہے | December 30, 2026, 7:00 pm Berlin → New York
-دبئی کا وقت | December 30, 2026, 7:00 pm Berlin → Dubai
+لندن میں کیا وقت ہے | now at time zone London, United Kingdom
+اس وقت نیویارک میں کیا وقت ہوا ہے | now at time zone New York
+دبئی کا وقت | now at time zone Dubai
 جمعہ کو صبح 9 بجے | January 1, 2027, 9:00 am Berlin
 14 اگست 2027 | August 14, 2027
 ۲۳ مارچ ۲۰۲۷ | March 23, 2027
@@ -38,9 +38,9 @@
 آدھا کلو | (1 ÷ 2) kilograms
 2 گھنٹے میں کتنے منٹ | 2 hours → minutes
 27 کا مکعب جذر | cbrt(27)
-رات 11 بجے | December 30, 2026, 11:00 pm Berlin
+رات 11 بجے | 11:00 pm
 8 گھنٹے کے لیے 1000 روپے | 1000 PKR ÷ 8 hours
-سیئٹل میں دوپہر 3 بجے لندن میں کتنے بجے | December 30, 2026, 3:00 pm Seattle → London, United Kingdom
+سیئٹل میں دوپہر 3 بجے لندن میں کتنے بجے | December 30, 2026, 3:00 pm Seattle at time zone London, United Kingdom
 60 کلومیٹر فی گھنٹہ کی رفتار سے 240 کلومیٹر | 240 kilometers ÷ 60 kilometers/hour
 ڈھائی لاکھ روپے | 250,000 PKR
 صبح 9 بجے سے شام 5 بجے تک | 5:00 pm − 9:00 am

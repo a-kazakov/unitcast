@@ -1,84 +1,105 @@
 //! Completing missing clock fields is limited to ranges.
 use crate::{algebra::*, clock::clock, grammar::Reader, search::Result, *};
 use Production::*;
+use jiff::civil::{Date, Time};
 use unitcast_number::{ToPrimitive, integer};
-impl Reader<'_> {
-    fn as_clock(&self, mut v: Value, other: &Value, start: bool) -> Option<Value> {
-        if !v.plain() {
-            return Some(v);
-        }
-        if other.moment() && other.kind() != Kind::Time {
-            return None;
-        }
-        let Expr::Number(n, text) = &v.node.kind else {
+impl Expr {
+    pub(super) fn abbreviated(
+        &self,
+        other: Option<Time>,
+        start: bool,
+        explicit: bool,
+    ) -> Option<Time> {
+        let Expr::Number(n, text) = self else {
             return None;
         };
         let mut hour = n.to_integer().to_i32()?;
-        let minutes = text
-            .as_deref()
-            .and_then(|s| s.split_once('.'))
-            .map_or(Some(0), |(_, digits)| digits.parse().ok())?;
-        let flexible = minutes == 0 && text.as_ref().is_none_or(|t| !t.contains('.'));
-        if flexible && let Expr::Time(t, _) = &other.node.kind {
-            let alternate = hour.rem_euclid(12i32).saturating_add(12);
-            if start && hour > 0 && hour <= 12 && alternate <= i32::from(t.hour())
-                || !start
-                    && (t.hour() < 12 || other.explicit_half)
-                    && (1..12).contains(&hour)
-                    && hour < i32::from(t.hour())
-                    && alternate > i32::from(t.hour())
-            {
+        let digits = text.as_deref().and_then(|s| s.split_once('.'));
+        let minutes = digits.map_or(Some(0), |(_, digits)| digits.parse().ok())?;
+        if digits.is_none()
+            && let Some(t) = other
+        {
+            let known = i32::from(t.hour());
+            let alternate = hour.rem_euclid(12).saturating_add(12);
+            let earlier = (1..=12).contains(&hour) && alternate <= known;
+            let later = (1..12).contains(&hour) && hour < known && alternate > known;
+            if start && earlier || !start && later && (known < 12 || explicit) {
                 hour = alternate
             }
         }
-        v.node.kind = Expr::Time(clock(hour, minutes, 0)?, None);
-        v.shape = Shape::of(Kind::Time);
-        Some(v)
+        clock(hour, minutes, 0)
     }
-    fn tomorrow(&self, v: Value) -> Result<Value> {
-        let mut v = self.resolve_time(v)?;
-        let span = v.span();
-        if let Expr::Moment(moment, _) = &mut v.node.kind {
-            *moment = moment
-                .date()
-                .tomorrow()
-                .map_err(|_| incompatible(span))?
-                .to_datetime(moment.time());
+    pub fn calendar_base(&mut self) -> &mut Expr {
+        let mut base = self;
+        while let Expr::AtZone(n, _) | Expr::Binary(_, n, _) | Expr::Convert(n, ..) = base {
+            base = &mut n.kind;
         }
-        Ok(v)
+        base
     }
-    pub fn remaining(&mut self, value: Value, span: Span) -> Result<Value> {
-        let reference = self.reference(span, value.kind() == Kind::Date)?;
-        let clock = value.kind() == Kind::Time;
-        let mut end = self.resolve_time(value)?;
-        // Compare the instants after applying the destination's daylight
-        // saving rules. Only an undated clock can move to the next day.
-        if clock && let Expr::Moment(local, zone) = &end.node.kind {
-            let current = self
-                .query
-                .zones
-                .resolve(&zone.id)
-                .ok_or_else(|| incompatible(span))?;
-            let at = local
-                .to_zoned_datetime(current)
-                .map_err(|_| incompatible(span))?;
-            if at.timestamp().as_second() < self.query.now.as_second() {
-                end = self.tomorrow(end)?;
+}
+impl Reader<'_> {
+    pub fn remaining(&mut self, value: Value, span: Span, calendar: bool) -> Result<Value> {
+        let dates = value.kind() == Kind::Date && calendar;
+        let reference = self.reference(span, dates)?;
+        self.interval(value, reference, true)
+    }
+    fn interval(&mut self, mut end: Value, mut start: Value, forward: bool) -> Result<Value> {
+        let span = end.span().union(start.span());
+        let clock = |v: &Value| v.plain() || v.kind() == Kind::Time;
+        let reference = if clock(&start) && clock(&end) {
+            if forward {
+                IntervalKind::Forward(self.query.now, end.plain() && start.explicit_half)
+            } else {
+                IntervalKind::Distance
             }
-        }
-        self.moment_operation(Operator::Subtract, end, reference)
+        } else {
+            if !start.moment() || !end.moment() {
+                return Err(incompatible(span));
+            }
+            let dates = start.kind() == Kind::Date && end.kind() == Kind::Date;
+            if dates || !(end.undated || end.kind() == Kind::Time) {
+                return self.moment_operation(Operator::Subtract, end, start);
+            }
+            start = self.instant(start)?;
+            end = self.instant(end)?;
+            let mut source = &mut end.node.kind;
+            while let Expr::AtZone(n, _) = source {
+                source = &mut n.kind;
+            }
+            if let (Expr::Moment(t, z), Expr::Now(now)) = (source, &start.node.kind) {
+                let zone = self.now_at(z)?.time_zone().clone();
+                *t = Node::next_clock(t.time(), *now, zone).ok_or_else(|| incompatible(span))?;
+                return self.moment_operation(Operator::Subtract, end, start);
+            }
+            IntervalKind::Next
+        };
+        let reading = |v: &Value| match v.clock_parts() {
+            (Expr::Time(t), z) => Some((Some(*t), z.cloned())),
+            (Expr::Number(..), _) => Some((None, None)),
+            _ => None,
+        };
+        let zones = self.query.zones.as_ref();
+        let expr = match (reading(&end), reading(&start)) {
+            (Some(a), Some(b)) => Node::clock_interval(
+                (&end.node, a),
+                (&start.node, b),
+                reference,
+                &self.home(),
+                zones,
+            )
+            .ok_or_else(|| incompatible(span))?,
+            _ => Expr::Interval(end.node, start.node, reference),
+        };
+        Value::new(expr, span, self.duration_shape(span)?).sized(
+            end.height.max(start.height),
+            end.weight.saturating_add(start.weight),
+        )
     }
     pub fn starts_temporal_relation(&self, left: &Value) -> bool {
         if left.kind() == Kind::Date
-            && self.at == 1
-            && self
-                .words
-                .get(self.at.saturating_sub(1))
-                .is_some_and(|w| w.alt.has(|r| matches!(r, RelativeDay)))
+            && matches!(self.words.get(..self.at), Some([day]) if day.alt.has(|r| matches!(r,RelativeDay)))
             && self.has(|p| matches!(p, RelativePrefix(_)))
-            && self
-                .get(1)
-                .is_some_and(|w| w.token.value().is_some() || w.alt.number_word().is_some())
+            && self.get(1).is_some_and(|w| w.numeric())
             && self.get(2).is_some_and(|w| w.alt.unit.is_some())
         {
             return true;
@@ -98,36 +119,32 @@ impl Reader<'_> {
         let past = self.has(|p| matches!(p, RelativePrefix(false)));
         self.step();
         let amount = self.expression(JOIN)?;
-        if left.kind() == Kind::Date
-            && amount.kind() == Kind::Time
-            && !self.has(|p| matches!(p, RangeEndSuffix))
-        {
+        let closed = self.has(|p| matches!(p, RangeEndSuffix));
+        if closed {
+            self.step();
+        } else if left.kind() == Kind::Date && amount.kind() == Kind::Time {
             return self.combine_moment(left, amount);
         }
-        if amount.moment() || amount.plain() {
-            if self.has(|p| matches!(p, RangeEndSuffix)) {
-                self.step();
-            }
+        if closed || amount.moment() || amount.plain() {
             self.penalty = self.penalty.saturating_sub(crate::weights::INTERVAL_END);
             return self.range(left, amount);
         }
-        if self.has(|p| matches!(p, RangeEndSuffix)) {
-            self.step();
-            return self.range(left, amount);
-        }
         let before = past || self.has(|p| matches!(p, RelativeSuffix(false)));
-        if self.has(|p| matches!(p, RelativeSuffix(_))) {
-            self.step();
+        self.skip_role(|p| matches!(p, RelativeSuffix(_)));
+        use Operator::{Add, Subtract};
+        let operator = if before { Subtract } else { Add };
+        self.binary(operator, left, amount)
+    }
+    pub fn range_separator(&mut self, left: &mut Value) -> Result<()> {
+        let mut roles = self.word().into_iter().flat_map(|w| w.alt.roles());
+        let (_, cycle) = roles
+            .find(|(r, _)| matches!(r, RangeMiddle))
+            .ok_or_else(|| self.failure(Reason::Syntax))?;
+        if let Some(hours) = cycle {
+            left.explicit_half = hours == 12;
         }
-        self.binary(
-            if before {
-                Operator::Subtract
-            } else {
-                Operator::Add
-            },
-            left,
-            amount,
-        )
+        self.step();
+        Ok(())
     }
     pub fn is_interval(&self, left: &Value) -> bool {
         self.has(|p| matches!(p, RangeMiddle))
@@ -135,23 +152,16 @@ impl Reader<'_> {
             && !self.next_target()
     }
     pub fn range(&mut self, left: Value, right: Value) -> Result<Value> {
-        let span = left.span().union(right.span());
-        let mut left = self
-            .as_clock(left, &right, true)
-            .ok_or_else(|| incompatible(span))?;
-        let mut right = self
-            .as_clock(right, &left, false)
-            .ok_or_else(|| incompatible(span))?;
-        if !left.moment() || !right.moment() || left.shifted || right.shifted {
-            return Err(incompatible(span));
+        if left.shifted || right.shifted {
+            return Err(incompatible(left.span().union(right.span())));
         }
-        if let (Expr::Time(a, None), Expr::Time(b, None)) = (&left.node.kind, &right.node.kind)
-            && a > b
-        {
-            left = self.resolve_time(left)?;
-            right = self.tomorrow(right)?
-        }
-        self.moment_operation(Operator::Subtract, right, left)
+        self.interval(right, left, true)
+    }
+    fn duration_shape(&self, span: Span) -> Result<Shape> {
+        self.duration_dimension()
+            .cloned()
+            .map(Shape::quantity)
+            .ok_or_else(|| incompatible(span))
     }
     pub fn moment_operation(
         &mut self,
@@ -166,20 +176,13 @@ impl Reader<'_> {
         {
             return self.range(left, right);
         }
-        let duration = self
-            .parser
-            .data
-            .units
-            .get(&self.parser.data.clock)
-            .ok_or_else(|| incompatible(span))?
-            .dimension
-            .clone();
+        let duration = self.duration_shape(span)?;
         // Only elapsed time makes sense after a duration and a minus sign.
         // The two quantities need not use the same first unit.
         if operator == Operator::Subtract
             && !left.moment()
-            && left.shape.dim == duration
-            && let Expr::Time(t, None) = &right.node.kind
+            && left.shape.dim == duration.dim
+            && let Expr::Time(t) = &right.node.kind
             && !right.explicit_half
             && !right.shifted
             && right
@@ -191,9 +194,18 @@ impl Reader<'_> {
             let elapsed = self.duration(right.span(), &fields, false)?;
             return self.binary(operator, left, elapsed);
         }
+        if operator == Operator::Add
+            && matches!(
+                (left.kind(), right.kind()),
+                (Kind::Date, Kind::Time) | (Kind::Time, Kind::Date)
+            )
+        {
+            return self.combine_moment(left, right);
+        }
         if operator == Operator::Add && right.moment() {
             std::mem::swap(&mut left, &mut right)
         }
+        let dates = left.kind() == Kind::Date && right.kind() == Kind::Date;
         let shape = if operator == Operator::Subtract && left.moment() && right.moment() {
             if left.year_inferred && right.year_inferred {
                 align_years(&mut right.node.kind, &mut left.node.kind)
@@ -202,32 +214,31 @@ impl Reader<'_> {
             if left.shifted || right.shifted {
                 return Err(incompatible(span));
             }
-            if let (Expr::Time(a, None), Expr::Time(b, None)) = (&left.node.kind, &right.node.kind)
-            {
-                if a < b {
-                    std::mem::swap(&mut left, &mut right)
-                }
-            } else {
-                left = self.resolve_time(left)?;
-                right = self.resolve_time(right)?
+            if left.bare_clock() && right.bare_clock() {
+                return self.interval(left, right, false);
             }
-            Shape::quantity(duration)
+            if !dates {
+                left = self.instant(left)?;
+                right = self.instant(right)?
+            }
+            duration
         } else if matches!(operator, Operator::Add | Operator::Subtract)
             && left.moment()
-            && right.shape.dim == duration
+            && right.shape.dim == duration.dim
         {
             if right.shifted {
                 return Err(incompatible(span));
             }
-            left = self.resolve_time(left)?;
-            Shape::of(Kind::Moment)
+            if left.kind() != Kind::Date || !right.whole_day {
+                left = self.instant(left)?;
+            }
+            Shape::of(left.kind())
         } else {
             return Err(incompatible(span));
         };
-        Value::new(Expr::Binary(operator, left.node, right.node), span, shape).sized(
-            left.height.max(right.height),
-            left.weight.saturating_add(right.weight),
-        )
+        let mut result = left.join(operator, right, shape)?;
+        result.whole_day = dates;
+        Ok(result)
     }
 }
 
@@ -235,7 +246,7 @@ impl Reader<'_> {
 /// of its first day. The interval crosses New Year only if the month and day
 /// require it. At most eight years separate successive leap days.
 fn align_years(start: &mut Expr, end: &mut Expr) -> Option<()> {
-    use jiff::civil::Date;
+    let (start, end) = (start.calendar_base(), end.calendar_base());
     let day = |expr: &Expr| match expr {
         Expr::Date(d) => Some(*d),
         Expr::Moment(local_time, _) => Some(local_time.date()),

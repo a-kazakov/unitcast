@@ -32,9 +32,14 @@ enum Head {
     TargetRational,
     TargetRoman,
     TargetTimestamp,
+    TargetDate,
+    TargetTime,
+    Now(jiff::Timestamp),
+    Interval(IntervalKind),
     Date(jiff::civil::Date),
     Moment(jiff::civil::DateTime, String),
-    Time(jiff::civil::Time, Option<String>),
+    Time(jiff::civil::Time),
+    SourceZone(String),
 }
 fn powers(list: &[UnitFactor]) -> Powers {
     let mut keys = Powers::new();
@@ -101,9 +106,13 @@ impl Node {
             Expr::Factorial(_, step) => Head::Factorial(*step),
             Expr::Percent(_) => Head::Percent,
             Expr::Call(fun, _, _) => Head::Call(*fun),
+            Expr::AtZone(_, zone) => Head::Zone(zone.id.clone()),
+            Expr::Interval(_, _, t) => Head::Interval(*t),
+            Expr::Now(t) => Head::Now(*t),
             Expr::Date(date) => Head::Date(*date),
             Expr::Moment(date, zone) => Head::Moment(*date, zone.id.clone()),
-            Expr::Time(time, zone) => Head::Time(*time, zone.as_ref().map(|z| z.id.clone())),
+            Expr::Time(time) => Head::Time(*time),
+            Expr::SourceZone(_, z) => Head::SourceZone(z.id.clone()),
             Expr::Convert(_, target, numeric) => match target {
                 Target::Unit(u) => Head::Conversion(vec![powers(u)], *numeric),
                 Target::Units(list) => {
@@ -111,7 +120,8 @@ impl Node {
                     all.sort();
                     Head::Conversion(all, *numeric)
                 }
-                Target::Zone(z) => Head::Zone(z.id.clone()),
+                Target::Date => Head::TargetDate,
+                Target::Time => Head::TargetTime,
                 Target::NumberBase(n) => Head::Base(*n),
                 Target::Percent => Head::TargetPercent,
                 Target::Rational(_) => Head::TargetRational,

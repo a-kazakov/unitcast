@@ -40,12 +40,12 @@ halvanden million kroner i euro | 1.500.000 DKK → EUR
 35.000 kr om måneden i euro | 35.000 DKK/30 days → EUR/30 days
 240 km ved 80 km/t | 240 kilometers ÷ 80 kilometers/hour
 1200 kr delt på 4 personer | 1200 DKK ÷ 4 people
-kl. 15:00 i Tokyo | December 30, 2026, 15:00 Berlin → Tokyo
+kl. 15:00 i Tokyo | December 30, 2026, 15:00 Berlin at time zone Tokyo
 15:00 Tokyo tid | December 31, 2026, 15:00 Tokyo
-klokken 9:00 dansk tid i New York | December 30, 2026, 9:00 Copenhagen → New York
-hvad er klokken i Tokyo | December 30, 2026, 19:00 Berlin → Tokyo
-hvad er klokken i New York | December 30, 2026, 19:00 Berlin → New York
-tid i London | December 30, 2026, 19:00 Berlin → London (December 30, 2026, 18:00 London, United Kingdom)
+klokken 9:00 dansk tid i New York | December 30, 2026, 9:00 Copenhagen at time zone New York
+hvad er klokken i Tokyo | now at time zone Tokyo
+hvad er klokken i New York | now at time zone New York
+tid i London | now at time zone London (December 30, 2026, 18:00 London, United Kingdom)
 i morgen kl. 15:00 | December 31, 2026, 15:00 Berlin
 lørdag kl. 20:00 | January 2, 2027, 20:00 Berlin
 15. januar 2026 | January 15, 2026
@@ -54,7 +54,7 @@ d. 1. maj 2027 | May 1, 2027
 om 3 dage | December 30, 2026 + 3 days
 for 3 dage siden | December 30, 2026 − 3 days
 to uger siden | December 30, 2026 − 2 weeks
-om en time | December 30, 2026, 19:00 Berlin + 1 hour
+om en time | now + 1 hour
 næste mandag | January 4, 2027
 fra 9:00 til 17:30 | 17:30 − 9:00
 femogtyve gange fire | 25 × 4
@@ -85,7 +85,7 @@ kr 100 | 100 DKK
 10% på 200 kr | 10% × 200 DKK
 syv en halv time i minutter | 7,5 hours → minutes
 en time og et kvarter | 1 hour + 15 minutes
-i aften kl. 8 | December 30, 2026, 20:00 Berlin
+i aften kl. 8 | 20:00
 fra 8.15 til 16.45 | 16:45 − 8:15
 dage tilbage til 1. juni | June 1, 2027 − December 30, 2026 → days
 antal dage til 5. maj | May 5, 2027 − December 30, 2026 → days

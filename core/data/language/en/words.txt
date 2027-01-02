@@ -73,6 +73,8 @@ oclock: o'clock
 oclock-before: -
 and-half: -
 past-oclock: -
+at-zone: at time zone
+time-form: time
 zone-before: -
 zone-after: time, local time
 this: this

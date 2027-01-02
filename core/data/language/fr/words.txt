@@ -70,6 +70,8 @@ oclock: h, heures, heure
 oclock-before: -
 and-half: et demie, et demi, et demi de, et demi d'
 past-oclock: min, minutes
+at-zone: dans le fuseau horaire
+time-form: heure
 zone-before: heure de, heure d'
 zone-after: -
 this: ce, cette

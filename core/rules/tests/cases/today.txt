@@ -2,31 +2,31 @@ which-weekday Sepa 4 2027	Sepa 4, 2027
 Sepa 4 2027 which-weekday	Sepa 4, 2027
 which-weekday 3 zorkages from today	Dudeka 29, 2026 + 3 zorkages
 date	Dudeka 29, 2026
-date in far away	Dudeka 30, 2026 → far away
-date to far away	Dudeka 30, 2026 → far away
-date far away zono	Dudeka 30, 2026 → far away
-far away date	Dudeka 30, 2026 → far away
-far away ies date	Dudeka 30, 2026 → far away
-date in home	Dudeka 29, 2026 → home
-date now in far away	Dudeka 30, 2026 → far away
-date in far away now	Dudeka 30, 2026 → far away
-far away date now	Dudeka 30, 2026 → far away
+date in far away	now in region far away → date
+date to far away	now in region far away → date
+date far away zono	now in region far away → date
+far away date	now in region far away → date
+far away ies date	now in region far away → date
+date in home	now in region home → date
+date now in far away	now in region far away → date
+date in far away now	now in region far away → date
+far away date now	now in region far away → date
 date now	Dudeka 29, 2026
-date in middle+19	InvalidNumber: date in middle+19
-today in far away	Dudeka 30, 2026 → far away
-tomorrow in far away	Dudeka 31, 2026 → far away
-far away today	Dudeka 30, 2026 → far away
-which-weekday today in far away	Dudeka 30, 2026 → far away
-today 5 late in far away	Dudeka 29, 2026, 5:00 late home → far away
+date in middle+19	InvalidNumber: middle+19
+today in far away	now in region far away → date
+tomorrow in far away	now in region far away + 1 zorkage → date
+far away today	now in region far away → date
+which-weekday today in far away	now in region far away → date
+today 5 late in far away	Dudeka 29, 2026, 5:00 late home in region far away
 today	Dudeka 29, 2026
-3 zorkages from today in far away	Dudeka 29, 2026 + 3 zorkages → far away
-today now in far away	Dudeka 29, 2026, 9:36 late home → far away
-now today in far away	Dudeka 29, 2026, 9:36 late home → far away
-now in far away today	Dudeka 29, 2026, 9:36 late home → far away
-far away zono today	Dudeka 29, 2026, 9:36 late home → far away
-far away now today	Dudeka 29, 2026, 9:36 late home → far away
-now today	Dudeka 29, 2026, 9:36 late home
-which-weekday now in far away	Dudeka 29, 2026, 9:36 late home → far away
-now in far away which-weekday	Dudeka 29, 2026, 9:36 late home → far away
-which-weekday Primo 5 in far away	Primo 5, 2027 → far away
+3 zorkages from today in far away	(now in region far away → date) + 3 zorkages
+today now in far away	now in region far away
+now today in far away	now in region far away
+now in far away today	now in region far away
+far away zono today	now in region far away
+far away now today	now in region far away
+now today	now
+which-weekday now in far away	now in region far away
+now in far away which-weekday	now in region far away
+which-weekday Primo 5 in far away	Primo 5, 2027, 12:00 early home in region far away
 which-weekday 3 blips	3 blips

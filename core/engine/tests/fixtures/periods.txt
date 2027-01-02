@@ -14,5 +14,5 @@
 1 year / days | 365 days/day | 1 yr/day
 Jan 31 + 1 month | January 31, 2027 + 1 month | Sunday, February 28, 2027
 Jan 31 + (1 year - 12 months) | January 31, 2027 + (1 year − 12 months) | Sunday, January 31, 2027
-Jan 31 + (0.5 month - 15 days) | January 31, 2027 + 0 days | Sunday, January 31, 2027
-Jan 31 + 10 USD / (10 USD/month) | January 31, 2027 + 10 USD ÷ 10 USD/30 days | March 2, 2027, 12:00 am Pacific
+Jan 31 + (0.5 month - 15 days) | January 31, 2027, 12:00 am Pacific + 0 days | January 31, 2027, 12:00 am Pacific
+Jan 31 + 10 USD / (10 USD/month) | January 31, 2027, 12:00 am Pacific + 10 USD ÷ 10 USD/30 days | March 2, 2027, 12:00 am Pacific

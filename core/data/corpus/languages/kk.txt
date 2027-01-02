@@ -29,21 +29,21 @@
 8 л/100 км | 8 liters/100 kilometers
 120 ат күші неше кВт | 120 metric horsepower → kilowatts
 Токио уақыты бойынша 15:00 | December 31, 2026, 15:00 Tokyo
-Мәскеу уақытымен 18:00 Астанада | December 30, 2026, 18:00 Moscow → Astana
-Астанада сағат неше | December 30, 2026, 19:00 Berlin → Astana
-Нью-Йоркте сағат қанша | December 30, 2026, 19:00 Berlin → New York
-Лондонда қазір сағат неше | December 30, 2026, 19:00 Berlin → London, United Kingdom
-Шымкентте уақыт қанша | December 30, 2026, 19:00 Berlin → Shymkent
+Мәскеу уақытымен 18:00 Астанада | December 30, 2026, 18:00 Moscow at time zone Astana
+Астанада сағат неше | now at time zone Astana
+Нью-Йоркте сағат қанша | now at time zone New York
+Лондонда қазір сағат неше | now at time zone London, United Kingdom
+Шымкентте уақыт қанша | now at time zone Shymkent
 2026 жылғы 15 қаңтар | January 15, 2026
 3 күннен кейін | December 30, 2026 + 3 days
 3 күн бұрын | December 30, 2026 − 3 days
 2 аптадан кейін | December 30, 2026 + 2 weeks
 келесі дүйсенбі | January 4, 2027
 өткен жұмада | December 25, 2026
-кешкі сағат 8 | December 30, 2026, 20:00 Berlin
-таңғы 9-да | December 30, 2026, 9:00 Berlin
+кешкі сағат 8 | 20:00
+таңғы 9-да | 9:00
 ертең сағат 15:00-де | December 31, 2026, 15:00 Berlin
-сағат үш жарым | December 30, 2026, 3:30 Berlin
+сағат үш жарым | 3:30
 9:00-ден 18:30-ға дейін | 18:30 − 9:00
 1 мамырдан 9 мамырға дейін | May 9, 2027 − May 1, 2027
 бүгін қосу 45 күн | December 30, 2026 + 45 days
@@ -66,7 +66,7 @@
 20% жеңілдік 80 | 80 − 20% × 80
 9-дан 17-ге дейін | 17:00 − 9:00
 1 қаңтарға неше күн қалды | January 1, 2027 − December 30, 2026 → days
-19:30-ға дейін неше минут қалды | December 30, 2026, 19:30 Berlin − December 30, 2026, 19:00 Berlin → minutes
+19:30-ға дейін неше минут қалды | December 30, 2026, 19:30 Berlin − now → minutes
 20 80-нің неше пайызы | 20 ÷ 80 → %
 2027 ж. 4 шілде аптаның қай күні | July 4, 2027
 бүгін қай күн | December 30, 2026

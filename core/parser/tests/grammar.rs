@@ -355,12 +355,29 @@ fn line_format() {
         print(moment.clone(), false),
         "Dua 3, 2026, 12:05 early far away"
     );
+    assert_eq!(
+        print(
+            Expr::AtZone(
+                Box::new(Node::new(moment.clone(), Span::default())),
+                zone.clone()
+            ),
+            true
+        ),
+        "Dua 3, 2026, 0:05 far away in region far away"
+    );
     assert_eq!(print(moment, true), "Dua 3, 2026, 0:05 far away");
-    let time = Expr::Time(jiff::civil::time(13, 2, 3, 250_000_000), Some(zone.clone()));
+    let time = Expr::SourceZone(
+        Box::new(Node::new(
+            Expr::Time(jiff::civil::time(13, 2, 3, 250_000_000)),
+            Span::default(),
+        )),
+        zone.clone(),
+    );
     assert_eq!(print(time.clone(), false), "1:02:03 late far away");
     assert_eq!(print(time, true), "13:02:03 far away");
     for (target, expected) in [
-        (Target::Zone(zone), "5 → far away"),
+        (Target::Date, "5 → date"),
+        (Target::Time, "5 → clock"),
         (Target::Percent, "5 → %"),
         (Target::NumberBase(7), "5 → base 7"),
         (Target::Timestamp, "5 → unix"),

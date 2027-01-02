@@ -40,9 +40,9 @@
 100 כוחות סוס בקילוואט | 100 metric horsepower → kilowatts
 15:00 שעון טוקיו | December 31, 2026, 15:00 Tokyo
 5 אחר הצהריים שעון ניו יורק | December 30, 2026, 17:00 New York
-מה השעה בלונדון | December 30, 2026, 19:00 Berlin → London, United Kingdom
-מה השעה בטוקיו | December 30, 2026, 19:00 Berlin → Tokyo
-השעה במוסקבה | December 30, 2026, 19:00 Berlin → Moscow
+מה השעה בלונדון | now at time zone London, United Kingdom
+מה השעה בטוקיו | now at time zone Tokyo
+השעה במוסקבה | now at time zone Moscow
 מחר בשעה 15:00 | December 31, 2026, 15:00 Berlin
 מחר ב-15:00 | December 31, 2026, 15:00 Berlin
 15 בינואר 2026 | January 15, 2026
@@ -50,7 +50,7 @@
 בעוד 3 ימים | December 30, 2026 + 3 days
 עוד שבועיים | December 30, 2026 + 2 weeks
 לפני 3 ימים | December 30, 2026 − 3 days
-לפני 3 שעות | December 30, 2026, 19:00 Berlin − 3 hours
+לפני 3 שעות | now − 3 hours
 יום שני הבא | January 4, 2027
 ביום שישי ב-20:00 | January 1, 2027, 20:00 Berlin
 מ-9:00 עד 17:30 | 17:30 − 9:00
@@ -77,7 +77,7 @@
 100 דולר לשקל | 100 USD → ILS
 כמה דקות יש בשעה | 1 hour → minutes
 בין 1 בינואר ל-15 במרץ | March 15, 2027 − January 1, 2027
-מה השעה בניו יורק | December 30, 2026, 19:00 Berlin → New York
+מה השעה בניו יורק | now at time zone New York
 100 שקל הקילו | 100 ILS/kilogram
 מיליון וחצי שקל בדולר | 1,500,000 ILS → דולר (USD)
 כמה גרם יש בפאונד | 1 pound → grams
@@ -100,7 +100,7 @@
 כמה זמן מ-9:00 עד 17:30 | 17:30 − 9:00
 כמה ימים נשארו עד 1 במאי | May 1, 2027 − December 30, 2026 → days
 מ-9 עד 17 | 17:00 − 9:00
-הערב ב-8 | December 30, 2026, 20:00 Berlin
+הערב ב-8 | 20:00
 הנחה 20% על 80 | 80 − 20% × 80
 הנחה של 20% על 80 | 80 − 20% × 80
 הנחה 20% מ-80 | 80 − 20% × 80

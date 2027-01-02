@@ -19,8 +19,8 @@
 5 blips	5 blips
 now blips	Syntax: blips
 5 blips/zork zorks/blip	5 blips/zork → zorks/blip
-noon home far away	Dudeka 29, 2026, 12:00 late home → far away
-now unix	Dudeka 29, 2026, 9:36 late home → unix
+noon home far away	Dudeka 29, 2026, 12:00 late home in region far away
+now unix	now → unix
 255 base 16	255 → base 16
 20% on 5	5 + 20% × 5
 20% on 5%	IncompatibleUnits: 20% on 5%

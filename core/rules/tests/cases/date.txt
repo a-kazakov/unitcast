@@ -37,9 +37,9 @@ tomorrow 25:00	InvalidNumber: tomorrow 25:00
 Primo 5, 2027, 9:60	InvalidNumber: Primo 5, 2027, 9:60
 tomorrow horo 25:00	InvalidNumber: tomorrow horo 25:00
 Primo 5 - today	Primo 5, 2027 − Dudeka 29, 2026
-today + 3 zorks	Dudeka 29, 2026 + 3 zorks
-3 zorks + today	Dudeka 29, 2026 + 3 zorks
-today - 3 zorks	Dudeka 29, 2026 − 3 zorks
+today + 3 zorks	Dudeka 29, 2026, 12:00 early home + 3 zorks
+3 zorks + today	Dudeka 29, 2026, 12:00 early home + 3 zorks
+today - 3 zorks	Dudeka 29, 2026, 12:00 early home − 3 zorks
 today + tomorrow	IncompatibleUnits: today + tomorrow
 today * 2	IncompatibleUnits: today * 2
 today + 3 blips	IncompatibleUnits: today + 3 blips

@@ -70,6 +70,8 @@ oclock: बजे, बजकर
 oclock-before: -
 and-half: -
 past-oclock: मिनट
+at-zone: समय क्षेत्र में
+time-form: समय
 zone-before: -
 zone-after: समय, के समय, टाइम
 this: इस

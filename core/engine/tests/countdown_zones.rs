@@ -53,8 +53,10 @@ fn a_countdown_uses_the_instant_after_resolving_a_gap_or_fold() {
         ),
     ] {
         request.now = now.parse().unwrap();
-        let answer = engine.answer(query, &request);
-        assert_eq!(answer.answers[0].text, expected, "{query}");
+        for q in [query.to_owned(), format!("{query} + 0 minutes")] {
+            let answer = engine.answer(&q, &request);
+            assert_eq!(answer.answers[0].text, expected, "{q}");
+        }
     }
 }
 

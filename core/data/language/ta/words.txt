@@ -71,6 +71,8 @@ oclock: மணி, மணிக்கு
 oclock-before: -
 and-half: -
 past-oclock: நிமிடம், நிமிடங்கள்
+at-zone: நேர மண்டலத்தில்
+time-form: நேரம்
 zone-before: -
 zone-after: நேரம், நேரப்படி, டைம்
 this: இந்த, இந்த வாரம்

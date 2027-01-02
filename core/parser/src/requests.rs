@@ -1,6 +1,6 @@
 //! Questions with an introductory word or a calendar period. Restrict
 //! both forms to the phrase they govern, including any parentheses.
-use crate::{algebra::*, grammar::Reader, lexicon::Sense, search::Result, *};
+use crate::{algebra::*, grammar::Reader, search::Result, *};
 use Production::*;
 use jiff::civil::Date;
 use unitcast_number::Signed;
@@ -127,9 +127,7 @@ impl Reader<'_> {
         if self.at_start() && !self.is("(") {
             let ask = self.has(|r| matches!(r, AskRate));
             let offset = usize::from(ask);
-            let join = self
-                .get(offset)
-                .is_some_and(|w| w.alt.has(|p| matches!(p, RateJoin)));
+            let join = self.has_at(offset, |p| matches!(p, RateJoin));
             let position = offset.saturating_add(usize::from(join));
             let suffix = self
                 .get(position.saturating_add(1))
@@ -194,22 +192,15 @@ impl Reader<'_> {
     }
 
     fn duration_at(&self, n: usize) -> bool {
-        self.unit_after(n)
-            .zip(self.parser.data.units.get(&self.parser.data.clock))
-            .is_some_and(|(u, clock)| {
-                self.parser.shape(&self.spelled(u, Span::default(), 1)).dim == clock.dimension
-            })
+        self.unit_after(n).is_some_and(|u| {
+            let units = self.spelled(u, Span::default(), 1);
+            self.duration_dimension() == Some(&self.parser.shape(&units).dim)
+        })
     }
 
     fn period_question(&self) -> Option<(usize, Date, Date, usize)> {
-        let asks = |n| {
-            self.get(n)
-                .is_some_and(|w| w.alt.has(|p| matches!(p, CountQuestion)))
-        };
-        let join = |n| {
-            self.get(n)
-                .is_some_and(|w| w.alt.has(|p| matches!(p, PeriodJoin)))
-        };
+        let asks = |n| self.has_at(n, |p| matches!(p, CountQuestion));
+        let join = |n| self.has_at(n, |p| matches!(p, PeriodJoin));
         let finished = |n| {
             self.get(n).is_none_or(|w| {
                 w.token.text == ")"
@@ -245,9 +236,7 @@ impl Reader<'_> {
             }
             let year: i16 = self.whole_at(n)?.try_into().ok()?;
             let next = n.saturating_add(1);
-            let era = self
-                .get(next)
-                .is_some_and(|w| w.alt.has(|p| matches!(p, YearMark)));
+            let era = self.has_at(next, |p| matches!(p, YearMark));
             let years = if era
                 && self.get(next).is_some_and(|w| {
                     self.parser
@@ -264,25 +253,14 @@ impl Reader<'_> {
                 .then_some((year, next.saturating_add(usize::from(era))))
         };
         let before = year_at(start).or_else(|| {
-            if self.duration_at(start) {
-                year_at(start.saturating_add(1))
-            } else {
-                None
-            }
+            self.duration_at(start)
+                .then(|| year_at(start.saturating_add(1)))?
         });
         let index = before.map_or(start, |(_, n)| n);
-        let month = self.get(index).and_then(|w| {
-            w.alt.uses.iter().find_map(|s| match s {
-                Sense::Month(m) => i8::try_from(*m).ok(),
-                _ => None,
-            })
-        });
-        if let Some(month) = month {
+        if let Some(month) = self.month(index).and_then(|m| i8::try_from(m).ok()) {
             let next = index.saturating_add(1);
-            let after = next.saturating_add(usize::from(
-                self.get(next)
-                    .is_some_and(|w| w.alt.has(|p| matches!(p, ShareJoin))),
-            ));
+            let after =
+                next.saturating_add(usize::from(self.has_at(next, |p| matches!(p, ShareJoin))));
             let (year, end) = if let Some((year, _)) = before {
                 (year, next)
             } else if let Some(pair) = year_at(after) {
@@ -297,12 +275,7 @@ impl Reader<'_> {
                 )
             };
             let first = Date::new(year, month, 1).ok()?;
-            let last = if month == 12 {
-                Date::new(year.checked_add(1)?, 1, 1)
-            } else {
-                Date::new(year, month.checked_add(1)?, 1)
-            }
-            .ok()?;
+            let last = first.last_of_month().tomorrow().ok()?;
             Some((first, last, end))
         } else {
             let (year, end) = before?;
@@ -341,12 +314,8 @@ impl Reader<'_> {
     /// and the marker of a whole asks for the share of that whole.
     pub fn share_conversion(&self) -> bool {
         self.has(|p| matches!(p, Production::Target))
-            && self
-                .get(1)
-                .is_some_and(|w| w.alt.has(|p| matches!(p, Percentage)))
-            && self
-                .get(2)
-                .is_some_and(|w| w.alt.has(|p| matches!(p, ShareJoin)))
+            && self.has_at(1, |p| matches!(p, Percentage))
+            && self.has_at(2, |p| matches!(p, ShareJoin))
     }
 
     /// A final percentage question asks for a ratio. Written fractions

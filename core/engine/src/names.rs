@@ -134,6 +134,9 @@ impl PrintedWords for Names<'_> {
     fn percent(&self) -> &str {
         self.language.percent()
     }
+    fn temporal(&self) -> unitcast_parser::TemporalWords<'_> {
+        self.language.temporal()
+    }
     fn timestamp(&self) -> &str {
         self.language.timestamp()
     }

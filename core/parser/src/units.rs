@@ -106,12 +106,7 @@ impl<'a> Reader<'a> {
         };
         // A compound name takes precedence unless its last word
         // has another grammatical use and the query continues.
-        let role = |word: &str| {
-            self.parser
-                .words
-                .get(&folded_key(word))
-                .is_some_and(|entries| entries.iter().any(|w| matches!(w.sense, Sense::Role(..))))
-        };
+        let role = |word: &str| self.parser.role_in(&folded_key(word), |_| true);
         if self.token().is_some()
             && role(last)
             && names(first, numerator)
@@ -373,8 +368,7 @@ impl<'a> Reader<'a> {
                             .get(id)
                             .is_some_and(|u| u.written_before && self.prefix_amount(2))
                     })
-                    || w.alt.zone.is_some()
-                    || w.alt.has(|r| {
+                    || w.alt.roles().any(|(r, n)| {
                         matches!(
                             r,
                             RadixLiteral
@@ -383,8 +377,8 @@ impl<'a> Reader<'a> {
                                 | RomanFormat
                                 | Epoch
                                 | Percentage
-                                | ZoneFirst
-                        )
+                                | TimeForm
+                        ) || matches!(r, RelativeDay) && n.is_none()
                     })
                     || w.alt.uses.iter().any(|s| matches!(s, Sense::Prefix(_)))
             })
@@ -434,15 +428,8 @@ impl<'a> Reader<'a> {
         conversion
     }
 
-    fn has_role(&self, token: &Token, role: impl Fn(Production) -> bool) -> bool {
-        self.parser
-            .words
-            .get(&folded_key(&token.text))
-            .is_some_and(|entries| {
-                entries
-                    .iter()
-                    .any(|w| matches!(w.sense, Sense::Role(p, _) if role(p)))
-            })
+    pub(super) fn has_role(&self, token: &Token, role: impl Fn(Production) -> bool) -> bool {
+        self.parser.role_in(&folded_key(&token.text), role)
     }
 
     pub fn converts(&self, token: &Token) -> bool {
@@ -467,19 +454,17 @@ impl<'a> Reader<'a> {
     pub fn target_start(&self, explicit: bool) -> bool {
         self.unit_start()
             || self.word().is_some_and(|w| {
-                w.alt.zone.is_some()
-                    || w.alt.has(|p| {
-                        matches!(
-                            p,
-                            RadixPrefix
-                                | RadixLiteral
-                                | RationalFormat
-                                | RomanFormat
-                                | Epoch
-                                | TargetForm
-                                | ZoneFirst
-                        ) || explicit && matches!(p, Percentage)
-                    })
+                w.alt.has(|p| {
+                    matches!(
+                        p,
+                        RadixPrefix
+                            | RadixLiteral
+                            | RationalFormat
+                            | RomanFormat
+                            | Epoch
+                            | TargetForm
+                    ) || explicit && matches!(p, Percentage)
+                })
             })
     }
     pub fn target(&mut self, value: Value, explicit: bool) -> Result<Value> {
@@ -487,11 +472,13 @@ impl<'a> Reader<'a> {
         let Some(word) = self.word() else {
             return Err(self.failure(Reason::Incomplete));
         };
-        let target = if word.alt.zone.is_some() || self.has(|p| matches!(p, ZoneFirst)) {
-            crate::Target::Zone(
-                self.zone(false)?
-                    .ok_or_else(|| self.failure(Reason::Syntax))?,
-            )
+        let temporal = explicit && value.moment();
+        let target = if temporal && self.has(|r| matches!(r, TimeForm)) {
+            self.step();
+            crate::Target::Time
+        } else if temporal && word.alt.roles().any(|r| matches!(r, (RelativeDay, None))) {
+            self.step();
+            crate::Target::Date
         } else if self.has(|r| matches!(r, Percentage)) {
             self.step();
             crate::Target::Percent
@@ -761,7 +748,8 @@ impl<'a> Reader<'a> {
         let value = if value.moment() && self.has(|p| matches!(p, RangeEndSuffix)) {
             let mark = self.span();
             self.step();
-            self.remaining(value, mark)?
+            let calendar = matches!(&target, crate::Target::Unit(u) if matches!(u.as_slice(), [f] if self.calendar_unit(&f.id)));
+            self.remaining(value, mark, calendar)?
         } else {
             value
         };
@@ -792,14 +780,15 @@ impl<'a> Reader<'a> {
         span: Span,
     ) -> Result<Value> {
         let shape = match &mut target {
-            crate::Target::Zone(_) | crate::Target::Timestamp if value.moment() => {
-                if value.kind() == Kind::Time {
-                    value = self.resolve_time(value)?
-                }
-                if matches!(target, crate::Target::Timestamp) {
-                    self.start_of_day(&mut value.node);
-                }
-                Shape::of(Kind::Moment)
+            crate::Target::Timestamp | crate::Target::Date | crate::Target::Time
+                if value.moment() =>
+            {
+                value = self.instant(value)?;
+                Shape::of(match target {
+                    crate::Target::Date => Kind::Date,
+                    crate::Target::Time => Kind::Time,
+                    _ => Kind::Moment,
+                })
             }
             crate::Target::Percent
                 if value.shape.dim.is_none() && !value.moment() && value.kind() != Kind::Part =>
@@ -845,11 +834,7 @@ impl<'a> Reader<'a> {
                     })
                     && unit.span.text(&self.query.text).is_some_and(|name| {
                         self.parser
-                            .words
-                            .get(&folded_key(name))
-                            .is_some_and(|rows| {
-                                rows.iter().any(|r| matches!(r.sense, Sense::Scale(_)))
-                            })
+                            .has_sense(&folded_key(name), |s| matches!(s, Sense::Scale(_)))
                     })
                 {
                     self.penalty = self.penalty.saturating_sub(weights::MEASURED_DENOMINATOR);
@@ -1020,23 +1005,16 @@ impl Parser {
             self.entries(&folded_key(part))
                 .any(|(_, s)| matches!(s.reading.factors.as_slice(), [(other,1)] if other == id))
         };
-        let role = |text: &str, test: fn(Production) -> bool| {
-            self.words.get(&folded_key(text)).is_some_and(|words| {
-                words
-                    .iter()
-                    .any(|word| matches!(word.sense,Sense::Role(p,_) if test(p)))
-            })
-        };
+        let role = |text: &str, test: fn(Production) -> bool| self.role_in(&folded_key(text), test);
         // A written amount of one can precede the name and its ending.
         if let Some((one, rest)) = name.split_once(' ')
             && let Some((base, marker)) = rest.rsplit_once(' ')
             && stem(base)
             && role(marker, |p| matches!(p, Ignore | UnitFirst))
-            && self.words.get(&folded_key(one)).is_some_and(|words| {
-                words
-                    .iter()
-                    .any(|w| matches!(&w.sense, Sense::Number(n) if n.value.is_one()))
-            })
+            && self.has_sense(
+                &folded_key(one),
+                |s| matches!(s, Sense::Number(n) if n.value.is_one()),
+            )
         {
             return Span {
                 start: span

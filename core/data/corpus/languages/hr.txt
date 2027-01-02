@@ -45,19 +45,19 @@ popust 20% na 80 eura | 80 EUR − 20% × 80 EUR
 150 KS u kW | 150 metric horsepower → kilowatts
 100 konja u kilovatima | 100 metric horsepower → kilowatts
 15:00 po tokijskom vremenu | December 31, 2026, 15:00 Tokyo
-koliko je sati u New Yorku | December 30, 2026, 19:00 Berlin → New York
-koliko je sati u Tokiju | December 30, 2026, 19:00 Berlin → Tokyo
-koliko je sati u Zagrebu | December 30, 2026, 19:00 Berlin → Zagreb
-vrijeme u Londonu | December 30, 2026, 19:00 Berlin → London, United Kingdom
-3 popodne | December 30, 2026, 15:00 Berlin
-u 8 navečer | December 30, 2026, 20:00 Berlin
+koliko je sati u New Yorku | now at time zone New York
+koliko je sati u Tokiju | now at time zone Tokyo
+koliko je sati u Zagrebu | now at time zone Zagreb
+vrijeme u Londonu | now at time zone London, United Kingdom
+3 popodne | 15:00
+u 8 navečer | 20:00
 sutra u 15:00 | December 31, 2026, 15:00 Berlin
 sutra u 15 sati | December 31, 2026, 15:00 Berlin
 15. siječnja 2026. | January 15, 2026
 15.1.2026 | January 15, 2026
 za 3 dana | December 30, 2026 + 3 days
 prije 3 dana | December 30, 2026 − 3 days
-za sat vremena | December 30, 2026, 19:00 Berlin + 1 hour
+za sat vremena | now + 1 hour
 prije dva tjedna | December 30, 2026 − 2 weeks
 sljedeći ponedjeljak | January 4, 2027
 idući petak | January 8, 2027
@@ -94,7 +94,7 @@ od 9.00 do 17.30 | 17:30 − 9:00
 200 uvećano za 15% | 200 + 15% × 200
 200 manje 15% | 200 − 15% × 200
 2 na treću potenciju | 2^3
-pet popodne | December 30, 2026, 17:00 Berlin
+pet popodne | 17:00
 100 bosanskih maraka u eurima | 100 BAM → EUR
 koliko je sat u minutama | 1 hour → minutes
 koliko je minuta u satu | 1 hour → minutes

@@ -30,14 +30,14 @@
 15 рублёў за гадзіну * 8 гадзін | 15 BYN/hour × 8 hours
 240 км з хуткасцю 60 км/г | 240 kilometers ÷ 60 kilometers/hour
 150 конскіх сіл у кВт | 150 metric horsepower → kilowatts
-каторая гадзіна ў Мінску | December 30, 2026, 19:00 Berlin → Minsk
-колькі часу ў Нью-Ёрку | December 30, 2026, 19:00 Berlin → New York
-час у Варшаве | December 30, 2026, 19:00 Berlin → Warsaw
+каторая гадзіна ў Мінску | now at time zone Minsk
+колькі часу ў Нью-Ёрку | now at time zone New York
+час у Варшаве | now at time zone Warsaw
 15:00 па маскоўскім часе | December 30, 2026, 15:00 Moscow
 3 гадзіны дня па Токіа | December 31, 2026, 15:00 Tokyo
-а 3-й гадзіне | December 30, 2026, 3:00 Berlin
-а 7 гадзіне вечара | December 30, 2026, 19:00 Berlin
-палова трэцяй | December 30, 2026, 2:30 Berlin
+а 3-й гадзіне | 3:00
+а 7 гадзіне вечара | 19:00
+палова трэцяй | 2:30
 у пятніцу а 18:00 | January 1, 2027, 18:00 Berlin
 15 студзеня 2026 г. | January 15, 2026
 колькі дзён да 1 мая | May 1, 2027 − December 30, 2026 → days

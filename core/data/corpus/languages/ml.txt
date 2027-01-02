@@ -37,12 +37,12 @@
 ലിറ്ററിന് 105 രൂപ * 30 ലിറ്റർ | 105 INR/liter × 30 liters
 ദിവസം 900 രൂപ * 26 ദിവസം | 900 INR/day × 26 days
 വൈകിട്ട് 5 മണി ടോക്കിയോ | December 31, 2026, 5:00 pm Tokyo
-ദുബായിൽ ഇപ്പോൾ സമയം എത്ര | December 30, 2026, 7:00 pm Berlin → Dubai
-ലണ്ടനിൽ എത്ര മണിയായി | December 30, 2026, 7:00 pm Berlin → London, United Kingdom
-ന്യൂയോർക്കിലെ സമയം | December 30, 2026, 7:00 pm Berlin → New York
-തിരുവനന്തപുരത്ത് സമയം | December 30, 2026, 7:00 pm Berlin → Thiruvananthapuram
+ദുബായിൽ ഇപ്പോൾ സമയം എത്ര | now at time zone Dubai
+ലണ്ടനിൽ എത്ര മണിയായി | now at time zone London, United Kingdom
+ന്യൂയോർക്കിലെ സമയം | now at time zone New York
+തിരുവനന്തപുരത്ത് സമയം | now at time zone Thiruvananthapuram
 നാളെ രാവിലെ 9 മണിക്ക് | December 31, 2026, 9:00 am Berlin
-ഉച്ചയ്ക്ക് 2 മണി 30 മിനിറ്റ് | December 30, 2026, 2:30 pm Berlin
+ഉച്ചയ്ക്ക് 2 മണി 30 മിനിറ്റ് | 2:30 pm
 15 ഓഗസ്റ്റ് 2027 | August 15, 2027
 3 ദിവസം കഴിഞ്ഞ് | December 30, 2026 + 3 days
 3 ദിവസം മുമ്പ് | December 30, 2026 − 3 days

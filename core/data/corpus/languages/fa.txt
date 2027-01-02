@@ -35,9 +35,9 @@
 ساعت ۳ بعدازظهر توکیو | December 31, 2026, 15:00 Tokyo
 ساعت ۳ بعد از ظهر به وقت توکیو | December 31, 2026, 15:00 Tokyo
 ۱۵:۰۰ به وقت لندن | December 30, 2026, 15:00 London, United Kingdom
-ساعت در نیویورک | December 30, 2026, 19:00 Berlin → New York
-نیویورک الان ساعت چنده | December 30, 2026, 19:00 Berlin → New York
-ساعت چند است تهران | December 30, 2026, 19:00 Berlin → Tehran
+ساعت در نیویورک | now at time zone New York
+نیویورک الان ساعت چنده | now at time zone New York
+ساعت چند است تهران | now at time zone Tehran
 فردا ساعت ۹ صبح | December 31, 2026, 9:00 Berlin
 ۱۵ ژانویه ۲۰۲۶ | January 15, 2026
 ۳ روز دیگر | December 30, 2026 + 3 days
@@ -65,8 +65,8 @@
 متری ۵۰ میلیون تومان | 50,000,000 tomans/meter^2
 فردا ساعت ۹ | December 31, 2026, 9:00 Berlin
 ۱۰۰ دلار به تومان | 100 USD → tomans
-ساعت ۳ بعد از ظهر سیاتل به وقت لندن | December 30, 2026, 15:00 Seattle → London, United Kingdom
-ساعت ۱۵ سیاتل ساعت چند لندن | December 30, 2026, 15:00 Seattle → London, United Kingdom
+ساعت ۳ بعد از ظهر سیاتل به وقت لندن | December 30, 2026, 15:00 Seattle at time zone London, United Kingdom
+ساعت ۱۵ سیاتل ساعت چند لندن | December 30, 2026, 15:00 Seattle at time zone London, United Kingdom
 با سرعت ۶۰ کیلومتر بر ساعت ۲۴۰ کیلومتر | 240 kilometers ÷ 60 kilometers/hour
 ۲ میلیون و نیم تومان | 2,500,000 tomans
 از ساعت ۹ تا ۱۷ | 17:00 − 9:00

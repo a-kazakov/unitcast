@@ -72,6 +72,8 @@ oclock: മണി, മണിക്ക്, മണിയ്ക്ക്, മണി
 oclock-before: -
 and-half: -
 past-oclock: മിനിറ്റ്, മിനിട്ട്, മിനിറ്റിന്
+at-zone: സമയ മേഖലയിൽ
+time-form: സമയം
 zone-before: -
 zone-after: സമയം, _ിലെ സമയം, _യിലെ സമയം, സമയപ്രകാരം, സമയത്ത്, ടൈം
 month 5: മെയ്, മെയ്യ്

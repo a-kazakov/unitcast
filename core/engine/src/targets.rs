@@ -23,7 +23,7 @@ pub(crate) struct Alternative {
 impl Session<'_> {
     // For alternatives with the same dimension the source, prefix count
     // and power are invariant. Keep those parts and avoid repeating the
-    // grammar search. A different dimension or a place requires a new parse.
+    // grammar search. A different dimension requires a new parse.
     fn exchanged(&self, choices: &[ReadingChoice]) -> Option<Node> {
         let mut tree = self.parsed.tree.clone();
         let Expr::Convert(_, t, _) = &mut tree.kind else {
@@ -90,9 +90,6 @@ impl Session<'_> {
         if let Some(other) = self.exchanged(choices) {
             return Some(other);
         }
-        let Expr::Convert(source, _, _) = &tree.kind else {
-            return None;
-        };
         let selected = self
             .source
             .iter()
@@ -106,11 +103,14 @@ impl Session<'_> {
             .analysis
             .with_matching_choices(selected, |tree| self.eval.evaluate(tree).is_ok())
             .ok()?;
-        let Expr::Convert(other, _, _) = &parsed.tree.kind else {
+        if let Some(place) = tree.destination() {
+            return (parsed.tree.destination()?.source == place.source).then_some(parsed.tree);
+        }
+        let (Expr::Convert(source, ..), Expr::Convert(other, ..)) = (&tree.kind, &parsed.tree.kind)
+        else {
             return None;
         };
-        // The date of a relative day depends on the destination.
-        (matches!(other.kind, Expr::Date(_)) || source.same_meaning(other)).then_some(parsed.tree)
+        source.same_meaning(other).then_some(parsed.tree)
     }
 
     pub fn targets(&self) -> Vec<Alternative> {
@@ -182,12 +182,16 @@ impl Session<'_> {
             let Ok(result) = self.eval.evaluate(&tree) else {
                 continue;
             };
-            let Some(t) = result.target() else { continue };
-            if matches!(t, Target::Units(_)) && selected_set.is_some() && set(t) != selected_set {
+            if let Some(t @ Target::Units(_)) = tree.target()
+                && selected_set.is_some()
+                && set(t) != selected_set
+            {
                 continue;
             }
-            let symbols = target_units(t)
+            let symbols = tree
+                .target()
                 .into_iter()
+                .flat_map(target_units)
                 .map(|u| {
                     self.engine.unit_text(
                         &self.engine.shown,
@@ -208,11 +212,12 @@ impl Session<'_> {
     }
 
     pub(crate) fn rename(&self, line: &ParsedLine, word: &AmbiguousWord) -> ParsedLine {
-        let Expr::Convert(_, target, _) = &self.parsed.tree.kind else {
-            return line.clone();
-        };
-        let factor = target_units(target)
+        let factor = self
+            .parsed
+            .tree
+            .target()
             .into_iter()
+            .flat_map(target_units)
             .flatten()
             .find(|f| f.span == word.span);
         let power = match (&word.selected, factor) {
@@ -343,7 +348,7 @@ impl Session<'_> {
                     // A connector can replace part of a mixed target.
                     // Name the actual destination of that interpretation.
                     let name = if matches!(c.reading, Reading::Word(_)) {
-                        target_units(a.result.target()?)
+                        target_units(a.tree.target()?)
                             .into_iter()
                             .map(|unit| {
                                 self.engine.unit_text(

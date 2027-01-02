@@ -70,6 +70,8 @@ oclock: -
 oclock-before: në orën, ne oren, ora, orën, në
 and-half: e gjysmë, e gjysëm
 past-oclock: minuta, minutë, min
+at-zone: në zonën kohore
+time-form: ora
 zone-before: me kohën e, me kohën në, me orën e, sipas kohës së, sipas orës së, koha e, ora e, koha në, ora në, e, të
 zone-after: -
 weekday 1: të hënën, të hënë, hënë, hëna, e hëna, hënën

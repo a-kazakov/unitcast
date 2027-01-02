@@ -75,6 +75,8 @@ oclock: बजे, बजेर, बजेको
 oclock-before: -
 and-half: -
 past-oclock: मिनेट, मिनट
+at-zone: समय क्षेत्रमा
+time-form: समय
 zone-before: -
 zone-after: समय, को समय, _को समय, समय अनुसार, टाइम, को टाइम, _को टाइम, _मा, मा
 this: यो, यस
