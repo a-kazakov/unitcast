@@ -365,7 +365,11 @@ fn competing_languages() {
         ("5 mul glims", "5000 glims", "5,000,000 glims"),
         ("1 vu 2 zorklets", "1 zork + 2 zorklets", "1 × 2 zorklets"),
         ("1vu2zorklets", "1 zork + 2 zorklets", "1 × 2 zorklets"),
-        ("60 pa 2 zorklets", "60 ÷ 2 zorklets", "60 × 2 zorklets"),
+        (
+            "60 pa 2 zorklets",
+            "60 ÷ 2 zorklets",
+            "60 zorklets × 2 zorklets",
+        ),
         (
             "5 gad 3 tik",
             "5 zorks + 3 zorklings",
@@ -626,4 +630,49 @@ fn today() {
 #[test]
 fn zone_difference() {
     check(include_str!("cases/zonedifference.txt"));
+}
+
+#[test]
+fn generated_grammar_is_current() {
+    let mut rules = unitcast_rules::rules();
+    let reference = include_str!("../../../docs/GRAMMAR.md");
+    assert_eq!(grammar(&rules).unwrap(), reference);
+    rules.reverse();
+    assert_eq!(grammar(&rules).unwrap(), reference);
+}
+
+#[test]
+fn conflicting_reductions_have_a_witness() {
+    const AMBIGUOUS: &Relation = &Relation {
+        level: SUM,
+        association: Association::Left,
+        reductions: &[
+            Reduction {
+                condition: "plain",
+                predicate: "f.left_plain",
+                accepts: |f| f.left_plain,
+                action: Action::Add,
+            },
+            Reduction {
+                condition: "same",
+                predicate: "f.same",
+                accepts: |f| f.same,
+                action: Action::Multiply,
+            },
+        ],
+    };
+    let witness = Facts {
+        left_plain: true,
+        same: true,
+        ..Facts::default()
+    };
+    assert_eq!(AMBIGUOUS.decide(&witness), Err(Conflict("plain", "same")));
+    let slot = Production::Infix(AMBIGUOUS);
+    let duplicate = Rule::new("competing", &[])
+        .bind("join", slot)
+        .bind("join", slot);
+    assert_eq!(
+        grammar(&[duplicate]),
+        Err(ConfigError::InvalidRelation("join".into()))
+    );
 }

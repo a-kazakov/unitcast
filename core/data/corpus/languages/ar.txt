@@ -66,3 +66,5 @@
 32.12345 درجة إلى درجة+د+ث | 32.12345 degrees → degrees + arcminutes + arcseconds
 32.12345 درجة إلى درجة دقائق ثوان | 32.12345 degrees → degrees + arcminutes + arcseconds
 3.5 ساعة إلى س+د+ث | 3.5 hours → hours + minutes + seconds
+4 في 5 m | 4 meters × 5 meters
+3 m في 4 m | 3 meters × 4 meters

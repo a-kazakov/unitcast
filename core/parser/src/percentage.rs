@@ -2,7 +2,7 @@
 use crate::{algebra::*, grammar::Reader, search::Result, *};
 use Production::*;
 use std::ops::{Mul, Sub};
-use unitcast_number::{One, integer};
+use unitcast_number::integer;
 impl Reader<'_> {
     pub fn percentage(&mut self, mut value: Value) -> Result<Value> {
         if !value.plain() {
@@ -70,16 +70,23 @@ impl Reader<'_> {
         {
             part.node = amount;
         }
-        if part.kind() == Kind::Percent {
-            return self.binary(Operator::Subtract, base, part);
+        self.adjust(Operator::Subtract, base, part)
+    }
+
+    // A percent sign on the base scopes over the adjusted numeral.
+    pub fn adjust(&mut self, sign: Operator, mut base: Value, part: Value) -> Result<Value> {
+        let span = base.span().union(part.span());
+        let percent = matches!(base.node.kind, Expr::Percent(_));
+        if let Expr::Percent(n) = base.node.kind {
+            base.node = n;
+            base.shape.kind = Kind::Number;
         }
-        let span = part.span();
-        let ratio = part
-            .node
-            .folded()
-            .filter(|v| v <= &Fraction::one())
-            .ok_or_else(|| incompatible(span))?;
-        let amount = self.binary(Operator::Multiply, Value::number(ratio, span), base.clone())?;
-        self.binary(Operator::Subtract, base, amount)
+        let change = self.binary(Operator::Multiply, part, base.clone())?;
+        let mut result = self.binary(sign, base, change)?;
+        if percent {
+            result.shape.kind = Kind::Percent;
+            result = result.wrap(Expr::Percent, span)?;
+        }
+        Ok(result)
     }
 }

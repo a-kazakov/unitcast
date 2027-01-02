@@ -12,39 +12,30 @@ pub(super) fn rule() -> Rule {
         .bind("tenths-left", RemainingTenths)
         .bind(
             "of",
-            Infix(PHRASE, PHRASE, |f| {
-                if f.left_plain {
-                    Action::Multiply
-                } else {
-                    Action::Reject
-                }
-            }),
+            Infix(row!(PHRASE, Right, |f|
+                scale: f.left_plain => Multiply,
+                ratio: f.left_quantity && f.right_quantity && f.same => Divide,
+            )),
         )
         .bind("of", ScalePart)
         .bind("of-reversed", ReverseScale)
         .bind("off", OptionalDecrease)
-        .bind("of-reversed", Infix(PHRASE, PHRASE, |_| Action::Multiply))
-        .bind("of-after", SuffixRelation(PHRASE, |_| Action::Multiply))
+        .bind("of-reversed", Infix(SCALE))
+        .bind("of-after", Postposed(SCALE))
         .bind(
             "off",
-            Infix(PHRASE, PHRASE, |f| {
-                if !f.left_part && f.right_part {
-                    Action::ReverseDecrease
-                } else if f.left_part {
-                    Action::Decrease
-                } else {
-                    Action::ReverseSubtract
-                }
-            }),
+            Infix(row!(PHRASE, Right, |f|
+                proportional: f.left_part => Decrease,
+                trailing_part: !f.left_part && f.right_part => ReverseDecrease,
+                fixed: !f.left_part && !f.right_part => ReverseSubtract,
+            )),
         )
         .bind(
             "on",
-            Infix(PHRASE, PHRASE, |f| {
-                if f.left_part && !f.right_percent {
-                    Action::Increase
-                } else {
-                    Action::Reject
-                }
-            }),
+            Infix(row!(PHRASE, Right, |f|
+                proportional: f.left_part => Increase,
+            )),
         )
 }
+
+const SCALE: &Relation = row!(PHRASE, Right, |_f| always: true => Multiply);

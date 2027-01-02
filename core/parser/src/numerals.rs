@@ -180,11 +180,13 @@ impl Reader<'_> {
                 .filter(|s| s.eq_ignore_ascii_case(digits))
                 .unwrap_or(digits);
             let written = original.strip_suffix('.').unwrap_or(original);
-            Value::new(
+            let mut value = Value::new(
                 Expr::Number(n.clone(), Some(written.to_owned())),
                 span,
                 Shape::default(),
-            )
+            );
+            value.decimal = written.contains('.');
+            value
         } else if !words || self.word().and_then(|w| w.alt.number_word()).is_none() {
             return Ok(None);
         } else {
@@ -270,6 +272,8 @@ impl Reader<'_> {
                 && first.token.value().is_some()
                 && matches!(previous, Some(K::Scale | K::Hundred | K::Myriad))
                 && !conjunction
+                // An ending closes the numeral before it.
+                && !w.skipped_word
                 && digits < &last_multiple
             {
                 (K::Unit, digits.clone())
@@ -442,7 +446,8 @@ impl Reader<'_> {
             value = Value::number(
                 value.node.folded().unwrap_or_default().add(extra),
                 self.from(span),
-            )
+            );
+            value.decimal = true;
         }
         if let Some(suffix) = self.word().and_then(|w| w.alt.scale()) {
             let next = self

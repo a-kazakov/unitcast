@@ -67,3 +67,5 @@ izinga lokushintshana dollar | 1 USD
 2026 izinombolo zamaRoma | 2026 → Roman numerals
 2m + 10 | 2,000,000 + 10
 10 + 2M | 10 + 2,000,000
+4 ka-5 m | 4 meters × 5 meters
+3 m ka-4 m | 3 meters × 4 meters

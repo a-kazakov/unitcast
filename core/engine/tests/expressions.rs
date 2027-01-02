@@ -54,7 +54,7 @@ fn a_function_can_follow_its_arguments() {
 }
 
 #[test]
-fn a_price_for_each_needs_a_count() {
+fn a_distributive_suffix_takes_its_base_from_the_partner() {
     let app = engine(&["en"], "en");
     for query in [
         "5 users each at $3/month",
@@ -69,7 +69,11 @@ fn a_price_for_each_needs_a_count() {
             "{query}"
         );
     }
-    answers(&[("en", "5 users at $3/month each", "15.00 USD/mo")]);
+    answers(&[
+        ("en", "5 users at $3/month each", "15.00 USD/mo"),
+        ("en", "5 kg at $3 each", "15.00 USD"),
+        ("en", "$3 each for 5 kg", "15.00 USD"),
+    ]);
 }
 
 #[test]
@@ -746,4 +750,37 @@ fn a_quotient_of_two_lengths_can_supply_a_number_of_radians() {
             "{text}"
         );
     }
+}
+
+#[test]
+fn explicit_targets_disambiguate_multiplication_and_sides() {
+    answers(&[
+        ("de", "4 mal 5 Meter in cm²", "200,000 cm²"),
+        ("es", "4 por 5 metros en cm²", "200,000 cm²"),
+        ("ar", "4 في 5 متر إلى cm²", "200,000 cm²"),
+        ("ko", "4 곱하기 5 미터를 cm²로", "200,000 cm²"),
+        ("ja", "4かける5メートルをcm²に", "200,000 cm²"),
+    ]);
+}
+
+#[test]
+fn an_explicit_target_prefers_a_direct_product_to_a_reciprocal() {
+    answers(&[
+        ("es", "3 por 2 kg en gramos", "6,000 g"),
+        ("es", "3 por 2 horas en minutos", "360 min"),
+        ("pt", "3 por 2 kg em gramas", "6,000 g"),
+        ("it", "3 per 2 kg in grammi", "6,000 g"),
+        ("it", "3 per 2 kg in kg²", "6 kg²"),
+    ]);
+}
+
+#[test]
+fn a_measured_partner_can_follow_a_leading_rate_without_a_space() {
+    answers(&[
+        ("en", "at 60mph2h", "120 mi"),
+        ("zh", "以每小时60公里30分钟", "30 km"),
+        ("en", "at 2 kW 30m", "1 kWh"),
+        ("en", "at 100 watts 30m in kJ", "180 kJ"),
+        ("en", "30m at 100 watts in kJ", "180 kJ"),
+    ]);
 }

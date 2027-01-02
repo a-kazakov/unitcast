@@ -55,7 +55,7 @@
 3 zorks + 1 zorklet at ¤2/zork	(3 zorks + 1 zorklet) × 2 FRB/zork
 6 glims at 3 blips / 2 glims	6 glims × (3 blips ÷ 2 glims)
 6 glims at 3 blips/zork	IncompatibleUnits: 6 glims at 3 blips/zork
-6 at 3 blips/zork	IncompatibleUnits: 6 at 3 blips/zork
+6 at 3 blips/zork	6 × 3 blips/zork
 6 blips at 3	IncompatibleUnits: 6 blips at 3
 now at 3 blips/zork	IncompatibleUnits: now at 3 blips/zork
 Primo 5, 2027 at 3:15 late	Primo 5, 2027, 3:15 late home
@@ -66,9 +66,12 @@ now at noon	IncompatibleUnits: now at noon
 noon at noon	IncompatibleUnits: noon at noon
 3 zorks at	Incomplete: at
 tomorrow at	Incomplete: at
-at 6 blips 12 zorks	Syntax: at
+at 6 blips 12 zorks	12 zorks × 6 blips/zork
 5 gizmos at ¤3 each	5 gizmos × 3 FRB/gizmo
 5 gizmos at ¤3/zork each	5 gizmos × 3 FRB/zork/gizmo
 5 at ¤3 each	5 × 3 FRB
-5 gizmos each at ¤3	IncompatibleUnits: 5 gizmos each at ¤3
+5 gizmos each at ¤3	3 FRB × 5 gizmos/FRB
 8 zorks each at ¤3/zork	IncompatibleUnits: 8 zorks each at ¤3/zork
+3 glims at (2 hums + 3 hums)	3 glims × ((2 hums + 3 hums)/glim)
+15 blips per 1 bloop at 150 blips	150 blips ÷ (15 blips ÷ 1 bloop)
+3 glims at 5 blips/100zorks	IncompatibleUnits: 3 glims at 5 blips/100zorks

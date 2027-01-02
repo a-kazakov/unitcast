@@ -6,13 +6,22 @@ pub(super) fn rule() -> Rule {
     Rule::new("share", &[])
         .bind("share", AskShare)
         .bind("share-of", WholeFirst)
-        .bind("share-of", Infix(CONVERSION, SUM, |_| Action::Share))
+        .bind(
+            "share-of",
+            Infix(row!(CONVERSION, Left, |_f| always: true => Share)),
+        )
         .bind(
             "share-after",
-            Infix(CONVERSION, SUM, |_| Action::ReverseShare),
+            Infix(row!(CONVERSION, Left, |_f| always: true => ReverseShare)),
         )
-        .bind("share-after", SuffixRelation(CONVERSION, |_| Action::Share))
+        .bind(
+            "share-after",
+            Postposed(row!(CONVERSION, Left, |_f| always: true => Share)),
+        )
         .bind("out-of", Divisor)
-        .bind("out-of", Infix(PHRASE, PHRASE, |_| Action::Divide))
+        .bind(
+            "out-of",
+            Infix(row!(PHRASE, Right, |_f| always: true => Divide)),
+        )
         .bind("of", ShareJoin)
 }

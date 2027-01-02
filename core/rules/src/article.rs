@@ -9,18 +9,5 @@ pub(super) fn rule() -> Rule {
         .bind("article", JoinUnits)
         .bind("each", JoinUnits)
         .bind("each", AmountEach)
-        .bind("each", Infix(PRODUCT, PHRASE, apply))
-}
-
-fn apply(f: &Facts) -> Action {
-    use Action::*;
-    if !f.written_cancels && (f.right_price || f.right_rate || f.right_counted) {
-        Skip
-    } else if f.right_plain || f.right_moment || f.left_moment {
-        Reject
-    } else if f.written_cancels {
-        Multiply
-    } else {
-        Divide
-    }
+        .bind("each", Infix(divisor!()))
 }

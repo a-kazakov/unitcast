@@ -26,7 +26,7 @@
 # The tests ask for whatever a line names, and for a part of the rest: cargo test -p unitcast --test all guard
 # --- line: the parsed line of one pattern for one unit of each dimension
 line | 1 / (7 {a}); 2 * 7 {a}; 7 {a} * 2; 7 {a} * 1.5; 7 {a} / 3; 7 {a} / (30 h); 10 {by} 5 {a}; 20% {off} 7 {a}; 7 {a} {for} 5 {person} | error | celsius | * -is | its scale has a zero of its own, so an amount has no multiples
-line | 1 / (7 {a}); 2 * 7 {a}; 7 {a} * 2; 7 {a} * 1.5; 7 {a} / 3; 7 {a} / (30 h); 10 {by} 5 {a}; 20% {off} 7 {a}; 7 {a} {for} 5 {person}; 7 {a} {per} 3 h; 5 {person} {for} 7 {a}; 12 kg {each} 3 {a} | n × n A/A; n U/A × n; n U/A ÷ n; n A/A ÷ n U; n ÷ n U/A; n U ÷ n A/A; n A/A × n A/A; n U/A − n% × n U/A; n U/A ÷ n U | celsius | is | its name has the word for a rate, and its scale has no multiples
+line | 1 / (7 {a}); 2 * 7 {a}; 7 {a} * 2; 7 {a} * 1.5; 7 {a} / 3; 7 {a} / (30 h); 10 {by} 5 {a}; 20% {off} 7 {a}; 7 {a} {for} 5 {person}; 7 {a} {per} 3 h; 5 {person} {for} 7 {a}; 12 kg {each} 3 {a} | n × n A/A; n U/A × n; n U/A ÷ n; n A/A ÷ n U; n ÷ n U/A; n U ÷ n A/A; n U/A − n% × n U/A; n U/A ÷ n U | celsius | is | its name has the word for a rate, and its scale has no multiples
 line | 7 {a} {per} 3 h | error | celsius | * -is | its scale has a zero of its own, so an amount has no multiples
 line | 5 {person} {for} 7 {a} | error | celsius | * -is -sw | its scale has a zero of its own, so nothing can be divided by an amount
 line | 12 kg {each} 3 {a} | error | celsius | * -de -es -is | its scale has a zero of its own, so nothing can be divided by an amount
@@ -42,17 +42,13 @@ line | 5M {a} | n B → A | second | en; lv | to decide PARSE-4: a letter for a 
 line | 5M {a} | n U | piece | uz | to decide PARSE-4: a letter for a number is read as a unit next to some units
 line | 5k {a} | n × U → A | second | et | to decide PARSE-4: a letter for a number is read as a unit next to some units
 line | 5k {a} | n U → A | celsius | * | to decide PARSE-4: a letter for a number is read as a unit next to some units
-line | 10 {by} 5 {a} | n A × n A | knot; meter; radian | * | to remove PARSE-7: a square without a name is no area
-line | 12 kg {each} 3 {a} | error | USD; US-cent; ampere; item; knot; person; piece; sverdrup; token; user; watt | en; af; am; be; bg; bn; cs; el; eu; fi; fr; gu; hi; it; ja; lt; lv; mk; mr; my; ne; pl; pt; ro; ru; sk; sl; te; uk; zh | to remove PARSE-5: the word for "every" refuses some quantities
-line | 12 kg {each} 3 {a} | n U × n A/U | ampere; item; knot; person; piece; sverdrup; token; user; watt | de | to remove PARSE-5: the word for "every" refuses some quantities
-line | 12 kg {each} 3 {a} | n U ÷ n U ÷ n U; error | kilowatt-hour-per-100-km; liter-per-100-km | en; af; am; be; bg; bn; cs; de; el; eu; fi; fr; gu; hi; it; ja; lt; lv; mk; mr; my; ne; pl; pt; ro; ru; sk; sl; te; uk; zh | to remove ENGINE-18: "per 100 km" is a part of two units
+line | 10 {by} 5 {a} | n A × n A | knot; meter; radian | af; am; ar; be; bg; ca; es; fa; fr; gl; it; lv; mk; nl; pl; pt; ro; ru; sq; sw; uk; zu | to remove PARSE-7: a word that also divides joins sides only if their square has a name
 line | 12 kg {each} 3 {a} | n U × n A/U | celsius | de; es | to remove PARSE-6: money decides whether a word is "at" or "per"
 line | 12 kg {each} 3 {a} | n U × n A/U | USD; US-cent | de; es | to remove PARSE-6: money decides whether a word is "at" or "per"
 line | 5 kg {at} 10 {a} | n U × n U/U ÷ n U; error | kilowatt-hour-per-100-km; liter-per-100-km | en; af; ar; as; az; be; bn; ca; da; de; es; et; fi; fr; gu; he; hi; hu; hy; id; is; it; kn; lo; lt; lv; ml; mr; ms; nb; ne; nl; or; pa; pl; pt; rm; si; sk; sl; sv; sw; th; tr; uk; ur; uz; vi; zh; zu | to remove ENGINE-18: "per 100 km" is a part of two units
 line | 5 kg {at} 10 {a} | n U × n A/U | USD; US-cent; celsius | am; bg; bs; cs; el; fa; fil; gl; hr; km; mk; my; ro; ru; sq; sr | to remove PARSE-6: money decides whether a word is "at" or "per"
 line | 5 {person} {for} 7 {a} | n U × n A/U | celsius | sw | to remove PARSE-1: money after people turns the division round
-line | 5 {person} {for} 7 {a} | n A ÷ n U; n U × n A/U | USD; US-cent | * | to remove PARSE-1: money after people turns the division round
-line | 7 {a} {per} 3 h | n A × n U | ampere; knot; sverdrup; watt | am; be; bs; ca; cs; es; fi; gl; hr; is; it; lt; lv; mk; pl; pt; rm; ro; ru; sk; sl; sq; sr; sw; uk | to remove PARSE-8: the rate inside a unit is not seen
+line | 5 {person} {for} 7 {a} | n U × n A/U | USD; US-cent | sw | to remove PARSE-1: money after people turns the division round
 line | 20% {off} 7 {a} | (n U − n% × n U) ÷ n U | kilowatt-hour-per-100-km; liter-per-100-km | vi | to remove ENGINE-18: "per 100 km" is a part of two units
 line | 20% {off} 7 {a} | error | acre; US-cent; knot; standard-gravity; newton-meter; diopter; user | vi | to remove GUARD-2: a percentage in front of a unit with two words is an error
 line | -7 {a}; 5 kg {at} 10 {a} | error | second | lv | to remove GUARD-1: a form of a unit of time is an error after a sign or a word
@@ -100,7 +96,6 @@ versions | 7 {a} | without decade and decade-366 and decade-julian and decade-av
 versions | 7 {a}; 7 {a} * 2; 7 {a} / (30 h) | without petameter and picometer | petameter and picometer | zu | a number in front of this short form of the name is a date or a time
 # --- numbers: neighbouring numbers in the same query
 numbers | 10 km {in} {n}:30 | n A ÷ (n U + n U), kilometer/hour, kilometer, hour, minute | 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23 | * | to remove PARSE-3: a duration with a colon changes its unit at 24
-numbers | {n} {off} 80 | n − n × n | 0.1; 0.2; 0.3; 0.4; 0.5; 0.6; 0.7; 0.8; 0.9 | * | to remove PARSE-2: a number below one is a share
 numbers | 20 EUR / ({n} {day}) | n U ÷ n U, EUR, MKD | 21; 31; 61; 91 | mk | to decide GUARD-3: the word for one day is also the short form of a currency
 numbers | 20 EUR {per} {n} {day} | n U ÷ n U, EUR, MKD | 21; 61; 91 | mk | to decide GUARD-3: the word for one day is also the short form of a currency
 numbers | 20 EUR {per} {n} {day} | n U/U, USD/week, EUR/week | 7 | mn | seven days are the word for a week in the language
@@ -108,7 +103,6 @@ numbers | 20 EUR / ({n} {day}); 20 EUR {per} {n} {day} | n U/U, EUR/day, EUR, da
 numbers | 20 EUR / ({n} {day}) | n U/U, EUR/day, EUR, day | 28; 29; 30; 365; 366 | mk | to remove ENGINE-3: some numbers of days are a month or a year
 numbers | 20 EUR {per} {n} {day} | n U/U, USD/month-28, EUR/month-28; n U/U, USD/month-29, EUR/month-29; n U/U, USD/month, EUR/month; n U/U, USD/month-31, EUR/month-31; n U/U, USD/year, EUR/year; n U/U, USD/year-366, EUR/year-366 | 28; 29; 30; 31; 365; 366 | mk | to remove ENGINE-3: some numbers of days are a month or a year
 # --- marks: marks and keys of the data that few rows or languages have
-marks | units.txt | rare | share | - | to remove PARSE-1: one unit says that it shares a total
 marks | units.txt | rare | log | - | a logarithm is a scale of its own, and one unit in the data has it
 marks | units.txt | rare | angle; cycle | - | turns have no dimension, so the unit has to say what it measures
 marks | units.txt | rare | days; months; % | - | the calendar has no fixed length for a month and a year

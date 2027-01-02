@@ -14,8 +14,8 @@
 2 * 5 hums for 3 zorks	2 × 5 hums × 3 zorks
 5 hums * (1 hum / 2 hums) for 3 zorks	5 hums × (1 hum ÷ 2 hums) × 3 zorks
 5 hums / (1 hum / 2 hums) for 3 zorks	5 hums ÷ (1 hum ÷ 2 hums) × 3 zorks
-5 for 3 zorks	IncompatibleUnits: 5 for 3 zorks
-(6 blips/zork / 2 blips/zork) for 3 zorks	IncompatibleUnits: (6 blips/zork / 2 blips/zork) for 3 zorks
+5 for 3 zorks	5 ÷ 3 zorks
+(6 blips/zork / 2 blips/zork) for 3 zorks	6 blips/zork ÷ 2 blips/zork ÷ 3 zorks
 now for 3 zorks	IncompatibleUnits: now for 3 zorks
 5 hums for	Incomplete: for
 5 blips for 3 zorks	5 blips ÷ 3 zorks
@@ -30,7 +30,7 @@ now for 3 zorks	IncompatibleUnits: now for 3 zorks
 ¤5/zork for 3 zorks/blorp	5 FRB/zork × 3 zorks/blorp
 1 zork + 3 zorklets for ¤5/zork	(1 zork + 3 zorklets) × 5 FRB/zork
 5 blips/zork for 2 zorks + 3 zorklets	5 blips/zork × (2 zorks + 3 zorklets)
-4 fizzles for 12 FRB	12 FRB ÷ 4 fizzles
+4 fizzles for 12 FRB	4 fizzles ÷ 12 FRB
 2 zorks for 2 over 2 zorks	2 zorks × (2 ÷ 2 zorks)
 2 zorks for 2 / 1.5 zorks	2 zorks × (2 ÷ 1.5 zorks)
 2 zorks + 2 zorks for 2	2 zorks + 2 zorks ÷ 2
@@ -39,7 +39,7 @@ now for 3 zorks	IncompatibleUnits: now for 3 zorks
 5 blips/zork for 5 blips/zork per 3 zorks	5 blips/zork ÷ 5 blips/zork ÷ 3 zorks
 3 zorks for 5 blips/zork for 2 zorks	3 zorks ÷ (5 blips/zork × 2 zorks)
 ¤3 each for 5	5 × 3 FRB
-¤3 each for 5 drecks	5 × 3 FRB → drecks
+¤3 each for 5 drecks	IncompatibleUnits: ¤3 each for 5 drecks
 5 blips for zorks	5 blips ÷ 1 zork
 3 zorks for blips/zork	3 zorks × 1 blip/zork
 1 zorkage * 1/52 zork for FRB/zork * 2	1 zorkage × (1 ÷ 52) zorks × 1 FRB/zork × 2
@@ -56,7 +56,9 @@ now for 3 zorks	IncompatibleUnits: now for 3 zorks
 ¤5 each per zork for 2 gizmos	2 gizmos × 5 FRB/zork/gizmo
 ¤5/zork each for 2 gizmos for 3 zorks	2 gizmos × 5 FRB/zork/gizmo × 3 zorks
 ¤3 for 5 gizmos	3 FRB ÷ 5 gizmos
-¤3 each for 5 blips	IncompatibleUnits: ¤3 each for 5 blips
+¤3 each for 5 blips	5 blips × 3 FRB/blip
 ¤5/zork each for 3 zorks	IncompatibleUnits: ¤5/zork each for 3 zorks
-5 gizmos each for ¤3	IncompatibleUnits: 5 gizmos each for ¤3
+5 gizmos each for ¤3	3 FRB × 5 gizmos/FRB
 3 gizmos for 8 each	Incomplete: each
+¤3 each for 1 zork 2 zorklets	(1 zork + 2 zorklets) × 3 FRB/zork
+¤3 each for 1 zork + 2 zorklets	(1 zork + 2 zorklets) × 3 FRB/zork

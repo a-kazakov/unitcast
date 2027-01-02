@@ -283,7 +283,6 @@ impl Catalog {
             let (dimension, rate) = shape(row.dimensions)?;
             let mut traits = Traits::default();
             let mut part = None;
-            let mut receives_share = false;
             let mut available = Vec::new();
             for mark in row.marks.split('+') {
                 let (key, arg) = mark.split_once(':').unwrap_or((mark, ""));
@@ -297,7 +296,6 @@ impl Catalog {
                         angles.push(row.id.clone());
                     }
                     "part" => part = Some(arg.to_owned()),
-                    "share" => receives_share = true,
                     "" | "-" => {}
                     group => {
                         available.extend(prefixes.get(group).ok_or(MalformedTable)?.iter().cloned())
@@ -305,8 +303,6 @@ impl Catalog {
                 }
             }
             let unit = CatalogUnit {
-                // Each kind of thing counted names its own base dimension.
-                counted: dimension == Dimension::base(&row.id),
                 id: row.id,
                 dimension,
                 size_rank: 0,
@@ -314,7 +310,6 @@ impl Catalog {
                 angle_group: None,
                 rate,
                 standard: scale.currency.clone(),
-                receives_share,
                 part,
                 arbitrary_zero: !scale.shift.is_zero(),
                 usual: row.usual,
@@ -329,7 +324,6 @@ impl Catalog {
                 prefixed.id = format!("{}{}", prefix.id, unit.id);
                 prefixed.usual = unit.usual.as_ref().map(|id| format!("{}{id}", prefix.id));
                 prefixed.part = None;
-                prefixed.counted = false;
                 prefixed.calendar_step = false;
                 let mut length = length.clone();
                 if let Some(info) = &mut length {

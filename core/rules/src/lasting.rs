@@ -1,6 +1,7 @@
 //! An amount shifts a rate to a total if one side cancels. A total over a rate gives the missing amount.
-//! A count of recipients before a total asks for the share of each.
 use unitcast_parser::{Production::*, *};
+
+const SPREAD: &Relation = spread!(PRODUCT, ApplyLeftRate, Divide, |f| f.amounts());
 
 pub(super) fn rule() -> Rule {
     Rule::new("lasting", &[])
@@ -9,16 +10,6 @@ pub(super) fn rule() -> Rule {
         .bind("for", MakesTotal)
         .bind("for-after", MakesTotal)
         .bind("for", Divisor)
-        .bind("for", Infix(PRODUCT, PHRASE, apply))
-        .bind("for-after", SuffixRelation(PRODUCT, apply))
-}
-
-fn apply(f: &Facts) -> Action {
-    if f.split_total {
-        Action::ReverseDivide
-    } else if f.left_plain && !f.cancels {
-        Action::Reject
-    } else {
-        f.spread()
-    }
+        .bind("for", Infix(SPREAD))
+        .bind("for-after", Postposed(SPREAD))
 }
