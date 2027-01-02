@@ -3,7 +3,6 @@
     <string name="language">nl</string>
 
     <string name="query">Invoer</string>
-    <string name="query_hint">Omrekenen of berekenen</string>
     <string name="clear">Wissen</string>
     <string name="more_options">Meer opties</string>
     <string name="copy">Kopiëren</string>
@@ -31,8 +30,8 @@
     <string name="rates_of">Koersen van\n%1$s</string>
     <string name="unix_time">Unix-tijd</string>
 
-    <string name="how_it_works">Typ een omrekening of een berekening in gewone woorden.</string>
-    <string name="try_this">Probeer bijvoorbeeld:</string>
+    <string name="just_type_it">Gewoon typen</string>
+    <string name="what_to_type">een omrekening of berekening, in alledaagse woorden</string>
 
     <string name="unfinished">De invoer is niet compleet</string>
     <string name="unknown_word">Onbekend woord</string>

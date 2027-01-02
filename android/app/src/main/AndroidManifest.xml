@@ -23,8 +23,10 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Unitcast"
         tools:targetApi="33">
+        <!-- A new activity for each turn would close the keyboard, on a slow device even permanently. -->
         <activity
             android:name=".MainActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout"
             android:exported="true"
             android:label="@string/launcher_name"
             android:windowSoftInputMode="stateAlwaysVisible|adjustResize">

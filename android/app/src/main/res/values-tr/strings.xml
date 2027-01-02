@@ -3,7 +3,6 @@
     <string name="language">tr</string>
 
     <string name="query">Sorgu</string>
-    <string name="query_hint">Çevir veya hesapla</string>
     <string name="clear">Sil</string>
     <string name="more_options">Diğer seçenekler</string>
     <string name="copy">Kopyala</string>
@@ -31,8 +30,8 @@
     <string name="rates_of">Kur tarihi\n%1$s</string>
     <string name="unix_time">Unix zamanı</string>
 
-    <string name="how_it_works">Çevirmek veya hesaplamak istediğini günlük kelimelerle yaz.</string>
-    <string name="try_this">Örneğin:</string>
+    <string name="just_type_it">Sadece yaz</string>
+    <string name="what_to_type">çevirmek veya hesaplamak istediğini, günlük kelimelerle</string>
 
     <string name="unfinished">Sorgu tamamlanmadı</string>
     <string name="unknown_word">Bilinmeyen kelime</string>

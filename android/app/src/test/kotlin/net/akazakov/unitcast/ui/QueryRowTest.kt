@@ -112,7 +112,7 @@ class QueryRowTest {
     @Config(qualifiers = "$ARABIC-$TABLET")
     fun `mirrored tablet`() = check(AsButtons)
 
-    /** First the hint, then a query. The buttons of the [pages] keep their places. */
+    /** First the cursor alone, then a query. The buttons of the [pages] keep their places. */
     private fun check(pages: List<Int>) {
         screen.show(null)
         // The test tag of a paragraph comes before its padding.

@@ -3,7 +3,6 @@
     <string name="language">ml</string>
 
     <string name="query">ഇൻപുട്ട്</string>
-    <string name="query_hint">മാറ്റുക അല്ലെങ്കിൽ കണക്കുകൂട്ടുക</string>
     <string name="clear">മായ്ക്കുക</string>
     <string name="more_options">കൂടുതൽ‍ ഓപ്‌ഷനുകള്‍</string>
     <string name="copy">പകർത്തുക</string>
@@ -31,8 +30,8 @@
     <string name="rates_of">നിരക്കുകൾ\n%1$s</string>
     <string name="unix_time">യുണിക്സ് സമയം</string>
 
-    <string name="how_it_works">മാറ്റേണ്ട അളവോ കണക്കോ ലളിതമായ വാക്കുകളിൽ എഴുതുക.</string>
-    <string name="try_this">ഉദാഹരണത്തിന്:</string>
+    <string name="just_type_it">എഴുതിയാൽ മതി</string>
+    <string name="what_to_type">മാറ്റേണ്ട അളവോ കണക്കോ, ലളിതമായ വാക്കുകളിൽ</string>
 
     <string name="unfinished">ഇൻപുട്ട് പൂർണ്ണമല്ല</string>
     <string name="unknown_word">അറിയാത്ത വാക്ക്</string>

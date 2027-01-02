@@ -22,7 +22,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.error
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.ImeAction
@@ -78,13 +77,6 @@ internal fun QueryField(
             // The query begins where the lines below it do.
             Row(Modifier.padding(start = SidePadding), verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.testTag(Tags.QUERY).weight(1f), contentAlignment = Alignment.CenterStart) {
-                    if (state.text.isEmpty()) {
-                        FittingText(
-                            AnnotatedString(stringResource(R.string.query_hint)),
-                            style.copy(color = colors.onSurfaceVariant),
-                            maxLines = 1,
-                        )
-                    }
                     innerField()
                 }
                 if (state.text.isNotEmpty()) {

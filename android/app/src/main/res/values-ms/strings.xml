@@ -3,7 +3,6 @@
     <string name="language">ms</string>
 
     <string name="query">Pertanyaan</string>
-    <string name="query_hint">Tukar atau kira</string>
     <string name="clear">Kosongkan</string>
     <string name="more_options">Lagi pilihan</string>
     <string name="copy">Salin</string>
@@ -30,8 +29,8 @@
     <string name="rates_of">Kadar pada\n%1$s</string>
     <string name="unix_time">Masa Unix</string>
 
-    <string name="how_it_works">Taip penukaran atau pengiraan dengan perkataan biasa.</string>
-    <string name="try_this">Cuba ini:</string>
+    <string name="just_type_it">Taip sahaja</string>
+    <string name="what_to_type">penukaran atau pengiraan, dengan perkataan biasa</string>
 
     <string name="unfinished">Pertanyaan belum lengkap</string>
     <string name="unknown_word">Perkataan tidak diketahui</string>

@@ -2,9 +2,13 @@ package net.akazakov.unitcast.ui
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.imeAnimationSource
+import androidx.compose.foundation.layout.imeAnimationTarget
 import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -18,6 +22,7 @@ import androidx.compose.ui.layout.MeasureScope
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
@@ -99,7 +104,11 @@ internal fun heightsFor(lines: LineHeights, height: Dp, arrangement: Arrangement
  * Places the parts of the screen in the area that the keyboard and the system bars leave free. The [field] is above all
  * columns, and it is on the ruler, which is as wide as the window. It learns whether the window is compact.
  * The [keys] are as wide as this area and have its lower edge to themselves, below all columns. The [examples] get all
- * the space above the keys that the field leaves: they are there only while the other parts are empty.
+ * the space above the keys that the field leaves, even next to the columns: they are there only while the other parts
+ * are empty.
+ *
+ * While the keyboard opens or closes, the heights are those for the higher one of its two states. So they change once,
+ * and nothing but the keys moves.
  *
  * The [answers] are at least as high as the main answer and get all the space below it. Only in a wide window, the main
  * answer is alone there, and the [rest] is next to it. If all of them are a list that scrolls, it [covers][coversKeys]
@@ -108,6 +117,7 @@ internal fun heightsFor(lines: LineHeights, height: Dp, arrangement: Arrangement
  * There is one layout for all arrangements on purpose: the field keeps its place in the composition, so it keeps the
  * focus, and with it the keyboard, when the window changes.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun ScreenLayout(
     field: @Composable (style: TextStyle, isCompact: Boolean) -> Unit,
@@ -123,8 +133,12 @@ internal fun ScreenLayout(
         val arrangement = arrangementFor(maxWidth, maxHeight)
         val isCompact = maxWidth < CompactWidth
         val lines = lineHeights(arrangement)
-        val policy = remember(arrangement, lines.row, lines.keys, coversKeys) {
-            ScreenMeasurePolicy(arrangement, lines, coversKeys)
+        val free = WindowInsets.safeDrawing
+        val keyboard = WindowInsets.imeAnimationSource.union(WindowInsets.imeAnimationTarget)
+        val policy = remember(arrangement, lines.row, lines.keys, coversKeys, free, keyboard) {
+            ScreenMeasurePolicy(arrangement, lines, coversKeys) {
+                maxOf(0, keyboard.getBottom(this) - free.getBottom(this))
+            }
         }
         Layout(
             content = {
@@ -142,7 +156,7 @@ internal fun ScreenLayout(
             },
             // One modifier for the bars, the cutout and the keyboard. It is applied in the layout phase, so the
             // content follows the animation of the keyboard without a delay and without a recomposition.
-            modifier = Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing),
+            modifier = Modifier.fillMaxSize().windowInsetsPadding(free),
             measurePolicy = policy,
         )
     }
@@ -208,6 +222,9 @@ internal val Margin = 12.dp
 internal val SidePadding = 12.dp
 internal val WidestColumn = 640.dp
 
+/** Longer rows of short texts are hard to look through. */
+private val WidestExamples = 840.dp
+
 /** Windows below this width are of the compact class of Material 3. */
 private val CompactWidth = 600.dp
 
@@ -215,6 +232,8 @@ private class ScreenMeasurePolicy(
     private val arrangement: Arrangement,
     private val lines: LineHeights,
     private val coversKeys: Boolean,
+    /** What a moving keyboard will still take of the height, or has only just left. */
+    private val moving: Density.() -> Int,
 ) : MeasurePolicy {
     override fun MeasureScope.measure(measurables: List<Measurable>, constraints: Constraints): MeasureResult {
         val margin = Margin.roundToPx()
@@ -224,7 +243,8 @@ private class ScreenMeasurePolicy(
         val isStacked = arrangement == Arrangement.Stacked
         val isAnswerBeside = arrangement == Arrangement.SideBySide
         val column = if (isStacked) width else (width - margin) / 2
-        val heights = heightsFor(lines, height.toDp(), arrangement)
+        val restHeight = maxOf(0, height - moving())
+        val heights = heightsFor(lines, restHeight.toDp(), arrangement)
         val keysHeight = if (heights.hasKeys) lines.keys.roundToPx() else 0
         // The columns end here.
         val bottom = gap + height - keysHeight
@@ -247,7 +267,8 @@ private class ScreenMeasurePolicy(
         val highest = if (arrangement == Arrangement.Wide) lowest else maxOf(lowest, listBottom - answerTop)
         val answers = measurables[ANSWERS].measure(Constraints(column, column, lowest, highest))
         val rest = measure(REST, listBottom - belowRuler)
-        val examples = measure(EXAMPLES, bottom - belowRuler)
+        val examplesWidth = minOf(width, WidestExamples.roundToPx())
+        val examples = measure(EXAMPLES, gap + restHeight - keysHeight - belowRuler, examplesWidth)
         val keys = measure(KEYS, if (coversKeys) 0 else keysHeight, constraints.maxWidth)
 
         return layout(constraints.maxWidth, constraints.maxHeight) {

@@ -103,24 +103,14 @@ class MainActivityTest {
     }
 
     @Test
-    @Config(qualifiers = "w411dp-h915dp-port")
-    fun `a closed keyboard stays closed, unless turning the phone has closed it`() {
-        /** Whether the keyboard is open a second after it has been closed. */
-        fun comesBack(): Boolean {
-            rule.waitForIdle()
-            val keyboard = rule.activity.getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
-            keyboard.hideSoftInputFromWindow(rule.activity.window.decorView.windowToken, 0)
-            assertFalse(shadowOf(keyboard).isSoftInputVisible)
-            rule.mainClock.advanceTimeBy(1_000)
-            rule.waitForIdle()
-            return shadowOf(keyboard).isSoftInputVisible
-        }
-
-        assertFalse(comesBack())
-        RuntimeEnvironment.setQualifiers("w915dp-h411dp-land")
-        rule.activityRule.scenario.recreate()
-        assertTrue(comesBack())
-        assertFalse(comesBack())
+    fun `a closed keyboard stays closed`() {
+        rule.waitForIdle()
+        val keyboard = rule.activity.getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
+        keyboard.hideSoftInputFromWindow(rule.activity.window.decorView.windowToken, 0)
+        assertFalse(shadowOf(keyboard).isSoftInputVisible)
+        rule.mainClock.advanceTimeBy(1_000)
+        rule.waitForIdle()
+        assertFalse(shadowOf(keyboard).isSoftInputVisible)
     }
 
     @Test

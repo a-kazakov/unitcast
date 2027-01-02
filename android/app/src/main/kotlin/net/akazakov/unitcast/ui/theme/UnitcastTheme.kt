@@ -13,11 +13,11 @@ import net.akazakov.unitcast.R
 
 /** The language of the interface only has a say if no other one decides. */
 @Composable
-private fun typographyFor(languages: List<String>): Typography {
+private fun typographyFor(languages: List<String>, isDark: Boolean): Typography {
     val all = languages + stringResource(R.string.language)
     val system = LocalConfiguration.current.locales
-    return remember(all, system) {
-        posterTypography(posterLocales(all, List(system.size()) { Locale(system[it].toLanguageTag()) }))
+    return remember(all, system, isDark) {
+        posterTypography(posterLocales(all, List(system.size()) { Locale(system[it].toLanguageTag()) }), isDark)
     }
 }
 
@@ -34,7 +34,7 @@ fun UnitcastTheme(
     MaterialExpressiveTheme(
         colorScheme = if (darkTheme) DarkColors else LightColors,
         motionScheme = MotionScheme.expressive(),
-        typography = typographyFor(languages),
+        typography = typographyFor(languages, darkTheme),
         content = content,
     )
 }

@@ -3,7 +3,6 @@
     <string name="language">hr</string>
 
     <string name="query">Upit</string>
-    <string name="query_hint">Pretvorba ili izračun</string>
     <string name="clear">Izbriši</string>
     <string name="more_options">Više opcija</string>
     <string name="copy">Kopiraj</string>
@@ -32,8 +31,8 @@
     <string name="rates_of">Tečajevi od\n%1$s</string>
     <string name="unix_time">Unix vrijeme</string>
 
-    <string name="how_it_works">Upišite pretvorbu ili izračun običnim riječima.</string>
-    <string name="try_this">Na primjer:</string>
+    <string name="just_type_it">Samo upišite</string>
+    <string name="what_to_type">pretvorbu ili izračun, običnim riječima</string>
 
     <string name="unfinished">Upit nije dovršen</string>
     <string name="unknown_word">Nepoznata riječ</string>

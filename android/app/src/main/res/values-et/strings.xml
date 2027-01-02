@@ -3,7 +3,6 @@
     <string name="language">et</string>
 
     <string name="query">Päring</string>
-    <string name="query_hint">Teisenda või arvuta</string>
     <string name="clear">Tühjenda</string>
     <string name="more_options">Rohkem valikuid</string>
     <string name="copy">Kopeeri</string>
@@ -31,8 +30,8 @@
     <string name="rates_of">Kursid seisuga\n%1$s</string>
     <string name="unix_time">Unixi aeg</string>
 
-    <string name="how_it_works">Kirjutage teisendus või arvutus lihtsate sõnadega.</string>
-    <string name="try_this">Näiteks:</string>
+    <string name="just_type_it">Lihtsalt kirjutage</string>
+    <string name="what_to_type">teisendus või arvutus, tavaliste sõnadega</string>
 
     <string name="unfinished">Päring on lõpetamata</string>
     <string name="unknown_word">Tundmatu sõna</string>

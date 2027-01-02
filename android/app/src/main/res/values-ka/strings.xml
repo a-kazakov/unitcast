@@ -3,7 +3,6 @@
     <string name="language">ka</string>
 
     <string name="query">მოთხოვნა</string>
-    <string name="query_hint">გადაიყვანეთ ან გამოთვალეთ</string>
     <string name="clear">გასუფთავება</string>
     <string name="more_options">მეტი ვარიანტები</string>
     <string name="copy">კოპირება</string>
@@ -31,8 +30,8 @@
     <string name="rates_of">კურსების თარიღი\n%1$s</string>
     <string name="unix_time">Unix-ის დრო</string>
 
-    <string name="how_it_works">დაწერეთ გადაყვანა ან გამოთვლა ჩვეულებრივი სიტყვებით.</string>
-    <string name="try_this">მაგალითად:</string>
+    <string name="just_type_it">უბრალოდ დაწერეთ</string>
+    <string name="what_to_type">გადაყვანა ან გამოთვლა, მარტივი სიტყვებით</string>
 
     <string name="unfinished">მოთხოვნა დაუსრულებელია</string>
     <string name="unknown_word">უცნობი სიტყვა</string>

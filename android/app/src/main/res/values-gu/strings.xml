@@ -3,7 +3,6 @@
     <string name="language">gu</string>
 
     <string name="query">ઇનપુટ</string>
-    <string name="query_hint">રૂપાંતર કરો અથવા ગણતરી કરો</string>
     <string name="clear">સાફ કરો</string>
     <string name="more_options">વધુ વિકલ્પો</string>
     <string name="copy">કૉપિ કરો</string>
@@ -31,8 +30,8 @@
     <string name="rates_of">વિનિમય દર\n%1$s</string>
     <string name="unix_time">યુનિક્સ સમય</string>
 
-    <string name="how_it_works">જે રૂપાંતર કે ગણતરી કરવી હોય તે સાદા શબ્દોમાં લખો.</string>
-    <string name="try_this">જેમ કે:</string>
+    <string name="just_type_it">બસ લખો</string>
+    <string name="what_to_type">જે રૂપાંતર કે ગણતરી કરવી હોય, સાદા શબ્દોમાં</string>
 
     <string name="unfinished">ઇનપુટ અધૂરું છે</string>
     <string name="unknown_word">અજાણ્યો શબ્દ</string>

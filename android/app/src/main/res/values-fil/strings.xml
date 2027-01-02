@@ -3,7 +3,6 @@
     <string name="language">fil</string>
 
     <string name="query">Input</string>
-    <string name="query_hint">Mag-convert o magkuwenta</string>
     <string name="clear">I-clear</string>
     <string name="more_options">Higit pang mga pagpipilian</string>
     <string name="copy">Kopyahin</string>
@@ -31,8 +30,8 @@
     <string name="rates_of">Mga palitan noong\n%1$s</string>
     <string name="unix_time">Unix time</string>
 
-    <string name="how_it_works">Mag-type ng conversion o kuwenta gamit ang karaniwang salita.</string>
-    <string name="try_this">Subukan ito:</string>
+    <string name="just_type_it">I-type lang</string>
+    <string name="what_to_type">ang conversion o kuwenta, gamit ang karaniwang salita</string>
 
     <string name="unfinished">Hindi pa tapos ang input</string>
     <string name="unknown_word">Hindi kilalang salita</string>

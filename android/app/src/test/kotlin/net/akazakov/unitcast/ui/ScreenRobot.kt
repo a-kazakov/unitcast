@@ -102,6 +102,8 @@ internal class ScreenRobot(private val rule: ComposeContentTestRule) {
                 }
             }
         }
+        // Without a keyboard, the examples come a little later. After twice the time, the cursor can be seen again.
+        if (keyboard == 0 && result == null) rule.mainClock.advanceTimeBy(KEYBOARD_MILLIS * 2)
     }
 
     /** Taps the first ambiguous word of the formula. */

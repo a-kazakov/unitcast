@@ -6,7 +6,6 @@
     <!-- The code of the language of this file, for the parsed line and the answers. -->
     <string name="language">en</string>
     <string name="query">Query</string>
-    <string name="query_hint">Convert or calculate</string>
     <string name="clear">Clear</string>
     <string name="more_options">More options</string>
     <string name="copy">Copy</string>
@@ -89,9 +88,9 @@
     <string name="rates_of">Rates of\n%1$s</string>
     <string name="unix_time">Unix time</string>
 
-    <!-- What an empty field shows: this sentence and, below the second text, the queries. -->
-    <string name="how_it_works">Type a conversion or calculation in plain words.</string>
-    <string name="try_this">Try this:</string>
+    <!-- What an empty field shows above the queries: a title, and a line that continues with its sentence. -->
+    <string name="just_type_it">Just type it</string>
+    <string name="what_to_type">a conversion or calculation, in plain words</string>
 
     <string name="unfinished">The query is not finished</string>
     <string name="unknown_word">Unknown word</string>

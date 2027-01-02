@@ -3,7 +3,6 @@
     <string name="language">lo</string>
 
     <string name="query">ຄຳຖາມ</string>
-    <string name="query_hint">ແປງຫົວໜ່ວຍ ຫຼື ຄິດໄລ່</string>
     <string name="clear">ລຶບລ້າງ</string>
     <string name="more_options">ໂຕເລືອກອື່ນ</string>
     <string name="copy">ສຳເນົາ</string>
@@ -30,8 +29,8 @@
     <string name="rates_of">ອັດຕາແລກປ່ຽນ ວັນທີ\n%1$s</string>
     <string name="unix_time">ເວລາ Unix</string>
 
-    <string name="how_it_works">ພິມສິ່ງທີ່ຕ້ອງການແປງ ຫຼື ຄິດໄລ່ ດ້ວຍຄຳສັບທຳມະດາ.</string>
-    <string name="try_this">ລອງພິມ:</string>
+    <string name="just_type_it">ພຽງແຕ່ພິມ</string>
+    <string name="what_to_type">ສິ່ງທີ່ຕ້ອງການແປງ ຫຼື ຄິດໄລ່ ດ້ວຍຄຳສັບທຳມະດາ</string>
 
     <string name="unfinished">ຄຳຖາມຍັງບໍ່ຄົບຖ້ວນ</string>
     <string name="unknown_word">ບໍ່ຮູ້ຈັກຄຳນີ້</string>

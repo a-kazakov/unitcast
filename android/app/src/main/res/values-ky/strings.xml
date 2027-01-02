@@ -3,7 +3,6 @@
     <string name="language">ky</string>
 
     <string name="query">Суроо</string>
-    <string name="query_hint">Которуу же эсептөө</string>
     <string name="clear">Тазалоо</string>
     <string name="more_options">Дагы параметрлер</string>
     <string name="copy">Көчүрүү</string>
@@ -31,8 +30,8 @@
     <string name="rates_of">Курстардын күнү\n%1$s</string>
     <string name="unix_time">Unix убактысы</string>
 
-    <string name="how_it_works">Которууну же эсепти жөнөкөй сөздөр менен жазыңыз.</string>
-    <string name="try_this">Мисалы:</string>
+    <string name="just_type_it">Жөн гана жазыңыз</string>
+    <string name="what_to_type">которууну же эсепти, жөнөкөй сөздөр менен</string>
 
     <string name="unfinished">Суроо аягына чыккан жок</string>
     <string name="unknown_word">Белгисиз сөз</string>

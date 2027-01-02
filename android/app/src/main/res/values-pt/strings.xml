@@ -3,7 +3,6 @@
     <string name="language">pt</string>
 
     <string name="query">Consulta</string>
-    <string name="query_hint">Converter ou calcular</string>
     <string name="clear">Limpar</string>
     <string name="more_options">Mais opções</string>
     <string name="copy">Copiar</string>
@@ -32,8 +31,8 @@
     <string name="rates_of">Câmbio de\n%1$s</string>
     <string name="unix_time">Hora Unix</string>
 
-    <string name="how_it_works">Escreva uma conversão ou um cálculo com palavras simples.</string>
-    <string name="try_this">Por exemplo:</string>
+    <string name="just_type_it">É só escrever</string>
+    <string name="what_to_type">uma conversão ou um cálculo, com palavras simples</string>
 
     <string name="unfinished">A consulta não está completa</string>
     <string name="unknown_word">Palavra desconhecida</string>

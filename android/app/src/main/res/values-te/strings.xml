@@ -3,7 +3,6 @@
     <string name="language">te</string>
 
     <string name="query">ఇన్‌పుట్</string>
-    <string name="query_hint">మార్చండి లేదా లెక్కించండి</string>
     <string name="clear">తొలగించు</string>
     <string name="more_options">మరిన్ని ఆప్షన్‌లు</string>
     <string name="copy">కాపీ చేయి</string>
@@ -31,8 +30,8 @@
     <string name="rates_of">రేట్లు\n%1$s</string>
     <string name="unix_time">యూనిక్స్ సమయం</string>
 
-    <string name="how_it_works">మార్పిడిని లేదా లెక్కను మామూలు మాటల్లో రాయండి.</string>
-    <string name="try_this">ఇలా ప్రయత్నించండి:</string>
+    <string name="just_type_it">రాస్తే చాలు</string>
+    <string name="what_to_type">మార్పిడిని లేదా లెక్కను, మామూలు మాటల్లో</string>
 
     <string name="unfinished">ఇన్‌పుట్ పూర్తి కాలేదు</string>
     <string name="unknown_word">తెలియని పదం</string>

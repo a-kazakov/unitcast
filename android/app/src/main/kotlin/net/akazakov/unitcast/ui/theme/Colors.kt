@@ -6,7 +6,8 @@ import androidx.compose.ui.graphics.Color
 
 // The colours of the icon: indigo, and the amber of its line. The fixed roles are the same in both schemes: the line
 // goes from `tertiaryFixed` to `tertiaryFixedDim`. The surface is also in colors.xml, for the window before the app has
-// drawn.
+// drawn. The chips with the examples are `secondary` on `surfaceContainerLow` with a border in `outlineVariant`: paler
+// than the title above them.
 
 internal val LightColors = lightColorScheme(
     primary = Color(0xFF3A2FE0),
@@ -14,7 +15,7 @@ internal val LightColors = lightColorScheme(
     primaryContainer = Color(0xFFE4E1FF),
     onPrimaryContainer = Color(0xFF2A1FB8),
     inversePrimary = Color(0xFFC3C1FF),
-    secondary = Color(0xFF595590),
+    secondary = Color(0xFF5F5A96),
     onSecondary = Color(0xFFFFFFFF),
     secondaryContainer = Color(0xFFE4E1FF),
     onSecondaryContainer = Color(0xFF2A1FB8),
@@ -36,12 +37,12 @@ internal val LightColors = lightColorScheme(
     errorContainer = Color(0xFFFFDAD6),
     onErrorContainer = Color(0xFF93000A),
     outline = Color(0xFF77728F),
-    outlineVariant = Color(0xFFCAC5DC),
+    outlineVariant = Color(0xFFE8E5F4),
     scrim = Color(0xFF000000),
     surfaceBright = Color(0xFFFCFAFF),
     surfaceDim = Color(0xFFDCD8EA),
     surfaceContainerLowest = Color(0xFFFFFFFF),
-    surfaceContainerLow = Color(0xFFF7F4FF),
+    surfaceContainerLow = Color(0xFFF7F5FD),
     surfaceContainer = Color(0xFFF1EDFD),
     surfaceContainerHigh = Color(0xFFEBE7F9),
     surfaceContainerHighest = Color(0xFFE5E1F4),
@@ -65,7 +66,7 @@ internal val DarkColors = darkColorScheme(
     primaryContainer = Color(0xFF2B2768),
     onPrimaryContainer = Color(0xFFC3C1FF),
     inversePrimary = Color(0xFF3A2FE0),
-    secondary = Color(0xFFC6C2EA),
+    secondary = Color(0xFFD6D2FF),
     onSecondary = Color(0xFF2B2752),
     secondaryContainer = Color(0xFF2B2768),
     onSecondaryContainer = Color(0xFFDAD8FF),
@@ -87,12 +88,12 @@ internal val DarkColors = darkColorScheme(
     errorContainer = Color(0xFF93000A),
     onErrorContainer = Color(0xFFFFDAD6),
     outline = Color(0xFF8F8AAB),
-    outlineVariant = Color(0xFF45415E),
+    outlineVariant = Color(0xFF2F2A63),
     scrim = Color(0xFF000000),
     surfaceBright = Color(0xFF38354D),
     surfaceDim = Color(0xFF100E1F),
     surfaceContainerLowest = Color(0xFF0B0918),
-    surfaceContainerLow = Color(0xFF181629),
+    surfaceContainerLow = Color(0xFF1C1930),
     surfaceContainer = Color(0xFF1D1A30),
     surfaceContainerHigh = Color(0xFF27243B),
     surfaceContainerHighest = Color(0xFF322F47),

@@ -55,6 +55,7 @@ class ThemeTest {
             "primary container" to (onPrimaryContainer to primaryContainer),
             "secondary container" to (onSecondaryContainer to secondaryContainer),
             "tertiary container" to (onTertiaryContainer to tertiaryContainer),
+            "example" to (secondary to surfaceContainerLow),
             "mark of an error" to (error to errorContainer),
             "error container" to (onErrorContainer to errorContainer),
             "message" to (inverseOnSurface to inverseSurface),
@@ -70,6 +71,12 @@ class ThemeTest {
             assertTrue("$contrast", contrast >= 3f)
             assertTrue("$contrast", contrast < contrastOf(scheme.onSurfaceVariant, scheme.surface) * 0.8f)
         }
+    }
+
+    @Test
+    fun `an example is calmer than the title above it`() = listOf(LightColors, DarkColors).forEach { scheme ->
+        val title = contrastOf(scheme.onSurface, scheme.surface)
+        assertTrue(contrastOf(scheme.secondary, scheme.surfaceContainerLow) < title * 0.9f)
     }
 
     private fun contrastOf(one: Color, other: Color): Float {
