@@ -65,14 +65,16 @@ class Services(
         scope,
         usage,
     )
-    val languages = Languages(userData, languageOf, { keyboardTags(application) }, ::systemTags)
+    private val shownLanguage = { application.getString(R.string.language) }
+
+    val languages = Languages(userData, languageOf, shownLanguage, { keyboardTags(application) }, ::systemTags)
 
     val examples: ExampleSource = examples ?: ExampleFiles(application)
 
     private val engine: Calculator = calculatorFor?.invoke(languages, userData) ?: EngineCalculator(
         scope,
         activeLanguages = languages.active,
-        shownLanguage = { application.getString(R.string.language) },
+        shownLanguage,
         home = { systemLocale(application) },
         rates::current,
         is24Hour = { DateFormat.is24HourFormat(application) },

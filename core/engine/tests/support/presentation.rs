@@ -72,6 +72,9 @@ fn tags_aliases_and_fallback() {
     let engine = Engine::new(vec!["de".into()], "es").unwrap();
     assert_eq!(engine.typed().code, "de");
     assert_eq!(engine.shown.code, "es");
+    let engine = Engine::new(vec!["ru".into(), "en".into()], "en").unwrap();
+    assert_eq!(engine.typed().code, "ru");
+    assert_eq!(engine.shown.code, "en");
 }
 
 #[test]

@@ -17,14 +17,17 @@ pub struct Engine {
     catalog: Catalog,
     parser: Parser,
     shown: Language,
-    typed_fallback: Option<Box<Language>>,
+    /// The first active language, unless it is the shown one.
+    other_typed: Option<Box<Language>>,
     words: buttons::ButtonWords,
     families: Families,
 }
 
 impl Engine {
+    /// Whatever helps to write a query uses its first language, even if the
+    /// shown one is active too. Only texts and answers follow the shown one.
     fn typed(&self) -> &Language {
-        self.typed_fallback.as_deref().unwrap_or(&self.shown)
+        self.other_typed.as_deref().unwrap_or(&self.shown)
     }
 
     pub fn new(active: Vec<String>, shown: &str) -> Result<Self, Reason> {
@@ -44,16 +47,16 @@ impl Engine {
         };
         let catalog = Catalog::load().map_err(|_| Reason::Internal)?;
         let shown = catalog.language(shown).map_err(|_| Reason::Internal)?;
-        let typed_fallback = if active.iter().any(|s| s == shown.code) {
+        let other_typed = if first == shown.code {
             None
         } else {
             Some(Box::new(
                 catalog.language(first).map_err(|_| Reason::Internal)?,
             ))
         };
-        let typed = typed_fallback.as_deref().unwrap_or(&shown);
+        let typed = other_typed.as_deref().unwrap_or(&shown);
         let data = catalog
-            .parser_data_for(&active, shown.code, Some(typed))
+            .parser_data_for(&active, shown.code, &[typed, &shown])
             .map_err(|_| Reason::Internal)?;
         let words = buttons::ButtonWords::new(&catalog, typed, shown.code, &data.spellings);
         let parser = Parser::new(data, unitcast_rules::rules()).map_err(|_| Reason::Internal)?;
@@ -61,7 +64,7 @@ impl Engine {
         Ok(Self {
             catalog,
             parser,
-            typed_fallback,
+            other_typed,
             words,
             shown,
             families,

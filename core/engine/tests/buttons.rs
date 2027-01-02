@@ -200,6 +200,42 @@ fn a_button_types_the_right_unit() {
     }
 }
 
+/// The order of the active languages decides, and the shown one only names
+/// the answers, even if it is active too.
+#[test]
+fn buttons_are_in_the_first_language_of_the_queries() {
+    let r = request("en");
+    for (active, shown, number, amount) in [
+        (["ru", "en"], "en", "км", "м"),
+        (["en", "ru"], "en", "km", "m"),
+        (["en", "ru"], "ru", "km", "m"),
+        (["ru", "en"], "ru", "км", "м"),
+        (["ru", "en"], "de", "км", "м"),
+    ] {
+        let e = engine(&active, shown);
+        for (text, key, word) in [("", "kilometer", number), ("5 km", "meter", amount)] {
+            let row = e.answer(text, &r).buttons.unwrap();
+            let button = row.iter().find(|b| b.key == key).unwrap();
+            assert_eq!(button.text, word, "{active:?} {shown} {text}");
+            let full = format!(
+                "{} {}",
+                if text.is_empty() { "5" } else { text },
+                button.text
+            );
+            assert_ne!(e.answer(&full, &r).answers, [], "{full}");
+        }
+        let line = e.answer("5 km", &r).parsed.unwrap().text;
+        assert_eq!(
+            line,
+            engine(&[shown], shown)
+                .answer("5 km", &r)
+                .parsed
+                .unwrap()
+                .text
+        );
+    }
+}
+
 #[test]
 fn shared_engine_keeps_each_readers_row() {
     let e = engine(&["en", "de"], "en");
