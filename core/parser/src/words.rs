@@ -19,6 +19,7 @@ pub(crate) struct Alternative {
     pub shifted: bool,
     pub splits_power: bool,
     pub multiple: bool,
+    pub shared_join: bool,
     pub list_member: bool,
     pub weaker_word: bool,
     pub requires_conversion: bool,
@@ -125,6 +126,51 @@ impl Parser {
 
     pub(crate) fn role_in(&self, name: &str, accepts: impl Fn(Production) -> bool) -> bool {
         self.has_sense(name, |s| matches!(s, Sense::Role(role,_) if accepts(*role)))
+    }
+
+    // Resolve a written divisor in the language of the catalog phrase.
+    // As with separate words, the longest connector includes its particles.
+    fn shared_rate(&self, spelling: &UnitSpelling) -> bool {
+        let name = spelling.text.as_str();
+        let factors = &spelling.reading.factors;
+        if !name.contains(' ') || !factors.iter().any(|(_, n)| *n < 0) {
+            return false;
+        }
+        let lang = self
+            .active_languages
+            .iter()
+            .position(|code| Some(code) == spelling.language.as_ref());
+        for (space, _) in name.match_indices(' ') {
+            let Some(tail) = name.get(space.saturating_add(1)..) else {
+                continue;
+            };
+            for (end, _) in tail.char_indices().rev().take_while(|&(i, _)| i > 0) {
+                let (marker, _) = tail.split_at(end);
+                let key = if let Some(word) = marker.strip_suffix(' ') {
+                    folded_key(word)
+                } else {
+                    folded_key(&format!("{marker}_"))
+                };
+                let Some(words) = self.words.get(&key) else {
+                    continue;
+                };
+                let mut roles =
+                    words
+                        .iter()
+                        .filter(|w| w.lang == lang)
+                        .filter_map(|w| match w.sense {
+                            Sense::Role(role, _) => Some(role),
+                            _ => None,
+                        });
+                if !roles.clone().any(|r| matches!(r, Production::JoinUnits)) {
+                    continue;
+                }
+                // The connector already identifies the division. Its
+                // object may have a dependent form or include a power.
+                return roles.any(|r| matches!(r, Production::Target));
+            }
+        }
+        false
     }
 
     fn joins_units(&self, key: &str) -> bool {
@@ -1805,6 +1851,7 @@ impl Parser {
                 points,
                 Alternative {
                     unit: Some(index),
+                    shared_join: self.shared_rate(spelling),
                     reading: Some(reading),
                     languages: langs,
                     ..Default::default()
@@ -1996,6 +2043,12 @@ impl Parser {
                     out.push((
                         points,
                         Alternative {
+                            shared_join: uses
+                                .iter()
+                                .any(|s| matches!(s, Sense::Role(Production::Target, _)))
+                                && senses
+                                    .iter()
+                                    .any(|s| matches!(s, Sense::Role(Production::JoinUnits, _))),
                             uses: senses,
                             multiple: true,
                             reading: Some(id.clone()),
