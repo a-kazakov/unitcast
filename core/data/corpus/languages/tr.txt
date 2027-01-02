@@ -79,8 +79,8 @@ saat 9'dan 17'ye | 17:00 − 9:00
 1 Ocak'tan 3 Ocak'a kadar kaç gün var | January 3, 2027 − January 1, 2027 → days
 bir buçuk kiloda kaç gram var | 1,5 kilograms → grams
 20 80'in yüzde kaçı | 20 ÷ 80 → %
-4 Temmuz 2027 hangi gün | July 4, 2027 → day of the week
-bugün günlerden ne | December 30, 2026 → day of the week
+4 Temmuz 2027 hangi gün | July 4, 2027
+bugün günlerden ne | December 30, 2026
 dolar kuru | 1 USD
 2026 Romen rakamıyla | 2026 → Roman numerals
 2028 kaç gün | January 1, 2029 − January 1, 2028 → days

@@ -490,9 +490,6 @@ impl PrintedWords for Language {
             .and_then(|e| e.phrases().next())
             .unwrap_or("")
     }
-    fn weekday_question(&self) -> &str {
-        self.phrase("which-weekday", "")
-    }
     fn timestamp(&self) -> &str {
         self.phrase("unix", "")
     }

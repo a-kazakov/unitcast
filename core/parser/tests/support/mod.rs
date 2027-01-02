@@ -82,9 +82,6 @@ impl PrintedWords for World {
     fn percent(&self) -> &str {
         "%"
     }
-    fn weekday_question(&self) -> &str {
-        "which-weekday"
-    }
     fn timestamp(&self) -> &str {
         "unix"
     }

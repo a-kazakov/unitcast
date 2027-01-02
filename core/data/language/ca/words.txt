@@ -1,5 +1,5 @@
 # The Catalan words. The header of ../common/words.txt explains the lines.
-silent: quant és, quant es, quant són, quant fa, quant fan, quant val, quant valen, quant costa, quant costen, quant, quanta, quants, quantes, quin és, converteix, convertir, conversió de, passa, passar, calcula, calcular, si us plau, sisplau, el, la, els, les, l', són, és, fan, fa, tipus de canvi, taxa de canvi, canvi, cotització, tipus de canvi del, cotització del, canvi del
+silent: quant és, quant es, quant són, quant fa, quant fan, quant val, quant valen, quant costa, quant costen, quant, quanta, quants, quantes, quin és, converteix, convertir, conversió de, passa, passar, calcula, calcular, si us plau, sisplau, el, la, els, les, l', són, és, fan, fa, tipus de canvi, taxa de canvi, canvi, cotització, tipus de canvi del, cotització del, canvi del, dia de la setmana, quin dia de la setmana és, quin dia de la setmana, quin dia és, quin dia cau, quin dia va ser
 # --- words of rules
 per: per, per a, el, la, l', al, a la, a l', per cada, cada
 per-after: -
@@ -60,6 +60,7 @@ decimal-mark: coma
 ordinal: r, n, t, è
 era: -
 now: ara, hora, hora actual, quina hora és, quina hora es, quina hora, l'hora, quina hora és ara, quina hora es ara, hora és, hores són
+today: data, la data, data actual, dia, data d'avui, quin dia és avui, a quin dia som, a quin dia estem, quina data és avui, la data d'avui
 noon: migdia, el migdia, al migdia
 midnight: mitjanit, la mitjanit, a mitjanit
 before-noon: del matí, de la matinada, de matinada, am, a.m.
@@ -87,8 +88,6 @@ this: aquest, aquesta
 next: que ve, vinent, pròxim, pròxima, el pròxim, la pròxima, proper, propera, el proper, la propera
 last: passat, passada, últim, última, el passat, la passada
 place-ending: -
-which-weekday: dia de la setmana, quin dia de la setmana és, quin dia de la setmana, quin dia és, quin dia cau, quin dia va ser
-which-weekday-today: data d'avui, quin dia és avui, a quin dia som, a quin dia estem, quina data és avui, la data d'avui
 zone-difference: diferència horària entre, diferència horària, diferència d'hora entre
 place Washington D.C.: Washington
 place New York: Nova York

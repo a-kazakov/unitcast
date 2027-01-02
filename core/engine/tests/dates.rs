@@ -1,6 +1,8 @@
 #![forbid(unsafe_code)]
 #![allow(clippy::unwrap_used, clippy::indexing_slicing)]
 
+#[path = "support/pool.rs"]
+mod pool;
 mod support;
 use support::*;
 use unitcast::language_codes;
@@ -115,11 +117,11 @@ fn weekday_phrases_and_spelled_years_are_not_relative_intervals() {
     let mut r = request("en");
     r.now = "2027-04-12T12:00:00Z".parse().unwrap();
     for (q, expected) in [
-        ("next Friday", "April 23, 2027"),
-        ("this Friday", "April 16, 2027"),
-        ("last Friday", "April 9, 2027"),
-        ("2024 June 15", "June 15, 2024"),
-        ("15th of June 2024", "June 15, 2024"),
+        ("next Friday", "Friday, April 23, 2027"),
+        ("this Friday", "Friday, April 16, 2027"),
+        ("last Friday", "Friday, April 9, 2027"),
+        ("2024 June 15", "Saturday, June 15, 2024"),
+        ("15th of June 2024", "Saturday, June 15, 2024"),
     ] {
         let result = e.answer(q, &r);
         assert!(
@@ -241,8 +243,8 @@ fn a_spoken_date_can_anchor_a_relative_duration() {
     let mut r = request("de");
     r.now = "2027-01-01T12:00:00Z".parse().unwrap();
     for (q, result) in [
-        ("heute in 90 Tagen", "April 1, 2027"),
-        ("morgen in 90 Tagen", "April 2, 2027"),
+        ("heute in 90 Tagen", "Thursday, April 1, 2027"),
+        ("morgen in 90 Tagen", "Friday, April 2, 2027"),
     ] {
         let answer = e.answer(q, &r);
         assert!(
@@ -460,7 +462,10 @@ fn a_clock_prefix_can_also_spell_a_place() {
 fn a_relative_phrase_uses_the_written_day_and_time() {
     let r = request("en");
     let e = engine(&["af", "en"], "en");
-    assert_eq!(e.answer("in a week", &r).answers[0].text, "January 5, 2027");
+    assert_eq!(
+        e.answer("in a week", &r).answers[0].text,
+        "Tuesday, January 5, 2027"
+    );
     let e = engine(&["et", "en"], "en");
     assert_eq!(
         e.answer("kolme päeva pärast homme kell 15:00", &r)
@@ -790,32 +795,31 @@ fn a_day_of_month_followed_by_a_clock_is_not_a_leading_rate() {
 }
 
 #[test]
-fn a_question_for_today_includes_the_following_clock_before_selecting_the_weekday() {
+fn a_question_for_today_can_have_a_clock() {
     let r = request("en");
-    for (code, query, source, day) in [
+    for (code, query, source, time) in [
         (
             "ca",
             "quin dia és avui les 9 del matí a Londres",
-            "avui les 9 del matí",
-            "Tuesday, December 29, 2026",
+            "quin dia és avui les 9 del matí",
+            "December 29, 2026, 5:00 pm London, United Kingdom",
         ),
         (
             "is",
             "hvaða dagur er í dag klukkan hálf þrjú",
-            "í dag klukkan hálf þrjú",
-            "Tuesday, December 29, 2026",
+            "hvaða dagur er í dag klukkan hálf þrjú",
+            "December 29, 2026, 2:30 am Pacific",
         ),
         (
             "it",
             "che giorno è oggi le 5 del pomeriggio a Madrid",
-            "oggi le 5 del pomeriggio",
-            "Wednesday, December 30, 2026",
+            "che giorno è oggi le 5 del pomeriggio",
+            "December 30, 2026, 2:00 am Madrid",
         ),
     ] {
         let e = engine(&[code], "en");
         let a = e.answer(query, &r);
-        assert_eq!(a.answers.len(), 1, "{query}: {:?}", a.error);
-        assert_eq!(a.answers[0].text, day);
+        assert_eq!(a.answers[0].text, time, "{query}: {:?}", a.error);
         assert_eq!(
             a.parsed.unwrap().segments[0].source.text(query),
             Some(source)
@@ -824,7 +828,7 @@ fn a_question_for_today_includes_the_following_clock_before_selecting_the_weekda
 }
 
 #[test]
-fn weekday_questions_name_the_date_and_the_answer_can_be_read_back() {
+fn a_question_for_the_day_has_the_answers_of_its_date() {
     for (code, query, day) in [
         (
             "en",
@@ -848,14 +852,16 @@ fn weekday_questions_name_the_date_and_the_answer_can_be_read_back() {
         let e = engine(&[code], code);
         let r = request(code);
         let result = e.answer(query, &r);
-        assert_eq!(result.answers.len(), 1, "{query}: {:?}", result.error);
         assert_eq!(result.answers[0].kind, unitcast::Kind::LocalTime);
         assert_eq!(result.answers[0].text, day);
-        let line = e.answer(day, &r);
-        assert_eq!(
-            line.parsed.unwrap().text,
-            e.answer("2027-07-04", &r).parsed.unwrap().text
-        );
+        for date in [day, "2027-07-04"] {
+            let plain = e.answer(date, &r);
+            assert_eq!(
+                plain.parsed.map(|p| p.text),
+                result.parsed.as_ref().map(|p| p.text.clone())
+            );
+            assert_eq!(plain.answers, result.answers, "{query}");
+        }
     }
     let e = engine(&["en"], "en");
     let r = request("en");
@@ -864,7 +870,7 @@ fn weekday_questions_name_the_date_and_the_answer_can_be_read_back() {
             .parsed
             .unwrap()
             .text,
-        "July 4, 2027 → day of the week"
+        "July 4, 2027"
     );
     for invalid in ["Monday, July 4, 2027", "July 4, 2027 Monday"] {
         assert_eq!(
@@ -901,7 +907,7 @@ fn zone_difference_compares_both_places_at_noon_on_the_same_day() {
 }
 
 #[test]
-fn the_asked_day_uses_the_zone_at_the_supplied_instant() {
+fn today_in_a_place_is_the_date_there() {
     let e = engine(&["en"], "en");
     let r = request("en");
     for (query, day) in [
@@ -918,8 +924,7 @@ fn the_asked_day_uses_the_zone_at_the_supplied_instant() {
         ),
     ] {
         let a = e.answer(query, &r);
-        assert_eq!(a.answers.len(), 1, "{query}: {:?}", a.error);
-        assert_eq!(a.answers[0].text, day, "{query}");
+        assert_eq!(a.answers[0].text, day, "{query}: {:?}", a.error);
     }
     for text in [
         "Tokyo local time today",
@@ -938,8 +943,8 @@ fn today_has_a_separate_answer_for_each_city_with_the_same_name() {
     let e = engine(&["en"], "en");
     let r = request("en");
     let days = [
-        "Wednesday, December 30, 2026 Birmingham, United Kingdom",
-        "Tuesday, December 29, 2026 Birmingham, Alabama",
+        "Wednesday, December 30, 2026 (Birmingham, United Kingdom)",
+        "Tuesday, December 29, 2026 (Birmingham, Alabama)",
     ];
     for text in [
         "today in Birmingham",
@@ -947,11 +952,8 @@ fn today_has_a_separate_answer_for_each_city_with_the_same_name() {
         "Birmingham today",
     ] {
         let response = e.answer(text, &r);
-        let labels: Vec<_> = response.answers.iter().map(|a| a.text.as_str()).collect();
+        let labels: Vec<_> = response.answers.iter().map(|a| a.label.as_str()).collect();
         assert_eq!(labels, days, "{text}");
-    }
-    for text in days {
-        assert!(!e.answer(text, &r).answers.is_empty(), "{text}");
     }
 }
 
@@ -1117,12 +1119,12 @@ fn tomorrow_is_local_even_on_the_night_the_clocks_change() {
     let mut r = request("en");
     r.now = "2027-03-28T00:30:00Z".parse().unwrap();
     let result = e.answer("tomorrow in Birmingham", &r);
-    let days: Vec<_> = result.answers.iter().map(|a| a.text.as_str()).collect();
+    let days: Vec<_> = result.answers.iter().map(|a| a.label.as_str()).collect();
     assert_eq!(
         days,
         [
-            "Monday, March 29, 2027 Birmingham, United Kingdom",
-            "Sunday, March 28, 2027 Birmingham, Alabama",
+            "Monday, March 29, 2027 (Birmingham, United Kingdom)",
+            "Sunday, March 28, 2027 (Birmingham, Alabama)",
         ]
     );
 }
@@ -1151,4 +1153,138 @@ fn a_zone_conversion_outside_the_timestamp_range_reports_an_error() {
             "{query}"
         );
     }
+}
+
+#[test]
+fn the_word_for_the_date_works_like_the_word_for_the_time() {
+    let e = engine(&["en"], "en");
+    let r = request("en");
+    let texts = |q: &str| {
+        let a = e.answer(q, &r);
+        let line = a.parsed.unwrap_or_else(|| panic!("{q}: {:?}", a.error));
+        (line.text, a.answers[0].text.clone())
+    };
+    for query in [
+        "{} in Tokyo",
+        "{} Tokyo",
+        "Tokyo {}",
+        "the {} in Tokyo",
+        "current {} in Tokyo",
+        "what is the {} in Tokyo",
+    ] {
+        let (line, time) = texts(&query.replace("{}", "time"));
+        assert!(line.ends_with(" → Tokyo"), "{query}: {line}");
+        assert_eq!(time, "December 30, 2026, 2:36 pm Tokyo");
+        for word in ["date", "day"] {
+            let (line, date) = texts(&query.replace("{}", word));
+            assert_eq!(line, "December 30, 2026 → Tokyo", "{query}");
+            assert_eq!(date, "Wednesday, December 30, 2026", "{query}");
+        }
+    }
+    for (query, line) in [
+        ("5 days", "5 days"),
+        ("5 day", "5 days"),
+        ("day in hours", "1 day → hours"),
+        ("day in 48 hours", "48 hours → days"),
+        ("day in 1 week", "1 week → days"),
+        ("the day in 48 hours", "48 hours → days"),
+        ("48 hours in the day", "48 hours → days"),
+        ("100 USD per day", "100 USD/day"),
+    ] {
+        assert_eq!(texts(query).0, line);
+    }
+    // A question about the day adds nothing to a time that the query names itself.
+    for (question, moment) in [
+        ("what day is it in 3 hours", "in 3 hours"),
+        ("what day is it in 3 days", "in 3 days"),
+        ("what day is it 3 hours from now", "3 hours from now"),
+        ("what date is it 2 weeks ago", "2 weeks ago"),
+        ("what day is it tomorrow", "tomorrow"),
+        ("day until 6pm", "days until 6pm"),
+        ("day until midnight", "days until midnight"),
+        ("date in UTC unix", "date in UTC to unix"),
+    ] {
+        assert_eq!(texts(question), texts(moment), "{question}");
+    }
+    for (code, expected, questions) in [
+        (
+            "de",
+            "Mittwoch, 30. Dezember 2026",
+            [
+                "morgen",
+                "welcher Tag ist morgen",
+                "welcher Wochentag ist morgen",
+            ],
+        ),
+        (
+            "es",
+            "miércoles, 30 de diciembre de 2026",
+            [
+                "mañana",
+                "qué día es mañana",
+                "qué día de la semana es mañana",
+            ],
+        ),
+        (
+            "ar",
+            "الأربعاء، 30 ديسمبر 2026",
+            ["غدا", "أي يوم غدا", "أي يوم هو غدا"],
+        ),
+        (
+            "ko",
+            "2026년 12월 30일 수요일",
+            ["내일", "내일 무슨 요일", "내일은 무슨 요일"],
+        ),
+        (
+            "ja",
+            "2026年12月30日水曜日",
+            ["明日", "明日の日付", "明日の日付は何月何日"],
+        ),
+    ] {
+        let reader = engine(&[code], code);
+        for question in questions {
+            let answers = reader.answer(question, &request(code)).answers;
+            assert_eq!(answers[0].text, expected, "{question}");
+        }
+    }
+}
+
+#[test]
+fn every_word_for_today_works_alone_with_a_place_and_not_after_a_number() {
+    let codes: Vec<_> = unitcast_catalog::language_codes().skip(1).collect();
+    let errors = pool::map(codes, 24, |code| {
+        let words = std::fs::read_to_string(format!("../data/language/{code}/words.txt")).unwrap();
+        let phrases = words
+            .lines()
+            .find_map(|line| line.strip_prefix("today: "))
+            .unwrap();
+        let e = engine(&[code], "en");
+        let r = request(code);
+        let mut errors = vec![];
+        for word in phrases.split(", ") {
+            for (query, date) in [
+                (word.to_owned(), "2026-12-29"),
+                (format!("{word} Tokyo"), "2026-12-30"),
+                (format!("Tokyo {word}"), "2026-12-30"),
+            ] {
+                let a = e.answer(&query, &r);
+                let is_date = a
+                    .answers
+                    .first()
+                    .is_some_and(|a| a.copies.iter().any(|c| c.text == date));
+                if !is_date {
+                    errors.push(format!("{code} {query}: {:?} {:?}", a.parsed, a.error));
+                }
+            }
+            let query = format!("5 {word}");
+            if let Some(a) = e.answer(&query, &r).answers.first()
+                && a.kind == unitcast::Kind::LocalTime
+            {
+                errors.push(format!("{code} {query}: {}", a.text));
+            }
+        }
+        errors
+    });
+    let errors: Vec<_> = errors.into_iter().flatten().collect();
+    assert!(errors.is_empty(), "{}\n{}", errors.len(), errors.join("\n"));
 }

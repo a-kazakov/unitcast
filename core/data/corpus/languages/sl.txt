@@ -100,8 +100,8 @@ popust 20% na 80 | 80 − 20% × 80
 80 z 20% popusta | 80 × (100 − 20)%
 80 s popustom 20% | 80 − 20% × 80
 koliko odstotkov je 20 od 80 | 20 ÷ 80 → %
-kateri dan je 4. julij 2027 | July 4, 2027 → day of the week
-kateri dan je danes | December 30, 2026 → day of the week
+kateri dan je 4. julij 2027 | July 4, 2027
+kateri dan je danes | December 30, 2026
 tečaj dolarja | 1 USD
 2026 z rimskimi številkami | 2026 → Roman numerals
 koliko dni ima 2028 | January 1, 2029 − January 1, 2028 → days

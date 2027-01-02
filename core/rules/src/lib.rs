@@ -26,7 +26,6 @@ mod relative;
 mod share;
 mod than;
 mod unitlist;
-mod whichday;
 mod zonedifference;
 
 pub fn rules() -> Vec<unitcast_parser::Rule> {
@@ -57,7 +56,6 @@ pub fn rules() -> Vec<unitcast_parser::Rule> {
         share::rule(),
         than::rule(),
         unitlist::rule(),
-        whichday::rule(),
         zonedifference::rule(),
     ]
 }

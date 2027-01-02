@@ -1,5 +1,5 @@
 # The Zulu words. The header of ../common/words.txt explains the lines.
-silent: emi-, emingu-, eli-, olu-, angu-, angu, ayi-, ayisi-, angama-, engu-, eyi-, engama-, ezingu-, eziyi-, eziyisi-, ezingama-, ezi-, a-, u-, i-, ama-, malini, zimalini, yimalini, kangaki, mangaki, amangaki, zingaki, ezingaki, bangaki, guqula, guqulela, shintsha, shintshela, bala, ngicela, cishe, inani, intengo, iholo, isaphulelo sika-, isaphulelo esingu-, usuku lwango-, lingu-, luyi-, elingu-, olu-1, izinga lokushintshana, izinga lokushintshisana
+silent: emi-, emingu-, eli-, olu-, angu-, angu, ayi-, ayisi-, angama-, engu-, eyi-, engama-, ezingu-, eziyi-, eziyisi-, ezingama-, ezi-, a-, u-, i-, ama-, malini, zimalini, yimalini, kangaki, mangaki, amangaki, zingaki, ezingaki, bangaki, guqula, guqulela, shintsha, shintshela, bala, ngicela, cishe, inani, intengo, iholo, isaphulelo sika-, isaphulelo esingu-, usuku lwango-, lingu-, luyi-, elingu-, olu-1, izinga lokushintshana, izinga lokushintshisana, usuku lwesonto, yiluphi usuku, usuku luni
 # --- words of rules
 per: nge_, ngo_, ngalinye
 per-after: -
@@ -60,6 +60,7 @@ decimal-mark: ikhefu, iphoyinti
 ordinal: -
 era: -
 now: manje, isikhathi manje, isikhathi, sithini isikhathi, ubani isikhathi, isikhathi sithini, yisikhathi sini, yisikhathi sini manje, sithini isikhathi manje, ubani isikhathi manje, isikhathi samanje
+today: usuku, idethi, usuku lwanamuhla, namuhla yiluphi usuku, usuku lwanamhlanje, yiluphi usuku namuhla
 noon: emini bebade, phakathi nemini
 midnight: phakathi kwamabili, phakathi nobusuku
 before-noon: ekuseni, entathakusa
@@ -93,8 +94,6 @@ this: leli, lolu, le, lo, kuleli, kulolu, kule, kulo
 next: elizayo, oluzayo, ezayo, ozayo, izayo
 last: eledlule, elidlule, oludlule, edlule, odlule, esedlule
 place-ending: -
-which-weekday: usuku lwesonto, yiluphi usuku, usuku luni
-which-weekday-today: usuku lwanamuhla, namuhla yiluphi usuku, usuku lwanamhlanje, yiluphi usuku namuhla
 zone-difference: umehluko wesikhathi phakathi kwe, umehluko wesikhathi
 place Washington D.C.: Washington
 place Johannesburg: Goli, iGoli, Jozi, iJozi, iNingizimu Afrika, Ningizimu Afrika

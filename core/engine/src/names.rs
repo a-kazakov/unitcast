@@ -134,9 +134,6 @@ impl PrintedWords for Names<'_> {
     fn percent(&self) -> &str {
         self.language.percent()
     }
-    fn weekday_question(&self) -> &str {
-        self.language.weekday_question()
-    }
     fn timestamp(&self) -> &str {
         self.language.timestamp()
     }

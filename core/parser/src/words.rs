@@ -1863,23 +1863,29 @@ impl Parser {
                     o.shifted = true;
                 }
             }
-            let ignored = uses
-                .iter()
-                .any(|s| matches!(s, Sense::Role(Production::Ignore, _)));
-            if ignored {
-                uses.retain(|s| !matches!(s, Sense::Role(Production::Ignore, _)));
-                out.push((
-                    points,
-                    Alternative {
-                        uses: vec![Sense::Role(Production::Ignore, None)],
-                        cost: if uses.is_empty() && unit_count == 0 {
-                            0
-                        } else {
-                            weights::IGNORED_READING
+            let all = uses.len();
+            uses.retain(|s| !matches!(s, Sense::Role(Production::Ignore, _)));
+            let ignored = all.saturating_sub(uses.len());
+            if ignored != 0 {
+                // Every question about the day can be left out, but a unit that
+                // also asks for it only if it is a silent word too.
+                let day = uses
+                    .iter()
+                    .any(|s| matches!(s, Sense::Role(Production::RelativeDay, _)));
+                if unit_count == 0 || ignored > usize::from(day) {
+                    out.push((
+                        points,
+                        Alternative {
+                            uses: vec![Sense::Role(Production::Ignore, None)],
+                            cost: if uses.is_empty() && unit_count == 0 {
+                                0
+                            } else {
+                                weights::IGNORED_READING
+                            },
+                            ..Default::default()
                         },
-                        ..Default::default()
-                    },
-                ));
+                    ));
+                }
             }
             if uses.is_empty() {
                 continue;

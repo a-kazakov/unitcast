@@ -199,7 +199,6 @@ pub trait PrintedWords: Send + Sync {
     fn moment(&self, date: &str, time: &str) -> String;
     fn percent(&self) -> &str;
     fn timestamp(&self) -> &str;
-    fn weekday_question(&self) -> &str;
     fn number_base(&self) -> &str;
     fn roman_format(&self) -> Option<&str> {
         None

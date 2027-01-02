@@ -1,6 +1,6 @@
 # The Basque words. The header of ../common/words.txt explains the lines.
 # Basque puts words after what they belong to and joins their endings, even to a number: the endings do not matter here.
-silent: zenbat, zenbat da, zenbat dira, zenbat dago, zenbat balio du, zenbat balio dute, zenbat kostatzen da, da, dira, daude, ditu, du, bihurtu, aldatu, pasatu, kalkulatu, mesedez, ak, en, a, arte, ak arte, an, _k, -k, _tan, _etan, _retan, _rretan, _ra, _era, _rera, _rrera, _tara, _etara, _retara, _rretara, _n, _en, _an, _ean, _ren, _rren, _aren, _ko, _eko, _go, _ako, _rako, _tako, _ri, _rri, _ari, _tik, _etik, _tatik, _etatik, _z, _ez, _a, _ak, _ek, _rak, _rrak, _rra, -tan, -etan, -retan, -rretan, -ra, -era, -rera, -rrera, -tara, -etara, -retara, -rretara, -n, -en, -an, -ean, -ren, -rren, -aren, -ko, -eko, -go, -ako, -rako, -tako, -ri, -rri, -ari, -tik, -etik, -tatik, -etatik, -z, -ez, -a, -ak, -ek, -rak, -rrak, -rra, artean, arteko, egunera, egunetara, falta dira, falta da, falta diren, kanbio-tasa, truke-tasa, kanbio tasa
+silent: zenbat, zenbat da, zenbat dira, zenbat dago, zenbat balio du, zenbat balio dute, zenbat kostatzen da, da, dira, daude, ditu, du, bihurtu, aldatu, pasatu, kalkulatu, mesedez, ak, en, a, arte, ak arte, an, _k, -k, _tan, _etan, _retan, _rretan, _ra, _era, _rera, _rrera, _tara, _etara, _retara, _rretara, _n, _en, _an, _ean, _ren, _rren, _aren, _ko, _eko, _go, _ako, _rako, _tako, _ri, _rri, _ari, _tik, _etik, _tatik, _etatik, _z, _ez, _a, _ak, _ek, _rak, _rrak, _rra, -tan, -etan, -retan, -rretan, -ra, -era, -rera, -rrera, -tara, -etara, -retara, -rretara, -n, -en, -an, -ean, -ren, -rren, -aren, -ko, -eko, -go, -ako, -rako, -tako, -ri, -rri, -ari, -tik, -etik, -tatik, -etatik, -z, -ez, -a, -ak, -ek, -rak, -rrak, -rra, artean, arteko, egunera, egunetara, falta dira, falta da, falta diren, kanbio-tasa, truke-tasa, kanbio tasa, asteko eguna, zein egun, asteko zein egun, zer egun da, zer egun
 # --- words of rules
 per: -
 per-after: -
@@ -61,6 +61,7 @@ decimal-mark: koma
 ordinal: a, (a), _a, an, _an, en, _en, _ean, _an, _ko, _ra, _garren, .
 era: _ko, (e)ko, _eko, -ko, -eko
 now: orain, zer ordu da, ze ordu da, zer ordu den, zer ordu da orain, ze ordu da orain, ordua, orduak, oraingo ordua, uneko ordua
+today: data, uneko data, egun, gaurko data, zer egun da gaur, gaur zer egun da, gaurko eguna
 noon: eguerdi, eguerdia, eguerdian, eguerdiko 12ak, eguerdiko hamabiak
 midnight: gauerdi, gauerdia, gauerdian
 before-noon: goizeko, goizaldeko, goizean
@@ -96,8 +97,6 @@ this: hau, honetan, honetako
 next: hurrengo, datorren
 last: aurreko, joan den, pasa den, pasaden, azken
 place-ending: rren>r, ren>r, en>, n>, eko>, ko>, go>
-which-weekday: asteko eguna, zein egun, asteko zein egun, zer egun da, zer egun
-which-weekday-today: gaurko data, zer egun da gaur, gaur zer egun da, gaurko eguna
 zone-difference: ordu-aldea, ordu aldea, ordu-diferentzia
 place Washington D.C.: Washington
 place New York: York Berri

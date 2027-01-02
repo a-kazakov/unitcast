@@ -280,10 +280,23 @@ class ScreenshotTest {
     @Config(qualifiers = "w411dp-h915dp-mdpi")
     fun phone_combined_angle() = capture("phone_combined_angle") { show(result("34.12345 deg"), 340) }
 
-    /** The query is only a date, so the distance leads. */
+    /** The query is only a date: its day of the week leads, then the distance. */
     @Test
     @Config(qualifiers = "w411dp-h915dp-mdpi")
     fun phone_date() = capture("phone_date") { show(result("jan 5"), 340) }
+
+    /** A date is copied without its day, with it, and for other programs. */
+    @Test
+    @Config(qualifiers = "w411dp-h915dp-mdpi")
+    fun date_copy_menu() = captureWindows("date_copy_menu") {
+        show(result("day of week May 1 2030"), 340)
+        longPress(rule.onNodeWithTag(Tags.ANSWER))
+        waitForWays(3)
+    }
+
+    @Test
+    @Config(qualifiers = "ar-rEG-ldrtl-w411dp-h915dp-mdpi")
+    fun arabic_date() = capture("arabic_date") { showIn("ar", "التاريخ في سياتل") }
 
     @Test
     @Config(qualifiers = "ar-rEG-ldrtl-w411dp-h915dp-mdpi")

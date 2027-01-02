@@ -1,5 +1,5 @@
 # The Dutch words. The header of ../common/words.txt explains the lines.
-silent: aanstaande, komende, aankomende, hoeveel is, hoeveel zijn, hoeveel, wat is, wat zijn, wat kost, hoe veel, reken om, omrekenen, omgerekend, omzetten, zet om, converteer, converteren, bereken, alstublieft, alsjeblieft, aub, de, het, zijn, is, koers, wisselkoers, koers van de, koers van, wisselkoers vandaag, koers vandaag
+silent: aanstaande, komende, aankomende, hoeveel is, hoeveel zijn, hoeveel, wat is, wat zijn, wat kost, hoe veel, reken om, omrekenen, omgerekend, omzetten, zet om, converteer, converteren, bereken, alstublieft, alsjeblieft, aub, de, het, zijn, is, koers, wisselkoers, koers van de, koers van, wisselkoers vandaag, koers vandaag, dag van de week, weekdag, welke dag is, welke dag van de week is, welke dag was, welke dag valt, wat voor dag is, op welke dag valt
 # --- words of rules
 per: per, de, het, een, elke, elk, iedere, ieder, 't
 per-after: -
@@ -60,6 +60,7 @@ decimal-mark: komma
 ordinal: e, ste, de
 era: -
 now: nu, tijd, de tijd, huidige tijd, hoe laat is het, hoe laat is het nu, hoe laat
+today: datum, de datum, huidige datum, dag, datum van vandaag, datum vandaag, welke dag is het, welke dag is het vandaag, welke datum is het vandaag, de hoeveelste is het vandaag, wat is de datum van vandaag, wat voor dag is het vandaag
 noon: 12 uur 's middags, middaguur
 midnight: middernacht
 before-noon: 's ochtends, 's morgens, ’s ochtends, ’s morgens, uur 's ochtends, uur 's morgens
@@ -87,8 +88,6 @@ this: deze, dit
 next: volgende
 last: vorige, afgelopen, laatste
 place-ending: -
-which-weekday: dag van de week, weekdag, welke dag is, welke dag van de week is, welke dag was, welke dag valt, wat voor dag is, op welke dag valt
-which-weekday-today: datum van vandaag, datum vandaag, welke dag is het, welke dag is het vandaag, welke datum is het vandaag, de hoeveelste is het vandaag, wat is de datum van vandaag, wat voor dag is het vandaag
 zone-difference: tijdsverschil tussen, tijdsverschil, tijdverschil tussen, tijdverschil
 place Washington D.C.: Washington
 place Amsterdam: Nederlandse

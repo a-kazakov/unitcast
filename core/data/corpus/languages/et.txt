@@ -132,8 +132,8 @@ kell 18.00 kuni 06.00 | December 31, 2026, 6:00 Luxembourg − December 30, 2026
 kell 9-17 tundides | 17:00 − 9:00 → hours
 100 km 2 tunniga | 100 kilometers ÷ 2 hours
 20 on mitu protsenti 80-st | 20 ÷ 80 → %
-mis nädalapäev on 4. juuli 2027 | July 4, 2027 → day of the week
-mis päev täna on | December 30, 2026 → day of the week
+mis nädalapäev on 4. juuli 2027 | July 4, 2027
+mis päev täna on | December 30, 2026
 dollari kurss | 1 USD
 2026 Rooma numbrites | 2026 → Roman numerals
 mitu päeva on aastas 2028 | January 1, 2029 − January 1, 2028 → days

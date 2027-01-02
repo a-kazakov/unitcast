@@ -1,5 +1,5 @@
 # The Croatian words. The header of ../common/words.txt explains the lines.
-silent: koliko je, koliko su, koliko iznosi, koliko košta, koliko, iznosi, pretvori, pretvorba, preračunaj, izračunaj, konvertiraj, molim, to je, oko, su, je, tečaj, devizni tečaj, tečajna lista, kurs, valutni tečaj
+silent: koliko je, koliko su, koliko iznosi, koliko košta, koliko, iznosi, pretvori, pretvorba, preračunaj, izračunaj, konvertiraj, molim, to je, oko, su, je, tečaj, devizni tečaj, tečajna lista, kurs, valutni tečaj, dan u tjednu, koji dan u tjednu je, koji je dan u tjednu, koji je dan, koji dan je, koji dan pada
 # --- words of rules
 per: na, u, za, svaki, svaka, ima, ima u
 per-after: -
@@ -60,6 +60,7 @@ decimal-mark: zarez, cijelih, cijela, cijelo
 ordinal: -og, -oga, -i, .
 era: ., g, g., godine, godina, . godine, . g., . god.
 now: sada, sad, koliko je sati, vrijeme, točno vrijeme, trenutno vrijeme, koliko je sada sati, koliko je sati sada, koji je sat, trenutačno vrijeme
+today: datum, trenutni datum, dan, današnji datum, koji je danas dan, koji je danas datum, koji je dan danas, koji je datum danas, koji je datum
 noon: podne, u podne
 midnight: ponoć, u ponoć, ponoći
 before-noon: ujutro, prijepodne, prije podne, ujutru, jutros
@@ -95,8 +96,6 @@ this: ovaj, ova, ovu, ovo
 next: sljedeći, sljedeća, sljedeću, sljedeće, sljedećeg, idući, iduća, iduću, iduće, idućeg, slijedeći, slijedeću
 last: prošli, prošla, prošlu, prošle, prošlog, prošloga, zadnji, zadnju, zadnja
 place-ending: u>, a>, om>, iju>io, ija>io, u>o, a>o, ju>, ja>, i>a, e>a, ci>ka, zi>ga, oj>a, e>, cu>ac, ca>ac, cima>ci, ima>e, dru>dar, dra>dar, u>a
-which-weekday: dan u tjednu, koji dan u tjednu je, koji je dan u tjednu, koji je dan, koji dan je, koji dan pada
-which-weekday-today: današnji datum, koji je danas dan, koji je danas datum, koji je dan danas, koji je datum danas, koji je datum
 zone-difference: vremenska razlika između, vremenska razlika, razlika u vremenu između, razlika u vremenu
 place New York: New York, New Yorku, newyorškom, njujorškom, Njujork, Njujorku
 place Tokyo: Tokio, Japan, Japanu, tokijskom, japanskom

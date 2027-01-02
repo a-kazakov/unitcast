@@ -370,7 +370,6 @@ impl<'a> Reader<'a> {
                                 | RadixPrefix
                                 | RationalFormat
                                 | RomanFormat
-                                | WeekdayQuestion
                                 | Epoch
                                 | Percentage
                                 | ZoneFirst
@@ -465,7 +464,6 @@ impl<'a> Reader<'a> {
                                 | RadixLiteral
                                 | RationalFormat
                                 | RomanFormat
-                                | WeekdayQuestion
                                 | Epoch
                                 | TargetForm
                                 | ZoneFirst
@@ -486,9 +484,6 @@ impl<'a> Reader<'a> {
         } else if self.has(|r| matches!(r, Percentage)) {
             self.step();
             crate::Target::Percent
-        } else if self.has(|r| matches!(r, WeekdayQuestion)) {
-            self.step();
-            crate::Target::Day(None)
         } else if self.has(|r| matches!(r, RomanFormat)) {
             let phrase = word.token.text.clone();
             self.step();
@@ -786,21 +781,12 @@ impl<'a> Reader<'a> {
         span: Span,
     ) -> Result<Value> {
         let shape = match &mut target {
-            crate::Target::Zone(_) | crate::Target::Timestamp | crate::Target::Day(_)
-                if value.moment() =>
-            {
+            crate::Target::Zone(_) | crate::Target::Timestamp if value.moment() => {
                 if value.kind() == Kind::Time {
                     value = self.resolve_time(value)?
                 }
-                if let Expr::Convert(inner, prior, _) = &mut value.node.kind
-                    && let (crate::Target::Zone(zone), crate::Target::Day(None))
-                    | (crate::Target::Day(None), crate::Target::Zone(zone)) = (&*prior, &target)
-                {
-                    // A civil date is independent of a viewer's zone.
-                    let place = (!matches!(inner.kind, Expr::Date(_))).then(|| zone.clone());
-                    *prior = crate::Target::Day(place);
-                    value.node.span = span;
-                    return Ok(value);
+                if matches!(target, crate::Target::Timestamp) {
+                    self.start_of_day(&mut value.node);
                 }
                 Shape::of(Kind::Moment)
             }

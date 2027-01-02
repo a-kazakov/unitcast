@@ -104,8 +104,8 @@ nuolaida 20% nuo 80 | 80 − 20% × 80
 3 vnt po 5 € | 3 pieces × 5 EUR/piece
 nuo 9 iki 17 valandomis | 17:00 − 9:00 → hours
 kiek procentų yra 20 iš 80 | 20 ÷ 80 → %
-kokia savaitės diena yra 2027 m. liepos 4 d. | July 4, 2027 → day of the week
-kokia šiandien diena | December 30, 2026 → day of the week
+kokia savaitės diena yra 2027 m. liepos 4 d. | July 4, 2027
+kokia šiandien diena | December 30, 2026
 dolerio kursas | 1 USD
 2026 romėniškais skaičiais | 2026 → Roman numerals
 kiek dienų yra 2028 metais | January 1, 2029 − January 1, 2028 → days

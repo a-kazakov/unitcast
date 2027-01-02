@@ -1,5 +1,5 @@
 # The Estonian words. The header of ../common/words.txt explains the lines.
-silent: kui palju on, kui palju, palju on, palju, mitu, mis on, teisenda, teisendada, teisendus, konverdi, konverteeri, konverteerida, arvuta, arvutada, arvuta ümber, arvesta ümber, palun, maksab, see on, _st, -st, _ga, -ga, _ni, -ni, _lt, -lt, _ks, -ks, _le, -le, -t, on, vahel, vahele, vahemik, kurss, vahetuskurss, valuutakurss
+silent: kui palju on, kui palju, palju on, palju, mitu, mis on, teisenda, teisendada, teisendus, konverdi, konverteeri, konverteerida, arvuta, arvutada, arvuta ümber, arvesta ümber, palun, maksab, see on, _st, -st, _ga, -ga, _ni, -ni, _lt, -lt, _ks, -ks, _le, -le, -t, on, vahel, vahele, vahemik, kurss, vahetuskurss, valuutakurss, nädalapäev, mis nädalapäev on, mis nädalapäev, mis päev on, mis päev
 # --- words of rules
 per: iga
 per-after: -
@@ -60,6 +60,7 @@ decimal-mark: koma
 ordinal: .
 era: a., a, aasta, aastal, . aasta, . aastal, . a, . a.
 now: praegu, mis kell on, mis kell, mis kell praegu on, mis kell on praegu, palju kell on, kui palju kell on, kell, kellaaeg, aeg, praegune aeg, hetkeaeg, kohalik aeg, täpne aeg
+today: kuupäev, praegune kuupäev, päev, tänane kuupäev, mis kuupäev täna on, mis päev täna on, mis nädalapäev täna on
 noon: keskpäev, keskpäeval, lõuna ajal
 midnight: kesköö, keskööl, südaöö, südaööl
 before-noon: hommikul, hommik, enne lõunat, ennelõunal, e.l., täna hommikul
@@ -107,8 +108,6 @@ this: see, sel, sellel, käesolev, käesoleval
 next: järgmine, järgmisel, järgmise, tulev, tuleval, tuleva
 last: eelmine, eelmisel, eelmise, möödunud, viimane, viimasel
 place-ending: is>, i>, as>, a>, s>, gis>k, gi>k, us>, st>, l>
-which-weekday: nädalapäev, mis nädalapäev on, mis nädalapäev, mis päev on, mis päev
-which-weekday-today: tänane kuupäev, mis kuupäev täna on, mis päev täna on, mis nädalapäev täna on
 zone-difference: ajavahe, kellaaja vahe, ajaerinevus
 place Washington D.C.: Washington
 place Tallinn: Tallinn, Tallinna, Tallinnas, Eesti, Eestis, Tartu, Tartus

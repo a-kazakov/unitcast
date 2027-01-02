@@ -85,8 +85,8 @@ kg당 5000원 | 5000 KRW/kilogram
 9시-17시 시간으로 | 5:00 pm − 9:00 am → hours
 9부터 17까지 | 5:00 pm − 9:00 am
 20은 80의 몇 퍼센트 | 20 ÷ 80 → %
-2027년 7월 4일 무슨 요일 | July 4, 2027 → day of the week
-오늘 무슨 요일 | December 30, 2026 → day of the week
+2027년 7월 4일 무슨 요일 | July 4, 2027
+오늘 무슨 요일 | December 30, 2026
 달러 환율 | 1 USD
 2026 로마 숫자로 | 2026 → Roman numerals
 20불은 몇 원 | 20 USD → KRW

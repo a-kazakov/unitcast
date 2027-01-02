@@ -1,5 +1,5 @@
 # The Albanian words. The header of ../common/words.txt explains the lines.
-silent: sa është, sa eshte, sa janë, sa bën, sa bëjnë, sa bëhen, sa bëhet, sa kushton, sa kushtojnë, sa, kthe, ktheje, konverto, konvertim, konvertimi, shndërro, llogarit, llogaritje, ju lutem, të lutem, i, sa kohë, sa kohe, janë, është, bëjnë, kursi i këmbimit, kursi i, kursi, kurs këmbimi, këmbimi valutor
+silent: sa është, sa eshte, sa janë, sa bën, sa bëjnë, sa bëhen, sa bëhet, sa kushton, sa kushtojnë, sa, kthe, ktheje, konverto, konvertim, konvertimi, shndërro, llogarit, llogaritje, ju lutem, të lutem, i, sa kohë, sa kohe, janë, është, bëjnë, kursi i këmbimit, kursi i, kursi, kurs këmbimi, këmbimi valutor, dita e javës, çfarë dite është, cila ditë e javës është, çfarë dite, cila ditë është
 # --- words of rules
 per: për, në, ne, çdo, për çdo
 per-after: -
@@ -60,6 +60,7 @@ decimal-mark: presje, pikë
 ordinal: -
 era: -
 now: tani, sa është ora, sa eshte ora, ora tani, sa është ora tani, ora, koha, ora aktuale, koha aktuale, ora lokale, ora e saktë
+today: data, data aktuale, dita, ditë, data e sotme, çfarë dite është sot, çfarë date është sot, sa është data sot
 noon: mesditë, mesdita, në mesditë, ne mesdite, dreka, 12 e drekës
 midnight: mesnatë, mesnata, në mesnatë, ne mesnate
 before-noon: paradite, e mëngjesit, në mëngjes, ne mengjes, mëngjes, para dreke, të mëngjesit
@@ -94,8 +95,6 @@ this: këtë, kete, kjo, ky
 next: tjetër, e ardhshme, i ardhshëm, e ardhshëm, tjetrën
 last: e kaluar, i kaluar, e shkuar, i shkuar, e fundit
 place-ending: >i, >u, ës>ë, ën>ë, s>, as>a, it>i, it>, in>, ut>u, ut>, un>, n>, së>, ës>ër, ës>a, ën>a
-which-weekday: dita e javës, çfarë dite është, cila ditë e javës është, çfarë dite, cila ditë është
-which-weekday-today: data e sotme, çfarë dite është sot, çfarë date është sot, sa është data sot
 zone-difference: diferenca orare midis, diferenca orare, ndryshimi i orës midis, diferenca e orës midis
 place Washington D.C.: Uashington
 place New York: Nju Jork, Nju Jorku, New York, Nju-Jork

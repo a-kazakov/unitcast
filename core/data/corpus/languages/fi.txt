@@ -105,8 +105,8 @@ kello 9–17 tunteina | 17:00 − 9:00 → hours
 kello 8.15–16.45 minuutteina | 16:45 − 8:15 → minutes
 5 mailia montako kilometriä on | 5 miles → kilometers
 20 on montako prosenttia 80:sta | 20 ÷ 80 → %
-mikä viikonpäivä on 4. heinäkuuta 2027 | July 4, 2027 → day of the week
-mikä päivä tänään on | December 30, 2026 → day of the week
+mikä viikonpäivä on 4. heinäkuuta 2027 | July 4, 2027
+mikä päivä tänään on | December 30, 2026
 dollarin kurssi | 1 USD
 2026 roomalaisina numeroina | 2026 → Roman numerals
 montako päivää on vuodessa 2028 | January 1, 2029 − January 1, 2028 → days

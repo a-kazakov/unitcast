@@ -1,4 +1,4 @@
-//! A named date is determined in the requested zone. The difference
+//! A relative day is determined in the requested zone. The difference
 //! between zones instead compares local noon on one civil date.
 use crate::{algebra::*, grammar::Reader, search::Result, *};
 use Production::*;
@@ -9,16 +9,6 @@ impl Reader<'_> {
             return self.zone_difference().map(Some);
         }
         let start = self.span();
-        if self.has(|p| matches!(p, WeekdayQuestion)) {
-            self.step();
-            let moment = self.expression(CONVERSION)?;
-            if matches!(moment.node.kind, Expr::Convert(_, crate::Target::Day(_), _)) {
-                return Ok(Some(moment));
-            }
-            return self
-                .convert(moment, crate::Target::Day(None), self.from(start))
-                .map(Some);
-        }
         let saved = self.at;
         let limit = if saved == 0 { 5 } else { 1 };
         let possible = self
@@ -26,7 +16,7 @@ impl Reader<'_> {
             .iter()
             .skip(saved)
             .take(limit)
-            .any(|word| word.alt.has(|p| matches!(p, WeekdayToday | RelativeDay)));
+            .any(|word| word.alt.has(|p| matches!(p, RelativeDay)));
         if !possible {
             return Ok(None);
         }
@@ -48,29 +38,16 @@ impl Reader<'_> {
             if self.at > saved && self.has(|p| matches!(p, ReverseScale)) {
                 self.step();
             }
-            let question = self.has(|p| matches!(p, WeekdayToday));
             let offset = self.word().and_then(|w| {
                 w.alt
                     .roles()
-                    .find_map(|(r, n)| matches!(r, RelativeDay).then_some(n.unwrap_or_default()))
+                    .find_map(|(r, n)| matches!(r, RelativeDay).then_some(n))
             });
-            if day.is_none() && (question || offset.is_some()) {
-                day = Some((self.span(), question, offset.unwrap_or_default()));
+            if day.is_none()
+                && let Some(offset) = offset
+            {
+                day = Some((self.span(), offset));
                 self.step();
-                // A full question for today can include a local hour.
-                // Project the resulting moment into any destination
-                // before selecting its civil date.
-                if question
-                    && place.is_none()
-                    && !timed
-                    && let Some(clock) = self.leading_clock(true)?
-                {
-                    let date = self.relative_day(self.day_at_end(start), 0, None)?;
-                    let moment = self.combine_moment(date, clock)?;
-                    return self
-                        .convert(moment, crate::Target::Day(None), self.from(start))
-                        .map(Some);
-                }
             } else if self.has(|r| matches!(r, CurrentMoment)) {
                 timed = true;
                 self.step();
@@ -94,86 +71,43 @@ impl Reader<'_> {
                 break;
             }
         }
-        let Some((asked, question, offset)) = day else {
+        let Some((asked, offset)) = day else {
             return Ok(None);
         };
-        let initial = saved == 0
-            || saved
-                .checked_sub(1)
-                .and_then(|n| self.words.get(n))
-                .is_some_and(|w| {
-                    w.token.text == "(" || w.alt.has(|r| matches!(r, WeekdayQuestion))
-                });
-        let span = self.from(start);
-        if !question {
-            if !initial || self.word().is_some() && !self.is(")") || timed && offset != 0 {
-                return Ok(None);
-            }
-            if timed {
-                let now = self.reference(asked, false)?;
-                return if let Some(zone) = place {
-                    self.convert(now, crate::Target::Zone(zone), span).map(Some)
-                } else {
-                    Ok(Some(now))
-                };
-            }
-            if place.is_none() {
-                return Ok(None);
-            }
+        let initial = saved
+            .checked_sub(1)
+            .and_then(|n| self.words.get(n))
+            .is_none_or(|w| w.token.text == "(");
+        let delta = offset.unwrap_or_default();
+        let complete = self.word().is_none_or(|w| {
+            w.token.text == ")"
+                || place.is_some() && w.alt.has(|p| matches!(p, Production::Target | Epoch))
+        });
+        if !initial || !complete || timed && delta != 0 {
+            return Ok(None);
         }
-        let value = self.relative_day(asked, offset, place.as_ref())?;
-        self.convert(value, crate::Target::Day(place), span)
+        // Next to a word for the time the name of today asks for the time.
+        // The word for the date has no offset and still asks for the date.
+        let value = if timed && offset.is_some() {
+            self.reference(asked, false)?
+        } else {
+            let here = self.home();
+            self.relative_day(asked, delta, place.as_ref().unwrap_or(&here))?
+        };
+        let Some(zone) = place else {
+            return Ok(Some(value));
+        };
+        self.convert(value, crate::Target::Zone(zone), self.from(start))
             .map(Some)
     }
 
-    // Inside a complete weekday question a final relative day supplies
-    // the date of a following clock. Keep the question outside the date.
-    fn day_at_end(&self, asked: Span) -> Span {
-        let mut name = asked.text(&self.query.text).unwrap_or_default();
-        while let Some((_, tail)) = name.split_once(' ') {
-            if self.parser.words.get(&folded_key(tail)).is_some_and(|ws| {
-                ws.iter()
-                    .any(|w| matches!(w.sense, crate::lexicon::Sense::Role(RelativeDay, Some(0))))
-            }) {
-                return Span {
-                    start: asked.end.saturating_sub(tail.encode_utf16().count()),
-                    ..asked
-                };
-            }
-            name = tail;
-        }
-        asked
-    }
-
-    fn relative_day(&self, asked: Span, offset: i32, place: Option<&NamedZone>) -> Result<Value> {
-        let invalid = || error(Reason::InvalidNumber, asked);
-        let delta = jiff::Span::new().try_days(offset).map_err(|_| invalid())?;
-        let here = self.home();
-        if let Some(place) = place {
-            // Add calendar days in the destination zone, keeping the
-            // instant on the printed side of the conversion in local time.
-            let zone = self.query.zones.resolve(&place.id).ok_or_else(invalid)?;
-            let home = self.query.zones.resolve(&here.id).ok_or_else(invalid)?;
-            let now =
-                jiff::Timestamp::from_second(self.query.now.as_second()).map_err(|_| invalid())?;
-            let then = now
-                .to_zoned_datetime(zone)
-                .checked_add(delta)
-                .map_err(|_| invalid())?
-                .with_time_zone(home);
-            Ok(Value::new(
-                Expr::Moment(then.datetime(), here),
-                asked,
-                Shape::of(Kind::Moment),
-            ))
-        } else {
-            let date = self
-                .now_at(&here)?
-                .date()
-                .checked_add(delta)
-                .map_err(|_| invalid())?;
-            Ok(Value::new(Expr::Date(date), asked, Shape::of(Kind::Date)))
-        }
+    fn relative_day(&self, asked: Span, offset: i32, place: &NamedZone) -> Result<Value> {
+        let date = jiff::Span::new()
+            .try_days(offset)
+            .ok()
+            .and_then(|delta| self.now_at(place).ok()?.date().checked_add(delta).ok())
+            .ok_or_else(|| error(Reason::InvalidNumber, asked))?;
+        Ok(Value::new(Expr::Date(date), asked, Shape::of(Kind::Date)))
     }
 
     fn zone_difference(&mut self) -> Result<Value> {

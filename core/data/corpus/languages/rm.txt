@@ -76,8 +76,8 @@ rabat da 20% sin 80 | 80 − 20% × 80
 5 kg per 10 francs | 5 kilograms × 10 CHF/kilogram
 5 kg per 10 francs 50 raps | 5 kilograms × ((10 CHF + 50 Swiss centimes)/kilogram)
 quants pertschients da 80 èn 20 | 20 ÷ 80 → %
-tge di è 4 da fanadur 2027 | July 4, 2027 → day of the week
-tge di è oz | December 30, 2026 → day of the week
+tge di è 4 da fanadur 2027 | July 4, 2027
+tge di è oz | December 30, 2026
 curs dollar | 1 USD
 2026 en cifras romanas | 2026 → Roman numerals
 quants dis ha 2028 | January 1, 2029 − January 1, 2028 → days

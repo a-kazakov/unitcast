@@ -373,14 +373,12 @@ fn calendar_days_and_bare_dates() {
     };
     let jan = "2027-01-08";
     let today = "2026-12-29";
-    let utc = "2027-01-08T08:00:00Z UTC";
-    let stamp = "unix 1799395200";
-    assert_eq!(day(jan, false), [jan, utc, "in 10 days", stamp]);
-    assert_eq!(day("2026-12-27", false)[2], "2 days ago");
-    assert_eq!(day(today, false).len(), 3);
-    assert_eq!(day(jan, true), ["in 10 days", jan, utc, stamp]);
-    assert_eq!(day(today, true)[..2], ["today", today]);
+    assert_eq!(day(jan, false), [jan, "in 10 days"]);
+    assert_eq!(day("2026-12-27", false)[1], "2 days ago");
+    assert_eq!(day(today, false), [today]);
+    assert_eq!(day(jan, true), [jan, "in 10 days"]);
+    assert_eq!(day(today, true)[..2], [today, "today"]);
     let past = day("2024-12-28", true);
-    assert_eq!(past[0], "731 days ago");
-    assert!(past[3].ends_with(" yr ago"));
+    assert_eq!(past[1], "731 days ago");
+    assert!(past[2].ends_with(" yr ago"));
 }

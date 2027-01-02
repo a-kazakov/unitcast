@@ -59,8 +59,8 @@ descuento 20% de 80 | 80 − 20% × 80
 10 g por 100 g | 10 grams ÷ 100 grams
 5 € por un kilo | 5 EUR ÷ 1 kilogram
 qué porcentaje es 20 de 80 | 20 ÷ 80 → %
-qué día de la semana es el 4 de julio de 2027 | July 4, 2027 → day of the week
-qué día es hoy | December 30, 2026 → day of the week
+qué día de la semana es el 4 de julio de 2027 | July 4, 2027
+qué día es hoy | December 30, 2026
 cotización del dólar | 1 USD
 2026 en números romanos | 2026 → Roman numerals
 cuántos días tiene 2028 | January 1, 2029 − January 1, 2028 → days

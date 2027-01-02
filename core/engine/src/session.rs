@@ -64,7 +64,7 @@ fn in_target(tree: &Node, span: Span) -> bool {
     let overlaps = |a: Span, b: Span| a.start < b.end && b.start < a.end;
     let belongs = |s: Span| !overlaps(s, source.span) && overlaps(s, span);
     match t {
-        Target::Zone(z) | Target::Day(Some(z)) => z.source.is_some_and(belongs),
+        Target::Zone(z) => z.source.is_some_and(belongs),
         _ => target_units(t)
             .into_iter()
             .flatten()

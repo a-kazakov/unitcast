@@ -110,8 +110,8 @@ korting 20% op 80 | 80 − 20% × 80
 korting van 20% op 80 | 80 − 20% × 80
 80 met 20% korting | 80 − 20% × 80
 hoeveel procent is 20 van 80 | 20 ÷ 80 → %
-welke dag is 4 juli 2027 | July 4, 2027 → day of the week
-welke dag is het vandaag | December 30, 2026 → day of the week
+welke dag is 4 juli 2027 | July 4, 2027
+welke dag is het vandaag | December 30, 2026
 koers dollar | 1 USD
 2026 in Romeinse cijfers | 2026 → Roman numerals
 hoeveel dagen heeft 2028 | January 1, 2029 − January 1, 2028 → days
