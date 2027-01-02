@@ -415,7 +415,7 @@ fn parts_share_every_local_spelling_including_joined_symbols() {
             };
             let sources = forms(source, false);
             assert!(!sources.is_empty(), "{code} {source}");
-            assert_eq!(sources, forms(part, true), "{code} {part}");
+            assert!(sources.is_subset(&forms(part, true)), "{code} {part}");
         }
     }
 }

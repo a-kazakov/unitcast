@@ -100,15 +100,22 @@ impl Analysis<'_> {
         if first.is_err()
             && (sentence.terms.len() < split.len() || sentence.compound)
             && !sentence.has_complete_time_phrase()
-            // A complete conversion phrase still needs a destination.
-            // Its last word alone might also name a divisor.
-            && !sentence.terms.last().is_some_and(|last| {
-                last.token.text.contains(' ')
-                    && last.options.iter().any(|a| a.has(|p| matches!(p, Production::Target)))
-            })
             && let Ok(short) = parser.prepare(q, split, true)
             && let Ok(mut parsed) = parser.search(q, &short, large)
         {
+            // A complete conversion phrase still needs a destination.
+            // Its last word alone might also name a divisor.
+            if !matches!(parsed.tree.kind, Expr::Convert(..))
+                && sentence.terms.last().is_some_and(|last| {
+                    last.token.text.contains(' ')
+                        && last
+                            .options
+                            .iter()
+                            .any(|a| a.has(|p| matches!(p, Production::Target)))
+                })
+            {
+                return first;
+            }
             // The spelling still occurred, even when a shorter grouping
             // of the same tokens gives the only valid expression.
             for term in &sentence.terms {

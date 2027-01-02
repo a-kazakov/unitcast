@@ -177,7 +177,7 @@ impl Session<'_> {
                 continue;
             };
             let Some(t) = result.target() else { continue };
-            if selected_set.is_some() && set(t) != selected_set {
+            if matches!(t, Target::Units(_)) && selected_set.is_some() && set(t) != selected_set {
                 continue;
             }
             let symbols = target_units(t)

@@ -64,3 +64,5 @@
 курс долара | 1 USD
 2026 рымскімі лічбамі | 2026 → Roman numerals
 колькі дзён у 2028 годзе | January 1, 2029 − January 1, 2028 → days
+32° 7 мінут 24 с | 32 degrees + 7 arcminutes + 24 arcseconds
+32° 7 хв 24 с | 32 degrees + 7 arcminutes + 24 arcseconds
