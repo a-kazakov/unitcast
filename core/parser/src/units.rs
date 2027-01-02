@@ -610,7 +610,7 @@ impl<'a> Reader<'a> {
                 if conjunction {
                     self.step()
                 }
-                if !self.unit_start() {
+                if !self.unit_start() && !self.has(|p| matches!(p, TargetForm)) {
                     // A comma without a further target separates arguments.
                     if let Some(mark) = comma
                         && !conjunction

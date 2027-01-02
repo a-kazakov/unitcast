@@ -284,10 +284,7 @@ impl Engine {
         let Evaluation::Amount(amount) = evaluation else {
             return vec![];
         };
-        if amount.target.is_some()
-            || amount.dimension.is_none()
-            || matches!(tree.kind, Expr::Convert(..))
-        {
+        if amount.target.is_some() || matches!(tree.kind, Expr::Convert(..)) {
             return vec![];
         }
         let mut seen = response
@@ -301,11 +298,15 @@ impl Engine {
             .filter_map(|a| a.key.as_deref())
             .map(|name| self.usual_key(name));
         let mut edited = q.clone();
+        // A named amount may have no physical dimension. Both direct and
+        // reciprocal destinations still have to survive the actual edit.
+        let inverse = amount.dimension.inverse();
         keys.chain(self.starters(q, p))
             .filter(|key| seen.insert(key.clone()))
             .filter_map(|key| {
                 let unit = self.catalog.expression(&key)?;
-                if self.catalog.dimension(&unit)? != amount.dimension {
+                let dimension = self.catalog.dimension(&unit)?;
+                if dimension != amount.dimension && dimension != inverse {
                     return None;
                 }
                 self.after_amount(&key, &unit, tree, &q.text, &mut edited)

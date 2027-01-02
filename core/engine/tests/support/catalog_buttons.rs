@@ -145,32 +145,26 @@ fn all_catalog_and_compound_buttons() {
     let mut edited = e.settings("", &r).0;
     let mut by_dimension = BTreeMap::<_, Vec<_>>::new();
     let mut offered = BTreeMap::new();
+    let mut empty = Vec::new();
     for key in &units {
         let unit = e.catalog.expression(key).unwrap();
         let dimension = e.catalog.dimension(&unit).unwrap();
         by_dimension.entry(dimension).or_default().push(key);
         if let Some(button) = e.after_number(key, &mut edited) {
             let text = format!("5 {}", button.text);
-            assert_eq!(
-                e.answer(&text, &r).units,
-                std::slice::from_ref(key),
-                "{text}"
-            );
+            let result = e.answer(&text, &r);
+            assert_eq!(result.units, std::slice::from_ref(key), "{text}");
+            if e.catalog.unit(key).is_some()
+                && result
+                    .answers
+                    .iter()
+                    .filter_map(|a| a.key.as_ref())
+                    .any(|answer| e.usual_key(answer) != *key)
+                && result.buttons.unwrap_or_default().is_empty()
+            {
+                empty.push(text);
+            }
             offered.insert(key, button.text);
-        }
-    }
-    let mut empty = Vec::new();
-    for id in &simple {
-        let text = format!("5 {}", offered[&id.to_string()]);
-        let result = e.answer(&text, &r);
-        if result
-            .answers
-            .iter()
-            .filter_map(|a| a.key.as_ref())
-            .any(|key| e.usual_key(key) != *id)
-            && result.buttons.unwrap_or_default().is_empty()
-        {
-            empty.push(text);
         }
     }
     assert!(empty.is_empty(), "{empty:?}");
