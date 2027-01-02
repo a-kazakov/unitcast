@@ -74,8 +74,10 @@ impl Render<'_> {
             Some(Target::NumberBase(radix)) => self.digits(value, *radix)?,
             Some(Target::Units(units)) => {
                 let units = units.iter().map(|u| factors(u)).collect::<Vec<_>>();
-                let row = display::split(&eval.conversion, value, &units)?;
-                self.combination(a, eval, &row, true)
+                let row = display::split(&eval.conversion, value, &units, |unit, n| {
+                    self.numbers.write(n, self.precision(unit), None).value
+                })?;
+                self.combination(a, eval, &row, true)?
             }
             None if a.dimension.is_none() => {
                 self.single(Kind::Number, &a.value, &[], None, true)?
@@ -115,7 +117,7 @@ impl Render<'_> {
                     .enumerate()
                     .map(|(i, row)| {
                         if row.key.contains('+') {
-                            return Some(self.combination(a, eval, row, i == 0));
+                            return self.combination(a, eval, row, i == 0);
                         }
                         let part = row.parts.first()?;
                         let scalar = eval.converted(a, &part.unit)?;
@@ -144,7 +146,13 @@ impl Render<'_> {
             .checked_div(&eval.conversion.factor_of(unit)?)
     }
 
-    fn combination(&self, a: &Amount, eval: &Evaluator<'_>, row: &Row, main: bool) -> Answer {
+    fn combination(
+        &self,
+        a: &Amount,
+        eval: &Evaluator<'_>,
+        row: &Row,
+        main: bool,
+    ) -> Option<Answer> {
         let only = match row.parts.as_slice() {
             [part] => eval.converted(a, &part.unit),
             _ => None,

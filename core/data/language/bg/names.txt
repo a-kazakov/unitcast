@@ -29,7 +29,6 @@ decare|one=декар;декара||декари,дка,дка.
 >megabit/second|=Mbps,Мбит/с,мегабита в секунда,мегабит в секунда
 >revolution/minute|об/мин,оборота в минута
 BGN-cent|one=стотинка;стотинки|ст.|ст
-&week:седм,day:д,hour:ч,minute:мин,second:с
 tonne|one=тон;alone=тонове;тона|t|метричен тон,метрични тона,метрични тонове,t
 gallon|one=галон;alone=галони;галона|gal US|gal US,US gal
 pint|one=пинта;пинти|pt US|pt US

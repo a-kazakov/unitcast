@@ -2,7 +2,6 @@
 # The usual meaning of words that are also the names of rarer units.
 *tonne|톤,t
 *metric-horsepower|마력
-&week:주,day:일,hour:시간,minute:분,second:초|joined
 celsius|°C|°C|섭씨,<섭씨,섭씨도
 fahrenheit|°F|°F|화씨,<화씨,화씨도
 rankine|란씨도|°R|

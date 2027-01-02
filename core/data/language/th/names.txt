@@ -2,7 +2,6 @@
 # The usual meaning of words that are also the names of rarer units.
 hectogram|ขีด|ขีด|
 THB-cent|สตางค์||
-&week:สัปดาห์,day:วัน,hour:ชม.,minute:นาที,second:วิ
 tonne|ตัน|ตัน|เมตริกตัน,ต.
 gallon|แกลลอน|แกลลอนสหรัฐ|แกลลอนสหรัฐ
 pint|ไพนต์|ไพนต์สหรัฐ|ไพนต์สหรัฐ

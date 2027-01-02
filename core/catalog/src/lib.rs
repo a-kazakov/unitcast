@@ -28,7 +28,7 @@ mod names;
 mod plural;
 mod spellings;
 mod words;
-pub use names::{Language, SetStyle};
+pub use names::Language;
 pub use words::*;
 
 mod places;

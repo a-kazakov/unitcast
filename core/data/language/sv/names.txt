@@ -34,7 +34,6 @@ SEK-cent|öre||ören
 >gigabit/second|=Gbps
 >kilometer/hour|km/tim,km/timme,kmh,km i timmen,kilometer i timmen
 >mile/hour|mph,miles i timmen,miles per timme
-&week:v,day:d,hour:h,minute:min,second:s
 metric-horsepower|one=hästkraft;hästkrafter|hk|hk,hästar
 quart|quart||
 horsepower|one=brittisk hästkraft;brittiska hästkrafter|hp|hp

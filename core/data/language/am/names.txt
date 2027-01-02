@@ -1,5 +1,4 @@
 # Amharic names that CLDR does not have, or has wrong. The header of ../common/units.txt explains the lines.
-&week:ሳምንት,day:ቀን,hour:ሰዓ,minute:ደቂ,second:ሰከ
 fathom|ፋቶም|ፋቶም|
 nautical-mile|የባህር ማይል|nmi|ኖቲካል ማይል
 ounce|አውንስ|አውንስ|ኦንስ,ወቄት

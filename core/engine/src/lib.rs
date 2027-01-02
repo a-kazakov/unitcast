@@ -6,6 +6,7 @@ pub use rates::{InvalidRates, Rates};
 mod api;
 mod preferences;
 pub use api::*;
+use std::sync::OnceLock;
 pub use unitcast_catalog::{BundledZones, language_code, language_codes, locale_of};
 use unitcast_catalog::{Catalog, Language};
 use unitcast_converter::Families;
@@ -16,6 +17,8 @@ pub use unitcast_parser::{Cancellation, DateOrder, LocaleData, Span, ZoneResolve
 pub struct Engine {
     catalog: Catalog,
     parser: Parser,
+    /// The shown language alone, if the queries have others.
+    shown_parser: OnceLock<Option<Box<Parser>>>,
     shown: Language,
     /// The first active language, unless it is the shown one.
     other_typed: Option<Box<Language>>,
@@ -24,6 +27,27 @@ pub struct Engine {
 }
 
 impl Engine {
+    /// How a text is read in the shown language. What an answer looks like
+    /// does not depend on the other languages of the queries.
+    fn shown_parser(&self) -> Option<&Parser> {
+        if let [only] = self.parser.data.languages.as_slice()
+            && only.code == self.shown.code
+        {
+            return Some(&self.parser);
+        }
+        self.shown_parser
+            .get_or_init(|| {
+                let codes = [self.shown.code.to_owned()];
+                let data = self
+                    .catalog
+                    .parser_data_for(&codes, self.shown.code, &[&self.shown])
+                    .ok()?;
+                let parser = Parser::new(data, unitcast_rules::rules()).ok()?;
+                Some(Box::new(parser))
+            })
+            .as_deref()
+    }
+
     /// Whatever helps to write a query uses its first language, even if the
     /// shown one is active too. Only texts and answers follow the shown one.
     fn typed(&self) -> &Language {
@@ -64,6 +88,7 @@ impl Engine {
         Ok(Self {
             catalog,
             parser,
+            shown_parser: OnceLock::new(),
             other_typed,
             words,
             shown,

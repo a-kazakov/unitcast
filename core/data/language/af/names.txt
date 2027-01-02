@@ -16,7 +16,8 @@
 >kilobit/second|=kbps
 >megabit/second|=Mbps
 >gigabit/second|=Gbps
-&week:w,day:d,hour:h,minute:min,second:s|joined
++week|-w
++day|-d
 tonne|metrieke ton|t|t.
 quart|one=kwartgelling;kwartgellings|VSA-kw.gell.|kw.gell.,VSA-kw.gell.
 fluid-ounce|vloeistofons|VSA-vl.oz.|vl.oz.,VSA-vl.oz.

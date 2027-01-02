@@ -23,7 +23,6 @@ square-decameter|one=ārs;āri||āru,āros
 >megabit/second|=Mbps
 >gigabit/second|=Gbps
 >kilometer/hour|kmh,km stundā,km/stundā
-&week:ned.,day:d.,hour:st.,minute:min,second:s
 # "Per hour" is the hour in the locative without a preposition.
 >EUR/hour|eiro stundā,€ stundā
 >EUR/minute|eiro minūtē,€ minūtē

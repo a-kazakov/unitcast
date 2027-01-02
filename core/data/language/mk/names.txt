@@ -57,7 +57,6 @@ quintal|one=квинтал;квинтали||
 >EUR/day|евра дневно,€ дневно,евра на ден,€ на ден
 >MKD/liter|денари литар,денари литарот
 >EUR/liter|евра литар,евра литарот
-&week:сед.,day:д.,hour:ч.,minute:мин.,second:сек.
 tonne|one=тон;alone=тони;тони|t|тона,метрички тон,метрички тони
 imperial-gallon|one=имп. галон;имп. галони||gal Imp.,Imp. gal
 short-ton|one=американски тон;американски тони||sh tn

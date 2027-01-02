@@ -21,7 +21,6 @@
 >kilometer/hour|χλμ/ώρα,χλμ/ω,χαω,χλμ την ώρα,χιλιόμετρα την ώρα,kmh
 >mile/hour|mph
 >kilometer/liter|χλμ στο λίτρο,χιλιόμετρα στο λίτρο,χλμ το λίτρο
-&week:εβδ.,day:ημ.,hour:ώ.,minute:λ.,second:δ.
 # CLDR gives Greek prefixes a hyphen, so the usual units with a prefix have a name of their own.
 kilobyte|κιλομπάιτ|kB|!kB
 megabyte|μεγαμπάιτ|MB|!MB

@@ -159,7 +159,8 @@
 >kilobit/second|=kbps
 >megabit/second|=Mbps
 >gigabit/second|=Gbps
-&week:ast,day:eg,hour:h,minute:min,second:s|joined
++week|-ast
++day|-eg
 tonne|alone=tonak;tona||tona metriko
 gallon|galoi|AEBko gal|AEBko gal
 pint|pinta|AEBko pt|AEBko pt

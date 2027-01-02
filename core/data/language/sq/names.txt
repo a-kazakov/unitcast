@@ -25,7 +25,7 @@ funt|one=funt rus;funtë rusë||
 >megabit/second|=Mbps
 >gigabit/second|=Gbps
 >kilometer/hour|kmh
-&week:javë,day:d,hour:h,minute:min,second:s
++day|-d
 tonne|one=ton;tonë|t|ton metrik,tonë metrikë
 imperial-gallon|one=gallon imperial;gallonë imperial||gal Imp.
 short-ton|one=ton amerikan;tonë amerikanë||sh tn

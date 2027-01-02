@@ -31,7 +31,8 @@ square-decameter|one=ar;few=ara;ara||ari
 >mile/hour|miljama na sat,=mph
 >megabit/second|=Mbps,megabita u sekundi,megabit u sekundi
 >revolution/minute|=rpm,okr/min,o/min,okretaja u minuti
-&week:tj,day:d,hour:h,minute:min,second:s
++week|-tj
++day|-d
 imperial-pint|one=imp. pinta;few=imp. pinte;alone=imp. pinte;imp. pinti|imp. pt|imp. pt,pint Imp.,pt Imp.
 imperial-gallon|one=imp. galon;alone=imp. galoni;imp. galona|imp. gal.|imp. gal.
 short-ton|one=kratka tona;few=kratke tone;alone=kratke tone;kratkih tona||američka tona,američkih tona,tona

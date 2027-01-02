@@ -21,7 +21,7 @@ square-decameter|one=ar;few=ary;arów||ara,arach
 >kilobit/second|=kbps
 >megabit/second|=Mbps
 >gigabit/second|=Gbps
-&week:tyg.,day:d,hour:h,minute:min,second:s
++day|-d
 kilometer|one=kilometr;few=kilometry;many=kilometrów;alone=kilometry;kilometra|km|km
 metric-horsepower|one=koń mechaniczny;few=konie mechaniczne;many=koni mechanicznych;alone=konie mechaniczne;konia mechanicznego|KM|!!KM,koni,konie,koń,konia
 gallon|one=galon amerykański;few=galony amerykańskie;many=galonów amerykańskich;alone=galony amerykańskie;galona amerykańskiego|gal am.|galonowi amerykańskiemu,galonem amerykańskim,galonie amerykańskim,galonie amerykański,galonom amerykańskim,galonami amerykańskimi,galonach amerykańskich,gal am.

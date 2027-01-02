@@ -150,7 +150,7 @@ fn corrected_connector_preserves_all_place_choices() {
         assert_eq!(expected.parsed, actual.parsed);
         assert_eq!(expected.answers, actual.answers);
     }
-    for (e, text) in [(&first, "90 min"), (&other, "1h30m")] {
+    for (e, text) in [(&first, "90 min"), (&other, "1 h 30 min")] {
         let answer = e.answer("1:30 h in min", &r);
         assert_eq!(answer.answers[0].text, text);
         assert_eq!(answer.menus[0].options.len(), 2);
