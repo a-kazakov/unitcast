@@ -535,3 +535,12 @@ fn retained_buttons_complete_a_conversion_in_every_language() {
     }
     assert!(failures.is_empty(), "{}", failures.join("\n"));
 }
+
+#[test]
+fn rotational_frequency_buttons_keep_the_turn_convention() {
+    let e = engine(&["en"], "en");
+    let r = request("en");
+    let row = keys(&e, "1 rpm", &r);
+    assert!(row.iter().any(|key| key == "hertz"));
+    assert!(!row.iter().any(|key| key == "minute" || key == "hour"));
+}

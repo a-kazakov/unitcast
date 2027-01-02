@@ -82,7 +82,7 @@ diopter|one=diottria;diottrie|dpt|
 +hour|hr,hrs
 +minute|min.,mins
 +second|sec,sec.
-+day|gg,gg.
++day|gg,gg.,!g
 +week|sett
 +troy-ounce|oz t
 +US-cent|centesimi americani

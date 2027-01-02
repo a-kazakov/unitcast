@@ -94,3 +94,5 @@ cambio del dollaro | 1 USD
 quanti giorni ha il 2028 | January 1, 2029 − January 1, 2028 → days
 32,12345 gr in gr+min+s | 32,12345 degrees → degrees + arcminutes + arcseconds
 32,12345 g in gr min s | 32,12345 degrees → degrees + arcminutes + arcseconds
+1g30min | 1 day + 30 minutes
+1g30min in secondi | 1 day + 30 minutes → seconds

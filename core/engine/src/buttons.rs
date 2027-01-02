@@ -298,17 +298,20 @@ impl Engine {
             .filter_map(|a| a.key.as_deref())
             .map(|name| self.usual_key(name));
         let mut edited = q.clone();
-        // A named amount may have no physical dimension. Both direct and
-        // reciprocal destinations still have to survive the actual edit.
-        let inverse = amount.dimension.inverse();
-        keys.chain(self.starters(q, p))
+        // Only the converter knows which reciprocal destinations apply.
+        // Fill remaining space with direct conversions of the same dimension,
+        // including named amounts with an empty physical dimension.
+        let extra = self.starters(q, p).into_iter().filter(|key| {
+            self.catalog
+                .expression(key)
+                .and_then(|u| self.catalog.dimension(&u))
+                .as_ref()
+                == Some(&amount.dimension)
+        });
+        keys.chain(extra)
             .filter(|key| seen.insert(key.clone()))
             .filter_map(|key| {
                 let unit = self.catalog.expression(&key)?;
-                let dimension = self.catalog.dimension(&unit)?;
-                if dimension != amount.dimension && dimension != inverse {
-                    return None;
-                }
                 self.after_amount(&key, &unit, tree, &q.text, &mut edited)
             })
             .take(ROW_SIZE)

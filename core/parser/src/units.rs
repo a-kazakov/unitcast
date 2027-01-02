@@ -866,7 +866,10 @@ impl<'a> Reader<'a> {
                                 .get(&u.id)
                                 .is_some_and(|x| x.standard.is_some())
                     });
-                    if repeats || variable {
+                    // A ratio whose dimensions cancel is weak evidence for
+                    // reinterpreting a simple quantity at a shared connector.
+                    let cancelled = shape.dim.is_none() && value.shape.below.is_empty();
+                    if repeats || variable || cancelled {
                         self.penalty = self.penalty.saturating_add(
                             if shape.dim == value.shape.dim
                                 && self.words.iter().any(|w| w.alt.multiple)
