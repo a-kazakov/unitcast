@@ -60,10 +60,10 @@ class EmptyFieldTest {
         assertEquals(few, settledChips())
         (closing + opening).flatten().forEach { assertTrue("$it moves", it in few || it in many) }
 
-        device.setOrientationLandscape()
-        awaitKeyboard(true)
-        settledChips()
+        // A closed keyboard stays closed after a turn. If it opens late, it takes the place of the examples.
         closeKeyboard()
+        device.setOrientationLandscape()
+        awaitKeyboard(false)
         assertTrue("There are no examples without the keyboard", settledChips().isNotEmpty())
         app.field.click()
         awaitKeyboard(true)
@@ -216,7 +216,7 @@ class EmptyFieldTest {
     private fun freeEnd(): Int = device.displayHeight -
         insets { getInsets(WindowInsetsCompat.Type.ime() or WindowInsetsCompat.Type.systemBars()).bottom }
 
-    /** The activity is another one after a turn. */
+    /** What the window of the app knows about the keyboard and the bars of the system. */
     private fun insets(read: WindowInsetsCompat.() -> Int): Int {
         var value = 0
         instrumentation.runOnMainSync {
