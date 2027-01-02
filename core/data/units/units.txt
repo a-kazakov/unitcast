@@ -15,7 +15,6 @@
 #        An angle without a written unit, as in a sine, can be in every unit with `angle`, usually in the first one.
 #        Pi counts the one of size 1.
 #        `log` = a logarithmic scale, whose amounts cannot be added.
-#        `per:n` = all its names write out that the amount is for n of something.
 #        `share` = the count of recipients when splitting a total.
 #
 # `%id|days,...`: the other lengths of a unit whose length is a matter of agreement; its own line has the usual one. Each
@@ -250,9 +249,9 @@ foot-lambert|Cd L^-2|1/pi/0.3048/0.3048|-
 diopter|L^-1|1|-
 jansky|M T^-2|1e-26|-
 # --- fuel use
-liter-per-100-km|L^2;!L^3/L|0.001/100000|per:100
+liter-per-100-km|L^2;!L^3/L|0.001/100000|-
 # --- energy use
-kilowatt-hour-per-100-km|M L T^-2;!M L^2 T^-2/L|3600000/100000|per:100
+kilowatt-hour-per-100-km|M L T^-2;!M L^2 T^-2/L|3600000/100000|-
 # --- counted things
 person|person|1|share
 user|user|1|-
