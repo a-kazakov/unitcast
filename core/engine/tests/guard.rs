@@ -121,13 +121,21 @@ impl Reader {
         Self {
             code,
             engine: engine(&[code], code),
-            request: request(code),
+            request: request_without_buttons(code),
             words: catalog.language(code).unwrap(),
         }
     }
 
     fn answer(&self, text: &str) -> Response {
         self.engine.answer(text, &self.request)
+    }
+
+    fn answer_with_buttons(&self, text: &str) -> Response {
+        let request = Request {
+            buttons: true,
+            ..self.request.clone()
+        };
+        self.engine.answer(text, &request)
     }
 
     fn symbol(&self, id: &str) -> String {
@@ -325,7 +333,12 @@ fn every_kind_of_quantity_in_every_pattern() {
                 let Some(text) = reader.query(pattern, &names) else {
                     continue;
                 };
-                let r = reader.answer(&text);
+                let has_buttons = i < SIGNS.len() && !pattern.contains('→');
+                let r = if has_buttons {
+                    reader.answer_with_buttons(&text)
+                } else {
+                    reader.answer(&text)
+                };
                 let mut add = |check, pool: &str, shape: String| {
                     let case = Case {
                         pool: pool.into(),
@@ -367,10 +380,7 @@ fn every_kind_of_quantity_in_every_pattern() {
                     let pool = format!("{pattern} {}", reader.code);
                     add("line", &pool, reader.line(&r, &own, &other));
                 }
-                if let Some(offered) = buttons(&r)
-                    && i < SIGNS.len()
-                    && !pattern.contains('→')
-                {
+                if has_buttons && let Some(offered) = buttons(&r) {
                     add("buttons", "", offered.into());
                 }
                 let own = r

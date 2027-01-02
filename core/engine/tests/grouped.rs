@@ -2,7 +2,7 @@
 #![allow(clippy::unwrap_used)]
 
 mod support;
-use support::{engine, request};
+use support::{engine, request_without_buttons as request};
 
 #[test]
 fn a_rate_and_a_constant_keep_their_meaning_in_parentheses() {

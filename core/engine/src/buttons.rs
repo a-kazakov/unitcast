@@ -393,6 +393,9 @@ impl Engine {
         evaluation: Option<&Evaluation>,
         response: &Response,
     ) -> Vec<UnitWord> {
+        if !r.buttons {
+            return vec![];
+        }
         let kind = response.answers.first().map(|a| a.kind);
         if let (Some(tree), Some(Evaluation::Amount(amount))) = (tree, evaluation)
             && kind.is_some_and(|kind| kind != Kind::Number)

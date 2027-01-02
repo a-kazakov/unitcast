@@ -17,6 +17,15 @@ pub fn with_lengths(eval: &Evaluator<'_>, tree: &Tree) -> Tree {
 
 pub use crate::engines::engine;
 
+/// For tests of anything else: most of the time of many answers goes into the buttons.
+#[allow(dead_code)]
+pub fn request_without_buttons(language: &str) -> Request {
+    Request {
+        buttons: false,
+        ..request(language)
+    }
+}
+
 pub fn request(language: &str) -> Request {
     Request::new(
         locale_of(language).unwrap(),

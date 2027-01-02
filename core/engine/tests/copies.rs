@@ -19,7 +19,7 @@ struct Reader {
 
 impl Reader {
     fn new(language: &str) -> Self {
-        let mut request = support::request(language);
+        let mut request = support::request_without_buttons(language);
         request.count = 8;
         std::sync::Arc::make_mut(&mut request.rates)
             .values
@@ -864,7 +864,7 @@ fn longer_copies_can_be_typed_in_every_language() {
     let problems = batches::run(&cases, 24, |batch| {
         let mut problems = vec![];
         for (code, query) in batch {
-            let mut request = support::request(code);
+            let mut request = support::request_without_buttons(code);
             request.locale.decimal_separator = '.';
             request.locale.group_separator = None;
             let typed = Reader {

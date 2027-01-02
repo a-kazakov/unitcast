@@ -9,7 +9,7 @@
 mod support;
 use jiff::{Timestamp, civil::DateTime, tz::Offset};
 use std::collections::{BTreeMap, BTreeSet};
-use support::{engine, request, with_lengths};
+use support::{engine, request_without_buttons as request, with_lengths};
 use unitcast::{Answer, Kind, Request};
 use unitcast_catalog::{Catalog, Language};
 use unitcast_converter::Measured;

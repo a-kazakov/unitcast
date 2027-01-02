@@ -3,7 +3,7 @@
 
 mod support;
 
-use support::{engine, request};
+use support::{engine, request_without_buttons as request};
 use unitcast::{Pick, Reason};
 
 #[test]

@@ -2,7 +2,7 @@
 #![allow(clippy::unwrap_used, clippy::indexing_slicing)]
 
 mod support;
-use support::{engine, request};
+use support::{engine, request_without_buttons as request};
 
 fn check(language: &str, rows: &[(&str, &str)]) {
     let engine = engine(&[language], "en");
