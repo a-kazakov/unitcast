@@ -36,26 +36,59 @@ for (const [file, previous, publish] of [
   });
 }
 
-const job = (name) => workflow.split(`\n  ${name}:\n`)[1].split(/\n {2}\S/)[0];
+const device = fs.readFileSync(new URL('../workflows/device.yml', import.meta.url), 'utf8');
+const jobOf = (text, name) => text.split(`\n  ${name}:\n`)[1].split(/\n {2}\S/)[0];
+const job = (name) => jobOf(workflow, name);
+const deviceJob = (name) => jobOf(device, name);
+
+test('the packages are published as a pre-release before the test, and only with the key of the releases', () => {
+  assert.match(deviceJob('publish'), /\n {4}needs: build\n/);
+  assert.match(deviceJob('publish'), /\n {4}if: inputs\.signed\n/);
+  assert.match(deviceJob('publish'), /gh release create .* --prerelease /);
+  assert.match(deviceJob('test'), /\n {4}needs: build\n/);
+  // A run that waits for the test of an older version would publish late.
+  assert.doesNotMatch(workflow, /\nconcurrency:/);
+});
+
+for (const [current, flag] of [
+  ['v1.0.9', true],
+  ['v1.0.10', true],
+  ['v1.0.11', false],
+]) {
+  test(`v1.0.10 after the test, while ${current} is the latest release`, (t) => {
+    const cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'unitcast-latest-'));
+    t.after(() => fs.rmSync(cwd, { recursive: true }));
+    const gh = `#!/bin/sh\nif [ "$2" = view ]; then echo ${current}; else echo "$*" > calls; fi\n`;
+    fs.writeFileSync(path.join(cwd, 'gh'), gh, { mode: 0o755 });
+    const env = { ...process.env, PATH: `${cwd}:${process.env.PATH}`, GITHUB_REPOSITORY: 'a/b', TAG: 'v1.0.10' };
+    execFileSync('bash', ['-eo', 'pipefail', '-c', job('latest').split('run: |\n')[1]], { cwd, env });
+    const call = `release edit v1.0.10 --repo a/b --prerelease=false --latest=${flag}\n`;
+    assert.equal(fs.readFileSync(path.join(cwd, 'calls'), 'utf8'), call);
+  });
+}
 
 test('a release needs the tests on the devices', () => {
   assert.match(job('device'), /uses: \.\/\.github\/workflows\/device\.yml/);
-  assert.match(job('publish'), /needs: \[version, device\]/);
+  assert.match(job('latest'), /needs: \[version, device\]/);
   // With `if: always()` or the like, the job would run after a failure too.
-  assert.doesNotMatch(job('publish'), /\n {4}if:|continue-on-error/);
+  assert.doesNotMatch(job('latest'), /\n {4}if:|continue-on-error/);
+  assert.doesNotMatch(deviceJob('test'), /continue-on-error/);
 });
 
-test('a release lets the tests read what they ask for', () => {
-  const called = fs.readFileSync(new URL('../workflows/device.yml', import.meta.url), 'utf8');
-  const asked = called.split('\npermissions:\n')[1].split('\n\n')[0].trim().split('\n').map((line) => line.trim());
-  const granted = job('device').split('\n    permissions:\n')[1].split(/\n {4}\S/)[0];
-  for (const permission of asked) assert.ok(granted.split('\n').some((line) => line.trim() === permission), permission);
+test('a release grants what the jobs on the devices ask for', () => {
+  const permissions = (text) => [...text.matchAll(/^ *([a-z-]+): (read|write)$/gm)].map(([, name, access]) => [name, access]);
+  const granted = new Map(permissions(job('device')));
+  const asked = permissions(device);
+  assert.ok(asked.length > 1);
+  for (const [name, access] of asked) {
+    assert.ok([access, 'write'].includes(granted.get(name)), `${name}: ${access}`);
+  }
 });
 
-test('a release publishes only the files that were tested', (t) => {
-  const publish = job('publish');
-  assert.doesNotMatch(publish, /gradlew|checkout/);
-  const check = publish.split('tested packages\n        env:')[1].split('run: |\n')[1].split('\n\n')[0];
+test('a release publishes only the files of the build, which are tested', (t) => {
+  const publish = deviceJob('publish');
+  assert.doesNotMatch(publish + job('latest'), /gradlew|checkout/);
+  const check = publish.split('packages of the build\n        env:')[1].split('run: |\n')[1].split('\n\n')[0];
   const cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'unitcast-packages-'));
   t.after(() => fs.rmSync(cwd, { recursive: true }));
   const names = ['unitcast-mapping.txt.gz', 'unitcast.aab', 'unitcast.apk'];

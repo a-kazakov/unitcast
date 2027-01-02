@@ -1,7 +1,7 @@
 name: release
 
-# Publishes a release when a push to main changes the version in android/version.properties.
-# A manual run publishes the current version if it has no release yet.
+# Publishes a pre-release when a push to main changes the version in android/version.properties, and makes it the latest
+# release after the test on the devices. A manual run does so for the current version if it has no release yet.
 
 on:
   # Read the version from Git even if a large move exceeds the path filter limit.
@@ -11,11 +11,7 @@ on:
 
 permissions: {}
 
-concurrency:
-  group: release
-  # Every version is published, also when several version changes wait for a running build.
-  queue: max
-
+# No run waits for another one: the packages of a version are there as soon as they are built.
 jobs:
   version:
     name: Read the version
@@ -60,46 +56,42 @@ jobs:
           echo "name=$name" >> "$GITHUB_OUTPUT"
           echo "release=$release" >> "$GITHUB_OUTPUT"
 
-  # Builds and signs the packages, then uses this APK on the oldest and the newest Android.
+  # Builds and signs the packages, publishes them as a pre-release and uses this APK on the oldest and the newest Android.
   device:
     name: device
     needs: version
     if: needs.version.outputs.release == 'true'
     permissions:
-      contents: read
+      contents: write
     uses: ./.github/workflows/device.yml
     with:
       signed: true
+      tag: v${{ needs.version.outputs.name }}
     secrets:
       SIGNING_KEYSTORE_BASE64: ${{ secrets.SIGNING_KEYSTORE_BASE64 }}
       SIGNING_KEYSTORE_PASSWORD: ${{ secrets.SIGNING_KEYSTORE_PASSWORD }}
 
-  # Skipped unless every part of the job above is green for this commit.
-  publish:
-    name: Publish
+  # Skipped unless every part of the job above is green for this commit. Then the release stays a pre-release, and to run
+  # the failed jobs again can still change that.
+  latest:
+    name: Make it the latest release
     needs: [version, device]
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 5
+    concurrency:
+      group: latest-release
+      queue: max
     permissions:
       contents: write
-    env:
-      TAG: v${{ needs.version.outputs.name }}
     steps:
-      - name: Get the tested packages
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: unitcast-release
-
-      - name: Check that these are the tested packages
-        env:
-          CHECKSUMS: ${{ needs.device.outputs.checksums }}
-        run: |
-          sha256sum --check --strict <<< "$CHECKSUMS"
-          for file in unitcast*; do mv "$file" "unitcast-$TAG${file#unitcast}"; done
-
-      - name: Tag and publish the release
+      # The test of a newer version may have ended first.
+      - name: End the pre-release
         env:
           GH_TOKEN: ${{ github.token }}
+          TAG: v${{ needs.version.outputs.name }}
         run: |
-          gh release create "$TAG" "unitcast-$TAG"* \
-            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "One-Line Unit Converter $TAG" --generate-notes
+          current=$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName --jq .tagName)
+          newest=$(printf '%s\n' "$current" "$TAG" | sort --version-sort | tail -n 1)
+          latest=false
+          if [ "$newest" = "$TAG" ]; then latest=true; fi
+          gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --prerelease=false --latest="$latest"

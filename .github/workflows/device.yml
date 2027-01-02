@@ -1,8 +1,9 @@
 name: device
 
 # Builds the signed release packages and uses this very APK on the oldest and on the newest Android like a
-# person. `release` calls it with the real key before it publishes anything, and publishes the files from here, so
-# nothing is built a second time after the test. Started by hand for a branch, it signs with a key that it throws away.
+# person. `release` calls it with the real key. Then the packages are published as a pre-release as soon as they are
+# built, while the test of the same files starts. Started by hand for a branch, it signs with a key that it throws away
+# and publishes nothing.
 
 on:
   workflow_dispatch:
@@ -12,15 +13,15 @@ on:
         description: Whether to sign with the key of the releases
         type: boolean
         default: false
+      tag:
+        description: The tag of the pre-release for the signed packages
+        type: string
+        default: ""
     secrets:
       SIGNING_KEYSTORE_BASE64:
         required: false
       SIGNING_KEYSTORE_PASSWORD:
         required: false
-    outputs:
-      checksums:
-        description: SHA-256 of the tested packages, as sha256sum writes them
-        value: ${{ jobs.build.outputs.checksums }}
 
 permissions:
   contents: read
@@ -135,6 +136,37 @@ jobs:
           path: android/device-tests/build/outputs/apk/androidTest/debug/*.apk
           if-no-files-found: error
           retention-days: 14
+
+  # The test does not wait for this, but a release does not become the latest one if this fails.
+  publish:
+    name: Publish the pre-release
+    if: inputs.signed
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ inputs.tag }}
+    steps:
+      - name: Get the packages
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: unitcast-release
+
+      - name: Check that these are the packages of the build
+        env:
+          CHECKSUMS: ${{ needs.build.outputs.checksums }}
+        run: |
+          sha256sum --check --strict <<< "$CHECKSUMS"
+          for file in unitcast*; do mv "$file" "unitcast-$TAG${file#unitcast}"; done
+
+      - name: Tag and publish the pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$TAG" "unitcast-$TAG"* --prerelease \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "One-Line Unit Converter $TAG" --generate-notes
 
   test:
     name: Use the app on ${{ matrix.android }}, ${{ matrix.part }}
