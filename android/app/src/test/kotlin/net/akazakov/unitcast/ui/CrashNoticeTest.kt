@@ -6,6 +6,8 @@ import android.app.ApplicationExitInfo
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.ui.test.assertIsFocused
+import androidx.compose.ui.test.assertIsOff
+import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -83,6 +85,16 @@ class CrashNoticeTest {
         assertTrue(isShown())
         rule.onNodeWithContentDescription("Dismiss").performClick()
         rule.waitUntil(WAIT_MILLIS) { !isShown() }
+    }
+
+    @Test
+    fun `the query stays out of the report after the user has typed`() = opened {
+        rule.onNodeWithText("7 stone", substring = true).assertIsOn().performClick()
+        rule.onNodeWithTag(Tags.FIELD).performTextInput("8 oz")
+        rule.waitForIdle()
+        assertFalse(isShown())
+        rule.onNodeWithTag(Tags.FIELD).performTextReplacement("")
+        rule.onNodeWithText("7 stone", substring = true).assertIsOff()
     }
 
     @Test

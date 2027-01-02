@@ -26,10 +26,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -53,18 +50,19 @@ private val WidestChoice = 208.sp
 /** Offers the report about the last crash, if there is one in [reports]. */
 @Composable
 internal fun CrashNotice(reports: CrashReports, modifier: Modifier = Modifier) {
-    var withQuery by rememberSaveable { mutableStateOf(true) }
     val saver = rememberLauncherForActivityResult(CreateDocument(TEXT_FILE)) { file ->
-        if (file != null) reports.save(file, withQuery)
+        if (file != null) reports.save(file)
     }
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val crash = reports.crash.collectAsStateWithLifecycle().value ?: return
-    val share: () -> Unit = { scope.launch { reports.share(crash, withQuery)?.let(context::share) } }
+    // The notice goes away while the user types, and the choice has to stay.
+    val withQuery by crash.withQuery.collectAsStateWithLifecycle()
+    val share: () -> Unit = { scope.launch { reports.share(crash)?.let(context::share) } }
     CrashNotice(
         crash.query,
         withQuery,
-        onWithQueryChange = { withQuery = it },
+        onWithQueryChange = crash::choose,
         onSave = {
             try {
                 saver.launch(crash.fileName)

@@ -165,7 +165,7 @@ class CrashReportsTest {
     fun `a saved crash does not come back, but the next one does`() {
         exit(ApplicationExitInfo.REASON_CRASH, before = Duration.ofMinutes(9))
         val target = File(app.cacheDir, "chosen.txt")
-        reports().save(Uri.fromFile(target), withQuery = true)
+        reports().save(Uri.fromFile(target))
         assertTrue(target.readText().startsWith("Crash report of One-Line Unit Converter"))
         assertNull(found())
         exit(ApplicationExitInfo.REASON_CRASH, before = Duration.ofMinutes(1))
@@ -175,7 +175,7 @@ class CrashReportsTest {
     @Test
     fun `a report that could not be written is still offered`() {
         exit(ApplicationExitInfo.REASON_CRASH)
-        reports().save(Uri.fromFile(File(app.cacheDir, "missing/chosen.txt")), withQuery = true)
+        reports().save(Uri.fromFile(File(app.cacheDir, "missing/chosen.txt")))
         assertTrue(found() != null)
     }
 
@@ -188,7 +188,85 @@ class CrashReportsTest {
         assertTrue("Last query: $SECRET" in crash.report(withQuery = true))
         val report = crash.report(withQuery = false)
         assertFalse(report, SECRET in report)
-        assertTrue(report, "bad place 3 in [query]" in report)
+        assertTrue(report, "\n[query]" in report)
+    }
+
+    private fun crashWithQuery(query: String, exception: String): Crash {
+        file("$PID.query", "0.1.54 (55)\n$query", now - Duration.ofMinutes(3))
+        file("$PID.exception", "0.1.54 (55)\nThread: main\n$exception", now - Duration.ofMinutes(2))
+        exit(ApplicationExitInfo.REASON_CRASH)
+        return checkNotNull(found())
+    }
+
+    @Test
+    fun `a short query is hidden too, and the stack stays as it is`() {
+        val exception = """
+            a.b: bad 42
+            in the line of 42
+            and 7 more
+            \tat a.b.c(SourceFile:42)
+            \tSuppressed: a.d42
+            \t\tat a.b.e(SourceFile:1)
+            Caused by: a.c: 1420
+            \t... 42 more
+        """.trimIndent().replace("\\t", "\t")
+        val report = crashWithQuery("42 ", exception).report(withQuery = false)
+        val expected = """
+            a.b: [query]
+            [query]
+            and 7 more
+            \tat a.b.c(SourceFile:42)
+            \tSuppressed: a.d42
+            \t\tat a.b.e(SourceFile:1)
+            Caused by: a.c: [query]
+            \t... 42 more
+        """.trimIndent().replace("\\t", "\t")
+        assertTrue(report, report.endsWith("\nThread: main\n$expected"))
+    }
+
+    @Test
+    fun `the message of a native crash does not tell the query either`() {
+        file("$PID.query", "0.1.54 (55)\nstack", now - Duration.ofMinutes(3))
+        exit(ApplicationExitInfo.REASON_CRASH_NATIVE, trace = tombstone())
+        val crash = checkNotNull(found())
+        assertTrue("Abort message: [query]\n" in crash.report(withQuery = false))
+    }
+
+    @Test
+    fun `the choice stays for this crash, also in another process`() {
+        val crash = crashWithQuery(SECRET, "a.b: $SECRET")
+        assertTrue(crash.withQuery.value)
+        crash.choose(withQuery = false)
+        assertFalse(checkNotNull(found()).withQuery.value)
+        val target = File(app.cacheDir, "chosen.txt")
+        reports().save(Uri.fromFile(target))
+        assertFalse(SECRET in target.readText())
+
+        exit(ApplicationExitInfo.REASON_CRASH, before = Duration.ofSeconds(1))
+        assertTrue("another crash is another choice", checkNotNull(found()).withQuery.value)
+    }
+
+    @Test
+    fun `a copy that another app has got does not change any more`() = runTest {
+        fun read(copy: Uri?) = checkNotNull(app.contentResolver.openInputStream(checkNotNull(copy)))
+            .use { it.reader().readText() }
+
+        val crash = crashWithQuery(SECRET, "a.b: $SECRET")
+        val first = reports().share(crash)
+        crash.choose(withQuery = false)
+        val second = reports().share(crash)
+        assertTrue(SECRET in read(first))
+        assertFalse(SECRET in read(second))
+    }
+
+    @Test
+    fun `copies for other apps are deleted after a day`() = runTest {
+        reports().share(crashWithQuery(SECRET, "a.b"))
+        val copies = app.cacheDir.resolve("reports")
+        found(now + Duration.ofHours(23))
+        assertEquals(1, copies.list().orEmpty().size)
+        found(now + Duration.ofHours(25))
+        assertEquals(0, copies.list().orEmpty().size)
     }
 
     @Test

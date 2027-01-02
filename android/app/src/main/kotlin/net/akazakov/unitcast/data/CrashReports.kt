@@ -26,13 +26,10 @@ import java.time.LocalDateTime
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Locale
+import java.util.UUID
 
 private const val EXCEPTION = "exception"
 private const val QUERY = "query"
-private const val QUERY_MARK = "[query]"
-
-/** A shorter query is part of so many words that it says nothing. */
-private const val SHORTEST_HIDDEN = 3
 
 /** The traces of a process that did not answer are long. What matters is at the start. */
 private const val LONGEST_TRACE = 1_000_000
@@ -46,8 +43,19 @@ class Crash internal constructor(
     val query: String?,
     private val version: String,
     private val reason: String,
+    /** The thread and the stack trace, if it was an exception. */
+    private val exception: String?,
+    isQueryWanted: Boolean,
     private val trace: () -> String?,
 ) {
+    /** Whether the user wants the last query in the report. */
+    val withQuery: StateFlow<Boolean>
+        field = MutableStateFlow(isQueryWanted)
+
+    fun choose(withQuery: Boolean) {
+        this.withQuery.value = withQuery
+    }
+
     /** The name for the file of the report, with the local time. */
     val fileName: String
         get() {
@@ -58,7 +66,12 @@ class Crash internal constructor(
     /** All that is known, as text. The last query is nowhere in it [unless the user wants that][withQuery]. */
     fun report(withQuery: Boolean): String {
         val known = query?.takeIf { it.isNotBlank() }
-        val text = listOfNotNull(
+        val hidden = known?.takeUnless { withQuery }?.let(::HiddenQuery)
+        val stacks = listOfNotNull(
+            exception?.let { hidden?.inException(it) ?: it },
+            trace()?.let { hidden?.inTrace(it) ?: it },
+        )
+        return listOfNotNull(
             "Crash report of One-Line Unit Converter",
             "App: $version",
             "Android: ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})",
@@ -67,11 +80,8 @@ class Crash internal constructor(
             "Reason: $reason",
             known?.takeIf { withQuery }?.let { "Last query: $it" },
             "",
-            trace() ?: "Android has no trace of it.",
+            stacks.joinToString("\n\n").ifEmpty { "Android has no trace of it." },
         ).joinToString("\n")
-        // The message of an exception can have the query in it.
-        val isHidden = !withQuery && known != null && known.length >= SHORTEST_HIDDEN
-        return if (isHidden) text.replace(known, QUERY_MARK) else text
     }
 }
 
@@ -91,6 +101,12 @@ class CrashReports(
 
     /** The time of the last crash that the user has saved or dismissed. */
     private val handled = folder.resolve("handled")
+
+    /** The time of the last crash whose query the user does not want in the report. */
+    private val withoutQuery = folder.resolve("without-query")
+
+    /** The copies that other apps may read. */
+    private val shared = context.cacheDir.resolve("reports")
 
     private val version by lazy {
         val info = context.packageManager.getPackageInfo(context.packageName, 0)
@@ -115,18 +131,27 @@ class CrashReports(
 
     /** Looks for a crash within the last day. */
     fun find() {
-        // Without a report the app still has to start.
-        scope.launch { crash.value = runCatching { latest() }.getOrNull() }
+        scope.launch {
+            // Without a report the app still has to start.
+            val found = runCatching { latest() }.getOrNull()
+            crash.value = found
+            // The choice stays for this crash, also if Android ends the process before the report is saved.
+            found?.withQuery?.collect { isWanted ->
+                val _ = runCatching {
+                    if (isWanted) withoutQuery.delete() else withoutQuery.write(found.time)
+                }
+            }
+        }
     }
 
     /** Writes the report to the file that the user has chosen. After that, the crash does not come back. */
-    fun save(file: Uri, withQuery: Boolean) {
+    fun save(file: Uri) {
         scope.launch {
             // While the user chose the file, Android may have ended the process.
             val saved = runCatching {
                 checkNotNull(crash.value ?: latest()).also { crash ->
                     checkNotNull(context.contentResolver.openOutputStream(file, "wt")).use {
-                        it.write(crash.report(withQuery).encodeToByteArray())
+                        it.write(crash.report(crash.withQuery.value).encodeToByteArray())
                     }
                 }
             }
@@ -134,11 +159,14 @@ class CrashReports(
         }
     }
 
-    /** A copy of the report that another app may read; `null` if there is no space for it. */
-    suspend fun share(crash: Crash, withQuery: Boolean): Uri? = withContext(Dispatchers.IO) {
+    /**
+     * A copy of the report that another app may read; `null` if there is no space for it. Each has a file of its own,
+     * because an app may read an earlier one only later.
+     */
+    suspend fun share(crash: Crash): Uri? = withContext(Dispatchers.IO) {
         runCatching {
-            val file = context.cacheDir.resolve("reports").apply { mkdirs() }.resolve(crash.fileName)
-            file.writeText(crash.report(withQuery))
+            val file = shared.resolve("${UUID.randomUUID()}").apply { mkdirs() }.resolve(crash.fileName)
+            file.writeText(crash.report(crash.withQuery.value))
             FileProvider.getUriForFile(context, "${context.packageName}.reports", file)
         }.getOrNull()
     }
@@ -149,9 +177,8 @@ class CrashReports(
 
     private fun forget(crash: Crash) {
         val _ = runCatching {
-            folder.mkdirs()
-            handled.writeText("${crash.time.toEpochMilli()}")
-            context.cacheDir.resolve("reports").deleteRecursively()
+            handled.write(crash.time)
+            shared.deleteRecursively()
         }
         this.crash.value = null
     }
@@ -159,7 +186,9 @@ class CrashReports(
     private fun latest(): Crash? {
         val oldest = clock.instant() - Recent
         folder.listFiles().orEmpty().filter { it != handled && it.time < oldest }.forEach { it.delete() }
-        val last = runCatching { Instant.ofEpochMilli(handled.readText().toLong()) }.getOrDefault(Instant.EPOCH)
+        // The user may have left the list of apps without a choice, and then nobody needs the copy.
+        shared.listFiles().orEmpty().filter { it.time < oldest }.forEach { it.deleteRecursively() }
+        val last = handled.readTime() ?: Instant.EPOCH
         val all = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             exits()
         } else {
@@ -187,9 +216,8 @@ class CrashReports(
         val query = read(QUERY)
         val exception = read(EXCEPTION)
         val crashed = (exception ?: query)?.first() ?: "$version now, unknown at the crash"
-        return Crash(time, query?.getOrNull(1), crashed, reason) {
-            listOfNotNull(exception?.getOrNull(1), trace()).joinToString("\n\n").ifEmpty { null }
-        }
+        val isQueryWanted = withoutQuery.readTime() != time
+        return Crash(time, query?.getOrNull(1), crashed, reason, exception?.getOrNull(1), isQueryWanted, trace)
     }
 
     /** The first line is the version, because the user may update the app after the crash. */
@@ -203,6 +231,13 @@ class CrashReports(
 
     private val File.time: Instant get() = Instant.ofEpochMilli(lastModified())
 }
+
+private fun File.write(time: Instant) {
+    parentFile?.mkdirs()
+    writeText("${time.toEpochMilli()}")
+}
+
+private fun File.readTime(): Instant? = runCatching { Instant.ofEpochMilli(readText().toLong()) }.getOrNull()
 
 /** What Android calls a crash, or an end that looks like one to the user; `null` for any other [exit]. */
 @RequiresApi(Build.VERSION_CODES.R)
