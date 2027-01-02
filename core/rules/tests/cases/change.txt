@@ -4,8 +4,8 @@ percent-change between 50 and 75	(75 − 50) ÷ 50 → %
 percent-change from 2 bloops to 3 bloops	(3 bloops − 2 bloops) ÷ 2 bloops → %
 percent-change from 2 blips to 3 zorks	IncompatibleUnits: percent-change from 2 blips to 3 zorks
 percent-change 50	Syntax: percent
-percent-change from 40 to 50 of 5 blips	((50 − 40) ÷ 40 → %) × 5 blips
-percent-change from 80 to 60 per 10 blips	((60 − 80) ÷ 80 → %) ÷ 10 blips
+percent-change from 40 to 50 of 5 blips	IncompatibleUnits: percent-change from 40 to 50 of 5 blips
+percent-change from 80 to 60 per 10 blips	IncompatibleUnits: percent-change from 80 to 60 per 10 blips
 percent-change from -50 to 75	(75 − (−50)) ÷ absolute(−50) → %
 percent-change from (10 - 60) to 75	(75 − (10 − 60)) ÷ absolute(10 − 60) → %
 percent-change from -2 bloops to 3 bloops	(3 bloops − (−2 bloops)) ÷ absolute(−2 bloops) → %

@@ -99,7 +99,6 @@ de 9 a 17 en horas | 17:00 − 9:00 → hours
 20 ms en Hz | 20 milliseconds → hertz
 40 horas por semana en horas por día | 40 hours/week → hours/day
 (100 euros al día por una semana) / 2 | 100 EUR/day × 1 week ÷ 2
-(8 horas al día durante 5 días en horas) / 2 | (8 hours/day × 5 days → hours) ÷ 2 (h)
 100 euros al día por una semana | 100 EUR/day × 1 week
 100 euros al día por una semana en USD | 100 EUR/day × 1 week → USD
 (5 horas a 30 euros por hora) / 2 | 5 hours × 30 EUR/hour ÷ 2

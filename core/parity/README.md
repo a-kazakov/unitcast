@@ -1,7 +1,7 @@
 # Independent arithmetic and replay
 
 From `core/`, run `python3 parity/rate_chains.py` to check the printed
-formulas and answers for 312 chains of rates. The checker uses rational
+formulas and answers for 310 chains of rates. The checker uses rational
 arithmetic, the bundled rates, a fixed clock and the host time zone database.
 It checks that the operands survive, evaluates the printed grouping and
 compares each alternative in the unit of that row. To check a particular

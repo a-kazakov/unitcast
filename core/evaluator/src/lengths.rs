@@ -12,8 +12,8 @@ fn point(node: &Node) -> bool {
         | Expr::Moment(..)
         | Expr::Timestamp(_)
         | Expr::SourceZone(..)
+        | Expr::Day(_)
         | Expr::Time(..) => true,
-        Expr::Convert(child, ..) => point(child),
         Expr::Binary(op, a, b) => point(a) && (*op == Operator::Add || !point(b)),
         _ => false,
     }
@@ -114,7 +114,8 @@ impl Evaluator<'_> {
         sum.or_else(|| Some(quantity(integer(0), &self.catalog.day, span, None)))
     }
 
-    fn mark(&self, factors: &mut [UnitFactor]) {
+    /// Units of variable length state the chosen one.
+    pub fn mark(&self, factors: &mut [UnitFactor]) {
         for u in factors {
             u.stated = self
                 .catalog
@@ -225,18 +226,9 @@ impl Evaluator<'_> {
                 self.mark(&mut u);
                 Expr::PerUnit(Box::new(ready.pop()?), u)
             }
-            Expr::Convert(_, t, numeric) => {
-                let mut target = t.clone();
-                match &mut target {
-                    Target::Unit(units) => self.mark(units),
-                    Target::Units(all) => {
-                        for units in all {
-                            self.mark(units)
-                        }
-                    }
-                    _ => {}
-                }
-                Expr::Convert(Box::new(ready.pop()?), target, *numeric)
+            Expr::Day(_) => Expr::Day(Box::new(ready.pop()?)),
+            Expr::Angle(_, unit, numeric) => {
+                Expr::Angle(Box::new(ready.pop()?), unit.clone(), *numeric)
             }
             Expr::Binary(op, _, b) => {
                 let right = ready.pop()?;

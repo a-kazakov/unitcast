@@ -154,19 +154,6 @@ fn a_counted_unit_phrase_can_supply_its_own_magnitude() {
 }
 
 #[test]
-fn an_interval_ending_inside_parentheses_is_separate_from_the_target() {
-    let e = engine(&["tr"], "en");
-    for text in [
-        "(1 ocak ile 5 mart arasında kaç gün var) / 38211",
-        "(1 ocak'a kaç gün var) / 37019",
-    ] {
-        let a = e.answer(text, &request("tr"));
-        let parsed = a.parsed.unwrap();
-        assert_eq!(parsed.segments[2].source.text(text), Some("gün"));
-    }
-}
-
-#[test]
 fn two_places_can_follow_a_clock_even_with_an_explicit_zone_prefix() {
     let e = engine(&["sw"], "en");
     let r = request("sw");

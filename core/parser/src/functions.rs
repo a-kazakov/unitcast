@@ -13,9 +13,8 @@ fn returns_angle(f: Function) -> bool {
 
 fn written_unit(node: &Node) -> Option<&str> {
     match &node.kind {
-        Expr::Quantity(_, u) | Expr::Convert(_, Target::Unit(u), false) if u.len() == 1 => {
-            u.first().map(|f| f.id.as_str())
-        }
+        Expr::Quantity(_, u) if u.len() == 1 => u.first().map(|f| f.id.as_str()),
+        Expr::Angle(_, u, false) => Some(&u.id),
         Expr::Negate(x) => written_unit(x),
         Expr::Binary(_, l, r) => written_unit(l).or_else(|| written_unit(r)),
         _ => None,
@@ -66,13 +65,14 @@ impl Parser {
     /// Search probes may put different units on the same inverse
     /// function. Only open factors of the winning tree have a menu.
     pub(crate) fn add_angle_menus(&self, q: &Query, parsed: &mut Parsed) {
-        let mut stack = vec![&parsed.tree];
+        let mut stack = vec![&parsed.tree.value];
         let mut visited = std::collections::BTreeSet::new();
         while let Some(node) = stack.pop() {
             stack.extend(node.parts().into_iter().rev());
-            let (Expr::Quantity(_, units) | Expr::Convert(_, Target::Unit(units), _)) = &node.kind
-            else {
-                continue;
+            let units = match &node.kind {
+                Expr::Quantity(_, units) => units.as_slice(),
+                Expr::Angle(_, unit, _) => std::slice::from_ref(unit),
+                _ => continue,
             };
             for unit in units
                 .iter()
@@ -187,7 +187,7 @@ impl Reader<'_> {
         Ok(())
     }
 
-    fn state_unit(
+    pub fn state_unit(
         &mut self,
         node: &mut Node,
         circular: bool,
@@ -196,7 +196,7 @@ impl Reader<'_> {
     ) {
         let span = node.span;
         match &mut node.kind {
-            Expr::Convert(_, Target::Unit(_) | Target::Units(_), numeric) => *numeric |= count_only,
+            Expr::Angle(_, _, numeric) => *numeric |= count_only,
             Expr::Negate(v) | Expr::PerUnit(v, _) => {
                 self.state_unit(v, circular, count_only, beside)
             }
@@ -215,10 +215,7 @@ impl Reader<'_> {
                 let mut chosen = UnitFactor::new(&id, 1, name);
                 chosen.open = true;
                 let old = std::mem::replace(node, Node::number(Fraction::one(), span));
-                *node = Node::new(
-                    Expr::Convert(Box::new(old), Target::Unit(vec![chosen]), count_only),
-                    span,
-                )
+                *node = Node::new(Expr::Angle(Box::new(old), chosen, count_only), span)
             }
             _ => {}
         }

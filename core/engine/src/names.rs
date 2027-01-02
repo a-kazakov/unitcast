@@ -7,12 +7,25 @@ use super::{
     session::{Session, written},
 };
 use unitcast_catalog::Language;
-use unitcast_evaluator::factors;
-use unitcast_parser::{Node, ParsedLine, PrintedWords, Query, Reading, UnitPlace};
+use unitcast_evaluator::{Evaluator, factors};
+use unitcast_parser::{ParsedLine, PrintedWords, Query, Reading, Target, Tree, UnitPlace};
+
+/// The units of a target can have variable lengths too.
+pub(crate) fn with_lengths(eval: &Evaluator<'_>, tree: &Tree) -> Tree {
+    let mut target = tree.target.clone();
+    for units in target.iter_mut().flat_map(Target::units_mut) {
+        eval.mark(units);
+    }
+    Tree {
+        span: tree.span,
+        value: eval.with_lengths(&tree.value),
+        target,
+    }
+}
 
 impl Session<'_> {
-    pub fn line(&self, tree: &Node) -> ParsedLine {
-        let shown = self.eval.with_lengths(tree);
+    pub fn line(&self, tree: &Tree) -> ParsedLine {
+        let shown = with_lengths(&self.eval, tree);
         let engine = self.engine;
         let print = |words: &dyn PrintedWords| engine.parser.print(&shown, &self.q.locale, words);
         let plain = print(&*engine.shown);
@@ -28,7 +41,7 @@ impl Session<'_> {
             engine
                 .parser
                 .parse(&q)
-                .is_ok_and(|p| self.eval.with_lengths(&p.tree).same_meaning(&shown))
+                .is_ok_and(|p| with_lengths(&self.eval, &p.tree).same_meaning(&shown))
         };
         if same(&plain.text) {
             return plain;

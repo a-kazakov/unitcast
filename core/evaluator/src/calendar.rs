@@ -247,7 +247,7 @@ impl Evaluator<'_> {
         let seconds = Fraction::new(diff.as_nanos().into(), NANOS.into());
         let clock = self.catalog.unit(&self.catalog.clock).ok_or(OutOfDomain)?;
         Ok(Measure {
-            source: Some(Target::Unit(vec![UnitFactor::new(
+            source: Some(Source::Units(vec![UnitFactor::new(
                 &clock.id,
                 1,
                 Span::default(),

@@ -69,18 +69,55 @@ impl Reader<'_> {
         first
     }
 
-    pub fn requested(&mut self) -> Result<Option<Value>> {
+    /// share := part / whole, shown as a percentage
+    pub(super) fn share(&mut self, part: Value, whole: Value, span: Span) -> Result<Request> {
+        let ratio = self.binary(Operator::Divide, part, whole)?;
+        self.convert(ratio, crate::Target::Percent, span)
+    }
+
+    /// The second operand of a question about a share that follows its first one.
+    pub(super) fn share_of(&mut self, first: &Value) -> Result<Option<(Action, Value)>> {
+        if self.share_conversion() {
+            self.at = self.at.saturating_add(3);
+            return Ok(Some((Action::Divide, self.expression(SUM)?)));
+        }
+        let Some(w) = self.word() else {
+            return Ok(None);
+        };
+        if let Some(row) = w.alt.relation(Position::Between)
+            && row.level == QUERY
+        {
+            self.step();
+            let start = self.at;
+            let second = self.expression(row.right_level())?;
+            let (_, action) = self.score_relation(w.alt, first, &second, true, start..self.at)?;
+            return Ok(Some((action, second)));
+        }
+        let adjacent = relation(self.parser.defaults.iter().copied(), Position::Implicit);
+        if let Some(adjacent) = adjacent.filter(|_| self.starts_value() && !first.grouped) {
+            let start = self.at;
+            if let Ok(second) = self.expression(adjacent.right_level())
+                && self
+                    .word()
+                    .and_then(|w| w.alt.relation(Position::After))
+                    .is_some_and(|row| row.level == QUERY)
+            {
+                self.step();
+                return Ok(Some((Action::Divide, second)));
+            }
+            self.at = start;
+        }
+        Ok(None)
+    }
+
+    /// The questions that begin with their own word or name a calendar period.
+    pub(super) fn requested(&mut self) -> Result<Option<Request>> {
         let start = self.span();
         if self.has(|p| matches!(p, ChangePercent | AskShare)) {
             let change = self.has(|p| matches!(p, ChangePercent));
-            let scope = if self.alternate_scope == Some(self.at) {
-                UNARY
-            } else {
-                SUM
-            };
             self.step();
-            if change && self.has(|p| matches!(p, ChangeStart)) {
-                self.step();
+            if change {
+                self.skip_role(|p| matches!(p, ChangeStart));
             }
             let mark = if change {
                 self.separator(|p| matches!(p, ChangeMiddle))
@@ -88,30 +125,12 @@ impl Reader<'_> {
                 self.separator(|p| matches!(p, ShareJoin))
             };
             let first = self.before_mark(mark.ok_or_else(|| error(Reason::Syntax, start))?)?;
-            let second = self.expression(scope)?;
+            let second = self.expression(SUM)?;
             let whole = self.from(start);
             let answer = if change {
-                if first.weight.saturating_mul(2).saturating_add(second.weight) > 4096 {
-                    return Err(error(Reason::TooComplex, whole));
-                }
-                self.binary(Operator::Subtract, second, first.clone())
-                    .and_then(|delta| {
-                        let number = match &first.node.kind {
-                            Expr::Quantity(n, _) => n.as_ref(),
-                            _ => first.node.as_ref(),
-                        };
-                        let divisor = if short_numbers(number)
-                            && number.folded().is_some_and(|n| !n.is_negative())
-                        {
-                            first
-                        } else {
-                            let span = first.span();
-                            self.call(Function::Absolute, vec![first], span, span)?
-                        };
-                        self.apply(Action::Share, delta, divisor)
-                    })
+                self.change(first, second, whole)
             } else {
-                self.apply(Action::Share, first, second)
+                self.share(first, second, whole)
             };
             return answer.map(Some).map_err(|mut e| {
                 e.span = whole;
@@ -122,39 +141,9 @@ impl Reader<'_> {
             self.step();
             let whole = self.expression(JOIN)?;
             let part = self.expression(SUM)?;
-            return self.apply(Action::Share, part, whole).map(Some);
+            return self.share(part, whole, self.from(start)).map(Some);
         }
-        if self.at_start() && !self.is("(") {
-            let ask = self.has(|r| matches!(r, AskRate));
-            let offset = usize::from(ask);
-            let join = self.has_at(offset, |p| matches!(p, RateJoin));
-            let position = offset.saturating_add(usize::from(join));
-            let suffix = self
-                .get(position.saturating_add(1))
-                .filter(|w| w.alt.has(|p| matches!(p, AskRate)));
-            if ask || suffix.is_some() {
-                self.at = self.at.saturating_add(position);
-                let marked = self.unit().is_some_and(|unit|matches!(unit.reading.factors.as_slice(),[(id,1)] if self.parser.data.units.get(id).is_some_and(|u|u.standard.is_some())));
-                if !marked {
-                    return Err(error(
-                        Reason::Syntax,
-                        suffix.map_or(start, |w| w.token.span),
-                    ));
-                }
-                let mut value = self.implied_one()?;
-                let source = self.from(start);
-                if let Expr::Quantity(count, _) = &mut value.node.kind {
-                    count.span = source;
-                }
-                value.node.span = source;
-                if !ask {
-                    self.step();
-                }
-                return Ok(Some(value));
-            }
-        }
-        if self.at_start()
-            && self.default(|p| matches!(p, CalendarPeriod))
+        if self.default(|p| matches!(p, CalendarPeriod))
             && let Some((unit, first, last, end)) = self.period_question()
         {
             let factors = self.spelled(
@@ -179,16 +168,73 @@ impl Reader<'_> {
             let day = |date| Value::new(Expr::Date(date), all, Shape::of(Kind::Date));
             let elapsed = self.binary(Operator::Subtract, day(last), day(first))?;
             self.penalty = self.penalty.saturating_sub(crate::weights::PERIOD_LENGTH);
-            // An explicit target following the period replaces the
-            // question's unit. Parentheses complete the inner request.
-            if self.has(|p| matches!(p, Target)) {
-                return Ok(Some(elapsed));
+            // An explicit target replaces the unit of the question.
+            return if self.has(|p| matches!(p, Target)) {
+                self.conversion(elapsed)
+            } else {
+                self.convert(elapsed, crate::Target::Unit(factors), all)
             }
-            return self
-                .convert(elapsed, crate::Target::Unit(factors), all)
-                .map(Some);
+            .map(Some);
         }
         Ok(None)
+    }
+
+    fn change(&mut self, first: Value, second: Value, whole: Span) -> Result<Request> {
+        if first.weight.saturating_mul(2).saturating_add(second.weight) > 4096 {
+            return Err(error(Reason::TooComplex, whole));
+        }
+        let delta = self.binary(Operator::Subtract, second, first.clone())?;
+        let number = match &first.node.kind {
+            Expr::Quantity(n, _) => n.as_ref(),
+            _ => first.node.as_ref(),
+        };
+        let divisor = if short_numbers(number) && number.folded().is_some_and(|n| !n.is_negative())
+        {
+            first
+        } else {
+            let span = first.span();
+            self.call(Function::Absolute, vec![first], span, span)?
+        };
+        self.share(delta, divisor, whole)
+    }
+
+    /// The price of one unit of money that is named alone.
+    pub fn asked_rate(&mut self) -> Result<Option<Value>> {
+        if !self.at_start() || self.is("(") {
+            return Ok(None);
+        }
+        let start = self.span();
+        let ask = self.has(|r| matches!(r, AskRate));
+        let offset = usize::from(ask);
+        let join = self.has_at(offset, |p| matches!(p, RateJoin));
+        let position = offset.saturating_add(usize::from(join));
+        let suffix = self
+            .get(position.saturating_add(1))
+            .filter(|w| w.alt.has(|p| matches!(p, AskRate)));
+        if !ask && suffix.is_none() {
+            return Ok(None);
+        }
+        self.at = self.at.saturating_add(position);
+        let priced = |id: &str| self.parser.data.units.get(id)?.standard.as_ref();
+        let marked = self.unit().is_some_and(
+            |unit| matches!(unit.reading.factors.as_slice(), [(id, 1)] if priced(id).is_some()),
+        );
+        if !marked {
+            return Err(error(
+                Reason::Syntax,
+                suffix.map_or(start, |w| w.token.span),
+            ));
+        }
+        let mut value = self.implied_one()?;
+        let source = self.from(start);
+        if let Expr::Quantity(count, _) = &mut value.node.kind {
+            count.span = source;
+        }
+        value.node.span = source;
+        if !ask {
+            self.step();
+        }
+        Ok(Some(value))
     }
 
     fn duration_at(&self, n: usize) -> bool {
@@ -203,9 +249,7 @@ impl Reader<'_> {
         let join = |n| self.has_at(n, |p| matches!(p, PeriodJoin));
         let finished = |n| {
             self.get(n).is_none_or(|w| {
-                w.token.text == ")"
-                    || w.alt.has(|p| matches!(p, Target))
-                        && self.unit_after(n.saturating_add(1)).is_some()
+                w.alt.has(|p| matches!(p, Target)) && self.unit_after(n.saturating_add(1)).is_some()
             })
         };
         let unit = usize::from(asks(0));
@@ -318,9 +362,9 @@ impl Reader<'_> {
             && self.has_at(2, |p| matches!(p, ShareJoin))
     }
 
-    /// A final percentage question asks for a ratio. Written fractions
-    /// keep their ordinary multiplicative interpretation.
-    pub fn share_end(&self, part: &Value) -> Option<(usize, Action)> {
+    /// The position of a final percentage question, which asks for a ratio.
+    /// Written fractions keep their ordinary multiplicative interpretation.
+    pub fn share_end(&self, part: &Value) -> Option<usize> {
         if part.kind() != Kind::Number {
             return None;
         }
@@ -342,18 +386,13 @@ impl Reader<'_> {
         }
         let last = self.separator(|p| matches!(p, AskShare | Production::Target))?;
         let after = last.saturating_add(1);
-        // Leave a written conversion for the enclosing expression. It
-        // applies to the entire sum, including any earlier terms.
-        let (end, resume) = if self.words.get(last)?.alt.has(|r| matches!(r, AskShare)) {
-            (after, (last, Action::Share))
+        let end = if self.words.get(last)?.alt.has(|r| matches!(r, AskShare)) {
+            after
         } else if self.words.get(after)?.alt.has(|p| matches!(p, Percentage)) {
-            (after.saturating_add(1), (last, Action::Divide))
+            after.saturating_add(1)
         } else {
             return None;
         };
-        self.words
-            .get(end)
-            .is_none_or(|w| w.token.text == ")")
-            .then_some(resume)
+        self.words.get(end).is_none().then_some(last)
     }
 }

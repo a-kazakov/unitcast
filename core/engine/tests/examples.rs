@@ -526,24 +526,3 @@ fn a_spaced_division_ends_a_list_before_a_grouped_number() {
         assert_eq!(a.answers[0].text, "0.075", "{q}");
     }
 }
-
-#[test]
-fn a_counted_denominator_is_not_an_ordinary_member_of_a_unit_system() {
-    let e = engine(&["en"], "en");
-    let r = request("en");
-    let a = e.answer("(5 g/ml in g/100ml) / (£0.25/kWh * 3.1 kWh)", &r);
-    assert_eq!(
-        a.answers
-            .iter()
-            .take(5)
-            .map(|row| row.unit.as_str())
-            .collect::<Vec<_>>(),
-        [
-            "g/100 mL/GBP",
-            "g/100 mL/USD",
-            "g/100 mL/EUR",
-            "lb/100 mL/GBP",
-            "g/cup/GBP"
-        ]
-    );
-}

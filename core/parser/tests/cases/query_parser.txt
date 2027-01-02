@@ -155,20 +155,20 @@ log3(9, 3)	Syntax: log3(9, 3)
 tenlog(9, 3)	Syntax: tenlog(9, 3)
 log3	Incomplete: 3
 arcsine(1)	arcsine(1)
-arcsine(1) twirls	arcsine(1) → twirls
+arcsine(1) twirls	arcsine(1) twirls
 arcsine(1) * 2	arcsine(1) × 2
 arcsine(1) + 3 twirls	arcsine(1) + 3 twirls
 sine(arcsine(1))	sine(arcsine(1))
 5 blips * arcsine(1)	5 blips × arcsine(1)
 arcsine(1) / arcsine(2)	arcsine(1) ÷ arcsine(2)
-arcsine(1) + 1	(arcsine(1) → whirls) + 1
-arcsine(1) * 2 + 1	(arcsine(1) → whirls) × 2 + 1
-nearest(arcsine(1)) + 1	nearest(arcsine(1) → whirls) + 1
-arcsine(1) * 2 / pi	(arcsine(1) → whirls) × 2 ÷ pi
-1 / arcsine(1)	1 ÷ (arcsine(1) → whirls)
-arcsine(1) * arcsine(2)	(arcsine(1) → whirls) × (arcsine(2) → whirls)
-(arcsine(1) -> twirls) + 1	(arcsine(1) → twirls) + 1
-root(arcsine(1))	root(arcsine(1) → whirls)
+arcsine(1) + 1	arcsine(1) whirls + 1
+arcsine(1) * 2 + 1	arcsine(1) whirls × 2 + 1
+nearest(arcsine(1)) + 1	nearest(arcsine(1) whirls) + 1
+arcsine(1) * 2 / pi	arcsine(1) whirls × 2 ÷ pi
+1 / arcsine(1)	1 ÷ arcsine(1) whirls
+arcsine(1) * arcsine(2)	arcsine(1) whirls × arcsine(2) whirls
+(arcsine(1) -> twirls) + 1	Syntax: ->
+root(arcsine(1))	root(arcsine(1) whirls)
 arcsine(1) blips	IncompatibleUnits: arcsine(1) blips
 1,5 blips	@comma 1,5 blips
 biggest(1,5; 2)	@comma biggest(1,5; 2)

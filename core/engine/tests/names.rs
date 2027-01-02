@@ -51,7 +51,7 @@ fn readings(parser: &Parser, q: &Query) -> Vec<String> {
     let Ok(parsed) = parser.parse(q) else {
         return vec![];
     };
-    let Expr::Quantity(_, unit) = parsed.tree.kind else {
+    let Some(Expr::Quantity(_, unit)) = parsed.tree.calculation() else {
         return vec![];
     };
     let mut ids = vec![];
@@ -332,10 +332,10 @@ fn check_names(catalog: &Catalog, code: &str, failures: &mut Vec<String>) {
     ] {
         q.text = format!("5 {symbol}");
         let found = parser.parse(&q).ok().and_then(|parsed| {
-            let Expr::Quantity(_, unit) = parsed.tree.kind else {
+            let Some(Expr::Quantity(_, unit)) = parsed.tree.calculation() else {
                 return None;
             };
-            Some(unitcast_catalog::key(&unitcast_evaluator::factors(&unit)))
+            Some(unitcast_catalog::key(&unitcast_evaluator::factors(unit)))
         });
         check!(
             failures,
@@ -347,9 +347,7 @@ fn check_names(catalog: &Catalog, code: &str, failures: &mut Vec<String>) {
         q.text = source.to_owned();
         check!(
             failures,
-            parser
-                .parse(&q)
-                .is_ok_and(|v| matches!(v.tree.kind, Expr::Convert(..))),
+            parser.parse(&q).is_ok_and(|v| v.tree.target.is_some()),
             "{code}: {}",
             q.text
         );
@@ -358,8 +356,8 @@ fn check_names(catalog: &Catalog, code: &str, failures: &mut Vec<String>) {
         q.text = source.to_owned();
         check!(
             failures,
-            parser.parse(&q).is_ok_and(|parsed| matches!(parsed.tree.kind,
-                Expr::Quantity(_, units) if units.iter().any(|f| f.id == "light-speed" && f.exponent == -1)
+            parser.parse(&q).is_ok_and(|parsed| matches!(parsed.tree.calculation(),
+                Some(Expr::Quantity(_, units)) if units.iter().any(|f| f.id == "light-speed" && f.exponent == -1)
             )),
             "{code}: {source} should divide distance by speed"
         );

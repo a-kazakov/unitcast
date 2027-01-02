@@ -5,8 +5,11 @@
 //! special attention to words that can either divide units or convert.
 
 use crate::{
-    Engine, Rates, Request, engines::engine, language_codes, locale_of, render::Render,
-    session::written,
+    Engine, Rates, Request,
+    engines::engine,
+    language_codes, locale_of,
+    render::Render,
+    session::{evaluate, written},
 };
 use std::collections::BTreeSet;
 use std::sync::Arc;
@@ -17,7 +20,7 @@ pub mod pool;
 use unitcast_catalog::Language;
 use unitcast_evaluator::{Evaluator, factors};
 use unitcast_number::integer;
-use unitcast_parser::{Expr, Node, PrintedWords, RoleWord, Target, UnitPlace};
+use unitcast_parser::{Expr, Node, PrintedWords, RoleWord, Target, Tree, UnitPlace};
 
 const TIME: &[&str] = &["hour", "minute", "day"];
 const LENGTH: &[&str] = &["kilometer", "meter"];
@@ -371,12 +374,18 @@ fn examples(engine: &Engine) -> BTreeSet<Pair> {
 // Amounts that differ only in source positions have identical evaluation,
 // conversion, and display. Keep the exact operator tree and unit order,
 // including counts and powers. Always parse both texts independently.
+fn clear_all(tree: &mut Tree) {
+    tree.span = Default::default();
+    for u in tree.target.iter_mut().flat_map(Target::units_mut).flatten() {
+        u.span = Default::default();
+    }
+    clear_positions(&mut tree.value);
+}
+
 fn clear_positions(node: &mut Node) {
     node.span = Default::default();
     match &mut node.kind {
-        Expr::Quantity(child, units)
-        | Expr::PerUnit(child, units)
-        | Expr::Convert(child, Target::Unit(units), _) => {
+        Expr::Quantity(child, units) | Expr::PerUnit(child, units) => {
             for u in units {
                 u.span = Default::default();
             }
@@ -411,8 +420,8 @@ fn compare(e: &Engine, r: &Request, batch: &[Pair]) -> Vec<String> {
         q.text.clone_from(text);
         e.parser.parse(&q).ok().map(|p| p.tree)
     };
-    let answer = |tree: &Node, text: &str| {
-        let value = eval.evaluate(tree).ok()?;
+    let answer = |tree: &Tree, text: &str| {
+        let value = evaluate(&eval, tree).ok()?;
         let inputs = written(tree)
             .into_iter()
             .filter(|u| u.iter().all(|f| !f.open))
@@ -429,14 +438,14 @@ fn compare(e: &Engine, r: &Request, batch: &[Pair]) -> Vec<String> {
         let signs = &group[0].signs;
         let mut reference = parse(signs);
         let expected = reference.as_ref().and_then(|tree| answer(tree, signs));
-        if let Some(node) = &mut reference {
-            clear_positions(node)
+        if let Some(tree) = &mut reference {
+            clear_all(tree)
         }
         for pair in group {
             let mut tree = parse(&pair.words);
-            if let Some(node) = &mut tree {
-                clear_positions(node);
-                if expected.is_some() && tree == reference {
+            if let Some(tree) = &mut tree {
+                clear_all(tree);
+                if expected.is_some() && Some(&*tree) == reference.as_ref() {
                     continue;
                 }
             }

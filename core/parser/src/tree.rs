@@ -34,8 +34,58 @@ pub enum Expr {
     AtZone(Box<Node>, NamedZone),
     Interval(Box<Node>, Box<Node>, IntervalKind),
     Timestamp(Box<Node>),
-    /// The last field says whether an enclosing operation needs just the number.
-    Convert(Box<Node>, Target, bool),
+    /// The date of a moment in its own zone.
+    Day(Box<Node>),
+    /// The unit of an inverse function. The last field says whether an
+    /// enclosing operation needs just the number.
+    Angle(Box<Node>, UnitFactor, bool),
+}
+/// A complete query: an expression and the requested form of its value. An
+/// expression cannot contain a target, so a target cannot affect a calculation.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Tree {
+    pub span: Span,
+    pub value: Node,
+    pub target: Option<Target>,
+}
+impl Tree {
+    /// The operation of a query without a target.
+    pub fn calculation(&self) -> Option<&Expr> {
+        self.target.is_none().then_some(&self.value.kind)
+    }
+    /// The zone in which the answer is a date or a time.
+    pub fn destination(&self) -> Option<&NamedZone> {
+        match self.target {
+            None | Some(Target::Date | Target::Time) => self.value.destination(),
+            _ => None,
+        }
+    }
+}
+impl Target {
+    /// The units that a target names, one by one for a list.
+    pub fn units(&self) -> &[Vec<UnitFactor>] {
+        match self {
+            Self::Unit(one) => std::slice::from_ref(one),
+            Self::Units(all) => all,
+            _ => &[],
+        }
+    }
+    pub fn units_mut(&mut self) -> &mut [Vec<UnitFactor>] {
+        match self {
+            Self::Unit(one) => std::slice::from_mut(one),
+            Self::Units(all) => all,
+            _ => &mut [],
+        }
+    }
+}
+impl From<Node> for Tree {
+    fn from(value: Node) -> Self {
+        Self {
+            span: value.span,
+            value,
+            target: None,
+        }
+    }
 }
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct UnitFactor {
@@ -87,15 +137,15 @@ pub struct AmbiguousWord {
 }
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Parsed {
-    pub tree: Node,
+    pub tree: Tree,
     pub ambiguous_words: Vec<AmbiguousWord>,
     pub languages: BTreeSet<String>,
-    pub(crate) alternatives: std::collections::BTreeMap<(Span, Reading), std::sync::Arc<Node>>,
+    pub(crate) alternatives: std::collections::BTreeMap<(Span, Reading), std::sync::Arc<Tree>>,
 }
 
 impl Parsed {
-    /// Best complete expression already found for this menu choice.
-    pub fn alternative(&self, span: Span, reading: &Reading) -> Option<&Node> {
+    /// Best complete query already found for this menu choice.
+    pub fn alternative(&self, span: Span, reading: &Reading) -> Option<&Tree> {
         self.alternatives
             .get(&(span, reading.clone()))
             .map(AsRef::as_ref)
@@ -220,19 +270,12 @@ impl Node {
         let date = if passed { day.tomorrow().ok()? } else { day };
         Some(date.to_datetime(t))
     }
-    pub fn target(&self) -> Option<&Target> {
-        if let Expr::Convert(_, t, _) = &self.kind {
-            Some(t)
-        } else {
-            None
-        }
-    }
     pub fn date_zone(&self) -> Option<&NamedZone> {
         match &self.kind {
             Expr::Binary(_, _, clock) if matches!(clock.kind, Expr::SourceZone(..)) => {
                 clock.date_zone()
             }
-            Expr::Binary(_, date, _) | Expr::Convert(date, ..) => date.date_zone(),
+            Expr::Binary(_, date, _) | Expr::Day(date) => date.date_zone(),
             Expr::AtZone(_, zone) | Expr::Moment(_, zone) | Expr::SourceZone(_, zone) => Some(zone),
             _ => None,
         }
@@ -244,9 +287,7 @@ impl Node {
             Expr::Interval(a, b, _) | Expr::Binary(_, a, b) => {
                 a.destination().or_else(|| b.destination())
             }
-            Expr::Convert(n, Target::Date | Target::Time, _) | Expr::SourceZone(n, _) => {
-                n.destination()
-            }
+            Expr::Day(n) | Expr::SourceZone(n, _) => n.destination(),
             _ => None,
         }
     }
@@ -261,7 +302,8 @@ impl Node {
             | Expr::AtZone(n, _)
             | Expr::SourceZone(n, _)
             | Expr::Timestamp(n)
-            | Expr::Convert(n, _, _) => vec![n],
+            | Expr::Day(n)
+            | Expr::Angle(n, _, _) => vec![n],
             Expr::Call(_, args, _) => args.iter().collect(),
             _ => vec![],
         }

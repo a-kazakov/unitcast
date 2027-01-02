@@ -404,6 +404,8 @@ fn rates_and_dimensions() {
 fn preferred_angles() {
     let mut e = Reader::new();
     assert_eq!(e.texts("asin(1) deg"), ["90°"]);
+    assert_eq!(e.texts("round asin(1) deg")[..1], ["90°"]);
+    assert_eq!(e.texts("-asin(1) turns"), ["−0.25 turns"]);
     assert_eq!(e.texts("round(asin(0.5) * 180 / pi)"), ["30"]);
     let radians = e.symbols("atan(1)");
     e.prefer(&["celsius"]);
@@ -567,28 +569,25 @@ fn angle_history() {
 fn rounded_angles_and_ratios() {
     let mut e = Reader::new();
     for (q, line) in [
-        ("round(atan(1))", "round(atan(1) → radians)"),
+        ("round(atan(1))", "round(atan(1) radians)"),
         (
             "floor(2 atan(1)) in deg",
-            "floor(2 × (atan(1) → radians)) → degrees",
+            "floor(2 × atan(1) radians) → degrees",
         ),
         (
             "round(atan(1) + 45 deg)",
-            "round((atan(1) → degrees) + 45 degrees)",
+            "round(atan(1) degrees + 45 degrees)",
         ),
         (
             "round(atan(1) / 2 s) in deg/s",
-            "round((atan(1) → radians) ÷ 2 seconds) → degrees/second",
+            "round(atan(1) radians ÷ 2 seconds) → degrees/second",
         ),
-        ("round(atan(1)/s)", "round((atan(1) → radians)/second)"),
+        ("round(atan(1)/s)", "round(atan(1) radians/second)"),
     ] {
         assert_eq!(e.line(q), line, "{q}");
     }
     assert_eq!(e.menu("round(atan(1))").span, Span { start: 6, end: 10 });
-    e.check_main(&[
-        ("round(atan(1) in deg)", "45°"),
-        ("atan(1) * (0.5 in %) + 1", "1.392699082"),
-    ]);
+    e.check_main(&[("round(atan(1) deg)", "45°")]);
     for prefs in [&[][..], &["degree"]] {
         e.prefer(prefs);
         assert_eq!(e.main("round(atan(1)/pi * 180°)").text, "45°");
@@ -802,12 +801,12 @@ fn date_and_distance() {
         ),
         (
             "date in UTC to unix",
-            "(now at time zone UTC → date) + 12:00 am → unix",
+            "date(now at time zone UTC) + 12:00 am → unix",
             "1798588800",
         ),
         (
             "date in Tokyo to UTC to unix",
-            "(now at time zone Tokyo at time zone UTC → date) + 12:00 am → unix",
+            "date(now at time zone Tokyo at time zone UTC) + 12:00 am → unix",
             "1798588800",
         ),
     ] {

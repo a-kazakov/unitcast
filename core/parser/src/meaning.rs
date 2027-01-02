@@ -25,15 +25,9 @@ enum Head {
     Timestamp,
     Call(Function),
     Operator(Operator),
-    Conversion(Vec<Powers>, bool),
+    Angle(String, bool),
+    Day,
     Zone(String),
-    Base(u32),
-    TargetPercent,
-    TargetRational,
-    TargetRoman,
-    TargetTimestamp,
-    TargetDate,
-    TargetTime,
     Now(jiff::Timestamp),
     Interval(IntervalKind),
     Date(jiff::civil::Date),
@@ -51,6 +45,31 @@ fn powers(list: &[UnitFactor]) -> Powers {
     }
     keys.retain(|_, value| *value != 0);
     keys
+}
+impl Target {
+    /// The name of a format and the order of the units in a list only affect spelling.
+    fn same_form(&self, other: &Self) -> bool {
+        let sorted = |list: &[Vec<UnitFactor>]| {
+            let mut all: Vec<_> = list.iter().map(|u| powers(u)).collect();
+            all.sort();
+            all
+        };
+        match (self, other) {
+            (Self::Unit(a), Self::Unit(b)) => powers(a) == powers(b),
+            (Self::Units(a), Self::Units(b)) => sorted(a) == sorted(b),
+            (Self::Rational(_), Self::Rational(_)) | (Self::Roman(_), Self::Roman(_)) => true,
+            _ => self == other,
+        }
+    }
+}
+impl Tree {
+    pub fn same_meaning(&self, other: &Self) -> bool {
+        let same_form = match (&self.target, &other.target) {
+            (Some(a), Some(b)) => a.same_form(b),
+            (a, b) => a.is_none() && b.is_none(),
+        };
+        same_form && self.value.same_meaning(&other.value)
+    }
 }
 impl Node {
     pub fn same_meaning(&self, other: &Self) -> bool {
@@ -113,21 +132,8 @@ impl Node {
             Expr::Moment(date, zone) => Head::Moment(*date, zone.id.clone()),
             Expr::Time(time) => Head::Time(*time),
             Expr::SourceZone(_, z) => Head::SourceZone(z.id.clone()),
-            Expr::Convert(_, target, numeric) => match target {
-                Target::Unit(u) => Head::Conversion(vec![powers(u)], *numeric),
-                Target::Units(list) => {
-                    let mut all: Vec<_> = list.iter().map(|u| powers(u)).collect();
-                    all.sort();
-                    Head::Conversion(all, *numeric)
-                }
-                Target::Date => Head::TargetDate,
-                Target::Time => Head::TargetTime,
-                Target::NumberBase(n) => Head::Base(*n),
-                Target::Percent => Head::TargetPercent,
-                Target::Rational(_) => Head::TargetRational,
-                Target::Roman(_) => Head::TargetRoman,
-                Target::Timestamp => Head::TargetTimestamp,
-            },
+            Expr::Angle(_, unit, numeric) => Head::Angle(unit.id.clone(), *numeric),
+            Expr::Day(_) => Head::Day,
             Expr::Binary(
                 operator @ (Operator::Add | Operator::Subtract | Operator::Power),
                 _,

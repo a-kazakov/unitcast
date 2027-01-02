@@ -173,4 +173,3 @@ hány nap van 2028-ban | January 1, 2029 − January 1, 2028 → days
 10 + 2M | 10 + 2 000 000
 4 szer 5 m | 4 × 5 meters
 3 m szer 4 m | 3 meters × 4 meters
-(1,80 m lábban) / 2 | (1,80 meters → feet) ÷ 2 (ft)

@@ -395,6 +395,9 @@ fn appended_targets_respect_the_last_number_and_conversion_words() {
         ("$-5", "EUR", "EUR"),
         ("80 € 20% off", "USD", "USD"),
         ("5 m * asin(0.5)", "foot", "ft"),
+        ("asin(0.5)", "turn", "turns"),
+        ("-atan(1) * 2 / 3 + atan(1)", "degree", "°"),
+        ("round(atan(1))", "degree", "°"),
     ] {
         let buttons = e.answer(text, &r).buttons;
         assert!(
@@ -548,13 +551,8 @@ fn a_bare_denominator_can_be_followed_by_a_compound_target() {
 #[test]
 fn a_target_after_a_divisor_converts_the_entire_quotient() {
     for (code, amount, target, key) in [
-        ("ko", "(1시간 30분은 몇 분) / 2", "몇 초", "second"),
-        (
-            "ky",
-            "(жарым саат канча секунд) / 2",
-            "канча мүнөт",
-            "minute",
-        ),
+        ("ko", "(1시간 30분) / 2", "몇 초", "second"),
+        ("ky", "(жарым саат) / 2", "канча мүнөт", "minute"),
     ] {
         let e = engine(&[code], code);
         let r = request("en");

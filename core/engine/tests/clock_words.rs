@@ -113,20 +113,11 @@ fn a_numbered_days_ordinal_is_not_another_languages_year_unit() {
 }
 
 #[test]
-fn a_form_marking_a_target_can_follow_a_zero_divisor() {
+fn a_unit_after_a_zero_divisor_belongs_to_the_divisor() {
     let e = engine(&["en", "lv"], "en");
     let r = request("en");
-    let source = "(5 pm - 9 am) / 0";
-    let buttons = e.answer(source, &r).buttons;
-    assert!(
-        buttons
-            .iter()
-            .any(|b| b.key == "minute" && b.text == "minutes")
-    );
-    let converted = e.answer(&format!("{source} minutes"), &r);
-    assert_eq!(converted.answers[0].text, "∞ min");
     for (text, expected) in [
-        ("8 h / 0 minutes", "8 hours ÷ 0 → minutes"),
+        ("8 h / 0 minutes", "8 hours ÷ 0 minutes"),
         ("8 h / 2 minutes", "8 hours ÷ 2 minutes"),
         ("5 m / 0 minutes", "5 meters ÷ 0 minutes"),
         ("8 h - 0 minutes", "8 hours − 0 minutes"),

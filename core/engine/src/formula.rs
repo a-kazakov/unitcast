@@ -4,7 +4,7 @@
 use crate::{
     Engine, Request,
     preferences::usual,
-    session::{calculable, written},
+    session::{calculable, target_units, written},
 };
 use jiff::{
     SignedDuration,
@@ -19,7 +19,7 @@ use unitcast_catalog::{Language, language_codes};
 use unitcast_evaluator::{Evaluator, factors};
 use unitcast_number::{One, integer};
 use unitcast_parser::{
-    Expr, Fraction, Node, Operator, PrintedWords, Query, Span, Target, TokenKind, UnitFactor,
+    Expr, Fraction, Node, Operator, PrintedWords, Query, Span, Target, TokenKind, Tree, UnitFactor,
     UnitPlace, is_letter,
 };
 
@@ -193,12 +193,12 @@ struct Reader<'a> {
 /// A text means the same at another moment and in another home, except for what is counted from them.
 struct Readings {
     queries: [Query; 3],
-    trees: [Node; 3],
+    trees: [Tree; 3],
 }
 
 impl Reader<'_> {
     /// The same reading that the engine calculates.
-    fn tree(&self, query: &Query) -> Option<Node> {
+    fn tree(&self, query: &Query) -> Option<Tree> {
         let analysis = self.engine.parser.analyze(query).ok()?;
         Some(calculable(&analysis, &self.evaluator).ok()?.tree)
     }
@@ -243,7 +243,8 @@ impl Reader<'_> {
                 queries: &readings.queries,
                 text,
             };
-            collector.add([here, later, away], false, &mut stated);
+            collector.add([&here.value, &later.value, &away.value], false, &mut stated);
+            collector.add_target(here, &mut stated);
         }
         stated
     }
@@ -315,8 +316,8 @@ impl Reader<'_> {
             }
             let text = format!("{number} {unit}");
             let tree = self.tree(&self.query(&text));
-            if let Some(Expr::Quantity(n, _)) = tree.map(|tree| tree.kind)
-                && self.number(&n, &text).is_some()
+            if let Some(Expr::Quantity(n, _)) = tree.as_ref().and_then(Tree::calculation)
+                && self.number(n, &text).is_some()
             {
                 return self.facts(&text);
             }
@@ -419,10 +420,10 @@ impl Collector<'_> {
             Expr::Moment(at, zone) => {
                 self.add_offset(nodes, stated);
                 // An enclosing expression may have supplied either field.
-                let own = self.reader.readings(self.source(node));
-                let written = own.as_ref().map(|r| {
+                let own = self.reader.readings(self.source(node.span));
+                let written = own.as_ref().and_then(|r| {
                     let [here, ..] = &r.trees;
-                    &here.kind
+                    here.calculation()
                 });
                 if !matches!(written, Some(Expr::Date(_))) {
                     stated.push(self.fact(Fact::Time(at.time()), node));
@@ -430,7 +431,7 @@ impl Collector<'_> {
                 let open = matches!(written, Some(Expr::Time(_)))
                     || has_open_day(nodes, self.queries)
                     || own.is_some_and(|r| {
-                        let [here, later, away] = &r.trees;
+                        let [here, later, away] = r.trees.each_ref().map(|tree| &tree.value);
                         moment(here).is_some_and(|(own, _)| own.time() == at.time())
                             && has_open_day([here, later, away], &r.queries)
                     });
@@ -441,32 +442,27 @@ impl Collector<'_> {
             Expr::Negate(_) => self.add_parts(nodes, !is_negative, stated),
             Expr::Quantity(_, units) | Expr::PerUnit(_, units) => {
                 self.add_parts(nodes, is_negative, stated);
-                self.add_counts(node, units, stated);
+                self.add_counts(node.span, units, stated);
             }
             Expr::Percent(_) => self.add_parts(nodes, is_negative, stated),
-            Expr::Convert(_, target, _) => {
+            Expr::Angle(_, unit, _) => {
                 self.add_parts(nodes, is_negative, stated);
-                match target {
-                    Target::Unit(units) => self.add_counts(node, units, stated),
-                    Target::Units(list) => list
-                        .iter()
-                        .for_each(|units| self.add_counts(node, units, stated)),
-                    Target::NumberBase(base) => {
-                        stated.push(self.fact(Fact::Number(integer(i64::from(*base))), node));
-                    }
-                    Target::Date
-                    | Target::Time
-                    | Target::Percent
-                    | Target::Rational(_)
-                    | Target::Roman(_)
-                    | Target::Timestamp => {}
-                }
+                self.add_counts(node.span, std::slice::from_ref(unit), stated);
             }
             Expr::Call(_, _, unit) => {
                 self.add_parts(nodes, false, stated);
-                self.add_counts(node, unit.as_slice(), stated);
+                self.add_counts(node.span, unit.as_slice(), stated);
             }
             _ => self.add_parts(nodes, false, stated),
+        }
+    }
+
+    fn add_target(&self, tree: &Tree, stated: &mut Vec<Stated>) {
+        for units in target_units(tree) {
+            self.add_counts(tree.span, units, stated);
+        }
+        if let Some(Target::NumberBase(base)) = tree.target {
+            stated.push(self.fact_at(Fact::Number(integer(i64::from(base))), tree.span));
         }
     }
 
@@ -514,29 +510,33 @@ impl Collector<'_> {
     }
 
     /// `per 100 g` has a number of its own, as does a unit name such as `L/100 km`.
-    fn add_counts(&self, node: &Node, units: &[UnitFactor], stated: &mut Vec<Stated>) {
+    fn add_counts(&self, span: Span, units: &[UnitFactor], stated: &mut Vec<Stated>) {
         for unit in units {
             let named = self.reader.numbers_in_name(&unit.id);
             let count = Fraction::from_integer(unit.count.clone());
             for count in named.into_iter().chain([count]).filter(|n| !n.is_one()) {
                 stated.push(Stated {
                     text: count.to_string(),
-                    ..self.fact(Fact::Number(count), node)
+                    ..self.fact_at(Fact::Number(count), span)
                 });
             }
         }
     }
 
     fn fact(&self, fact: Fact, node: &Node) -> Stated {
+        self.fact_at(fact, node.span)
+    }
+
+    fn fact_at(&self, fact: Fact, span: Span) -> Stated {
         Stated {
             fact,
-            text: self.source(node).to_owned(),
+            text: self.source(span).to_owned(),
             is_given: false,
         }
     }
 
-    fn source(&self, node: &Node) -> &str {
-        node.span.text(self.text).unwrap_or_default()
+    fn source(&self, span: Span) -> &str {
+        span.text(self.text).unwrap_or_default()
     }
 
     fn home(&self) -> String {

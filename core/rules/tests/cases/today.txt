@@ -19,7 +19,7 @@ far away today	now in region far away → date
 which-weekday today in far away	now in region far away → date
 today 5 late in far away	Dudeka 29, 2026, 5:00 late home in region far away
 today	Dudeka 29, 2026
-3 zorkages from today in far away	(now in region far away → date) + 3 zorkages
+3 zorkages from today in far away	date(now in region far away) + 3 zorkages
 today now in far away	now in region far away
 now today in far away	now in region far away
 now in far away today	now in region far away

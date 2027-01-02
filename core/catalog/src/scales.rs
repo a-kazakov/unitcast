@@ -2,7 +2,7 @@
 //! Resolving references in dependency order avoids recursion on malformed data.
 use crate::{Catalog, Factor, MalformedTable, Result, Turning};
 use std::{collections::BTreeMap, ops::Mul};
-use unitcast_number::{CheckedDiv, Fraction, One, Zero, decimal, integer};
+use unitcast_number::{CheckedDiv, Error, Fraction, One, Scalar, Zero, decimal, integer, pi};
 
 #[derive(Debug, Clone)]
 pub struct Scale {
@@ -135,8 +135,19 @@ pub(crate) fn resolve<'a>(
     Ok(known)
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ScaleError {
+    MissingRate,
+    Number(Error),
+}
+impl From<Error> for ScaleError {
+    fn from(error: Error) -> Self {
+        Self::Number(error)
+    }
+}
+
 pub struct Conversion<'a> {
-    catalog: &'a Catalog,
+    pub catalog: &'a Catalog,
     rates: &'a BTreeMap<String, Fraction>,
     circle: Option<Fraction>,
 }
@@ -241,6 +252,56 @@ impl Conversion<'_> {
         } else {
             turns
         }
+    }
+    /// Preserve symbolic powers of π instead of inferring them from digits.
+    pub fn size(&self, unit: &[Factor]) -> std::result::Result<Scalar, ScaleError> {
+        let size = self.factor_of(unit).ok_or(ScaleError::MissingRate)?;
+        let mut power = 0i32;
+        for (name, n) in unit {
+            let scale = &crate::single_id(name)
+                .and_then(|id| self.catalog.unit(id))
+                .ok_or(Error::OutOfDomain)?
+                .scale;
+            power = scale
+                .power_of_pi
+                .checked_mul(*n)
+                .and_then(|p| power.checked_add(p))
+                .filter(|p| p.unsigned_abs() <= 128)
+                .ok_or(Error::TooLarge)?;
+        }
+        if power == 0 {
+            return Ok(size.into());
+        }
+        let coefficient = size
+            .checked_div(&pi().pow(power))
+            .ok_or(Error::OutOfDomain)?;
+        Ok(Scalar::scaled(coefficient, power)?)
+    }
+    /// A value counted by the convention of another unit for turns.
+    pub fn turned(
+        &self,
+        value: &Scalar,
+        from: &[Factor],
+        to: &[Factor],
+    ) -> std::result::Result<Scalar, Error> {
+        let n = self.power_of_turn(from, to);
+        if n == 0 {
+            return Ok(value.clone());
+        }
+        if n.unsigned_abs() > 128 {
+            return Err(Error::TooLarge);
+        }
+        value.mul(&Scalar::scaled(integer(2).pow(n), n)?)
+    }
+    /// The digits in a unit, assuming the value already has its dimension
+    /// and its convention for counting turns.
+    pub fn number_of(
+        &self,
+        value: &Scalar,
+        unit: &[Factor],
+    ) -> std::result::Result<Scalar, ScaleError> {
+        let step = value.sub(&self.zero_of(unit).into())?;
+        Ok(step.div(&self.size(unit)?)?)
     }
     /// A conversion beyond the exponent limit cannot supply a display row.
     pub fn turn_factor(&self, from: &[Factor], to: &[Factor]) -> Option<Fraction> {

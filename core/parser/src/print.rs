@@ -169,14 +169,14 @@ fn restore_clock(node: &mut Node) {
         Expr::Binary(Operator::Add, day, clock) if matches!(day.kind, Expr::Date(_)) => {
             *node = *clock.clone()
         }
-        Expr::Binary(_, n, _) | Expr::AtZone(n, _) | Expr::Convert(n, ..) => restore_clock(n),
+        Expr::Binary(_, n, _) | Expr::AtZone(n, _) | Expr::Day(n) => restore_clock(n),
         _ => {}
     }
 }
 
 fn level(kind: &Expr) -> u8 {
     match kind {
-        Expr::Convert(..) | Expr::Interval(..) => 1,
+        Expr::Interval(..) => 1,
         Expr::Binary(Operator::Add | Operator::Subtract, ..) => 2,
         Expr::Binary(Operator::Multiply | Operator::Divide, ..) => 3,
         Expr::Negate(_) => 4,
@@ -186,6 +186,7 @@ fn level(kind: &Expr) -> u8 {
         | Expr::Timestamp(_)
         | Expr::PerUnit(..)
         | Expr::Percent(_)
+        | Expr::Angle(..)
         | Expr::AtZone(..) => 6,
         _ => 7,
     }
@@ -248,7 +249,7 @@ struct Writer<'a> {
     pos: usize,
 }
 impl Parser {
-    pub fn print(&self, tree: &Node, locale: &LocaleData, words: &dyn PrintedWords) -> ParsedLine {
+    pub fn print(&self, tree: &Tree, locale: &LocaleData, words: &dyn PrintedWords) -> ParsedLine {
         let mut writer = Writer {
             parser: self,
             words,
@@ -256,7 +257,11 @@ impl Parser {
             line: ParsedLine::default(),
             pos: 0,
         };
-        writer.node(tree, false, false);
+        writer.node(&tree.value, false, false);
+        if let Some(target) = &tree.target {
+            writer.put(" → ");
+            writer.target(target);
+        }
         let arrow = arrow_in(&writer.line.text);
         writer.line.text = writer.line.text.replace('→', arrow);
         writer.line
@@ -400,15 +405,15 @@ impl Writer<'_> {
             }
         }
     }
-    fn target(&mut self, t: &Target, arg: bool) {
+    fn target(&mut self, t: &Target) {
         match t {
-            Target::Unit(list) => self.units(list, UnitPlace::Alone, true, false, arg),
+            Target::Unit(list) => self.units(list, UnitPlace::Alone, true, false, false),
             Target::Units(list) => {
                 for (i, u) in list.iter().enumerate() {
                     if i > 0 {
                         self.put(" + ")
                     }
-                    self.units(u, UnitPlace::Alone, true, false, arg)
+                    self.units(u, UnitPlace::Alone, true, false, false)
                 }
             }
             Target::Percent => self.put(self.words.percent()),
@@ -622,10 +627,15 @@ impl Writer<'_> {
                 }
                 self.put(")");
             }
-            Expr::Convert(value, target, _) => {
-                self.node(value, false, arg);
-                self.put(" → ");
-                self.target(target, arg)
+            Expr::Day(value) => {
+                self.put(self.words.temporal().date);
+                self.node(value, true, arg);
+            }
+            Expr::Angle(value, unit, _) => {
+                self.node(value, level(&value.kind) < 7, arg);
+                self.put(" ");
+                let unit = std::slice::from_ref(unit);
+                self.units(unit, UnitPlace::After(None), false, false, arg);
             }
         }
         if group {

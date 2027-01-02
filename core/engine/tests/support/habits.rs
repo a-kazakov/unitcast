@@ -4,13 +4,17 @@
     clippy::indexing_slicing
 )]
 use super::*;
-use crate::preferences::{signed, usual};
+use crate::{
+    names::with_lengths,
+    preferences::{signed, usual},
+    session::evaluate,
+};
 use serde_json::Value;
 use std::collections::BTreeSet;
 use unitcast_catalog::key;
 use unitcast_evaluator::Evaluator;
 use unitcast_number::{One, decimal, integer};
-use unitcast_parser::{Expr, Parsed, Reading};
+use unitcast_parser::{Parsed, Reading};
 
 fn fixture() -> (Engine, Request) {
     let reader = Engine::new(vec!["en".into()], "en").unwrap();
@@ -223,15 +227,14 @@ fn check_meanings(batch: &[String]) -> (usize, usize, usize, Vec<String>) {
             let Ok(before) = e
                 .parser
                 .analyze(&typed)
-                .and_then(|a| a.read_matching(|tree| eval.evaluate(tree).is_ok()))
+                .and_then(|a| a.read_matching(|tree| evaluate(&eval, tree).is_ok()))
             else {
                 return false;
             };
             typed.text = line.text;
             typed.choices.clear();
             e.parser.parse(&typed).is_ok_and(|again| {
-                eval.with_lengths(&before.tree)
-                    .same_meaning(&eval.with_lengths(&again.tree))
+                with_lengths(&eval, &before.tree).same_meaning(&with_lengths(&eval, &again.tree))
             })
         };
         for word in answer.menus {
@@ -270,12 +273,12 @@ fn check_meanings(batch: &[String]) -> (usize, usize, usize, Vec<String>) {
                 r.zones.as_ref(),
             );
             if let Ok(tree) = e.parser.parse(&used) {
-                let shown = eval.with_lengths(&tree.tree);
+                let shown = with_lengths(&eval, &tree.tree);
                 used.text = e.parser.print(&shown, &r.locale, &*e.shown).text;
                 if !e
                     .parser
                     .parse(&used)
-                    .is_ok_and(|t| eval.with_lengths(&t.tree).same_meaning(&shown))
+                    .is_ok_and(|t| with_lengths(&eval, &t.tree).same_meaning(&shown))
                 {
                     failures.push(format!("{text} -> {}", used.text))
                 }
@@ -414,7 +417,7 @@ fn check_buttons(batch: &[String]) -> (usize, BTreeSet<String>, Vec<String>) {
         let tree = e.parser.parse(&edited).unwrap().tree;
         let mut seen = BTreeSet::new();
         for expected in &before.answers {
-            if matches!(tree.kind, Expr::Convert(..)) {
+            if tree.target.is_some() {
                 break;
             }
             let Some(key) = stored_key(expected).filter(|k| seen.insert(k.clone())) else {
@@ -423,7 +426,7 @@ fn check_buttons(batch: &[String]) -> (usize, BTreeSet<String>, Vec<String>) {
             let Some(unit) = e.catalog.expression(&key) else {
                 continue;
             };
-            let Some(button) = e.after_amount(&key, &unit, &tree, q, &mut edited) else {
+            let Some(button) = e.after_amount(&key, &unit, &tree.value, q, &mut edited) else {
                 continue;
             };
             let words = without_numbers(q);

@@ -47,7 +47,7 @@ lv | 10 mārciņu uz kvadrātcollu/s uz Pa/s | incompatible_units
 lv | 10 lbf uz kvadrātcollu/s uz Pa/s | incompatible_units
 lv | 10 Pa/s uz mārciņu uz kvadrātcollu/s | incompatible_units
 nb | 10 mg/kg i timen | incompatible_units
-nb | 100 m / (10 s i min) | 100 meters ÷ (10 seconds → minutes)
+nb | 100 m / (10 s i min) | 100 meters ÷ 10 seconds/minute
 pl | 20 EUR / 50 GB na USD/kg | incompatible_units
 pl | 60 obrotów na minutę | 60 revolutions/minute
 pl | 10 metrów na sekundę do kwadratu/s w m/s³ | incompatible_units

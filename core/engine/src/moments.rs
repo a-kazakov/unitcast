@@ -3,7 +3,7 @@ use jiff::{Timestamp, ZonedDateTime, tz::TimeZone};
 use unitcast_catalog::universal_zone;
 use unitcast_evaluator::Evaluator;
 use unitcast_number::{Fraction, One, Precision, Signed, Zero, integer};
-use unitcast_parser::{Expr, NamedZone, Node, Target, UnitPlace};
+use unitcast_parser::{Expr, NamedZone, Node, Target, Tree, UnitPlace};
 
 use jiff::civil::{Date, Time};
 use unitcast_evaluator::PointInTime;
@@ -13,7 +13,7 @@ impl Render<'_> {
         self.engine
             .parser
             .print(
-                &Node::new(kind, Span::default()),
+                &Tree::from(Node::new(kind, Span::default())),
                 &self.request.locale,
                 &*self.engine.shown,
             )
@@ -62,9 +62,9 @@ impl Render<'_> {
         answer.formatted();
         answer.copy(Way::Iso, date.to_string());
         let mut rows = vec![answer];
-        if !matches!(self.tree.kind, Expr::Convert(..)) {
+        if let Some(written) = self.tree.calculation() {
             let now = self.now()?;
-            if matches!(self.tree.kind, Expr::Date(_)) {
+            if matches!(written, Expr::Date(_)) {
                 let days = integer(i64::from(now.date().until(date).ok()?.get_days()));
                 rows.push(self.distance(&days, &self.engine.catalog.day)?);
             }
@@ -122,8 +122,11 @@ impl Render<'_> {
             self.numbers.ungrouped(&integer(stamp.as_second())),
         );
         unix.copy(Way::Number, unix.text.replace('−', "-"));
-        if matches!(self.tree.kind, Expr::Convert(_, Target::Timestamp, _)) {
-            return Some(vec![unix]);
+        match self.tree.target {
+            Some(Target::Timestamp) => return Some(vec![unix]),
+            Some(Target::Date) => return self.dates(at.date(), eval),
+            Some(Target::Time) => return Some(vec![self.clock(at.time())]),
+            _ => {}
         }
         if self.tree.destination().is_some() {
             return Some(vec![self.local_time(at, &point.zone)]);
@@ -133,7 +136,7 @@ impl Render<'_> {
         let universal = self.engine.parser.data.zones.name_of(universal_zone());
         let mut offsets = Vec::new();
         let mut rows = Vec::new();
-        let written = matches!(self.tree.kind, Expr::Moment(t, _) if t == at.datetime());
+        let written = matches!(self.tree.value.kind, Expr::Moment(t, _) if t == at.datetime());
         for (time, zone) in [
             (at.with_time_zone(home), &here),
             (at.clone(), &point.zone),
@@ -149,7 +152,8 @@ impl Render<'_> {
             rows.push(self.local_time(&time, zone));
         }
         self.distances(&mut rows, at, false, eval)?;
-        if !matches!(&self.tree.kind, Expr::Timestamp(n) if matches!(n.kind, Expr::Number(..))) {
+        if !matches!(&self.tree.value.kind, Expr::Timestamp(n) if matches!(n.kind, Expr::Number(..)))
+        {
             rows.push(unix);
         }
         Some(rows)
@@ -214,7 +218,7 @@ mod tests {
             "America/Los_Angeles",
             Rates::parse(include_str!("../../data/corpus/rates-usd.json")).unwrap(),
         );
-        let tree = Node::number(integer(1), Span::default());
+        let tree = Node::number(integer(1), Span::default()).into();
         let render = Render::new(&e, &r, &tree, &[]);
         let zone = e.parser.data.zones.name_of("Asia/Tokyo");
         let at = r

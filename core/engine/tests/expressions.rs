@@ -128,7 +128,6 @@ fn the_surrounding_expression_selects_the_unit() {
     for (query, expected) in [
         ("30m at 100W", "30 minutes × 100 watts"),
         ("$30/h for 30m", "30 USD/hour × 30 minutes"),
-        ("min in 900 decimal", "900 radians → arcminutes → base 10"),
     ] {
         let line = engine(&["en"], "en").answer(query, &request("en")).parsed;
         assert_eq!(line.map(|p| p.text).as_deref(), Some(expected), "{query}");
@@ -186,24 +185,6 @@ fn implicit_conversion_preserves_the_price_and_its_duration() {
     for (target, expected) in [("USD", "15.00 USD"), ("EUR", "14.06 EUR")] {
         let response = e.answer(&format!("$30/h for 30m {target}"), &r);
         assert_eq!(response.answers.first().unwrap().text, expected);
-    }
-}
-
-#[test]
-fn a_final_unit_can_convert_a_result_that_cannot_be_split() {
-    for (query, line) in [
-        ("5 USD in EUR JPY", "5 USD → EUR → JPY"),
-        (
-            "5 °C in °F K",
-            "5 degrees Celsius → degrees Fahrenheit → kelvins",
-        ),
-    ] {
-        let answer = engine(&["en"], "en").answer(query, &request("en"));
-        assert_eq!(
-            answer.parsed.as_ref().map(|p| p.text.as_str()),
-            Some(line),
-            "{query}"
-        );
     }
 }
 
@@ -409,14 +390,6 @@ fn power_targets_and_ambiguous_amounts_follow_the_complete_rate() {
         ("en", "3 people for 2 m² each in square feet", "64.58 ft²"),
         ("en", "1 g every 2 kg for 100 lb", "22.68 g"),
         ("en", "1 min every 5 min for 30 min", "6 min"),
-    ]);
-}
-
-#[test]
-fn grouped_notation_changes_retain_the_amount() {
-    answers(&[
-        ("en", "(2.5 as a fraction) / 2", "1.25"),
-        ("en", "(2026 in roman) / 2", "1,013"),
     ]);
 }
 

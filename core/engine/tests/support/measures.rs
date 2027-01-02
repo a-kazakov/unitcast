@@ -10,10 +10,10 @@ fn substitutions_preserve_the_value_dimension_and_target() {
     let world = World::new(&catalog, &r);
     let meaning = |text: &str| {
         let tree = world.parse(text)?;
-        let Evaluation::Amount(a) = world.eval.evaluate(&tree).ok()? else {
+        let Evaluation::Amount(a) = world.eval.evaluate(&tree.value).ok()? else {
             return None;
         };
-        let target = match a.target {
+        let target = match tree.target {
             Some(Target::Unit(u)) => Some(key(&factors(&u))),
             _ => None,
         };

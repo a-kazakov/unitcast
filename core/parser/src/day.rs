@@ -26,6 +26,16 @@ impl Reader<'_> {
         self.instant(value)?.wrap(|n| Expr::AtZone(n, zone), span)
     }
 
+    /// The date of a moment in its own zone.
+    fn day_of(&mut self, value: Value, span: Span) -> Result<Value> {
+        if value.kind() != Kind::Moment {
+            return Err(incompatible(span));
+        }
+        let mut day = value.wrap(Expr::Day, span)?;
+        day.shape = Shape::of(Kind::Date);
+        Ok(day)
+    }
+
     fn required_zone(&mut self, start: Span) -> Result<NamedZone> {
         self.zone(false)?
             .ok_or_else(|| error(Reason::Syntax, start))
@@ -34,6 +44,21 @@ impl Reader<'_> {
     pub fn day_question(&mut self) -> Result<Option<Value>> {
         if self.has(|p| matches!(p, ZoneDifference)) {
             return self.zone_difference().map(Some);
+        }
+        // The word for the date is also a function of a moment.
+        if self
+            .word()
+            .is_some_and(|w| w.alt.roles().any(|r| matches!(r, (RelativeDay, None))))
+            && self.get(1).is_some_and(|w| w.token.text == "(")
+        {
+            let start = self.span();
+            self.step();
+            self.step();
+            let moment = self.expression(CONVERSION)?;
+            if !self.take(")") {
+                return Err(self.failure(Reason::Syntax));
+            }
+            return self.day_of(moment, self.from(start)).map(Some);
         }
         // Modifiers may surround a place. A following clock instead
         // takes the leading place as its source.
@@ -131,8 +156,7 @@ impl Reader<'_> {
                 value = self.moment_operation(Operator::Add, value, shift)?;
             }
             if now.is_none() || offset.is_none() {
-                let span = value.span();
-                value = self.convert(value, crate::Target::Date, span)?;
+                value = self.day_of(value, self.from(start))?;
             }
         }
         Ok(Some(value))

@@ -5,10 +5,11 @@ use crate::preferences::{code, signed};
 use crate::render::Render;
 use std::collections::BTreeSet;
 use unitcast_catalog::{key, single_id};
-use unitcast_converter::{Expression, Preferences};
-use unitcast_evaluator::{Evaluation, Evaluator, Reason as Failure, factors};
+use unitcast_converter::{Expression, Measured, Preferences};
+use unitcast_evaluator::{Amount, Evaluation, Evaluator, Reason as Failure, factors};
 use unitcast_parser::{
-    AmbiguousWord, Analysis, Expr, Node, ParseError, Parsed, Query, Reading, Target, UnitFactor,
+    AmbiguousWord, Analysis, Expr, Node, ParseError, Parsed, Query, Reading, Target, Tree,
+    UnitFactor,
 };
 
 impl From<Failure> for Reason {
@@ -34,30 +35,68 @@ pub(crate) struct Session<'a> {
     pub target: Vec<&'a AmbiguousWord>,
 }
 
+pub(crate) fn measured<'a>(eval: &'a Evaluator<'_>, amount: &'a Amount) -> Measured<'a> {
+    Measured {
+        conversion: &eval.conversion,
+        value: &amount.value,
+        dimension: &amount.dimension,
+        unit: amount.unit(),
+    }
+}
+
+/// The value of a query, if it has the form that the query asks for.
+pub(crate) fn evaluate(eval: &Evaluator<'_>, tree: &Tree) -> Result<Evaluation, Error> {
+    let error = |reason: Failure, span| Error {
+        reason: reason.into(),
+        span,
+    };
+    let value = eval
+        .evaluate(&tree.value)
+        .map_err(|e| error(e.reason, e.span))?;
+    let shown = match (&value, &tree.target) {
+        (_, None)
+        | (Evaluation::PointInTime(_), Some(Target::Date | Target::Time | Target::Timestamp)) => {
+            Ok(())
+        }
+        (Evaluation::Amount(a), Some(target)) => measured(eval, a)
+            .number_for(target)
+            .map(drop)
+            .map_err(Failure::from),
+        _ => Err(Failure::OutOfDomain),
+    };
+    shown.map_err(|reason| error(reason, tree.span))?;
+    Ok(value)
+}
+
 /// Of all readings, the one that is answered. If none can be calculated, the best of the grammar.
 pub(crate) fn calculable(
     analysis: &Analysis<'_>,
     eval: &Evaluator<'_>,
 ) -> Result<Parsed, ParseError> {
-    analysis.read_matching(|tree| eval.evaluate(tree).is_ok())
+    analysis.read_matching(|tree| evaluate(eval, tree).is_ok())
 }
 
-pub(crate) fn target_units(t: &Target) -> Vec<&[UnitFactor]> {
-    match t {
-        Target::Unit(u) => vec![u],
-        Target::Units(us) => us.iter().map(Vec::as_slice).collect(),
-        _ => vec![],
-    }
+pub(crate) fn target_units(tree: &Tree) -> impl Iterator<Item = &[UnitFactor]> {
+    tree.target
+        .iter()
+        .flat_map(Target::units)
+        .map(Vec::as_slice)
 }
 
-pub(crate) fn written(tree: &Node) -> Vec<&[UnitFactor]> {
+pub(crate) fn written(tree: &Tree) -> Vec<&[UnitFactor]> {
+    let mut units = operands(&tree.value);
+    units.extend(target_units(tree));
+    units
+}
+
+fn operands(tree: &Node) -> Vec<&[UnitFactor]> {
     let mut units = vec![];
     let mut stack = vec![(tree, false)];
     while let Some((node, ready)) = stack.pop() {
         if ready {
             match &node.kind {
                 Expr::Quantity(_, u) | Expr::PerUnit(_, u) => units.push(u.as_slice()),
-                Expr::Convert(_, t, _) => units.extend(target_units(t)),
+                Expr::Angle(_, u, _) => units.push(std::slice::from_ref(u)),
                 _ => {}
             }
         } else {
@@ -68,18 +107,14 @@ pub(crate) fn written(tree: &Node) -> Vec<&[UnitFactor]> {
     units
 }
 
-fn in_target(tree: &Node, span: Span) -> bool {
+fn in_target(tree: &Tree, span: Span) -> bool {
     if tree.destination().is_some_and(|z| z.source == Some(span)) {
         return true;
     }
-    let Expr::Convert(source, t, _) = &tree.kind else {
-        return false;
-    };
     let overlaps = |a: Span, b: Span| a.start < b.end && b.start < a.end;
-    target_units(t)
-        .into_iter()
+    target_units(tree)
         .flatten()
-        .any(|f| !overlaps(f.span, source.span) && overlaps(f.span, span))
+        .any(|f| !overlaps(f.span, tree.value.span) && overlaps(f.span, span))
 }
 
 impl Engine {
@@ -104,7 +139,7 @@ impl Engine {
     }
 
     /// The response to a text and what it means.
-    pub(crate) fn read(&self, text: &str, r: &Request) -> (Response, Option<Node>) {
+    pub(crate) fn read(&self, text: &str, r: &Request) -> (Response, Option<Tree>) {
         let (q, mut prefs) = self.settings(text, r);
         let stopped = || q.is_cancelled();
         let interrupted = || {
@@ -143,7 +178,7 @@ impl Engine {
             }
         };
         let mut parsed = parsed;
-        let result = eval.evaluate(&parsed.tree);
+        let result = evaluate(&eval, &parsed.tree);
         // When a unit is written twice around its number, the explicit
         // spelling can already have resolved its generic suffix.
         let used_spans = written(&parsed.tree)
@@ -177,7 +212,7 @@ impl Engine {
             Err(e) => Response {
                 parsed: Some(session.line(&parsed.tree)),
                 menus: session.menus(None, &[]),
-                ..Response::failure(e.reason.into(), e.span)
+                ..Response::failure(e.reason, e.span)
             },
         };
         if stopped() {
@@ -201,11 +236,13 @@ impl Engine {
 
 impl Session<'_> {
     fn inputs(&self, many: bool) -> Vec<Expression> {
-        let tree = match &self.parsed.tree.kind {
-            Expr::Convert(source, _, _) if many => source,
-            _ => &self.parsed.tree,
+        let tree = &self.parsed.tree;
+        let units = if many {
+            operands(&tree.value)
+        } else {
+            written(tree)
         };
-        written(tree)
+        units
             .into_iter()
             .filter(|u| {
                 u.iter()
@@ -217,7 +254,7 @@ impl Session<'_> {
 
     fn used(&self, inputs: &[Expression], many: bool) -> Vec<String> {
         let mut units = inputs.iter().map(|u| key(u)).collect::<Vec<_>>();
-        if !many && let Expr::Convert(_, Target::Units(us), _) = &self.parsed.tree.kind {
+        if !many && let Some(Target::Units(us)) = &self.parsed.tree.target {
             units.extend(
                 self.engine
                     .unit_keys(&us.iter().map(|u| factors(u)).collect::<Vec<_>>()),

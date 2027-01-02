@@ -429,3 +429,58 @@ fn a_measured_factor_can_supply_either_side_of_a_stated_rate() {
         }
     }
 }
+
+/// Of two equal words the first is the unit of a number that needs one. After an
+/// exponent, a divisor or a factor the amount is complete, so it converts.
+#[test]
+fn a_repeated_word_converts_a_complete_amount() {
+    for codes in [&["en"][..], &["en", "es"], &["am", "en"]] {
+        let reader = engine(codes, "en");
+        for (query, expected) in [
+            ("100 cm^2 in in^2", "15.5 in²"),
+            ("1 m3 in in3", "61,023.74 in³"),
+            ("9.8 m/s^2 in in/s^2", "385.83 in/s²"),
+            ("10 ft / 2 in in", "60 in"),
+            ("72 in / 3 in in", "24 in"),
+            ("30 cm * 3 in in", "35.43 in"),
+            ("5 ft 2 in in in", "62 in"),
+            ("24 / 2 in in in", "0.0833 in"),
+        ] {
+            let answer = reader.answer(query, &request("en"));
+            let text = answer.answers.first().map(|a| a.text.as_str());
+            assert_eq!(text, Some(expected), "{codes:?} {query}");
+        }
+    }
+}
+
+/// In `100 g W minute W hour` the word W first divides and then multiplies. Two
+/// units with a word between them also ask for a count, but only alone.
+#[test]
+fn a_repeated_word_gives_a_rate_and_then_its_duration() {
+    for (code, query) in [
+        ("es", "100 g por minuto por hora"),
+        ("bg", "100 г за минута за час"),
+        ("vi", "100 g cho phút cho giờ"),
+    ] {
+        let answer = engine(&[code], "en").answer(query, &request("en"));
+        let line = answer.parsed.map(|parsed| parsed.text);
+        let expected = "100 grams/minute × 1 hour";
+        assert_eq!(line.as_deref(), Some(expected), "{code} {query}");
+    }
+}
+
+/// A target ends a query. Chains, groups and arguments cannot contain one.
+#[test]
+fn a_target_has_no_place_inside_an_expression() {
+    for (code, query) in [
+        ("en", "1 L in gallons in pints"),
+        ("en", "5 USD in EUR JPY"),
+        ("de", "(5 USD in EUR) * 3"),
+        ("es", "round(10 km en millas)"),
+        ("ko", "(1시간 30분은 몇 분) / 2"),
+    ] {
+        let answer = engine(&[code], code).answer(query, &request(code));
+        let reason = answer.error.map(|error| error.reason);
+        assert_eq!(reason, Some(unitcast::Reason::Syntax), "{code} {query}");
+    }
+}

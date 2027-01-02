@@ -2,8 +2,9 @@
 //! readings. Readings in a target are presented separately as answer rows.
 use crate::{
     Menu, NamedReading,
+    names::with_lengths,
     preferences::{code, usual},
-    session::Session,
+    session::{Session, evaluate},
 };
 use std::{
     borrow::Cow,
@@ -14,19 +15,19 @@ use std::{
 use unitcast_evaluator::units_on_calendar;
 use unitcast_number::{One, finite_decimal};
 use unitcast_parser::{
-    AmbiguousWord, Node, ParsedLine, PrintedWords, Reading, ReadingChoice, UnitPlace,
+    AmbiguousWord, ParsedLine, PrintedWords, Reading, ReadingChoice, Tree, UnitPlace,
 };
 
 // Menu entries normally show only a name or a number. Resolve a whole
 // formula with round-trip unit names only when those labels collide.
 struct Formula<'a> {
-    tree: Cow<'a, Node>,
+    tree: Cow<'a, Tree>,
     short: OnceCell<ParsedLine>,
     full: OnceCell<ParsedLine>,
 }
 
 impl<'a> Formula<'a> {
-    fn new(tree: Cow<'a, Node>) -> Self {
+    fn new(tree: Cow<'a, Tree>) -> Self {
         Self {
             tree,
             short: OnceCell::new(),
@@ -35,7 +36,7 @@ impl<'a> Formula<'a> {
     }
 }
 
-type Formulas<'a> = BTreeMap<*const Node, Option<Rc<Formula<'a>>>>;
+type Formulas<'a> = BTreeMap<*const Tree, Option<Rc<Formula<'a>>>>;
 
 impl Session<'_> {
     pub fn usual(&self, reading: &Reading) -> String {
@@ -94,8 +95,8 @@ impl Session<'_> {
         if *reading == w.selected {
             return Some(Rc::clone(selected));
         }
-        let formula = |tree: Cow<'a, Node>| {
-            self.eval.evaluate(&tree).ok()?;
+        let formula = |tree: Cow<'a, Tree>| {
+            evaluate(&self.eval, &tree).ok()?;
             Some(Rc::new(Formula::new(tree)))
         };
         if let Some(tree) = self.parsed.alternative(w.span, reading) {
@@ -112,7 +113,7 @@ impl Session<'_> {
         });
         let parsed = self
             .analysis
-            .with_matching_choices(choices, |tree| self.eval.evaluate(tree).is_ok())
+            .with_matching_choices(choices, |tree| evaluate(&self.eval, tree).is_ok())
             .ok()?;
         formula(Cow::Owned(parsed.tree))
     }
@@ -137,7 +138,7 @@ impl Session<'_> {
                 .text
                 .clone()
         };
-        let on_calendar = units_on_calendar(&self.parsed.tree)
+        let on_calendar = units_on_calendar(&self.parsed.tree.value)
             .into_iter()
             .map(|u| u.span)
             .collect::<BTreeSet<_>>();
@@ -175,7 +176,7 @@ impl Session<'_> {
                         if matches!(reading, Reading::Word(_)) {
                             let line = formula.full.get().unwrap_or_else(|| {
                                 formula.short.get_or_init(|| {
-                                    let tree = self.eval.with_lengths(&formula.tree);
+                                    let tree = with_lengths(&self.eval, &formula.tree);
                                     self.engine.parser.print(
                                         &tree,
                                         &self.q.locale,

@@ -1,4 +1,5 @@
-//! A target can precede its amount or interval.
+//! In a question the target can precede its amount or interval. Only the
+//! start symbol reads these forms, so each of them gives a complete query.
 use crate::{algebra::*, grammar::Reader, search::Result, *};
 use Production::*;
 use unitcast_number::One;
@@ -16,7 +17,7 @@ impl Reader<'_> {
     }
     // A powered unit may be the amount or the target. A divisor between
     // two bare powered units asks how many of the first fit in the second.
-    fn powered_question(&mut self) -> Result<Value> {
+    fn powered_question(&mut self) -> Result<Request> {
         let start = self.span();
         let first = self
             .unit_after(0)
@@ -62,24 +63,48 @@ impl Reader<'_> {
             self.target(one, explicit)
         }
     }
-    pub fn question(&mut self) -> Result<Option<Value>> {
+    /// A unit before its divisor measures the amount that follows.
+    pub fn unit_first(&mut self) -> Result<Option<Value>> {
+        let inverted = |w: crate::grammar::WordAt<'_>| {
+            w.alt.has(|p| matches!(p, UnitFirst)) && !w.alt.has(|p| matches!(p, Production::Target))
+        };
+        let Some(unit) = self.unit().filter(|unit| {
+            unit.reading.count.is_one() && unit.reading.factors.iter().any(|(_, n)| *n > 0)
+        }) else {
+            return Ok(None);
+        };
+        if !self.get(1).is_some_and(inverted) {
+            return Ok(None);
+        }
+        let span = self.span();
+        self.step();
+        self.step();
+        let amount = self.expression(PHRASE)?;
+        self.per_unit(amount, self.spelled(unit, span, -1))
+            .map(Some)
+    }
+    /// The rest of a query after its first operand.
+    fn rest(&mut self, first: Value) -> Result<Option<Request>> {
+        let value = self.continue_expression(0, first, CONVERSION, false)?;
+        self.conversion(value).map(Some)
+    }
+    pub fn question(&mut self) -> Result<Option<Request>> {
+        if let Some(answer) = self.requested()? {
+            return Ok(Some(answer));
+        }
+        // A unit before a product sign means one of it and is not a target.
+        let (at, penalty) = (self.at, self.penalty);
+        let factor = self.single_factor()?.is_some();
+        (self.at, self.penalty) = (at, penalty);
+        if factor {
+            return Ok(None);
+        }
         if self.unit().is_none() && self.unit_after(0).is_some() && self.get(2).is_some() {
             return self.powered_question().map(Some);
         }
         let start = self.span();
         let asking = self.has(|r| matches!(r, UnitQuestion))
             && self.has(|r| matches!(r, Production::Target));
-        // A range can start a group with a question naming its unit.
-        let grouped_range = asking
-            && self
-                .at
-                .checked_sub(1)
-                .and_then(|i| self.words.get(i))
-                .is_some_and(|opening| opening.token.text == "(")
-            && self.has_at(2, |p| matches!(p, RangeStart));
-        if asking && self.at != 0 && !grouped_range {
-            return Err(self.failure(Reason::Syntax));
-        }
         if asking && self.has_at(1, |p| matches!(p, Production::Target)) {
             self.step();
             self.step();
@@ -87,9 +112,11 @@ impl Reader<'_> {
                 && self.has_at(1, |p| matches!(p, Production::Target))
                 && self.get(2).is_some_and(|w| w.alt.unit.is_some())
             {
-                return self.implied_one().map(Some);
+                let one = self.implied_one()?;
+                return self.rest(one);
             }
-            return self.expression(CONVERSION).map(Some);
+            let value = self.expression(CONVERSION)?;
+            return self.conversion(value).map(Some);
         }
         let offset = usize::from(asking);
         let Some(unit) = self
@@ -108,24 +135,12 @@ impl Reader<'_> {
         let range = separator.alt.has(|p| matches!(p, RangeStart | RangeEnd));
         let inverted = separator.alt.has(|p| matches!(p, UnitFirst));
         let explicit = separator.alt.has(|p| matches!(p, Production::Target));
-        // Only the first phrase can ask a question with a leading
-        // target. An ordinary conversion after a value can be grouped.
-        if self.at != 0
-            && !grouped_range
-            && (explicit
-                || separator.token.text == "/"
-                || range
-                || separator.alt.multiple && self.converts(separator.token))
-        {
-            return Err(self.failure(Reason::Syntax));
-        }
         let division =
             separator.token.text == "/" || separator.alt.has(|p| matches!(p, UnitQuestion));
         let after = self.get(offset.saturating_add(2));
         // An article or attached conversion particle can divide two
         // bare units when they are not convertible to one another.
-        if self.at == 0
-            && !asking
+        if !asking
             && (separator.alt.has(|p| matches!(p, ImpliedOne))
                 || separator.alt.has(|p| matches!(p, JoinUnits)) && after.is_some_and(|w| !w.space))
             && self.converts(separator.token)
@@ -147,7 +162,8 @@ impl Reader<'_> {
                     u
                 })
                 .collect();
-            return self.per_unit(one, below).map(Some);
+            let rate = self.per_unit(one, below)?;
+            return self.rest(rate);
         }
         // A question may specify a compound target before the whole
         // amount. The unit following its join then belongs to the target.
@@ -214,8 +230,7 @@ impl Reader<'_> {
         {
             return Err(self.failure(Reason::Syntax));
         }
-        if self.at == 0
-            && !asking
+        if !asking
             && division
             && after.is_some_and(|w| w.alt.unit.is_some())
             && self.has_at(3, |p| matches!(p, Production::Target))
@@ -293,15 +308,12 @@ impl Reader<'_> {
                 return self.target(amount, false).map(Some);
             }
         }
+        if inverted {
+            let value = self.expression(CONVERSION)?;
+            return self.conversion(value).map(Some);
+        }
         let span = self.span();
         self.step();
-        if inverted {
-            self.step();
-            let amount = self.expression(PHRASE)?;
-            return self
-                .per_unit(amount, self.spelled(unit, span, -1))
-                .map(Some);
-        }
         // An article that also asks for a unit can itself separate
         // the target from the bare name that supplies the amount.
         let asks_one = asking
@@ -369,7 +381,8 @@ impl Reader<'_> {
                 false,
                 &Fraction::one(),
             )?;
-            return self.binary(Operator::Divide, one, source).map(Some);
+            let quotient = self.binary(Operator::Divide, one, source)?;
+            return self.rest(quotient);
         }
         let target = crate::Target::Unit(units);
         self.convert(source, target, self.from(start))

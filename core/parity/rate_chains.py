@@ -82,13 +82,6 @@ for i, prefix in enumerate(("", "kilo", "mega", "giga")):
 
 
 def combine(a, op, b):
-    if op == "→":
-        if a[1:3] == b[1:3]:
-            return a
-        a = combine((F(1), 0, 0, 0), "÷", a)
-        if a[1:3] == b[1:3]:
-            return a
-        raise ValueError
     if op in ("+", "−"):
         if a[1:3] != b[1:3]:
             raise ValueError
@@ -99,8 +92,8 @@ def combine(a, op, b):
 
 def calculate(line):
     # A unit slash binds inside a quantity. Ordinary division has the
-    # same precedence as multiplication, including a converted ratio.
-    precedence = {"→": 0, "+": 1, "−": 1, "×": 2, "÷": 2, "/": 3}
+    # same precedence as multiplication.
+    precedence = {"+": 1, "−": 1, "×": 2, "÷": 2, "/": 3}
     stream = iter(re.findall(r"asin\(1\)|[0-9.]+|[A-Za-z]+|\S", line))
     token = next(stream)
 
@@ -215,7 +208,7 @@ def rate_chain(req, new):
         return Counter(re.findall(r"\d+(?:\.\d+)?|[a-zA-Z]+", s))
 
     expected = inventory(" ".join(TERMS[t] for t in re.findall(TERM, text)))
-    printed = inventory(line.replace(" → radians", ""))
+    printed = inventory(line.replace("asin(1) radians", "asin(1)"))
     if not expected <= printed or not printed - expected <= Counter(
         {"1": text.count("usd/year")}
     ):
@@ -226,7 +219,7 @@ def rate_chain(req, new):
     try:
         if line.startswith(NOW + " + "):
             return timestamp(calculate(line.removeprefix(NOW + " + ")), answers)
-        value = calculate(line.replace(" → radians", ""))
+        value = calculate(line.replace("asin(1) radians", "asin(1)"))
         angular = any(a["key"] == "revolution/minute" for a in answers)
         return all(correct(value, a, angular) for a in answers)
     except (KeyError, ValueError, ArithmeticError, TypeError):

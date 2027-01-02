@@ -4,7 +4,7 @@ use std::{
     ops::{Deref, Mul},
 };
 use unitcast_number::{Fraction, One, ToPrimitive, Zero, integer};
-use unitcast_parser::{CatalogUnit, Dimension, RateShape};
+use unitcast_parser::{CatalogUnit, Dimension, RateShape, UnitFactor};
 
 pub type Factor = (String, i32);
 
@@ -506,6 +506,20 @@ pub fn single_id(id: &str) -> Option<&str> {
         && count.bytes().all(|b| b.is_ascii_digit())
         && count.bytes().any(|b| b != b'0'))
     .then_some(single)
+}
+
+/// The units of a parsed expression, with their written counts.
+pub fn factors(unit: &[UnitFactor]) -> Vec<Factor> {
+    unit.iter()
+        .map(|u| {
+            let id = if u.count.is_one() {
+                u.id.clone()
+            } else {
+                format!("{} {}", u.count, u.id)
+            };
+            (id, u.exponent)
+        })
+        .collect()
 }
 
 pub fn factors_of(text: &str) -> Option<Vec<Factor>> {

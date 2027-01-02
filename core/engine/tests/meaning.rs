@@ -9,12 +9,13 @@ use std::collections::{BTreeSet, HashSet};
 use unitcast::{Answer, Kind, Reason, Request};
 use unitcast_catalog::{Catalog, Language, key};
 use unitcast_evaluator::{Evaluation, Evaluator, factors};
-use unitcast_parser::{Expr, Node, ParseError, Parsed, Parser, Query, Reading, Target, UnitFactor};
+use unitcast_parser::{ParseError, Parsed, Parser, Query, Reading, Target, Tree, UnitFactor};
 #[path = "support/engines.rs"]
 pub mod engines;
 #[path = "support/language_rows.rs"]
 mod localized;
 mod support;
+use support::with_lengths;
 
 struct World {
     c: Catalog,
@@ -66,7 +67,7 @@ impl World {
             self.r.zones.as_ref(),
         )
     }
-    fn print(&self, n: &Node, hour24: bool) -> String {
+    fn print(&self, n: &Tree, hour24: bool) -> String {
         let mut locale = self.r.locale.clone();
         locale.hour24 = hour24;
         self.p.print(n, &locale, &self.shown).text
@@ -109,7 +110,7 @@ fn readings(p: &Parsed) -> String {
 }
 
 /// The name after the last arrow has to fit the answer. A new kind of target needs a line here.
-fn describes(target: &Target, name: &str, result: &Evaluation, answer: &Answer) -> bool {
+fn describes(target: &Target, name: &str, answer: &Answer) -> bool {
     let units = |u: &[UnitFactor]| key(&factors(u));
     match target {
         Target::Unit(u) => answer.units.contains(&units(u)),
@@ -118,8 +119,8 @@ fn describes(target: &Target, name: &str, result: &Evaluation, answer: &Answer) 
             let sets = |key: &String| key.contains('+');
             answer.units.iter().all(|u| sets(u) || asked.contains(u))
         }
-        Target::Date => matches!(result, Evaluation::Date(_)) && answer.kind == Kind::Date,
-        Target::Time => matches!(result, Evaluation::Time(_)) && answer.kind == Kind::Time,
+        Target::Date => answer.kind == Kind::Date,
+        Target::Time => answer.kind == Kind::Time,
         Target::Percent => answer.kind == Kind::Percent && answer.text.ends_with(name),
         Target::NumberBase(radix) => {
             name.ends_with(&radix.to_string())
@@ -143,7 +144,6 @@ fn describes(target: &Target, name: &str, result: &Evaluation, answer: &Answer) 
 fn what_stands_after_the_last_arrow_describes_the_first_answer() {
     let world = World::new(&["en"]);
     let engine = support::engine(&["en"], "en");
-    let eval = world.eval();
     let mut kinds = HashSet::new();
     let mut failures = vec![];
     let searches = include_str!("../../data/corpus/parity.txt")
@@ -159,12 +159,12 @@ fn what_stands_after_the_last_arrow_describes_the_first_answer() {
             continue;
         };
         let tree = world.parse(&q).unwrap().tree;
-        let Expr::Convert(_, target, _) = &tree.kind else {
+        let Some(target) = &tree.target else {
             continue;
         };
         let (_, name) = line.text.rsplit_once(" → ").unwrap();
         kinds.insert(std::mem::discriminant(target));
-        if !describes(target, name, &eval.evaluate(&tree).unwrap(), first) {
+        if !describes(target, name, first) {
             failures.push(format!("{q}: {} gave {}", line.text, first.text));
         }
     }
@@ -203,11 +203,11 @@ fn corpus_meanings_readings_and_printed_trees() {
                 failures.push(format!("{q}: {} vs {order}", readings(&p)))
             }
         }
-        let shown = eval.with_lengths(&p.tree);
+        let shown = with_lengths(&eval, &p.tree);
         let same = |text: &str| {
             world
                 .parse(text)
-                .is_ok_and(|a| eval.with_lengths(&a.tree).same_meaning(&shown))
+                .is_ok_and(|a| with_lengths(&eval, &a.tree).same_meaning(&shown))
         };
         if let Some(text) = row["parsed"].as_str()
             && !same(text)
@@ -219,7 +219,7 @@ fn corpus_meanings_readings_and_printed_trees() {
             if !same(&line)
                 || !world
                     .parse(&line)
-                    .is_ok_and(|p| world.print(&eval.with_lengths(&p.tree), clock) == line)
+                    .is_ok_and(|p| world.print(&with_lengths(&eval, &p.tree), clock) == line)
             {
                 failures.push(format!("{q}: printed {line}"))
             }
@@ -233,7 +233,7 @@ fn corpus_meanings_readings_and_printed_trees() {
         failures.iter().take(18).collect::<Vec<_>>()
     );
     assert!(stated >= 29);
-    assert_eq!((printed, deferred), (3264, 51));
+    assert_eq!((printed, deferred), (3253, 51));
 }
 
 #[path = "support/stream.rs"]
@@ -292,11 +292,11 @@ fn random_words_print_without_changing_meaning() {
             .concat(),
         };
         if let Ok(p) = w.parse(&q) {
-            let shown = eval.with_lengths(&p.tree);
+            let shown = with_lengths(&eval, &p.tree);
             let line = w.print(&shown, false);
             let means = |text: &str| {
                 w.parse(text)
-                    .is_ok_and(|t| eval.with_lengths(&t.tree).same_meaning(&shown))
+                    .is_ok_and(|t| with_lengths(&eval, &t.tree).same_meaning(&shown))
             };
             // The app can replace a full name that denotes something
             // else in this expression by an unambiguous spelling.
@@ -346,14 +346,14 @@ fn random_formulas_preserve_the_quantity_or_moment() {
         }
         q.push_str(stream.pick(&terms));
         let Ok(p) = w.parse(&q) else { continue };
-        let Ok(value) = eval.evaluate(&p.tree) else {
+        let Ok(value) = eval.evaluate(&p.tree.value) else {
             continue;
         };
-        let line = w.print(&eval.with_lengths(&p.tree), false);
+        let line = w.print(&with_lengths(&eval, &p.tree), false);
         let again = w
             .parse(&line)
             .ok()
-            .and_then(|p| eval.evaluate(&p.tree).ok());
+            .and_then(|p| eval.evaluate(&p.tree.value).ok());
         let ok = match (value, again) {
             (Evaluation::Date(a), Some(Evaluation::Date(b))) => a == b,
             (Evaluation::Time(a), Some(Evaluation::Time(b))) => a == b,
@@ -387,8 +387,8 @@ fn parse_and_print_at_the_limits() {
         (format!("{long_list} in cups"), None),
         (long_list, None),
         ("8 oz / 3 oz * ".repeat(40) + "2", None),
-        (format!("5{} 5", " in".repeat(120)), Some(MissingOperator)),
-        (repeated("in", 120, " "), None),
+        (format!("5{} 5", " in".repeat(120)), Some(Syntax)),
+        (repeated("in", 120, " "), Some(Syntax)),
         (format!("5 {}", repeated("oz", 120, "/")), Some(TooComplex)),
         (format!("5 {}", repeated("oz", 15, "/")), None),
         (format!("{}8 oz{}", "(".repeat(30), ")".repeat(30)), None),
@@ -476,22 +476,6 @@ fn api_limits_are_reported_in_utf16() {
     let error = engine.answer(&text, &r).error.unwrap();
     assert_eq!(error.reason, Reason::TooComplex);
     assert_eq!(error.span.end, 20_002);
-}
-
-#[test]
-fn repeated_targets_retain_the_explicit_conversions() {
-    let w = World::new(&["en", "ko", "de"]);
-    let tree = w.parse(&repeated("in", 120, " ")).unwrap().tree;
-    let line = w.p.print(&tree, &w.r.locale, &w.shown);
-    assert_eq!(line.text, "1 inch".to_owned() + &" → inches".repeat(59));
-    assert_eq!(line.segments[2].source, unitcast::Span { start: 6, end: 8 });
-    assert_eq!(
-        line.segments.last().unwrap().source,
-        unitcast::Span {
-            start: 354,
-            end: 359
-        }
-    );
 }
 
 #[path = "support/brackets.rs"]

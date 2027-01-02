@@ -35,7 +35,7 @@ now for 3 zorks	IncompatibleUnits: now for 3 zorks
 2 zorks for 2 / 1.5 zorks	2 zorks × (2 ÷ 1.5 zorks)
 2 zorks + 2 zorks for 2	2 zorks + 2 zorks ÷ 2
 3 zorks for 5 blips/zork / 1/3	3 zorks × (5 blips/zork ÷ 1 ÷ 3)
-5 blips/zork in blips/zork for 2 zorks	(5 blips/zork → blips/zork) × 2 zorks
+5 blips/zork in blips/zork for 2 zorks	Syntax: for
 5 blips/zork for 5 blips/zork per 3 zorks	5 blips/zork ÷ 5 blips/zork ÷ 3 zorks
 3 zorks for 5 blips/zork for 2 zorks	3 zorks ÷ (5 blips/zork × 2 zorks)
 ¤3 each for 5	5 × 3 FRB

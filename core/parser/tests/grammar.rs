@@ -269,7 +269,7 @@ fn source_spans() {
     let p = parser();
     let node = p.parse(&query(" 5 blips/zork * ( 3 + 4 )")).unwrap().tree;
     assert_eq!(node.span, Span { start: 1, end: 23 });
-    let Expr::Binary(_, left, right) = node.kind else {
+    let Expr::Binary(_, left, right) = node.value.kind else {
         panic!()
     };
     assert_eq!(left.span, Span { start: 1, end: 13 });
@@ -303,8 +303,8 @@ fn angles() {
         ("sine(pi)", Some((0, 4)), "sine(pi twirls)"),
         ("sine(1 whirl)", None, "sine(1 whirl)"),
         ("arcsine(1)", None, "arcsine(1)"),
-        ("arcsine(1) + 1", None, "(arcsine(1) → twirls) + 1"),
-        ("arcsine(1) / pi", None, "(arcsine(1) → whirls) ÷ pi"),
+        ("arcsine(1) + 1", None, "arcsine(1) twirls + 1"),
+        ("arcsine(1) / pi", None, "arcsine(1) whirls ÷ pi"),
         ("5 -> twirls", None, "5 whirls → twirls"),
         ("5 -> twirls", Some((1, 1)), "5 twirls → twirls"),
     ] {
@@ -335,15 +335,8 @@ fn line_format() {
     let print = |kind, full| {
         let mut q = query("");
         q.locale.hour24 = full;
-        p.print(
-            &Node {
-                span: Span::default(),
-                kind,
-            },
-            &q.locale,
-            &World,
-        )
-        .text
+        p.print(&Node::new(kind, Span::default()).into(), &q.locale, &World)
+            .text
     };
     let zone = NamedZone {
         source: None,
@@ -382,10 +375,9 @@ fn line_format() {
         (Target::NumberBase(7), "5 → base 7"),
         (Target::Timestamp, "5 → unix"),
     ] {
-        assert_eq!(
-            print(Expr::Convert(Box::new(number("5")), target, false), false),
-            expected
-        )
+        let mut tree = Tree::from(number("5"));
+        tree.target = Some(target);
+        assert_eq!(p.print(&tree, &query("").locale, &World).text, expected)
     }
     assert_eq!(print(number("1.25e6").kind, false), "1,250,000");
     assert_eq!(print(number("1e500").kind, false), "1e500");

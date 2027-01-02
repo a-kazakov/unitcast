@@ -295,7 +295,6 @@ asin(1) over 1.5 years over 2/7 months for 5 usd/mo for 1 month for (1 usd + 2 e
 asin(1) over 1/52 year * 1 month * 3 days over 2/7 months
 asin(1) over 2/7 months * usd/year in 1 month over 5 usd/mo for 2 h
 asin(1) over 20 eur in 2/7 months * 1/52 year per (1 month + 3 days) for 2 h
-asin(1) over 5 usd/mo in usd/year over (1 usd + 2 eur)/mo
 asin(1) per 1.5 years / 3 days over 0.5 month over 0.5 month in 1/52 year
 now + 3 days for 0.5 month over 1 decade * asin(1)
 usd/year * 0.5 month for 20 eur / 2/7 months per 5 usd/mo
@@ -309,4 +308,3 @@ usd/year in 20 eur over 2 h - 3 days
 usd/year in 20 eur over 2 h per 5 usd/mo
 usd/year in 20 eur per 0.5 month per usd/year for 5 usd/mo per 1 month
 usd/year in 3 days for 5 usd/mo for usd/year * (1 month + 3 days)
-usd/year in usd/year over (1 usd + 2 eur)/mo
