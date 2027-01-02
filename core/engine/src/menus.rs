@@ -5,10 +5,37 @@ use crate::{
     preferences::{code, usual},
     session::Session,
 };
-use std::collections::{BTreeMap, BTreeSet};
+use std::{
+    borrow::Cow,
+    cell::OnceCell,
+    collections::{BTreeMap, BTreeSet},
+    rc::Rc,
+};
 use unitcast_evaluator::units_on_calendar;
 use unitcast_number::{One, finite_decimal};
-use unitcast_parser::{AmbiguousWord, ParsedLine, PrintedWords, Reading, ReadingChoice, UnitPlace};
+use unitcast_parser::{
+    AmbiguousWord, Node, ParsedLine, PrintedWords, Reading, ReadingChoice, UnitPlace,
+};
+
+// Menu entries normally show only a name or a number. Resolve a whole
+// formula with round-trip unit names only when those labels collide.
+struct Formula<'a> {
+    tree: Cow<'a, Node>,
+    short: OnceCell<ParsedLine>,
+    full: OnceCell<ParsedLine>,
+}
+
+impl<'a> Formula<'a> {
+    fn new(tree: Cow<'a, Node>) -> Self {
+        Self {
+            tree,
+            short: OnceCell::new(),
+            full: OnceCell::new(),
+        }
+    }
+}
+
+type Formulas<'a> = BTreeMap<*const Node, Option<Rc<Formula<'a>>>>;
 
 impl Session<'_> {
     pub fn usual(&self, reading: &Reading) -> String {
@@ -57,34 +84,24 @@ impl Session<'_> {
         self.q.locale.with_numbers_of(&name, true)
     }
 
-    fn formula(
-        &self,
+    fn formula<'a>(
+        &'a self,
         w: &AmbiguousWord,
         reading: &Reading,
-        displayed: Option<&ParsedLine>,
-        names: &[&AmbiguousWord],
-        lines: &mut BTreeMap<*const unitcast_parser::Node, Option<ParsedLine>>,
-    ) -> Option<ParsedLine> {
+        selected: &Rc<Formula<'a>>,
+        alternatives: &mut Formulas<'a>,
+    ) -> Option<Rc<Formula<'a>>> {
         if *reading == w.selected {
-            return Some(
-                displayed
-                    .cloned()
-                    .unwrap_or_else(|| self.line(&self.parsed.tree)),
-            );
+            return Some(Rc::clone(selected));
         }
-        let formula = |tree: &unitcast_parser::Node| {
-            self.eval.evaluate(tree).ok()?;
-            Some(
-                names
-                    .iter()
-                    .fold(self.line(tree), |line, w| self.rename(&line, w)),
-            )
+        let formula = |tree: Cow<'a, Node>| {
+            self.eval.evaluate(&tree).ok()?;
+            Some(Rc::new(Formula::new(tree)))
         };
         if let Some(tree) = self.parsed.alternative(w.span, reading) {
-            // A consistent reading of repeated words shares a single tree.
-            return lines
+            return alternatives
                 .entry(std::ptr::from_ref(tree))
-                .or_insert_with(|| formula(tree))
+                .or_insert_with(|| formula(Cow::Borrowed(tree)))
                 .clone();
         }
         let mut choices = self.q.choices.clone();
@@ -93,20 +110,33 @@ impl Session<'_> {
             span: w.span,
             reading: reading.clone(),
         });
-        formula(
-            &self
-                .analysis
-                .with_matching_choices(choices, |tree| self.eval.evaluate(tree).is_ok())
-                .ok()?
-                .tree,
-        )
+        let parsed = self
+            .analysis
+            .with_matching_choices(choices, |tree| self.eval.evaluate(tree).is_ok())
+            .ok()?;
+        formula(Cow::Owned(parsed.tree))
     }
 
     pub fn menus(&self, displayed: Option<&ParsedLine>, names: &[&AmbiguousWord]) -> Vec<Menu> {
         if self.source.is_empty() {
             return vec![];
         }
-        let mut lines = BTreeMap::new();
+        let selected = Rc::new(Formula {
+            full: displayed.cloned().map(OnceCell::from).unwrap_or_default(),
+            ..Formula::new(Cow::Borrowed(&self.parsed.tree))
+        });
+        let mut alternatives = BTreeMap::new();
+        let full_text = |formula: &Formula<'_>| {
+            formula
+                .full
+                .get_or_init(|| {
+                    names.iter().fold(self.line(&formula.tree), |line, word| {
+                        self.rename(&line, word)
+                    })
+                })
+                .text
+                .clone()
+        };
         let on_calendar = units_on_calendar(&self.parsed.tree)
             .into_iter()
             .map(|u| u.span)
@@ -137,11 +167,22 @@ impl Session<'_> {
                     }
                     let mut name = self.name(reading, calendar);
                     if formulas {
-                        let Some(line) = self.formula(word, reading, displayed, names, &mut lines)
+                        let Some(formula) =
+                            self.formula(word, reading, &selected, &mut alternatives)
                         else {
                             continue;
                         };
                         if matches!(reading, Reading::Word(_)) {
+                            let line = formula.full.get().unwrap_or_else(|| {
+                                formula.short.get_or_init(|| {
+                                    let tree = self.eval.with_lengths(&formula.tree);
+                                    self.engine.parser.print(
+                                        &tree,
+                                        &self.q.locale,
+                                        &self.engine.shown,
+                                    )
+                                })
+                            });
                             name = line
                                 .segment_of(span)
                                 .and_then(|s| s.printed.text(&line.text))
@@ -149,7 +190,7 @@ impl Session<'_> {
                                 .into();
                         }
                         clear &= !name.is_empty() && pieces.insert(name.clone());
-                        full.push(line.text);
+                        full.push(formula);
                     }
                     options.push(NamedReading {
                         reading: code(reading),
@@ -157,8 +198,8 @@ impl Session<'_> {
                     });
                 }
                 if !clear {
-                    for (item, text) in options.iter_mut().zip(full) {
-                        item.name = text
+                    for (item, formula) in options.iter_mut().zip(full) {
+                        item.name = full_text(&formula)
                     }
                 }
                 (options.len() > 1).then(|| Menu {

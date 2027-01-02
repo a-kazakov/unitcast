@@ -121,8 +121,8 @@ pub struct Segment {
     pub printed: Span,
     pub source: Span,
 }
-use std::ops::{Add, Mul, Neg, Sub};
-use unitcast_number::{CheckedDiv, One};
+use std::ops::{Add, Neg, Sub};
+use unitcast_number::One;
 impl Span {
     pub fn union(self, other: Self) -> Self {
         Self {
@@ -183,17 +183,23 @@ impl Node {
     /// Fold only expressions over plain numbers. Bound the size of all
     /// intermediates independently of the evaluator's larger result limits.
     pub fn folded(&self) -> Option<Fraction> {
+        self.fold_with(Self::folded)
+    }
+    pub(crate) fn fold_with(
+        &self,
+        mut child: impl FnMut(&Self) -> Option<Fraction>,
+    ) -> Option<Fraction> {
         let result = match &self.kind {
             Expr::Number(n, _) => n.clone(),
-            Expr::Negate(x) => x.folded()?.neg(),
+            Expr::Negate(x) => child(x)?.neg(),
             Expr::Binary(operator, l, r) => {
-                let a = l.folded()?;
-                let b = r.folded()?;
+                let a = child(l)?;
+                let b = child(r)?;
                 match operator {
                     Operator::Add => a.add(b),
                     Operator::Subtract => a.sub(b),
-                    Operator::Multiply => a.mul(b),
-                    Operator::Divide => a.checked_div(&b)?,
+                    Operator::Multiply => unitcast_number::product(&a, &b),
+                    Operator::Divide => unitcast_number::quotient(&a, &b)?,
                     Operator::Power => return None,
                 }
             }

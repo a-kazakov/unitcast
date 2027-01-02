@@ -1,8 +1,8 @@
 use super::*;
 use crate::families::{Family, Uses, single};
-use std::ops::{Mul, Sub};
+use std::ops::Sub;
 use unitcast_catalog::{Catalog, Conversion, Turning, key, policy};
-use unitcast_number::{CheckedDiv, One, Signed, ToPrimitive};
+use unitcast_number::{One, Signed, ToPrimitive, Zero, product, quotient};
 use unitcast_parser::score;
 
 /// A ratio can have the same physical dimension as a named quantity.
@@ -178,21 +178,25 @@ impl Ranking<'_> {
     fn number(&self, form: &Form) -> Option<Row> {
         let source = self.source.as_ref().map_or(&[][..], Form::first);
         let expr = form.first();
-        let value = self
-            .amount
-            .value
-            .clone()
-            .mul(self.conversion.turn_factor(source, expr)?);
+        let value = product(
+            &self.amount.value,
+            &self.conversion.turn_factor(source, expr)?,
+        );
         if form.units.len() > 1 {
             return split(&self.conversion, &value, &form.units);
         }
         let factor = self.conversion.factor_of(expr)?;
         let value = if form.dimension == self.amount.dimension {
-            value.sub(self.conversion.zero_of(expr))
+            let zero = self.conversion.zero_of(expr);
+            if zero.is_zero() {
+                value
+            } else {
+                value.sub(zero)
+            }
         } else {
-            Fraction::one().checked_div(&value)?
-        }
-        .checked_div(&factor)?;
+            quotient(&Fraction::one(), &value)?
+        };
+        let value = quotient(&value, &factor)?;
         Some(Row {
             key: key(expr),
             negative: value.is_negative(),
@@ -221,9 +225,10 @@ impl Ranking<'_> {
         {
             return None;
         }
-        self.conversion
-            .factor_of(a.first())?
-            .checked_div(&self.conversion.factor_of(b.first())?)
+        quotient(
+            &self.conversion.factor_of(a.first())?,
+            &self.conversion.factor_of(b.first())?,
+        )
     }
     fn shifted(&self, a: &Form, b: &Form) -> bool {
         fn power(s: &str) -> bool {

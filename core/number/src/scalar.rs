@@ -245,8 +245,7 @@ impl Function {
 }
 
 pub(crate) fn over(a: &Fraction, b: &Fraction) -> Calc<Fraction> {
-    use crate::CheckedDiv;
-    a.checked_div(b).ok_or(OutOfDomain)
+    crate::quotient(a, b).ok_or(OutOfDomain)
 }
 
 impl Value {
@@ -303,6 +302,7 @@ impl Value {
     pub(crate) fn binary(&self, rhs: &Self, op: Op) -> Calc<Self> {
         use Value::{Finite, Infinity};
         match op {
+            Op::Add | Op::Sub if rhs.is_zero() => Ok(self.clone()),
             Op::Add => match (self, rhs) {
                 (Finite(a, b), Finite(c, d)) => Ok(Finite(a.add(c), b.add(d))),
                 (Infinity(x), Infinity(y)) if x != y => Err(Undefined),
@@ -312,7 +312,7 @@ impl Value {
             Op::Sub => self.binary(&rhs.negated(), Op::Add),
             Op::Mul => match (self, rhs) {
                 (Finite(a, b), Finite(c, d)) if b.is_zero() && d.is_zero() => {
-                    Ok(Self::of(a.mul(c)))
+                    Ok(Self::of(crate::product(a, c)))
                 }
                 (Finite(a, b), Finite(c, d)) => {
                     Ok(Finite(a.mul(c).sub(b.mul(d)), a.mul(d).add(b.mul(c))))
