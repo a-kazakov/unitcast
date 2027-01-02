@@ -140,7 +140,7 @@ private fun QueryChoice(query: String, isChosen: Boolean, onChange: (Boolean) ->
         Text(
             stringResource(R.string.with_last_query, BidiFormatter.getInstance().unicodeWrap(query)),
             Modifier.padding(end = SidePadding),
-            maxLines = 2,
+            maxLines = 3,
             overflow = TextOverflow.Ellipsis,
             style = MaterialTheme.typography.bodyMedium,
         )
