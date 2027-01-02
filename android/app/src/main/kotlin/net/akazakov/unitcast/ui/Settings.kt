@@ -52,14 +52,20 @@ import java.util.Locale
 
 private const val TURN_MILLIS = 1_000
 
-/** The active languages, which the user can change, facts about the app, and the way to the page about it. */
+/**
+ * The active languages, which the user can change, facts about the app, and the way to the page about it. A long press
+ * on the on-device model is [onAttempts].
+ */
 @Composable
 internal fun SettingsScreen(
     state: SettingsState?,
     onLanguagesChange: (List<String>) -> Unit,
     onUpdateRates: () -> Unit,
+    onUseModel: (Boolean) -> Unit,
+    onDownloadModel: () -> Unit,
     onAddLanguage: () -> Unit,
     onAbout: () -> Unit,
+    onAttempts: () -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -90,7 +96,15 @@ internal fun SettingsScreen(
                 )
             }
             if (canAdd) item { AddRow(Position(rows - 1, rows), onAddLanguage) }
-            item { Facts(state, onUpdateRates, onAbout, Modifier.padding(vertical = 24.dp)) }
+            item {
+                Facts(
+                    state,
+                    onUpdateRates,
+                    onAbout,
+                    Modifier.padding(vertical = 24.dp),
+                    model = { ModelRow(state, onUseModel, onDownloadModel, onAttempts, it) },
+                )
+            }
         }
     }
 }
@@ -187,25 +201,27 @@ private fun AddRow(position: Position, onClick: () -> Unit) {
     }
 }
 
-/** Facts (only the exchange rates can be updated), and the way to the page about the app. */
+/** Facts (only the exchange rates can be updated), the [model], and the way to the page about the app. */
 @Composable
 private fun Facts(
     state: SettingsState,
     onUpdateRates: () -> Unit,
     onAbout: () -> Unit,
     modifier: Modifier = Modifier,
+    model: @Composable (Position) -> Unit,
 ) {
     Column(modifier, spacedBy(ListItemDefaults.SegmentedGap)) {
         Fact(
             R.string.exchange_rates,
             longDate(state.ratesDate, stringResource(R.string.language)),
-            Position(0, 3),
+            Position(0, 4),
             trailingContent = { UpdateButton(state.isUpdatingRates, onUpdateRates) },
         )
-        Fact(R.string.version, state.version, Position(1, 3))
+        model(Position(1, 4))
+        Fact(R.string.version, state.version, Position(2, 4))
         SegmentedListItem(
             onAbout,
-            ListItemDefaults.segmentedShapes(2, 3),
+            ListItemDefaults.segmentedShapes(3, 4),
             colors = rowColors(),
         ) {
             Text(stringResource(R.string.about))

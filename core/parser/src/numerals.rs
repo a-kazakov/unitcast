@@ -1,5 +1,11 @@
 use crate::weights;
-use crate::{algebra::*, grammar::Reader, lexicon::Sense, search::Result, *};
+use crate::{
+    algebra::*,
+    grammar::{Reader, WordAt},
+    lexicon::Sense,
+    search::Result,
+    *,
+};
 use NumberWordKind as K;
 use Production::*;
 use std::ops::{Add, Mul};
@@ -117,6 +123,29 @@ impl Reader<'_> {
         )
         .map(Some)
     }
+    /// A numeral can have hyphens between its words, as in `half-million`. If the next word does not continue it, the
+    /// caller goes back and the sign keeps its meaning.
+    fn skip_hyphen(&mut self) {
+        if self.hyphen_at(0) {
+            self.step()
+        }
+    }
+    /// The distance to the next word of a numeral, across a hyphen.
+    fn next_word(&self) -> usize {
+        if self.hyphen_at(1) { 2 } else { 1 }
+    }
+    fn hyphen_at(&self, offset: usize) -> bool {
+        let is_word = |w: WordAt<'_>| w.token.kind == TokenKind::Word;
+        let before = self.at.saturating_add(offset).checked_sub(1);
+        self.get(offset)
+            .is_some_and(|w| !w.space && w.token.text == "-")
+            && self
+                .get(offset.saturating_add(1))
+                .is_some_and(|w| !w.space && is_word(w))
+            && before
+                .and_then(|i| self.words.get(i))
+                .is_some_and(|w| is_word(*w))
+    }
     pub fn read_number(&mut self) -> Result<Option<Value>> {
         let Some(first) = self.word() else {
             return Ok(None);
@@ -127,7 +156,7 @@ impl Reader<'_> {
         let leading = self.has(|r| matches!(r, ImpliedOne));
         if leading {
             if !self
-                .get(1)
+                .get(self.next_word())
                 .and_then(|w| w.alt.number_word())
                 .is_some_and(|n| {
                     matches!(
@@ -139,6 +168,7 @@ impl Reader<'_> {
                 return Ok(None);
             }
             self.step();
+            self.skip_hyphen();
         }
         let mut value = if mixed && let Some(v) = self.fraction(false)? {
             v
@@ -189,11 +219,14 @@ impl Reader<'_> {
                 break;
             }
             let saved = self.at;
-            let conjunction = self.has(|r| matches!(r, TargetList));
-            if conjunction
-                || self.is("-") && !self.word().is_some_and(|w| w.space) && previous == Some(K::Ten)
-            {
+            if previous == Some(K::Ten) && self.is("-") && !self.word().is_some_and(|w| w.space) {
                 self.step()
+            }
+            self.skip_hyphen();
+            let conjunction = self.has(|r| matches!(r, TargetList));
+            if conjunction {
+                self.step();
+                self.skip_hyphen();
             }
             if self.has(|p| matches!(p, PartSuffix)) && (standalone || previous.is_some()) {
                 self.step();
@@ -211,19 +244,21 @@ impl Reader<'_> {
                 value = Value::number(group.clone().add(&total), self.from(span));
                 continue;
             }
-            let article = self.has(|r| matches!(r, ImpliedOne))
-                || conjunction
+            // The numerator of the fraction can be a word of its own.
+            let numerator = self.word().filter(|w| {
+                conjunction
+                    && w.alt.number_word().is_some_and(|n| n.value.is_one())
                     && self
-                        .word()
+                        .get(self.next_word())
                         .and_then(|w| w.alt.number_word())
-                        .is_some_and(|n| n.value.is_one())
-                    && self
-                        .get(1)
-                        .and_then(|w| w.alt.number_word())
-                        .is_some_and(|n| n.kind == K::Fraction);
+                        .is_some_and(|n| n.kind == K::Fraction)
+            });
+            let article = self.has(|r| matches!(r, ImpliedOne)) || numerator.is_some();
             if article {
-                self.step()
+                self.step();
+                self.skip_hyphen();
             }
+            let written_one = numerator.map(|w| w.token.span);
             let Some(w) = self.word() else {
                 self.at = saved;
                 break;
@@ -267,7 +302,7 @@ impl Reader<'_> {
                     Fraction::one()
                 };
                 let mut range = if conjunction {
-                    w.token.span
+                    written_one.map_or(w.token.span, |one| one.union(w.token.span))
                 } else {
                     span.union(w.token.span)
                 };
@@ -378,15 +413,25 @@ impl Reader<'_> {
             standalone = false;
             value = Value::number(group.clone().add(&total), self.from(span));
         }
-        if self.has(|r| matches!(r, DecimalMark)) {
+        let whole = self.at;
+        self.skip_hyphen();
+        if !self.has(|r| matches!(r, DecimalMark)) {
+            self.at = whole;
+        } else {
             let point = self.span();
             self.step();
             let mut digits = String::from("0.");
-            while let Some(n) = self
-                .word()
-                .and_then(|w| w.alt.number_word())
-                .filter(|n| n.value < integer(10))
-            {
+            loop {
+                let end = self.at;
+                self.skip_hyphen();
+                let Some(n) = self
+                    .word()
+                    .and_then(|w| w.alt.number_word())
+                    .filter(|n| n.value < integer(10))
+                else {
+                    self.at = end;
+                    break;
+                };
                 digits.push_str(&n.value.to_integer().to_string());
                 self.step()
             }

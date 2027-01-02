@@ -22,6 +22,8 @@ data class ScreenState(
     val problem: Problem? = null,
     /** Whether [result] belongs to an earlier text and must not look like the answer to the current one. */
     val isStale: Boolean = false,
+    /** Whether the on-device model is reading the text in the field. */
+    val isAsking: Boolean = false,
     /** The units that one tap types; `null` until the first ones are known. */
     val units: List<UnitWord>? = null,
     val history: List<HistoryEntry> = emptyList(),
@@ -48,6 +50,8 @@ class Result(
     val readings: List<PickedReading> = emptyList(),
     /** Whether every answer is for another meaning of the query, so all of them must be there. */
     val hasManyTargets: Boolean = false,
+    /** Whether [text] is not what the user has typed, but what the on-device model has made of it. */
+    val isInterpreted: Boolean = false,
 )
 
 /** An error at [span] of the query [text]. */
@@ -66,6 +70,10 @@ data class Problem(val text: String, val span: Span, val kind: Kind) {
         TooLarge,
         MissingRate,
         Internal,
+        ;
+
+        /** The engine does not understand the text. It understands the others, and has no answer to them. */
+        val isAboutText: Boolean get() = this <= IncompatibleUnits
     }
 }
 
@@ -78,6 +86,9 @@ internal sealed interface Outcome {
 
     class Success(val result: Result) : Outcome
 
+    /** The engine does not understand the text, and the on-device model reads it. */
+    data object Asking : Outcome
+
     /** The text has no answer, but the user may still be typing. */
     data object Stale : Outcome
 
@@ -85,7 +96,7 @@ internal sealed interface Outcome {
     class Failure(val problem: Problem) : Outcome
 }
 
-internal fun outcomeOf(text: String, calculation: Calculation): Outcome {
+internal fun outcomeOf(text: String, calculation: Calculation, isInterpreted: Boolean = false): Outcome {
     if (text.isBlank()) return Outcome.Nothing
     return when (val response = calculation.response) {
         is Response.Answered -> Outcome.Success(
@@ -99,6 +110,7 @@ internal fun outcomeOf(text: String, calculation: Calculation): Outcome {
                 response.languages,
                 response.readings,
                 response.hasManyTargets,
+                isInterpreted,
             ),
         )
 
@@ -111,11 +123,12 @@ internal fun outcomeOf(text: String, calculation: Calculation): Outcome {
 }
 
 internal fun ScreenState.after(outcome: Outcome): ScreenState = when (outcome) {
-    Outcome.Nothing -> copy(result = null, problem = null, isStale = false)
     is Outcome.Offer -> copy(units = outcome.units)
-    Outcome.Stale -> copy(problem = null, isStale = true)
-    is Outcome.Success -> copy(result = outcome.result, problem = null, isStale = false)
-    is Outcome.Failure -> copy(problem = outcome.problem, isStale = true)
+    Outcome.Nothing -> copy(result = null, problem = null, isStale = false, isAsking = false)
+    Outcome.Asking -> copy(problem = null, isStale = true, isAsking = true)
+    Outcome.Stale -> copy(problem = null, isStale = true, isAsking = false)
+    is Outcome.Success -> copy(result = outcome.result, problem = null, isStale = false, isAsking = false)
+    is Outcome.Failure -> copy(problem = outcome.problem, isStale = true, isAsking = false)
 }
 
 private fun kindOf(reason: String): Problem.Kind = when (reason) {

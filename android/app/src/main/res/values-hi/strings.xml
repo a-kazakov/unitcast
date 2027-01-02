@@ -61,6 +61,13 @@
     <string name="rates_updated">विनिमय दरें अपडेट हो गईं</string>
     <string name="rates_unchanged">विनिमय दरें नहीं बदली हैं</string>
     <string name="rates_not_updated">विनिमय दरें अपडेट नहीं हो सकीं</string>
+    <string name="on_device_model">डिवाइस पर मौजूद भाषा मॉडल</string>
+    <string name="model_available">उपलब्ध</string>
+    <string name="model_unavailable">इस डिवाइस पर उपलब्ध नहीं</string>
+    <string name="model_not_downloaded">डाउनलोड नहीं किया गया</string>
+    <string name="model_downloading">डाउनलोड हो रहा है</string>
+    <string name="download_model">मॉडल डाउनलोड करें</string>
+    <string name="interpreted">डिवाइस पर ही समझा गया</string>
     <string name="version">वर्शन</string>
 
     <string name="about">ऐप्लिकेशन के बारे में</string>

@@ -8,6 +8,8 @@ use std::{
 };
 use unitcast::{Engine, Pick, Rates, Reason, Request, Scores, ZoneResolver};
 
+mod formula;
+pub use formula::*;
 mod history;
 pub use history::*;
 mod output;

@@ -61,6 +61,13 @@
     <string name="rates_updated">شرح تبادلہ اپ ڈیٹ ہو گئی</string>
     <string name="rates_unchanged">شرح تبادلہ تبدیل نہیں ہوئی</string>
     <string name="rates_not_updated">شرح تبادلہ اپ ڈیٹ نہیں ہو سکی</string>
+    <string name="on_device_model">آلے پر موجود لسانی ماڈل</string>
+    <string name="model_available">دستیاب ہے</string>
+    <string name="model_unavailable">اس آلے پر دستیاب نہیں</string>
+    <string name="model_not_downloaded">ڈاؤن لوڈ نہیں ہوا</string>
+    <string name="model_downloading">ڈاؤن لوڈ ہو رہا ہے</string>
+    <string name="download_model">ماڈل ڈاؤن لوڈ کریں</string>
+    <string name="interpreted">آلے پر سمجھا گیا</string>
     <string name="version">ورژن</string>
 
     <string name="about">ایپ کے بارے میں</string>

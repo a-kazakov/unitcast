@@ -45,6 +45,9 @@ internal enum class Page(val parent: Page?) {
     Settings(Main),
     AddLanguage(Settings),
     About(Settings),
+
+    /** For anyone looking for the reason why the model did not help. A long press in the settings leads to it. */
+    Attempts(Settings),
 }
 
 /** Follows the [page], and the finger during a gesture that goes back from it. */

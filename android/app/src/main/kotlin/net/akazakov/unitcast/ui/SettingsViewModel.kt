@@ -11,11 +11,18 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import net.akazakov.unitcast.data.Languages
 import net.akazakov.unitcast.data.Rates
+import net.akazakov.unitcast.data.UserData
+import net.akazakov.unitcast.model.Attempt
+import net.akazakov.unitcast.model.LocalModel
+import net.akazakov.unitcast.model.LocalModel.Status
 import net.akazakov.unitcast.rates.RefreshResult
 import java.time.LocalDate
 
@@ -32,15 +39,25 @@ data class SettingsState(
     val version: String,
     /** The rates are being downloaded because the user has asked for it. */
     val isUpdatingRates: Boolean = false,
+    /** The on-device model; `null` until the device has answered. */
+    val model: Status? = null,
+    /** Whether the model may interpret a query. */
+    val usesModel: Boolean = true,
+    /** What became of the phrases that the model has read, the latest first. */
+    val attempts: List<Attempt> = emptyList(),
 )
 
 class SettingsViewModel(
     private val languages: Languages,
     private val rates: Rates,
+    private val userData: UserData,
+    private val model: LocalModel,
+    attempts: StateFlow<List<Attempt>>,
     version: String,
     supportedLanguages: () -> List<String>,
 ) : ViewModel() {
     private val isUpdatingRates = MutableStateFlow(false)
+    private val status = MutableStateFlow<Status?>(null)
 
     /** What the last update of the rates did, until the user has been told. */
     val updated: StateFlow<RefreshResult?>
@@ -48,8 +65,16 @@ class SettingsViewModel(
 
     /** `null` until it is read from the disk. */
     val state: StateFlow<SettingsState?> =
-        combine(languages.active, rates.downloaded, isUpdatingRates) { active, _, isUpdating ->
-            SettingsState(active, supportedLanguages(), rates.current().date, version, isUpdating)
+        combine(
+            combine(languages.active, rates.downloaded, isUpdatingRates) { active, _, isUpdating ->
+                SettingsState(active, supportedLanguages(), rates.current().date, version, isUpdating)
+            },
+            // The system may have got the model since the settings were last open.
+            merge(status, flow { askModel() }),
+            userData.usesModel,
+            attempts,
+        ) { state, status, usesModel, attempts ->
+            state.copy(model = status, usesModel = usesModel, attempts = attempts)
         }.flowOn(Dispatchers.Default).stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
 
     fun onLanguagesChange(new: List<String>) = languages.choose(new)
@@ -63,6 +88,23 @@ class SettingsViewModel(
         }
     }
 
+    fun onUseModel(isOn: Boolean) = userData.useModel(isOn)
+
+    /** The system downloads its model, even if the user leaves the app. */
+    fun onDownloadModel() {
+        if (!status.compareAndSet(Status.Downloadable, Status.Downloading)) return
+        viewModelScope.launch {
+            model.download()
+            status.value = model.status()
+        }
+    }
+
+    private suspend fun askModel() {
+        val now = model.status()
+        // The download that the user has just started may not show yet.
+        status.update { if (it == Status.Downloading && now == Status.Downloadable) it else now }
+    }
+
     fun onUpdateShown() {
         updated.value = null
     }
@@ -72,7 +114,17 @@ class SettingsViewModel(
             initializer {
                 with(application()) {
                     val version = packageManager.getPackageInfo(packageName, 0).versionName.orEmpty()
-                    SettingsViewModel(services.languages, services.rates, version, services.supported)
+                    with(services) {
+                        SettingsViewModel(
+                            languages,
+                            rates,
+                            userData,
+                            model,
+                            interpreter.attempts,
+                            version,
+                            supported,
+                        )
+                    }
                 }
             }
         }

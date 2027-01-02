@@ -42,6 +42,7 @@ import net.akazakov.unitcast.R
 import net.akazakov.unitcast.calculation.UnitWord
 import net.akazakov.unitcast.data.Example
 import net.akazakov.unitcast.data.HistoryEntry
+import net.akazakov.unitcast.model.LocalModel
 import net.akazakov.unitcast.ui.theme.UnitcastTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -58,7 +59,13 @@ internal class ScreenRobot(private val rule: ComposeContentTestRule) {
     var state by mutableStateOf(ScreenState())
     lateinit var field: TextFieldState
     var settings by mutableStateOf(
-        SettingsState(listOf("en", "ja"), listOf("ar", "de", "en", "es", "ja"), today, version = "1.2.3"),
+        SettingsState(
+            listOf("en", "ja"),
+            listOf("ar", "de", "en", "es", "ja"),
+            today,
+            version = "1.2.3",
+            model = LocalModel.Status.Available,
+        ),
     )
 
     fun show(

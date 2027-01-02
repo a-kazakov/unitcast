@@ -61,6 +61,13 @@
     <string name="rates_updated">Valutakurserne er opdateret</string>
     <string name="rates_unchanged">Valutakurserne har ikke ændret sig</string>
     <string name="rates_not_updated">Valutakurserne kunne ikke opdateres</string>
+    <string name="on_device_model">Sprogmodel på enheden</string>
+    <string name="model_available">Tilgængelig</string>
+    <string name="model_unavailable">Ikke tilgængelig på denne enhed</string>
+    <string name="model_not_downloaded">Ikke downloadet</string>
+    <string name="model_downloading">Downloades</string>
+    <string name="download_model">Download modellen</string>
+    <string name="interpreted">Fortolket på enheden</string>
     <string name="version">Version</string>
 
     <string name="about">Om appen</string>

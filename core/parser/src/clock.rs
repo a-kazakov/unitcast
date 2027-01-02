@@ -329,7 +329,7 @@ impl Reader<'_> {
                 .saturating_add(first.encode_utf16().count()),
         })
     }
-    fn marked_zone(&mut self, iso: bool) -> Result<Option<NamedZone>> {
+    pub(super) fn marked_zone(&mut self, iso: bool) -> Result<Option<NamedZone>> {
         if self.has(|r| matches!(r, ZoneFirst)) && self.get(1).is_some_and(|w| w.alt.zone.is_some())
         {
             self.penalty = self.penalty.saturating_sub(crate::weights::EXPLICIT_ZONE);

@@ -60,6 +60,13 @@
     <string name="rates_updated">匯率已更新</string>
     <string name="rates_unchanged">匯率沒有變化</string>
     <string name="rates_not_updated">無法更新匯率</string>
+    <string name="on_device_model">裝置端語言模型</string>
+    <string name="model_available">可用</string>
+    <string name="model_unavailable">此裝置無法使用</string>
+    <string name="model_not_downloaded">尚未下載</string>
+    <string name="model_downloading">正在下載</string>
+    <string name="download_model">下載模型</string>
+    <string name="interpreted">由裝置端解讀</string>
     <string name="version">版本</string>
 
     <string name="about">關於</string>

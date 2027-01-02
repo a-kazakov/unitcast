@@ -37,7 +37,9 @@ your history, and only then the order of the languages in the settings. The app 
 
 ## Privacy
 
-No ads, no tracking, no account; the app goes online only for the exchange rates. See the [privacy policy](PRIVACY.md).
+No ads, no tracking, no account. The app goes online only for the exchange rates. On phones with the language model built into
+Android, this model can read a phrase that the app does not understand, on the device. See the
+[privacy policy](PRIVACY.md).
 
 ## For developers
 

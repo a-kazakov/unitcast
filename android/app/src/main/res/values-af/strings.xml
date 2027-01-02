@@ -61,6 +61,13 @@
     <string name="rates_updated">Wisselkoerse is bygewerk</string>
     <string name="rates_unchanged">Die wisselkoerse het nie verander nie</string>
     <string name="rates_not_updated">Die wisselkoerse kon nie bygewerk word nie</string>
+    <string name="on_device_model">Taalmodel op die toestel</string>
+    <string name="model_available">Beskikbaar</string>
+    <string name="model_unavailable">Nie op hierdie toestel beskikbaar nie</string>
+    <string name="model_not_downloaded">Nie afgelaai nie</string>
+    <string name="model_downloading">Laai tans af</string>
+    <string name="download_model">Laai die model af</string>
+    <string name="interpreted">Op die toestel geïnterpreteer</string>
     <string name="version">Weergawe</string>
 
     <string name="about">Oor die app</string>

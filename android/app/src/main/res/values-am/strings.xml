@@ -61,6 +61,13 @@
     <string name="rates_updated">የምንዛሪ ተመኖች ተዘምነዋል</string>
     <string name="rates_unchanged">የምንዛሪ ተመኖች አልተለወጡም</string>
     <string name="rates_not_updated">የምንዛሪ ተመኖችን ማዘመን አልተቻለም</string>
+    <string name="on_device_model">በመሣሪያው ላይ ያለ የቋንቋ ሞዴል</string>
+    <string name="model_available">ይገኛል</string>
+    <string name="model_unavailable">በዚህ መሣሪያ ላይ አይገኝም</string>
+    <string name="model_not_downloaded">አልወረደም</string>
+    <string name="model_downloading">በመውረድ ላይ</string>
+    <string name="download_model">ሞዴሉን አውርድ</string>
+    <string name="interpreted">በመሣሪያው ላይ የተተረጎመ</string>
     <string name="version">ስሪት</string>
 
     <string name="about">ስለ መተግበሪያው</string>

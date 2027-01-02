@@ -783,6 +783,10 @@ internal object IntegrityCheckingUniffiLib {
     ): Int
     external fun uniffi_unitcast_bindings_checksum_method_reader_answer(
     ): Int
+    external fun uniffi_unitcast_bindings_checksum_method_reader_foreign_numbers(
+    ): Int
+    external fun uniffi_unitcast_bindings_checksum_method_reader_formula_words(
+    ): Int
     external fun uniffi_unitcast_bindings_checksum_method_zonedata_tzif(
     ): Int
     external fun uniffi_unitcast_bindings_checksum_method_precision_copies(
@@ -828,6 +832,10 @@ internal object UniffiLib {
     external fun uniffi_unitcast_bindings_fn_free_reader(`handle`: Long,uniffi_out_err: Pointer, 
     ): Unit
     external fun uniffi_unitcast_bindings_fn_method_reader_answer(`ptr`: Long,`text`: RustBuffer.ByValue,`context`: RustBuffer.ByValue,uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_unitcast_bindings_fn_method_reader_foreign_numbers(`ptr`: Long,`phrase`: RustBuffer.ByValue,`formula`: RustBuffer.ByValue,`context`: RustBuffer.ByValue,uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_unitcast_bindings_fn_method_reader_formula_words(`ptr`: Long,`context`: RustBuffer.ByValue,uniffi_out_err: Pointer, 
     ): RustBuffer.ByValue
     external fun uniffi_unitcast_bindings_fn_clone_zonedata(`handle`: Long,uniffi_out_err: Pointer, 
     ): Long
@@ -1026,6 +1034,12 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_unitcast_bindings_checksum_method_reader_answer() and 0xFFFF) != 19633) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_unitcast_bindings_checksum_method_reader_foreign_numbers() and 0xFFFF) != 43458) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_unitcast_bindings_checksum_method_reader_formula_words() and 0xFFFF) != 2920) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_unitcast_bindings_checksum_method_zonedata_tzif() and 0xFFFF) != 63107) {
@@ -2253,6 +2267,16 @@ public interface ReaderInterface {
     
     fun `answer`(`text`: kotlin.String, `context`: Context): Output
     
+    /**
+     * The numbers of the formula that its phrase does not have, or nothing if they could not be compared.
+     */
+    fun `foreignNumbers`(`phrase`: kotlin.String, `formula`: kotlin.String, `context`: Context): List<kotlin.String>?
+    
+    /**
+     * What the instruction for the model names, or nothing if the context is invalid.
+     */
+    fun `formulaWords`(`context`: Context): FormulaWords?
+    
     companion object
 }
 
@@ -2375,6 +2399,42 @@ open class Reader: Disposable, AutoCloseable, ReaderInterface
         it,
         
         FfiConverterString.lower(`text`),
+        FfiConverterTypeContext.lower(`context`),_status)
+}
+    }
+    )
+    }
+    
+
+    
+    /**
+     * The numbers of the formula that its phrase does not have, or nothing if they could not be compared.
+     */override fun `foreignNumbers`(`phrase`: kotlin.String, `formula`: kotlin.String, `context`: Context): List<kotlin.String>? {
+            return FfiConverterOptionalSequenceString.lift(
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_unitcast_bindings_fn_method_reader_foreign_numbers(
+        it,
+        
+        FfiConverterString.lower(`phrase`),
+        FfiConverterString.lower(`formula`),
+        FfiConverterTypeContext.lower(`context`),_status)
+}
+    }
+    )
+    }
+    
+
+    
+    /**
+     * What the instruction for the model names, or nothing if the context is invalid.
+     */override fun `formulaWords`(`context`: Context): FormulaWords? {
+            return FfiConverterOptionalTypeFormulaWords.lift(
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_unitcast_bindings_fn_method_reader_formula_words(
+        it,
+        
         FfiConverterTypeContext.lower(`context`),_status)
 }
     }
@@ -3077,6 +3137,97 @@ public object FfiConverterTypeFailure: FfiConverterRustBuffer<Failure> {
     override fun write(value: Failure, buf: ByteBuffer) {
             FfiConverterString.write(value.`reason`, buf)
             FfiConverterTypeSpan.write(value.`span`, buf)
+    }
+}
+
+
+
+data class FormulaUnit (
+    var `key`: kotlin.String
+    , 
+    var `symbol`: kotlin.String
+    , 
+    var `names`: List<kotlin.String>
+    
+){
+    
+
+    
+
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeFormulaUnit: FfiConverterRustBuffer<FormulaUnit> {
+    override fun read(buf: ByteBuffer): FormulaUnit {
+        return FormulaUnit(
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterSequenceString.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: FormulaUnit) = (
+            FfiConverterString.allocationSize(value.`key`) +
+            FfiConverterString.allocationSize(value.`symbol`) +
+            FfiConverterSequenceString.allocationSize(value.`names`)
+    )
+
+    override fun write(value: FormulaUnit, buf: ByteBuffer) {
+            FfiConverterString.write(value.`key`, buf)
+            FfiConverterString.write(value.`symbol`, buf)
+            FfiConverterSequenceString.write(value.`names`, buf)
+    }
+}
+
+
+
+data class FormulaWords (
+    var `units`: List<FormulaUnit>
+    , 
+    var `months`: List<kotlin.String>
+    , 
+    var `today`: kotlin.String
+    , 
+    var `now`: kotlin.String
+    
+){
+    
+
+    
+
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeFormulaWords: FfiConverterRustBuffer<FormulaWords> {
+    override fun read(buf: ByteBuffer): FormulaWords {
+        return FormulaWords(
+            FfiConverterSequenceTypeFormulaUnit.read(buf),
+            FfiConverterSequenceString.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: FormulaWords) = (
+            FfiConverterSequenceTypeFormulaUnit.allocationSize(value.`units`) +
+            FfiConverterSequenceString.allocationSize(value.`months`) +
+            FfiConverterString.allocationSize(value.`today`) +
+            FfiConverterString.allocationSize(value.`now`)
+    )
+
+    override fun write(value: FormulaWords, buf: ByteBuffer) {
+            FfiConverterSequenceTypeFormulaUnit.write(value.`units`, buf)
+            FfiConverterSequenceString.write(value.`months`, buf)
+            FfiConverterString.write(value.`today`, buf)
+            FfiConverterString.write(value.`now`, buf)
     }
 }
 
@@ -4041,6 +4192,38 @@ public object FfiConverterOptionalTypeFailure: FfiConverterRustBuffer<Failure?> 
 /**
  * @suppress
  */
+public object FfiConverterOptionalTypeFormulaWords: FfiConverterRustBuffer<FormulaWords?> {
+    override fun read(buf: ByteBuffer): FormulaWords? {
+        if (buf.get().toInt() == 0) {
+            return null
+        }
+        return FfiConverterTypeFormulaWords.read(buf)
+    }
+
+    override fun allocationSize(value: FormulaWords?): ULong {
+        if (value == null) {
+            return 1UL
+        } else {
+            return 1UL + FfiConverterTypeFormulaWords.allocationSize(value)
+        }
+    }
+
+    override fun write(value: FormulaWords?, buf: ByteBuffer) {
+        if (value == null) {
+            buf.put(0)
+        } else {
+            buf.put(1)
+            FfiConverterTypeFormulaWords.write(value, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
 public object FfiConverterOptionalTypeParsed: FfiConverterRustBuffer<Parsed?> {
     override fun read(buf: ByteBuffer): Parsed? {
         if (buf.get().toInt() == 0) {
@@ -4159,6 +4342,38 @@ public object FfiConverterOptionalTypeSavedEntry: FfiConverterRustBuffer<SavedEn
         } else {
             buf.put(1)
             FfiConverterTypeSavedEntry.write(value, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterOptionalSequenceString: FfiConverterRustBuffer<List<kotlin.String>?> {
+    override fun read(buf: ByteBuffer): List<kotlin.String>? {
+        if (buf.get().toInt() == 0) {
+            return null
+        }
+        return FfiConverterSequenceString.read(buf)
+    }
+
+    override fun allocationSize(value: List<kotlin.String>?): ULong {
+        if (value == null) {
+            return 1UL
+        } else {
+            return 1UL + FfiConverterSequenceString.allocationSize(value)
+        }
+    }
+
+    override fun write(value: List<kotlin.String>?, buf: ByteBuffer) {
+        if (value == null) {
+            buf.put(0)
+        } else {
+            buf.put(1)
+            FfiConverterSequenceString.write(value, buf)
         }
     }
 }
@@ -4303,6 +4518,34 @@ public object FfiConverterSequenceTypeCopyText: FfiConverterRustBuffer<List<Copy
         buf.putInt(value.size)
         value.iterator().forEach {
             FfiConverterTypeCopyText.write(it, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterSequenceTypeFormulaUnit: FfiConverterRustBuffer<List<FormulaUnit>> {
+    override fun read(buf: ByteBuffer): List<FormulaUnit> {
+        val len = buf.getInt()
+        return List<FormulaUnit>(len) {
+            FfiConverterTypeFormulaUnit.read(buf)
+        }
+    }
+
+    override fun allocationSize(value: List<FormulaUnit>): ULong {
+        val sizeForLength = 4UL
+        val sizeForItems = value.map { FfiConverterTypeFormulaUnit.allocationSize(it) }.sum()
+        return sizeForLength + sizeForItems
+    }
+
+    override fun write(value: List<FormulaUnit>, buf: ByteBuffer) {
+        buf.putInt(value.size)
+        value.iterator().forEach {
+            FfiConverterTypeFormulaUnit.write(it, buf)
         }
     }
 }

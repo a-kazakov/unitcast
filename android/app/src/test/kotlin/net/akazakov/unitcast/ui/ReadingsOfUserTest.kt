@@ -52,6 +52,7 @@ class ReadingsOfUserTest {
             val spoken = data.languageScores.first()
             calculated(text, picks, data.favourites.first(), languages = languages.asList(), spoken = spoken)
         },
+        { null },
         data,
         FakeRates(),
         languagesFor(data),

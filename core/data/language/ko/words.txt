@@ -107,7 +107,15 @@ letters-alone 3: k
 letters 6: -
 letters 9: -
 letters 12: -
-number 10: 십_
+number 2: 둘이서
+number 3: 셋이서
+number 4: 넷이서
+number 5: 다섯이서
+number 6: 여섯이서
+number 7: 일곱이서
+number 8: 여덟이서
+number 9: 아홉이서
+number 10: 십_, 열이서
 number 100: 백_
 number 1000: 천, 천_
 number 2000: 이천_

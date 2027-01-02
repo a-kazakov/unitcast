@@ -60,6 +60,13 @@
     <string name="rates_updated">Kurs mata uang diperbarui</string>
     <string name="rates_unchanged">Kurs mata uang tidak berubah</string>
     <string name="rates_not_updated">Kurs mata uang tidak dapat diperbarui</string>
+    <string name="on_device_model">Model bahasa di perangkat</string>
+    <string name="model_available">Tersedia</string>
+    <string name="model_unavailable">Tidak tersedia di perangkat ini</string>
+    <string name="model_not_downloaded">Belum didownload</string>
+    <string name="model_downloading">Sedang didownload</string>
+    <string name="download_model">Download model</string>
+    <string name="interpreted">Ditafsirkan di perangkat</string>
     <string name="version">Versi</string>
 
     <string name="about">Tentang aplikasi</string>

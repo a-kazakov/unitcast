@@ -61,6 +61,13 @@
     <string name="rates_updated">Валютын ханш шинэчлэгдлээ</string>
     <string name="rates_unchanged">Валютын ханш өөрчлөгдөөгүй</string>
     <string name="rates_not_updated">Валютын ханшийг шинэчилж чадсангүй</string>
+    <string name="on_device_model">Төхөөрөмж дээрх хэлний загвар</string>
+    <string name="model_available">Боломжтой</string>
+    <string name="model_unavailable">Энэ төхөөрөмжид боломжгүй</string>
+    <string name="model_not_downloaded">Татаагүй</string>
+    <string name="model_downloading">Татаж байна</string>
+    <string name="download_model">Загварыг татах</string>
+    <string name="interpreted">Төхөөрөмж дээр тайлбарласан</string>
     <string name="version">Хувилбар</string>
 
     <string name="about">Аппын тухай</string>

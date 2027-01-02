@@ -61,6 +61,13 @@
     <string name="rates_updated">Amazinga okushintshana abuyekeziwe</string>
     <string name="rates_unchanged">Amazinga okushintshana awashintshile</string>
     <string name="rates_not_updated">Amazinga okushintshana awakwazanga ukubuyekezwa</string>
+    <string name="on_device_model">Imodeli yolimi kudivayisi</string>
+    <string name="model_available">Iyatholakala</string>
+    <string name="model_unavailable">Ayitholakali kule divayisi</string>
+    <string name="model_not_downloaded">Ayilandiwe</string>
+    <string name="model_downloading">Iyalandwa</string>
+    <string name="download_model">Landa imodeli</string>
+    <string name="interpreted">Kuhunyushwe kudivayisi</string>
     <string name="version">Inguqulo</string>
 
     <string name="about">Mayelana nohlelo</string>

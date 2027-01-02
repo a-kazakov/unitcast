@@ -13,9 +13,12 @@ import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 
-/** Knows the open menu of a screen, whose window does not block touches outside it. */
+/** Knows the open menu of a screen, whose window does not block touches outside it, and what else Back ends. */
 internal class MenuGuard {
     private var menu: MenuState? = null
+
+    /** Stops what the screen waits for. */
+    var cancel: (() -> Unit)? = null
     private var touchedAt = 0L
 
     fun onOpen(menu: MenuState) {
@@ -28,11 +31,12 @@ internal class MenuGuard {
 
     /**
      * Before Android 13, the keyboard gets the back key first and would close instead of the menu. This one closes the
-     * open menu before that, and tells whether there is one.
+     * open menu before that, or cancels what the screen waits for, and tells whether there is one of them.
      */
     fun onKeyBeforeKeyboard(event: KeyEvent): Boolean {
-        val open = menu?.takeIf { event.key == Key.Back } ?: return false
-        if (event.type == KeyEventType.KeyUp) open.close()
+        val end = menu?.let { it::close } ?: cancel
+        if (end == null || event.key != Key.Back) return false
+        if (event.type == KeyEventType.KeyUp) end()
         return true
     }
 

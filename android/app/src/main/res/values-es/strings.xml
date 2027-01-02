@@ -62,6 +62,13 @@
     <string name="rates_updated">Tipos de cambio actualizados</string>
     <string name="rates_unchanged">Los tipos de cambio no han cambiado</string>
     <string name="rates_not_updated">No se han podido actualizar los tipos de cambio</string>
+    <string name="on_device_model">Modelo de lenguaje en el dispositivo</string>
+    <string name="model_available">Disponible</string>
+    <string name="model_unavailable">No disponible en este dispositivo</string>
+    <string name="model_not_downloaded">Sin descargar</string>
+    <string name="model_downloading">Descargando</string>
+    <string name="download_model">Descargar el modelo</string>
+    <string name="interpreted">Interpretado en el dispositivo</string>
     <string name="version">Versión</string>
 
     <string name="about">Acerca de la aplicación</string>

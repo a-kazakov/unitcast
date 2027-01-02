@@ -1,8 +1,10 @@
 package net.akazakov.unitcast.ui
 
+import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithTag
@@ -16,6 +18,9 @@ import com.github.takahirom.roborazzi.captureRoboImage
 import com.github.takahirom.roborazzi.captureScreenRoboImage
 import net.akazakov.unitcast.R
 import net.akazakov.unitcast.data.HistoryEntry
+import net.akazakov.unitcast.model.Attempt
+import net.akazakov.unitcast.model.LocalModel
+import net.akazakov.unitcast.model.Refusal
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -23,7 +28,9 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import kotlin.time.Duration.Companion.milliseconds
 
+private const val PHRASE = "the recipe needs a pound of flour, what is that in kilos"
 private const val MANY_WORDS = "(4 m * 5 m + 3 m * 2.5 m) at €14/m²/month"
 
 @RunWith(RobolectricTestRunner::class)
@@ -167,6 +174,45 @@ class ScreenshotTest {
     @Test
     @Config(fontScale = 2f)
     fun places_font_200() = capture("places_font_200") { show(result("3 pm Portland in UTC"), 260) }
+
+    /** The on-device model has made the formula. */
+    @Test fun interpreted() = capture("interpreted") { showInterpreted() }
+
+    @Test
+    @Config(fontScale = 2f)
+    fun interpreted_font_200() = capture("interpreted_font_200") { showInterpreted(dark = true) }
+
+    @Test fun asking() = capture("asking") {
+        show(ounces, 340)
+        state = state.copy(isAsking = true, isStale = true)
+        field.setTextAndPlaceCursorAtEnd(PHRASE)
+    }
+
+    @Test
+    @Config(qualifiers = "w411dp-h915dp-mdpi")
+    fun settings_model() = capture("settings_model") {
+        settings = settings.copy(model = LocalModel.Status.Downloadable)
+        openSettings()
+    }
+
+    @Test
+    @Config(qualifiers = "w411dp-h915dp-mdpi")
+    fun attempts() = capture("attempts") {
+        val attempts = listOf(
+            Attempt(PHRASE, "1 lb → kg", null, "", 850.milliseconds),
+            Attempt("the train leaves at half past five", "5:30", Refusal.ForeignNumber, "5:30", 790.milliseconds),
+            Attempt("how high is the tower", "REFUSE", Refusal.ByModel, "", 610.milliseconds),
+            Attempt("a pound of sugar for the cake in grams", null, Refusal.Failed, "code 4", 32.milliseconds),
+        )
+        settings = settings.copy(attempts = attempts)
+        openSettings()
+        rule.onNodeWithTag(Tags.MODEL).performTouchInput { longClick() }
+    }
+
+    private fun ScreenRobot.showInterpreted(dark: Boolean = false) {
+        show(interpreted, 340, dark)
+        field.setTextAndPlaceCursorAtEnd(PHRASE)
+    }
 
     @Test fun history() = capture("history") {
         show(ounces, 0)

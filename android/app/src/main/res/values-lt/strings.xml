@@ -63,6 +63,13 @@
     <string name="rates_updated">Valiutų kursai atnaujinti</string>
     <string name="rates_unchanged">Valiutų kursai nepasikeitė</string>
     <string name="rates_not_updated">Nepavyko atnaujinti valiutų kursų</string>
+    <string name="on_device_model">Kalbos modelis įrenginyje</string>
+    <string name="model_available">Pasiekiamas</string>
+    <string name="model_unavailable">Šiame įrenginyje nepasiekiamas</string>
+    <string name="model_not_downloaded">Neatsisiųstas</string>
+    <string name="model_downloading">Atsisiunčiamas</string>
+    <string name="download_model">Atsisiųsti modelį</string>
+    <string name="interpreted">Interpretuota įrenginyje</string>
     <string name="version">Versija</string>
 
     <string name="about">Apie programą</string>

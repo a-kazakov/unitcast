@@ -32,6 +32,8 @@ mod engine;
 mod examples;
 #[path = "expressions.rs"]
 mod expressions;
+#[path = "formula.rs"]
+mod formula;
 #[path = "fuzz.rs"]
 mod fuzz;
 #[path = "grouped.rs"]

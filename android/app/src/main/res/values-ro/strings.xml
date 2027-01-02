@@ -62,6 +62,13 @@
     <string name="rates_updated">Cursurile de schimb au fost actualizate</string>
     <string name="rates_unchanged">Cursurile de schimb nu s-au modificat</string>
     <string name="rates_not_updated">Cursurile de schimb nu au putut fi actualizate</string>
+    <string name="on_device_model">Model lingvistic pe dispozitiv</string>
+    <string name="model_available">Disponibil</string>
+    <string name="model_unavailable">Indisponibil pe acest dispozitiv</string>
+    <string name="model_not_downloaded">Nedescărcat</string>
+    <string name="model_downloading">Se descarcă</string>
+    <string name="download_model">Descarcă modelul</string>
+    <string name="interpreted">Interpretat pe dispozitiv</string>
     <string name="version">Versiune</string>
 
     <string name="about">Despre aplicație</string>

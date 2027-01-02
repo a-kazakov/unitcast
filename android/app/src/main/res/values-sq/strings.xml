@@ -61,6 +61,13 @@
     <string name="rates_updated">Kurset e këmbimit u përditësuan</string>
     <string name="rates_unchanged">Kurset e këmbimit nuk kanë ndryshuar</string>
     <string name="rates_not_updated">Kurset e këmbimit nuk mund të përditësoheshin</string>
+    <string name="on_device_model">Modeli gjuhësor në pajisje</string>
+    <string name="model_available">I disponueshëm</string>
+    <string name="model_unavailable">Nuk disponohet në këtë pajisje</string>
+    <string name="model_not_downloaded">Nuk është shkarkuar</string>
+    <string name="model_downloading">Po shkarkohet</string>
+    <string name="download_model">Shkarko modelin</string>
+    <string name="interpreted">Interpretuar në pajisje</string>
     <string name="version">Versioni</string>
 
     <string name="about">Rreth aplikacionit</string>

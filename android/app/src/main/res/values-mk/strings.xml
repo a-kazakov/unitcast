@@ -61,6 +61,13 @@
     <string name="rates_updated">Девизните курсеви се ажурирани</string>
     <string name="rates_unchanged">Девизните курсеви не се променети</string>
     <string name="rates_not_updated">Девизните курсеви не можеа да се ажурираат</string>
+    <string name="on_device_model">Јазичен модел на уредот</string>
+    <string name="model_available">Достапен</string>
+    <string name="model_unavailable">Не е достапен на овој уред</string>
+    <string name="model_not_downloaded">Не е преземен</string>
+    <string name="model_downloading">Се презема</string>
+    <string name="download_model">Преземи го моделот</string>
+    <string name="interpreted">Протолкувано на уредот</string>
     <string name="version">Верзија</string>
 
     <string name="about">За апликацијата</string>

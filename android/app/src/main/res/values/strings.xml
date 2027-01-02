@@ -51,6 +51,20 @@
     <string name="rates_updated">Exchange rates updated</string>
     <string name="rates_unchanged">The exchange rates have not changed</string>
     <string name="rates_not_updated">The exchange rates could not be updated</string>
+    <!-- The phone's model, which reads phrases that the app does not understand, and whether there is one. -->
+    <string name="on_device_model">On-device language model</string>
+    <string name="model_available">Available</string>
+    <string name="model_unavailable">Not available on this device</string>
+    <string name="model_not_downloaded">Not downloaded</string>
+    <string name="model_downloading">Downloading</string>
+    <string name="download_model">Download the model</string>
+    <!-- For TalkBack: the sign of a formula that the model has made of a phrase. -->
+    <string name="interpreted">Interpreted on the device</string>
+    <!-- The page with the reasons why the model did not help, for those who work on the app. -->
+    <string name="show_attempts" translatable="false">Show what became of the latest phrases</string>
+    <string name="no_attempts" translatable="false">No phrases since the start of the app</string>
+    <string name="attempt_answered" translatable="false">answered</string>
+    <string name="attempt_time" translatable="false">%1$d ms</string>
     <string name="version">Version</string>
 
     <!-- The page about the app. -->

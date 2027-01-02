@@ -61,6 +61,13 @@
     <string name="rates_updated">Wechselkurse aktualisiert</string>
     <string name="rates_unchanged">Die Wechselkurse haben sich nicht geändert</string>
     <string name="rates_not_updated">Die Wechselkurse konnten nicht aktualisiert werden</string>
+    <string name="on_device_model">Sprachmodell auf dem Gerät</string>
+    <string name="model_available">Verfügbar</string>
+    <string name="model_unavailable">Auf diesem Gerät nicht verfügbar</string>
+    <string name="model_not_downloaded">Nicht heruntergeladen</string>
+    <string name="model_downloading">Wird heruntergeladen</string>
+    <string name="download_model">Modell herunterladen</string>
+    <string name="interpreted">Auf dem Gerät interpretiert</string>
     <string name="version">Version</string>
 
     <string name="about">Über die App</string>

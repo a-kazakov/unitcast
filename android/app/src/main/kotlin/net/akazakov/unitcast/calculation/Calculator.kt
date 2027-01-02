@@ -1,10 +1,20 @@
 package net.akazakov.unitcast.calculation
 
+import net.akazakov.unitcast.bindings.FormulaWords
 import java.time.LocalDate
 
 /** Answers a line of text. Safe to call from the main thread: it moves the work off it. */
 fun interface Calculator {
     suspend fun calculate(text: String, picks: List<PickedReading>): Calculation
+}
+
+/** What a local model's formula needs from the engine. */
+interface FormulaReader {
+    /** The spellings that the engine reads for the user. */
+    suspend fun words(): FormulaWords
+
+    /** The numbers, dates and times of the [formula] that its [phrase] does not have. */
+    suspend fun foreignNumbers(phrase: String, formula: String): List<String>
 }
 
 class Calculation(

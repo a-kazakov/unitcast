@@ -60,6 +60,13 @@
     <string name="rates_updated">อัปเดตอัตราแลกเปลี่ยนแล้ว</string>
     <string name="rates_unchanged">อัตราแลกเปลี่ยนไม่เปลี่ยนแปลง</string>
     <string name="rates_not_updated">อัปเดตอัตราแลกเปลี่ยนไม่ได้</string>
+    <string name="on_device_model">โมเดลภาษาในอุปกรณ์</string>
+    <string name="model_available">พร้อมใช้งาน</string>
+    <string name="model_unavailable">ใช้ไม่ได้ในอุปกรณ์นี้</string>
+    <string name="model_not_downloaded">ยังไม่ได้ดาวน์โหลด</string>
+    <string name="model_downloading">กำลังดาวน์โหลด</string>
+    <string name="download_model">ดาวน์โหลดโมเดล</string>
+    <string name="interpreted">ตีความในอุปกรณ์</string>
     <string name="version">เวอร์ชัน</string>
 
     <string name="about">เกี่ยวกับแอป</string>

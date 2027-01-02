@@ -63,6 +63,13 @@
     <string name="rates_updated">Kursy walut zaktualizowane</string>
     <string name="rates_unchanged">Kursy walut się nie zmieniły</string>
     <string name="rates_not_updated">Nie udało się zaktualizować kursów walut</string>
+    <string name="on_device_model">Model językowy na urządzeniu</string>
+    <string name="model_available">Dostępny</string>
+    <string name="model_unavailable">Niedostępny na tym urządzeniu</string>
+    <string name="model_not_downloaded">Nie pobrano</string>
+    <string name="model_downloading">Pobieranie</string>
+    <string name="download_model">Pobierz model</string>
+    <string name="interpreted">Zinterpretowano na urządzeniu</string>
     <string name="version">Wersja</string>
 
     <string name="about">O aplikacji</string>

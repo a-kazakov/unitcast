@@ -63,6 +63,13 @@
     <string name="rates_updated">Курсы валют обновлены</string>
     <string name="rates_unchanged">Курсы валют не изменились</string>
     <string name="rates_not_updated">Не удалось обновить курсы валют</string>
+    <string name="on_device_model">Языковая модель на устройстве</string>
+    <string name="model_available">Доступна</string>
+    <string name="model_unavailable">Недоступна на этом устройстве</string>
+    <string name="model_not_downloaded">Не скачана</string>
+    <string name="model_downloading">Скачивается</string>
+    <string name="download_model">Скачать модель</string>
+    <string name="interpreted">Истолковано на устройстве</string>
     <string name="version">Версия</string>
 
     <string name="about">О приложении</string>

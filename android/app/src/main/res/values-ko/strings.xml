@@ -60,6 +60,13 @@
     <string name="rates_updated">환율을 업데이트했습니다</string>
     <string name="rates_unchanged">환율이 바뀌지 않았습니다</string>
     <string name="rates_not_updated">환율을 업데이트하지 못했습니다</string>
+    <string name="on_device_model">기기 내 언어 모델</string>
+    <string name="model_available">사용 가능</string>
+    <string name="model_unavailable">이 기기에서는 사용할 수 없음</string>
+    <string name="model_not_downloaded">다운로드되지 않음</string>
+    <string name="model_downloading">다운로드 중</string>
+    <string name="download_model">모델 다운로드</string>
+    <string name="interpreted">기기에서 해석함</string>
     <string name="version">버전</string>
 
     <string name="about">앱 정보</string>

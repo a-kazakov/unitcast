@@ -28,6 +28,31 @@ In `android/`, `EngineCalculator` adapts the generated API to `Calculator`. Scre
 prepared answers through that interface. JVM integration tests load the host library and a device
 test loads the one packaged in the APK.
 
+### A local model
+
+A platform may have a language model on the device. It is not part of the core. `Engine::formula_words` gives its
+instruction the spellings that the engine reads for this user: units with their names in the active languages, months,
+`today` and `now`. Everything else in a formula is the same in all languages: signs, `→`, Latin symbols, ISO codes and
+dates. `Engine::foreign_numbers` names the numbers, dates and times of a formula that its phrase does not have. It has no
+word list of its own: the engine reads the phrase and the formula, and the same code collects what each of them states:
+numbers with their sign and scale, even in a unit like `per 100 g`, dates, times and the offsets of zones. The longest
+text of the phrase that can be read decides what a word in it means. What a phrase leaves open, like the half of the day, is
+not stated. These two checks, the numbers and an answer of the engine, are the only ones. Do not add a case for a phrase
+or a retry.
+
+On Android, `LocalModel` is the interface of the model and `GeminiNano` the implementation with the ML Kit GenAI Prompt
+API. `ModelInterpreter` asks it once, and `res/raw/instruction.txt` is its instruction. The examples in it use many
+languages, and none of them is a phrase of the test set. `core/engine/tests/fixtures/phrases.txt` has 100 phrases in 15
+languages with the recorded formulas of a model, so everything around the model is tested without a phone. Every failure
+of the library ends in a `Refusal`, and the app continues with the usual message. The reason is in the log without the
+phrase. A long press on the line of the model in the settings shows the latest phrases with their formulas and reasons,
+which are only in the memory. The model is downloaded only when the user asks for it in the settings. `ModelQuestion`
+keeps one question for each Enter apart from the calculation, which starts over when the screen turns or new rates
+arrive. `ModelQueryTest` checks this on a device with a model that waits for the test.
+
+The library would send reports about its use to Google. The manifest removes the parts that do so, and `ManifestTest`
+fails if a library brings them back or adds a permission.
+
 ### Safety and limits
 
 - Every crate declares `#![forbid(unsafe_code)]`. Only generated binding code may handle raw pointers.

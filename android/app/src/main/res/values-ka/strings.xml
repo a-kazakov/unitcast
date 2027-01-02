@@ -61,6 +61,13 @@
     <string name="rates_updated">ვალუტის კურსები განახლდა</string>
     <string name="rates_unchanged">ვალუტის კურსები არ შეცვლილა</string>
     <string name="rates_not_updated">ვალუტის კურსების განახლება ვერ მოხერხდა</string>
+    <string name="on_device_model">ენის მოდელი მოწყობილობაზე</string>
+    <string name="model_available">ხელმისაწვდომია</string>
+    <string name="model_unavailable">ამ მოწყობილობაზე მიუწვდომელია</string>
+    <string name="model_not_downloaded">არ არის ჩამოტვირთული</string>
+    <string name="model_downloading">იტვირთება</string>
+    <string name="download_model">მოდელის ჩამოტვირთვა</string>
+    <string name="interpreted">ინტერპრეტირებულია მოწყობილობაზე</string>
     <string name="version">ვერსია</string>
 
     <string name="about">აპის შესახებ</string>

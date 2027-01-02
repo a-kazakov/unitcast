@@ -152,15 +152,15 @@ letters 6: M, mil, mil., mio
 letters 9: mld, mld.
 letters 12: bil.
 number 1.5: jeden a pol, jedna a pol, jedenapol, poldruha
-number 2: druhej
-number 3: tretej
-number 4: štvrtej
-number 5: piatej
-number 6: šiestej
-number 7: siedmej
-number 8: ôsmej
-number 9: deviatej
-number 10: desiatej
+number 2: druhej, dvaja, dvoje
+number 3: tretej, traja, troje
+number 4: štvrtej, štyria, štvoro
+number 5: piatej, piati, pätoro
+number 6: šiestej, šiesti, šestoro
+number 7: siedmej, siedmi, sedmoro
+number 8: ôsmej, ôsmi, osmoro
+number 9: deviatej, deviati, devätoro
+number 10: desiatej, desiati, desatoro
 number 11: jedenástej
 number 12: dvanástej
 number 1000: tisíc, tisíce, tisíci, tisícich, tisícov, tis, tis.

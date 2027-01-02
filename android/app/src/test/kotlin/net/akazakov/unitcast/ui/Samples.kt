@@ -91,6 +91,10 @@ internal fun quantity(number: String, unit: String, key: String? = unit, isRound
 /** A weight that could be a volume. */
 internal val ounces = result("8 oz")
 
+/** A formula that the on-device model has made of a phrase. */
+internal val interpreted =
+    (outcomeOf("1 lb in kg", calculated("1 lb in kg"), isInterpreted = true) as Outcome.Success).result
+
 /** A city in England or in Alabama. */
 internal val birmingham = result("3 pm Birmingham")
 internal val francs = result("100 swiss francs")

@@ -61,6 +61,13 @@
     <string name="rates_updated">Na-update ang palitan ng pera</string>
     <string name="rates_unchanged">Hindi nagbago ang palitan ng pera</string>
     <string name="rates_not_updated">Hindi na-update ang palitan ng pera</string>
+    <string name="on_device_model">Language model sa device</string>
+    <string name="model_available">Available</string>
+    <string name="model_unavailable">Hindi available sa device na ito</string>
+    <string name="model_not_downloaded">Hindi pa na-download</string>
+    <string name="model_downloading">Dina-download</string>
+    <string name="download_model">I-download ang model</string>
+    <string name="interpreted">Binigyang-kahulugan sa device</string>
     <string name="version">Bersyon</string>
 
     <string name="about">Tungkol sa app</string>

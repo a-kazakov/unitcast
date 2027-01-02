@@ -179,15 +179,15 @@ letters 12: trl
 number 0.75: kolmveerand
 number 1.5: poolteist, poolteise, pooltteist, pooleteise
 number 1: ühe, üht, ühte
-number 2: kahe, kaht, kahte
-number 3: kolme
-number 4: nelja
-number 5: viie, viit
-number 6: kuue, kuut
-number 7: seitsme, seitset
-number 8: kaheksat
-number 9: üheksat
-number 10: kümne, kümmet
+number 2: kahe, kaht, kahte, kahekesi
+number 3: kolme, kolmekesi
+number 4: nelja, neljakesi
+number 5: viie, viit, viiekesi
+number 6: kuue, kuut, kuuekesi
+number 7: seitsme, seitset, seitsmekesi
+number 8: kaheksat, kaheksakesi
+number 9: üheksat, üheksakesi
+number 10: kümne, kümmet, kümnekesi
 number 11: üheteistkümne, üheteist
 number 12: kaheteistkümne, kaheteist
 number 13: kolmeteistkümne

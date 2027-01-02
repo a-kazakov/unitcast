@@ -61,6 +61,13 @@
     <string name="rates_updated">ਵਟਾਂਦਰਾ ਦਰਾਂ ਅੱਪਡੇਟ ਹੋ ਗਈਆਂ</string>
     <string name="rates_unchanged">ਵਟਾਂਦਰਾ ਦਰਾਂ ਨਹੀਂ ਬਦਲੀਆਂ</string>
     <string name="rates_not_updated">ਵਟਾਂਦਰਾ ਦਰਾਂ ਅੱਪਡੇਟ ਨਹੀਂ ਹੋ ਸਕੀਆਂ</string>
+    <string name="on_device_model">ਡੀਵਾਈਸ ’ਤੇ ਭਾਸ਼ਾ ਮਾਡਲ</string>
+    <string name="model_available">ਉਪਲਬਧ</string>
+    <string name="model_unavailable">ਇਸ ਡੀਵਾਈਸ ’ਤੇ ਉਪਲਬਧ ਨਹੀਂ</string>
+    <string name="model_not_downloaded">ਡਾਊਨਲੋਡ ਨਹੀਂ ਕੀਤਾ ਗਿਆ</string>
+    <string name="model_downloading">ਡਾਊਨਲੋਡ ਹੋ ਰਿਹਾ ਹੈ</string>
+    <string name="download_model">ਮਾਡਲ ਡਾਊਨਲੋਡ ਕਰੋ</string>
+    <string name="interpreted">ਡੀਵਾਈਸ ’ਤੇ ਸਮਝਿਆ ਗਿਆ</string>
     <string name="version">ਵਰਜਨ</string>
 
     <string name="about">ਐਪ ਬਾਰੇ</string>

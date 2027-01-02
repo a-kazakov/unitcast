@@ -35,6 +35,7 @@ import net.akazakov.unitcast.data.HistoryEntry
 import net.akazakov.unitcast.data.Languages
 import net.akazakov.unitcast.data.Rates
 import net.akazakov.unitcast.data.UserData
+import net.akazakov.unitcast.model.Interpreter
 import java.time.LocalDate
 import java.time.ZoneOffset
 import kotlin.random.Random
@@ -42,26 +43,25 @@ import kotlin.random.Random
 /** After this pause, an answered query enters the history. */
 internal const val RECORD_MILLIS = 1_500L
 
-private const val PICKS = "picks"
-private const val STAGE = "stage"
 private const val DRAW = "draw"
 
 class UnitcastViewModel(
     private val calculator: Calculator,
+    interpreter: Interpreter,
     private val userData: UserData,
     private val rates: Rates,
     private val languages: Languages,
     private val examples: ExampleSource,
     private val saved: SavedStateHandle,
 ) : ViewModel() {
-    private val input = MutableStateFlow(
-        Input(
-            picks = saved.get<Array<String>>(PICKS).orEmpty().mapNotNull(PickedReading::decoded),
-            stage = saved.get<String>(STAGE)?.let(Stage::valueOf) ?: Stage.Typed,
-        ),
-    )
+    private val current = CurrentInput(saved)
 
     private val query = CurrentQuery(userData, saved)
+
+    /** Its answer makes the calculation start over, with the formula or for the usual message. */
+    private val question = ModelQuestion(viewModelScope, interpreter) { phrase, formula ->
+        current.change { if (it.text == phrase) it.copy(formula = formula).again() else it }
+    }
 
     /** Draws the examples. It is the same until the app starts again, even if Android ends the process in between. */
     private val draw: Int = saved[DRAW] ?: Random.nextInt().also { saved[DRAW] = it }
@@ -82,7 +82,7 @@ class UnitcastViewModel(
     val state: StateFlow<ScreenState> =
         combine(
             // `transformLatest` drops the result of every text that is not the current one any more.
-            input.transformLatest { outcomes(it) }
+            current.input.transformLatest { outcomes(it) }
                 .runningFold(ScreenState()) { state, outcome -> state.after(outcome) },
             userData.history,
             activeLanguages,
@@ -96,26 +96,30 @@ class UnitcastViewModel(
         viewModelScope.launch {
             // The units that are offered first change after a query, and not while the user types one.
             merge(userData.favourites.drop(1), userData.languageScores.drop(1))
-                .collect { if (input.value.text.isNullOrBlank()) change(Input::again) }
+                .collect { if (current.input.value.text.isNullOrBlank()) current.change(Input::again) }
         }
         // The background work downloads rates too.
-        viewModelScope.launch { rates.downloaded.drop(1).collect { change(Input::again) } }
-        viewModelScope.launch { languages.active.drop(1).collect { change(Input::again) } }
+        viewModelScope.launch { rates.downloaded.drop(1).collect { current.change(Input::again) } }
+        viewModelScope.launch { languages.active.drop(1).collect { current.change(Input::again) } }
     }
 
     fun onTextChange(typed: String) {
         // Some keyboards delete only half of an emoji. The library does not take the other half, so it gets a `?`.
         val text = typed.encodeToByteArray().decodeToString()
-        val old = input.value
+        val old = current.input.value
         when (old.text) {
             text -> Unit
 
             // The first text after a restart is the one that the rest was saved for.
-            null -> change { it.copy(text = text) }
+            null -> current.change { it.copy(text = text) }
 
             else -> {
+                question.drop()
                 if (text.isBlank() || old.stage != Stage.Typed) query.startNext()
-                change { Input(text, userData.usage.move(it.picks, old.text, text)) }
+                current.change {
+                    val picks = if (it.formula == null) userData.usage.move(it.picks, old.text, text) else emptyList()
+                    Input(text, picks)
+                }
             }
         }
     }
@@ -123,14 +127,24 @@ class UnitcastViewModel(
     /** The user says that the text is complete, or asks for the answer now. */
     fun onDone() {
         query.recordAgain()
-        change { if (it.stage == Stage.Example) it.again() else it.again().copy(stage = Stage.Entered) }
+        current.input.value.text?.let(question::allow)
+        current.change { if (it.stage == Stage.Example) it.again() else it.again().copy(stage = Stage.Entered) }
+    }
+
+    /** The user does not want to wait for the model. */
+    fun onCancel() {
+        question.drop()
+        current.change(Input::again)
     }
 
     /** The [pick] is for the formula on the screen, and the user may have typed on since. */
     fun onPick(pick: PickedReading) {
-        val shown = state.value.result?.text ?: return
-        change { old ->
-            val moved = userData.usage.move(listOf(pick), shown, old.text ?: shown)
+        val result = state.value.result ?: return
+        val shown = result.text
+        current.change { old ->
+            // The words of a formula have no place in another phrase.
+            if (result.isInterpreted && old.formula != shown) return@change old
+            val moved = userData.usage.move(listOf(pick), shown, old.query ?: shown)
             old.copy(picks = old.picks.filterNot { known -> moved.any { it.start == known.start } } + moved)
         }
     }
@@ -144,7 +158,8 @@ class UnitcastViewModel(
     fun onOpen(entry: HistoryEntry, isExample: Boolean = false) {
         record()
         query.startNext()
-        change { Input(entry.text, entry.picks, if (isExample) Stage.Example else Stage.Opened) }
+        question.drop()
+        current.change { Input(entry.text, entry.picks, if (isExample) Stage.Example else Stage.Opened) }
     }
 
     /** Returns what brings the entries back. */
@@ -156,7 +171,7 @@ class UnitcastViewModel(
 
     /** The screen is visible again: the time, the time zone and the rates may have changed. */
     fun onStart() {
-        change(Input::again)
+        current.change(Input::again)
         starts.update { it + 1 }
         viewModelScope.launch { rates.refresh(LocalDate.now(ZoneOffset.UTC)) }
     }
@@ -172,68 +187,50 @@ class UnitcastViewModel(
      * text changes or an answer [is copied][isCopied].
      */
     fun record(result: Result? = state.value.result, isCopied: Boolean = false) {
-        val current = input.value
-        val isOnlyExample = current.stage == Stage.Example && !isCopied
-        if (result == null || current.text != result.text || isOnlyExample) return
+        val shown = current.input.value
+        val isOnlyExample = shown.stage == Stage.Example && !isCopied
+        if (result == null || shown.query != result.text || isOnlyExample) return
         // Spaces at the start stay, because the places of the picks count them.
         val text = result.text.trimEnd().replace('\t', ' ')
         // The preferences may change, and the entry has to keep its meaning.
         val readings = result.readings
-        val picks = (current.picks.filterNot { it.isDefault } + readings).distinctBy { it.start }
+        val picks = (shown.picks.filterNot { it.isDefault } + readings).distinctBy { it.start }
         query.record(HistoryEntry(text, result.answers.first().label, picks), result.units, result.languages)
     }
 
-    private fun change(edit: (Input) -> Input) {
-        input.update(edit)
-        saved[PICKS] = input.value.picks.map { it.encoded() }.toTypedArray()
-        saved[STAGE] = input.value.stage.name
-    }
-
     private suspend fun FlowCollector<Outcome>.outcomes(input: Input) {
-        val calculation = calculator.calculate(input.text ?: return, input.picks)
-        calculation.units?.let { emit(Outcome.Offer(it)) }
-        val outcome = outcomeOf(input.text, calculation)
+        val text = input.text ?: return
+        val (units, outcome) = calculator.read(input, text)
+        units?.let { emit(Outcome.Offer(it)) }
+        val kind = (outcome as? Outcome.Failure)?.problem?.kind
         val isEntered = input.stage == Stage.Entered
         when {
             outcome is Outcome.Success -> {
+                question.drop()
                 emit(outcome)
                 if (!isEntered) delay(RECORD_MILLIS)
                 record(outcome.result)
                 if (isEntered) query.finish()
             }
 
-            outcome is Outcome.Failure && outcome.problem.kind == Problem.Kind.Internal -> emit(outcome)
-
-            outcome == Outcome.Nothing || isEntered -> {
-                emit(outcome)
+            kind?.isAboutText == true && question.isAllowed(text) -> {
+                emit(Outcome.Asking)
+                question.ask()
             }
 
-            else -> {
-                emit(Outcome.Stale)
-            }
+            kind == Problem.Kind.Internal || outcome == Outcome.Nothing || isEntered -> emit(outcome)
+
+            else -> emit(Outcome.Stale)
         }
     }
-
-    /** What to calculate. [text] is `null` until the field reports its text. */
-    private data class Input(
-        val text: String? = null,
-        val picks: List<PickedReading> = emptyList(),
-        val stage: Stage = Stage.Typed,
-        val revision: Int = 0,
-    ) {
-        /** The same input, but it is calculated again. */
-        fun again() = copy(revision = revision + 1)
-    }
-
-    /** How the text was last changed. After any but [Typed], the next change starts a new query. */
-    private enum class Stage { Typed, Opened, Example, Entered }
 
     companion object {
         val Factory: ViewModelProvider.Factory = viewModelFactory {
             initializer {
                 val services = application().services
                 with(services) {
-                    UnitcastViewModel(calculator, userData, rates, languages, examples, createSavedStateHandle())
+                    val saved = createSavedStateHandle()
+                    UnitcastViewModel(calculator, interpreter, userData, rates, languages, examples, saved)
                 }
             }
         }

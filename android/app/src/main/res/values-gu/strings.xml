@@ -61,6 +61,13 @@
     <string name="rates_updated">વિનિમય દર અપડેટ થયા</string>
     <string name="rates_unchanged">વિનિમય દર બદલાયા નથી</string>
     <string name="rates_not_updated">વિનિમય દર અપડેટ કરી શકાયા નહીં</string>
+    <string name="on_device_model">ડિવાઇસ પરનું ભાષા મૉડલ</string>
+    <string name="model_available">ઉપલબ્ધ</string>
+    <string name="model_unavailable">આ ડિવાઇસ પર ઉપલબ્ધ નથી</string>
+    <string name="model_not_downloaded">ડાઉનલોડ કર્યું નથી</string>
+    <string name="model_downloading">ડાઉનલોડ થઈ રહ્યું છે</string>
+    <string name="download_model">મૉડલ ડાઉનલોડ કરો</string>
+    <string name="interpreted">ડિવાઇસ પર અર્થઘટન કર્યું</string>
     <string name="version">વર્ઝન</string>
 
     <string name="about">ઍપ વિશે</string>

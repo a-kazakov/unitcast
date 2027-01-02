@@ -165,15 +165,15 @@ letters 9: млрд, млрд., mlrd, mlrd.
 letters 12: -
 number 0: нула, nula
 number 1: један, једна, једно, једног, једне, једну, jedan, jedna, jedno, jednog, jedne, jednu
-number 2: два, две, двије, dva, dve, dvije
-number 3: три, tri
-number 4: четири, četiri
-number 5: пет, pet
-number 6: шест, šest
-number 7: седам, sedam
-number 8: осам, osam
-number 9: девет, devet
-number 10: десет, deset
+number 2: два, две, двије, dva, dve, dvije, двоје, dvoje
+number 3: три, tri, троје, troje
+number 4: четири, četiri, четворо, četvoro
+number 5: пет, pet, петоро, petoro
+number 6: шест, šest, шесторо, šestoro
+number 7: седам, sedam, седморо, sedmoro
+number 8: осам, osam, осморо, osmoro
+number 9: девет, devet, деветоро, devetoro
+number 10: десет, deset, десеторо, desetoro
 number 11: једанаест, jedanaest
 number 12: дванаест, dvanaest
 number 13: тринаест, trinaest

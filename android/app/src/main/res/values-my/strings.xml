@@ -60,6 +60,13 @@
     <string name="rates_updated">ငွေလဲနှုန်းများကို အပ်ဒိတ်လုပ်ပြီးပါပြီ</string>
     <string name="rates_unchanged">ငွေလဲနှုန်းများ မပြောင်းလဲပါ</string>
     <string name="rates_not_updated">ငွေလဲနှုန်းများကို အပ်ဒိတ်မလုပ်နိုင်ပါ</string>
+    <string name="on_device_model">စက်ပေါ်ရှိ ဘာသာစကားမော်ဒယ်</string>
+    <string name="model_available">ရနိုင်သည်</string>
+    <string name="model_unavailable">ဤစက်တွင် မရနိုင်ပါ</string>
+    <string name="model_not_downloaded">ဒေါင်းလုဒ်မလုပ်ရသေးပါ</string>
+    <string name="model_downloading">ဒေါင်းလုဒ်လုပ်နေသည်</string>
+    <string name="download_model">မော်ဒယ်ကို ဒေါင်းလုဒ်လုပ်ရန်</string>
+    <string name="interpreted">စက်ပေါ်တွင် အဓိပ္ပာယ်ဖော်ထားသည်</string>
     <string name="version">ဗားရှင်း</string>
 
     <string name="about">အက်ပ်အကြောင်း</string>

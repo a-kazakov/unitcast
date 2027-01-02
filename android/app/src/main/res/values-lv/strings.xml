@@ -62,6 +62,13 @@
     <string name="rates_updated">Valūtu kursi atjaunināti</string>
     <string name="rates_unchanged">Valūtu kursi nav mainījušies</string>
     <string name="rates_not_updated">Valūtu kursus neizdevās atjaunināt</string>
+    <string name="on_device_model">Valodas modelis ierīcē</string>
+    <string name="model_available">Pieejams</string>
+    <string name="model_unavailable">Šajā ierīcē nav pieejams</string>
+    <string name="model_not_downloaded">Nav lejupielādēts</string>
+    <string name="model_downloading">Notiek lejupielāde</string>
+    <string name="download_model">Lejupielādēt modeli</string>
+    <string name="interpreted">Interpretēts ierīcē</string>
     <string name="version">Versija</string>
 
     <string name="about">Par lietotni</string>

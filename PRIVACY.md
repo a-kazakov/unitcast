@@ -10,7 +10,7 @@ your device, except in a backup that you have turned on in Android.
 - **History**: your last 1,000 queries with their answers. "Clear" on the history page deletes all of them.
 - **Units**: which units you have recently used, how often and when, for up to 50 units. The units that you use most come
   first. Clearing the history does not change this.
-- **Settings**: the languages of your queries.
+- **Settings**: the languages of your queries, and whether the app may use the on-device language model.
 - **Exchange rates**: the last ones that were downloaded.
 - **Crash reports**: the last text in the field and, if the app crashes, the technical reason. For one day after a crash
   the app offers you a report, which you can save or share yourself. It is never sent by itself, and your last query is
@@ -19,6 +19,13 @@ your device, except in a backup that you have turned on in Android.
 At its first launch, the app asks Android which keyboards and languages are turned on, to choose the languages of your
 queries. It stores only these, never asks again, and sends none of it. Uninstalling the app, or clearing its
 storage in the Android settings, deletes everything on the device.
+
+## Language model
+
+Some phones have Android's language model, Gemini Nano. If the app does not understand a query when you press Enter,
+it gives the query to this model, which runs on your device, and the query does not leave it. You can switch this off in
+the settings. The app keeps the latest of these queries in its memory until Android ends it, to show why one was not
+understood. If you tap the line of the model in the settings to download it, Android does that, not the app.
 
 ## Backup
 

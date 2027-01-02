@@ -61,6 +61,13 @@
     <string name="rates_updated">نرخ ارز به‌روزرسانی شد</string>
     <string name="rates_unchanged">نرخ ارز تغییری نکرده است</string>
     <string name="rates_not_updated">نرخ ارز به‌روزرسانی نشد</string>
+    <string name="on_device_model">مدل زبانی روی دستگاه</string>
+    <string name="model_available">در دسترس</string>
+    <string name="model_unavailable">در این دستگاه در دسترس نیست</string>
+    <string name="model_not_downloaded">بارگیری نشده</string>
+    <string name="model_downloading">در حال بارگیری</string>
+    <string name="download_model">بارگیری مدل</string>
+    <string name="interpreted">تفسیرشده روی دستگاه</string>
     <string name="version">نسخه</string>
 
     <string name="about">درباره برنامه</string>

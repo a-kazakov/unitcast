@@ -4,6 +4,10 @@ use crate::*;
 use unicode_normalization::{UnicodeNormalization, char::is_combining_mark};
 use unitcast_number::{BigInt, decimal};
 
+/// A letter, or a mark that is written on one.
+pub fn is_letter(c: char) -> bool {
+    c.is_alphabetic() || is_combining_mark(c)
+}
 pub fn phrase_key(text: &str) -> String {
     if text.is_ascii()
         && !text.contains("  ")
@@ -333,7 +337,7 @@ impl Scanner<'_> {
         }
         if first.is_alphabetic() {
             let end = self.run(second, |c| {
-                c.is_alphabetic() || is_combining_mark(c) || matches!(c, '\u{200c}' | '\u{200d}')
+                is_letter(c) || matches!(c, '\u{200c}' | '\u{200d}')
             });
             return (
                 end,
@@ -479,7 +483,7 @@ impl Scanner<'_> {
     fn operator_at(&self, start: usize) -> bool {
         let mut i = start;
         for _ in 0..3 {
-            i = self.run(i, |c| c.is_alphabetic() || is_combining_mark(c));
+            i = self.run(i, is_letter);
             let phrase = self.range(start, i).iter().collect::<String>();
             if self
                 .parser
