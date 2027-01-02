@@ -3,15 +3,18 @@
 #![allow(clippy::arithmetic_side_effects)]
 #[path = "support/batches.rs"]
 mod batches;
+#[path = "support/cover.rs"]
+mod cover;
 #[path = "support/pool.rs"]
 mod pool;
-#[path = "support/sample.rs"]
-mod sample;
 mod support;
+#[path = "support/vocabulary.rs"]
+mod vocabulary;
 use serde_json::Value;
 use std::collections::BTreeSet;
 use support::*;
 use unitcast_catalog::language_codes;
+use vocabulary::{Phrases, words_of};
 
 fn rows() -> impl Iterator<Item = Value> {
     include_str!("../../data/corpus/corpus.jsonl")
@@ -167,6 +170,8 @@ fn all_language_rows_and_localized_round_trips() {
         r.count = 5;
         let english = engine(&[code], "en");
         let native = engine(&[code], code);
+        let mut retyped = BTreeSet::new();
+        let mut lines = BTreeSet::new();
         for (q, expected) in language_rows(code) {
             let a = english.answer(&q, &r);
             let mut actual = a
@@ -189,19 +194,27 @@ fn all_language_rows_and_localized_round_trips() {
             if local.answers.is_empty() {
                 errors.push(format!("{code} {q}: no local answer {:?}", local.error))
             }
-            if let Some(p) = local.parsed {
-                let again = native.answer(&p.text, &r);
-                let typed = again.parsed.map(|l| l.text);
-                if typed.as_ref() != Some(&p.text) {
-                    errors.push(format!(
-                        "{code} {q}: {} -> {typed:?} {:?}",
-                        p.text, again.error
-                    ));
+            // The same words with another number are read in the same way.
+            let without_digits = |text: &str| text.replace(|c: char| c.is_ascii_digit(), "");
+            match local.parsed {
+                None => errors.push(format!("{code} {q}: missing parsed line")),
+                Some(p) if lines.insert(without_digits(&p.text)) => {
+                    let again = native.answer(&p.text, &r);
+                    let typed = again.parsed.map(|l| l.text);
+                    if typed.as_ref() != Some(&p.text) {
+                        errors.push(format!(
+                            "{code} {q}: {} -> {typed:?} {:?}",
+                            p.text, again.error
+                        ));
+                    }
                 }
-            } else {
-                errors.push(format!("{code} {q}: missing parsed line"))
+                Some(_) => {}
             }
-            for answer in local.answers {
+            for (place, answer) in local.answers.into_iter().enumerate() {
+                // Whether an answer can be typed depends on its unit, and on its place above or below the others.
+                if !retyped.insert((answer.kind as u8, answer.unit, place.min(1))) {
+                    continue;
+                }
                 if let Some(err) = native.answer(&answer.text, &r).error {
                     errors.push(format!("{code} {q} -> {} {err:?}", answer.text));
                 }
@@ -232,12 +245,29 @@ fn english_keeps_its_answers_beside_every_language() {
         })
         .collect::<Vec<_>>();
     assert!(checked.len() > 2000);
+    // The other language can only change a query that has a word with another meaning in it. Each such word is in one
+    // query beside each language, the rows of earlier faults are beside all of them, and every query is beside one.
+    let faults = include_str!("fixtures/bilingual.txt")
+        .lines()
+        .collect::<BTreeSet<_>>();
+    let words = checked
+        .iter()
+        .map(|(query, _)| words_of(query))
+        .collect::<Vec<_>>();
     each_language(24, |code| {
+        let known = Phrases::of(code);
+        let turn = language_codes().position(|c| c == code).unwrap();
+        let queries = checked.iter().zip(&words).enumerate().collect::<Vec<_>>();
+        let queries = cover::cover(queries, |(i, ((query, _), words))| {
+            let mut keys = known.within(words);
+            if faults.contains(query.as_str()) || i % 74 == turn % 74 {
+                keys.push(format!("row {i}"));
+            }
+            keys
+        });
         let both = engine(&["en", code], "en");
-        let language = language_codes().position(|c| c == code).unwrap();
         let mut errors = vec![];
-        let sample = checked.iter().enumerate();
-        for (_, (q, expected)) in sample.filter(|(i, _)| sample::takes(language, *i)) {
+        for (_, ((q, expected), _)) in queries {
             let response = both.answer(q, &r);
             let actual = response.answers.first().map(|a| &a.text);
             if actual != Some(expected) {

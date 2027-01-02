@@ -1,11 +1,7 @@
 package net.akazakov.unitcast
 
 import android.app.Activity
-import android.content.ClipData
-import android.content.ClipboardManager
-import android.content.Context
 import android.content.Intent
-import android.view.KeyEvent
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.uiautomator.By
 import androidx.test.uiautomator.BySelector
@@ -22,7 +18,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 
-/** What only a device has: its keyboard, its Back, its clipboard and its rotation, while the model works. */
+/** What only a device has: its keyboard, its Back and its rotation, while the model works. */
 class ModelQueryTest {
     private val instrumentation = InstrumentationRegistry.getInstrumentation()
     private val device = UiDevice.getInstance(instrumentation)
@@ -32,7 +28,6 @@ class ModelQueryTest {
 
     private val field get() = find(By.clazz("android.widget.EditText"))
     private val asking = By.desc(app.getString(R.string.on_device_model))
-    private val interpreted = By.desc(app.getString(R.string.interpreted))
 
     @Before
     fun open() {
@@ -60,9 +55,19 @@ class ModelQueryTest {
         app.model.questions.tryReceive()
     }
 
+    /** Before Android 13 the keyboard gets Back first. Typing, the answer and the history have tests on the JVM. */
     @Test
-    fun backEndsTheWorkOfTheModelAndKeepsTheKeyboard() {
+    fun aTurnAsksNothingNewAndBackEndsTheWorkOfTheModelButKeepsTheKeyboard() {
         val question = ask(PHRASE)
+        device.setOrientationLeft()
+        device.waitForIdle()
+        find(asking)
+        device.setOrientationNatural()
+        device.waitForIdle()
+        find(asking)
+        assertNull("one Enter is one question", app.model.questions.tryReceive().getOrNull())
+        waitFor("the keyboard after the turn") { isKeyboardShown() }
+
         device.pressBack()
         assertTrue(question.wasCancelled())
         assertTrue(device.wait(Until.gone(asking), TIMEOUT_MILLIS))
@@ -73,58 +78,6 @@ class ModelQueryTest {
         device.pressBack()
         waitFor("no keyboard") { !isKeyboardShown() }
         assertFalse(activity.isFinishing)
-    }
-
-    @Test
-    fun typingEndsTheWorkOfTheModel() {
-        val question = ask(PHRASE)
-        device.pressKeyCode(KeyEvent.KEYCODE_7)
-        assertTrue(question.wasCancelled())
-        assertTrue(device.wait(Until.gone(asking), TIMEOUT_MILLIS))
-        // A slow device repeats the key.
-        assertTrue(field.text, field.text.startsWith(PHRASE + "7"))
-        assertFalse(device.hasObject(interpreted))
-    }
-
-    @Test
-    fun aPastedTextReplacesThePhrase() {
-        val question = ask(PHRASE)
-        instrumentation.runOnMainSync {
-            val clipboard = app.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-            clipboard.setPrimaryClip(ClipData.newPlainText("", "3 km in m"))
-        }
-        device.pressKeyCode(KeyEvent.KEYCODE_A, KeyEvent.META_CTRL_ON or KeyEvent.META_CTRL_LEFT_ON)
-        device.pressKeyCode(KeyEvent.KEYCODE_V, KeyEvent.META_CTRL_ON or KeyEvent.META_CTRL_LEFT_ON)
-        find(By.textContains("3,000"))
-        assertTrue(question.wasCancelled())
-        assertEquals("3 km in m", field.text)
-        assertFalse(device.hasObject(asking))
-        assertFalse(device.hasObject(interpreted))
-    }
-
-    @Test
-    fun aTurnOfTheScreenAsksNothingNewAndTheFormulaIsInTheHistory() {
-        val question = ask(PHRASE)
-        device.setOrientationLeft()
-        device.waitForIdle()
-        find(asking)
-        device.setOrientationNatural()
-        device.waitForIdle()
-        find(asking)
-        assertNull("one Enter is one question", app.model.questions.tryReceive().getOrNull())
-        question.answer.complete("5 km → m")
-        find(interpreted)
-        find(By.textContains("5,000"))
-
-        find(By.desc(app.getString(R.string.clear))).click()
-        assertTrue(device.wait(Until.gone(interpreted), TIMEOUT_MILLIS))
-        find(By.desc(app.getString(R.string.more_options))).click()
-        find(By.text(app.getString(R.string.history))).click()
-        find(By.textContains("5 km")).click()
-        find(By.textContains("5,000"))
-        assertEquals("5 km → m", field.text)
-        assertFalse("the engine alone answers", device.hasObject(interpreted))
-        assertNull(app.model.questions.tryReceive().getOrNull())
     }
 
     /** Types the [phrase] and presses Enter. */

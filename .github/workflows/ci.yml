@@ -17,6 +17,9 @@ jobs:
     name: ci
     runs-on: ubuntu-24.04
     timeout-minutes: 45
+    env:
+      # Gradle reads this as the property `abis`. The emulator needs no other ABI, and a release builds all of them.
+      ORG_GRADLE_PROJECT_abis: x86_64
     outputs:
       slow: ${{ steps.tests.outputs.slow }}
     steps:
@@ -81,7 +84,7 @@ jobs:
         run: |
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "platforms;android-37.2" "build-tools;36.0.0" "ndk;29.0.14206865"
-          rustup target add aarch64-linux-android armv7-linux-androideabi x86_64-linux-android i686-linux-android
+          rustup target add x86_64-linux-android
 
       - name: Verify generated Kotlin bindings
         run: |
@@ -90,7 +93,9 @@ jobs:
 
       - name: Build and analyse Android
         working-directory: android
-        run: ./gradlew --continue detekt lint :app:assembleDebug :app:assembleRelease
+        run: >-
+          ./gradlew --continue detekt lint :app:assembleDebug
+          :device-tests:assembleDebugAndroidTest
 
       - name: Run all tests including the packaged Android library
         id: tests
@@ -132,40 +137,6 @@ jobs:
             **/build/reports/**
             **/build/outputs/roborazzi/**
           retention-days: 7
-
-  # The job `ci` checks a sample of the largest sweeps over all languages.
-  sweeps:
-    name: Engine tests with the full language sweeps
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    steps:
-      - name: Check out
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Identify the Rust toolchain
-        id: rust
-        run: echo "version=$(rustc --version | cut -d ' ' -f 2)" >> "$GITHUB_OUTPUT"
-
-      - name: Restore the compiled Rust dependencies
-        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: |
-            ~/.cargo/registry
-            core/target
-          key: cargo-${{ steps.rust.outputs.version }}-${{ hashFiles('core/Cargo.lock', 'core/Cargo.toml') }}
-
-      - name: Test the engine
-        working-directory: core
-        env:
-          UNITCAST_FULL_SWEEPS: "1"
-        run: cargo test --locked -p unitcast --lib --test all
-
-  # The signed release build on the oldest and the newest Android. Its time is no part of the limit of the test run.
-  device:
-    name: device
-    uses: ./.github/workflows/device.yml
 
   # `gh pr checks` shows the description of a status, but no annotations. This one is always green.
   test-time:

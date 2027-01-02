@@ -1,10 +1,11 @@
 name: device
 
 # Builds the signed release packages and uses this very APK on the oldest and on the newest Android like a
-# person. `ci` calls it with a key that it throws away, and `release` with the real one. A release publishes the
-# files from here, so nothing is built a second time after the test.
+# person. `release` calls it with the real key before it publishes anything, and publishes the files from here, so
+# nothing is built a second time after the test. Started by hand for a branch, it signs with a key that it throws away.
 
 on:
+  workflow_dispatch:
   workflow_call:
     inputs:
       signed:
