@@ -1,16 +1,10 @@
 #![forbid(unsafe_code)]
 //! Context-sensitive productions registered by the engine.
-// Each condition becomes a pure named predicate and a printable reduction.
 macro_rules! row {
-    ($level:ident, $assoc:ident, |$f:ident| $($name:ident: $guard:expr => $action:ident),+ $(,)?) => {
+    ($level:ident, $assoc:ident, $($rows:tt)+) => {
         &Relation {
             level: $level, association: Association::$assoc,
-            reductions: &[$(Reduction {
-                condition: stringify!($name),
-                predicate: stringify!($guard),
-                accepts: {fn $name($f:&Facts)->bool { $guard } $name},
-                action: Action::$action,
-            }),+],
+            reductions: unitcast_parser::reductions!(Facts, Action, $($rows)+),
         }
     };
 }
