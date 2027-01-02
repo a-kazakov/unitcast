@@ -1,8 +1,9 @@
 # Engine regression tests
 
-Run `cargo test --locked --workspace` here. The two largest sweeps then check a sample:
+Run `cargo test --locked --workspace` here. The largest sweeps then check a sample:
 `quotients_and_conversions_agree_with_signs` and `english_keeps_its_answers_beside_every_language`
 take every eighth case of a language, and start at a different one in each language.
+The tests in `guard.rs` take every eighth language.
 `UNITCAST_FULL_SWEEPS=1` checks every case in every language.
 
 These lists map the Kotlin suites to their current checks. The grammar tests use an invented
@@ -15,6 +16,30 @@ files are modules of one binary, `tests/all.rs`, except `meaning.rs`.
 - [Answers](engine/tests/ENGINE.md), [values](engine/tests/VALUES.md),
   [names](engine/tests/NAMES.md) and [copying](engine/tests/COPIES.md)
 - [Module boundaries](architecture/TESTS.md)
+
+## Special cases
+
+`guard.rs` asks the same of a unit of every dimension in every language, and the shape of the
+majority is the rule, unless the rule is known, as for the versions of a unit and for targets.
+`marks.rs` looks for marks and keys in the data that only a few rows or languages have. Every
+exception has a line with its reason in [the list of allowed differences](data/test/differences.txt), whose
+header explains the lines. The checks of the app in `:architecture-tests` use the same list.
+`allowed_differences.rs` checks its form and has a deliberate violation for each way to fail.
+
+| Check | What is compared |
+| --- | --- |
+| line | the parsed line of patterns with signs and with words |
+| buttons, digits, copies | what is offered above the keyboard and to copy, and how an amount is rounded |
+| sums | an amount in several units, and the same amounts alone |
+| targets | targets of another kind: a conversion if the catalog has a unit with that name that fits, otherwise an error, or a quotient if the word also divides |
+| words | words that every language has |
+| versions | every unit that the spellings of a plain name mean too, in the menu and among the answers |
+| numbers | a number and the next one in the same query of a language |
+| marks | marks of `units.txt` in fewer than 8 rows, keys and signs in fewer than 60 languages |
+| sources | the sources and resources of the app |
+
+After a repair, remove the lines and lower the numbers in `FINDINGS`. A new line with `to remove`
+or `to decide` is not for new code.
 
 ## Cross-module checks
 

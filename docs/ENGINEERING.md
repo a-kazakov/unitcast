@@ -85,6 +85,11 @@ checks Kotlin production literals too. The Android architecture suite checks Gra
 Keep a deliberate violation for every check. Integration tests substitute units of unrelated
 kinds in the same phrases. See [the test map](../core/TESTS.md).
 
+All dimensions, units and languages are treated alike. `guard.rs`, `marks.rs` and the Android
+architecture suite compare them, and each difference needs a line with its reason in
+[the list](../core/data/test/differences.txt). A reason is a property of the thing. Do not add a
+line to make a change pass: first look for a rule without the exception.
+
 ## 3. Units, rates and language
 
 - Edit the text tables under `core/data` and `core/catalog/data`. The catalog build indexes the
@@ -131,7 +136,7 @@ kinds in the same phrases. See [the test map](../core/TESTS.md).
 ## 5. Repository, CI, releases
 - Changes reach `main` only through a pull request, only by **squash and merge**. Merge commits are forbidden. Branch off current `main`; update a branch by rebase.
 - Small pull requests with one purpose; the description says what changed and how it was tested, with screenshots for UI.
-- CI checks Rust formatting, Clippy, dependencies, iOS bindings and WebAssembly, verifies generated Kotlin, runs Android static analysis and both builds, then runs the suites and uploads a debug APK. The full test run, including the connected device in CI, has a hard limit of 180 + 1800 / logical cores seconds. Above half the limit it warns, and CI publishes the status `test-time`, which is always green. The job `ci` checks a sample of the two largest language sweeps, and the job `sweeps` beside it checks all of their cases.
+- CI checks Rust formatting, Clippy, dependencies, iOS bindings and WebAssembly, verifies generated Kotlin, runs Android static analysis and both builds, then runs the suites and uploads a debug APK. The full test run, including the connected device in CI, has a hard limit of 180 + 1800 / logical cores seconds. Above half the limit it warns, and CI publishes the status `test-time`, which is always green. The job `ci` checks a sample of the largest language sweeps, and the job `sweeps` beside it checks all of their cases.
 - Require green `ci` and `codex-review` on the current head before merging.
 - A new version starts the build automatically: when `android/version.properties` changes on `main`, the release workflow tags it, builds the signed release APK, and the bundle (AAB) for the stores, in GitHub Actions and publishes both in a GitHub Release. Neither is built by hand.
 - Signing uses repository secrets `SIGNING_KEYSTORE_BASE64` and `SIGNING_KEYSTORE_PASSWORD` (PKCS12, alias `unitcast`). A release without them fails clearly. Never commit a key. The repository is public.

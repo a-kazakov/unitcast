@@ -133,7 +133,7 @@ jobs:
             **/build/outputs/roborazzi/**
           retention-days: 7
 
-  # The job `ci` checks a sample of the two largest sweeps over all languages.
+  # The job `ci` checks a sample of the largest sweeps over all languages.
   sweeps:
     name: Engine tests with the full language sweeps
     runs-on: ubuntu-24.04
