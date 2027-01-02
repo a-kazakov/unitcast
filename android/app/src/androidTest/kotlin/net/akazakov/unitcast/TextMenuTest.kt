@@ -2,6 +2,7 @@ package net.akazakov.unitcast
 
 import android.app.Activity
 import android.content.Intent
+import android.os.SystemClock
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.uiautomator.By
 import androidx.test.uiautomator.UiDevice
@@ -53,7 +54,7 @@ class TextMenuTest {
     @Test
     fun aTapOnTheHandleOfTheCursor() = check("12 km in miles") { x, y ->
         device.click(x, y)
-        device.waitForIdle()
+        settle()
         // It hangs below the line of the text.
         device.click(x, y + field.visibleBounds.height() / 2)
     }
@@ -64,9 +65,15 @@ class TextMenuTest {
         device.waitForIdle()
         val bounds = field.visibleBounds
         gesture(bounds.left + bounds.width() / 6, bounds.centerY())
-        device.waitForIdle()
+        settle()
         assertEquals(query, field.text.orEmpty())
         assertFalse(activity.isFinishing)
+    }
+
+    /** The handle and the menu say nothing when they appear, so the device looks idle before that. */
+    private fun settle() {
+        SystemClock.sleep(1_000)
+        device.waitForIdle()
     }
 
     private fun longPress(x: Int, y: Int) = device.swipe(x, y, x, y, LONG_PRESS_STEPS)
