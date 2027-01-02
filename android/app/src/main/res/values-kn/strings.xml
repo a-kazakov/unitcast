@@ -79,9 +79,9 @@
     <string name="names_of_units">ಏಕಮಾನಗಳು ಮತ್ತು ದಿನಾಂಕಗಳ ಹೆಸರುಗಳು</string>
     <string name="libraries">ಲೈಬ್ರರಿಗಳು</string>
 
-    <string name="crashed">ಆ್ಯಪ್ ಅನಿರೀಕ್ಷಿತವಾಗಿ ಮುಚ್ಚಿದೆ</string>
+    <string name="crash_report">ಕ್ರ್ಯಾಶ್ ವರದಿ</string>
     <string name="save_report">ವರದಿಯನ್ನು ಉಳಿಸಿ</string>
     <string name="share_report">ವರದಿಯನ್ನು ಹಂಚಿಕೊಳ್ಳಿ</string>
-    <string name="dismiss">ಮುಚ್ಚಿ</string>
+    <string name="report_not_saved">ವರದಿಯನ್ನು ಉಳಿಸಲು ಆಗಲಿಲ್ಲ</string>
     <string name="with_last_query">ಕೊನೆಯ ಇನ್‌ಪುಟ್‌ನೊಂದಿಗೆ: %1$s</string>
 </resources>

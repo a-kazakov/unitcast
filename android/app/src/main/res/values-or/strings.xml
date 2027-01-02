@@ -79,9 +79,9 @@
     <string name="names_of_units">ଏକକ ଓ ତାରିଖର ନାମ</string>
     <string name="libraries">ଲାଇବ୍ରେରୀ</string>
 
-    <string name="crashed">ଆପ୍ ଅପ୍ରତ୍ୟାଶିତ ଭାବେ ବନ୍ଦ ହୋଇଗଲା</string>
+    <string name="crash_report">କ୍ରାସ୍ ରିପୋର୍ଟ</string>
     <string name="save_report">ରିପୋର୍ଟ ସେଭ୍ କରନ୍ତୁ</string>
     <string name="share_report">ରିପୋର୍ଟ ସେୟାର୍ କରନ୍ତୁ</string>
-    <string name="dismiss">ବନ୍ଦ କରନ୍ତୁ</string>
+    <string name="report_not_saved">ରିପୋର୍ଟ ସେଭ୍ ହୋଇପାରିଲା ନାହିଁ</string>
     <string name="with_last_query">ଶେଷ ଇନପୁଟ୍ ସହିତ: %1$s</string>
 </resources>

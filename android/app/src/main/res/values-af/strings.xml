@@ -79,9 +79,9 @@
     <string name="names_of_units">Name van eenhede en datums</string>
     <string name="libraries">Biblioteke</string>
 
-    <string name="crashed">Die app het onverwags toegemaak</string>
+    <string name="crash_report">Omvalverslag</string>
     <string name="save_report">Stoor verslag</string>
     <string name="share_report">Deel verslag</string>
-    <string name="dismiss">Maak toe</string>
+    <string name="report_not_saved">Die verslag kon nie gestoor word nie</string>
     <string name="with_last_query">Met die laaste navraag: %1$s</string>
 </resources>

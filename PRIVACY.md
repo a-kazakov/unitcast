@@ -13,12 +13,12 @@ your device, except in a backup that you have turned on in Android.
 - **Settings**: the languages of your queries, and whether the app may use the on-device language model.
 - **Exchange rates**: the last ones that were downloaded.
 - **Crash reports**: the last text in the field and, if the app crashes, the technical reason. For one day after a crash
-  the app offers you a report, which you can save or share yourself. It is never sent by itself, and your last query is
-  in it only if you leave it ticked. The app deletes this data when it starts after a day.
+  the settings offer you a report, which you can save or share yourself. It is never sent automatically, and your last
+  query is included only if you keep that option selected. The app deletes this data when it starts after a day.
 
-At its first launch, the app asks Android which keyboards and languages are turned on, to choose the languages of your
-queries. It stores only these, never asks again, and sends none of it. Uninstalling the app, or clearing its
-storage in the Android settings, deletes everything on the device.
+When the app first starts, it asks Android which keyboards and languages are turned on, to choose the languages of your
+queries. It stores only these languages, never asks again, and sends none of this anywhere. Uninstalling the app, or
+clearing its storage in the Android settings, deletes everything on the device.
 
 ## Language model
 

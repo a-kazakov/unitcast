@@ -79,9 +79,9 @@
     <string name="names_of_units">Yksiköiden ja päivämäärien nimet</string>
     <string name="libraries">Kirjastot</string>
 
-    <string name="crashed">Sovellus sulkeutui odottamatta</string>
+    <string name="crash_report">Kaatumisraportti</string>
     <string name="save_report">Tallenna raportti</string>
     <string name="share_report">Jaa raportti</string>
-    <string name="dismiss">Sulje</string>
+    <string name="report_not_saved">Raportin tallennus epäonnistui</string>
     <string name="with_last_query">Viimeisin syöte mukaan: %1$s</string>
 </resources>

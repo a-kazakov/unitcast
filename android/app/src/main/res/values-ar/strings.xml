@@ -83,9 +83,9 @@
     <string name="names_of_units">أسماء الوحدات والتواريخ</string>
     <string name="libraries">المكتبات</string>
 
-    <string name="crashed">أُغلق التطبيق بشكل غير متوقع</string>
+    <string name="crash_report">تقرير التعطل</string>
     <string name="save_report">حفظ التقرير</string>
     <string name="share_report">مشاركة التقرير</string>
-    <string name="dismiss">إغلاق</string>
+    <string name="report_not_saved">تعذر حفظ التقرير</string>
     <string name="with_last_query">مع آخر عملية: %1$s</string>
 </resources>

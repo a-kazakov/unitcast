@@ -80,9 +80,9 @@
     <string name="names_of_units">Nomes de unidades e datas</string>
     <string name="libraries">Bibliotecas</string>
 
-    <string name="crashed">O app fechou inesperadamente</string>
+    <string name="crash_report">Relatório de falha</string>
     <string name="save_report">Salvar relatório</string>
     <string name="share_report">Compartilhar relatório</string>
-    <string name="dismiss">Fechar</string>
+    <string name="report_not_saved">Não foi possível salvar o relatório</string>
     <string name="with_last_query">Com a última consulta: %1$s</string>
 </resources>

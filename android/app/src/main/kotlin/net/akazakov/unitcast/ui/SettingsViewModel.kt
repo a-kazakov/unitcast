@@ -7,6 +7,7 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -24,6 +25,7 @@ import net.akazakov.unitcast.model.Attempt
 import net.akazakov.unitcast.model.LocalModel
 import net.akazakov.unitcast.model.LocalModel.Status
 import net.akazakov.unitcast.rates.RefreshResult
+import java.time.Instant
 import java.time.LocalDate
 
 /** What the settings show. */
@@ -45,6 +47,8 @@ data class SettingsState(
     val usesModel: Boolean = true,
     /** What became of the phrases that the model has read, the latest first. */
     val attempts: List<Attempt> = emptyList(),
+    /** The time of the last crash, for a day. */
+    val crashTime: Instant? = null,
 )
 
 class SettingsViewModel(
@@ -53,6 +57,7 @@ class SettingsViewModel(
     private val userData: UserData,
     private val model: LocalModel,
     attempts: StateFlow<List<Attempt>>,
+    crashTime: Flow<Instant?>,
     version: String,
     supportedLanguages: () -> List<String>,
 ) : ViewModel() {
@@ -66,8 +71,15 @@ class SettingsViewModel(
     /** `null` until it is read from the disk. */
     val state: StateFlow<SettingsState?> =
         combine(
-            combine(languages.active, rates.downloaded, isUpdatingRates) { active, _, isUpdating ->
-                SettingsState(active, supportedLanguages(), rates.current().date, version, isUpdating)
+            combine(languages.active, rates.downloaded, isUpdatingRates, crashTime) { active, _, isUpdating, crash ->
+                SettingsState(
+                    active,
+                    supportedLanguages(),
+                    rates.current().date,
+                    version,
+                    isUpdating,
+                    crashTime = crash,
+                )
             },
             // The system may have got the model since the settings were last open.
             merge(status, flow { askModel() }),
@@ -121,6 +133,7 @@ class SettingsViewModel(
                             userData,
                             model,
                             interpreter.attempts,
+                            crashes.recentTime,
                             version,
                             supported,
                         )

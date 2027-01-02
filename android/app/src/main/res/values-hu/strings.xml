@@ -79,9 +79,9 @@
     <string name="names_of_units">Mértékegységek és dátumok nevei</string>
     <string name="libraries">Könyvtárak</string>
 
-    <string name="crashed">Az alkalmazás váratlanul bezárult</string>
+    <string name="crash_report">Összeomlási jelentés</string>
     <string name="save_report">Jelentés mentése</string>
     <string name="share_report">Jelentés megosztása</string>
-    <string name="dismiss">Bezárás</string>
+    <string name="report_not_saved">A jelentést nem sikerült menteni</string>
     <string name="with_last_query">Az utolsó kifejezéssel: %1$s</string>
 </resources>

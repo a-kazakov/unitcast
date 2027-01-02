@@ -81,9 +81,9 @@
     <string name="names_of_units">Названия единиц и дат</string>
     <string name="libraries">Библиотеки</string>
 
-    <string name="crashed">Приложение неожиданно закрылось</string>
+    <string name="crash_report">Отчёт о сбое</string>
     <string name="save_report">Сохранить отчёт</string>
     <string name="share_report">Поделиться отчётом</string>
-    <string name="dismiss">Закрыть</string>
+    <string name="report_not_saved">Не удалось сохранить отчёт</string>
     <string name="with_last_query">С последним запросом: %1$s</string>
 </resources>

@@ -1,5 +1,9 @@
 package net.akazakov.unitcast.ui
 
+import android.view.WindowManager.LayoutParams.SOFT_INPUT_MASK_STATE
+import android.view.WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN
+import android.view.WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE
+import androidx.activity.compose.LocalActivity
 import androidx.compose.animation.core.SeekableTransitionState
 import androidx.compose.foundation.layout.Arrangement.spacedBy
 import androidx.compose.foundation.layout.Box
@@ -23,6 +27,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -38,16 +43,31 @@ import androidx.navigationevent.compose.rememberNavigationEventState
 import net.akazakov.unitcast.R
 import net.akazakov.unitcast.ui.theme.inPosterFont
 
-/** What fills the window. Back leads to the [parent]. */
-internal enum class Page(val parent: Page?) {
-    Main(null),
+/** What fills the window. Back leads to the [parent]. A page that [has a field][hasField] is there for typing. */
+internal enum class Page(val parent: Page?, val hasField: Boolean = false) {
+    Main(null, hasField = true),
     History(Main),
     Settings(Main),
-    AddLanguage(Settings),
+    AddLanguage(Settings, hasField = true),
+    CrashReport(Settings),
     About(Settings),
 
     /** For anyone looking for the reason why the model did not help. A long press in the settings leads to it. */
     Attempts(Settings),
+}
+
+/**
+ * Lets Android open the keyboard together with the window if the [page] has a field, and close it if not. Before
+ * Android 9 it would otherwise cover pages without a field, for example after the user closes the list of apps or edits
+ * the name of a file, and consume the next back key.
+ */
+@Composable
+internal fun KeyboardWithWindow(page: Page) {
+    val window = LocalActivity.current?.window ?: return
+    val state = if (page.hasField) SOFT_INPUT_STATE_ALWAYS_VISIBLE else SOFT_INPUT_STATE_ALWAYS_HIDDEN
+    SideEffect {
+        window.setSoftInputMode(window.attributes.softInputMode and SOFT_INPUT_MASK_STATE.inv() or state)
+    }
 }
 
 /** Follows the [page], and the finger during a gesture that goes back from it. */

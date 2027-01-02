@@ -3,8 +3,10 @@ package net.akazakov.unitcast.ui
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
@@ -28,6 +30,7 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
+import java.time.Instant
 import java.time.LocalDate
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -48,15 +51,20 @@ class SettingsViewModelTest {
         FakeUsage,
     )
 
-    private fun viewModel(data: UserData, rates: Rates = FakeRates(), model: LocalModel = FakeModel()) =
-        SettingsViewModel(
-            languagesFor(data).apply { setUp() },
-            rates,
-            data,
-            model,
-            MutableStateFlow(emptyList()),
-            "1.2.3",
-        ) { listOf("en") }
+    private fun viewModel(
+        data: UserData,
+        rates: Rates = FakeRates(),
+        crash: Flow<Instant?> = flowOf(null),
+        model: LocalModel = FakeModel(),
+    ) = SettingsViewModel(
+        languagesFor(data).apply { setUp() },
+        rates,
+        data,
+        model,
+        MutableStateFlow(emptyList()),
+        crash,
+        "1.2.3",
+    ) { listOf("en") }
 
     @Test
     fun `the system downloads its model once, when the user asks for it`() = runTest(dispatcher) {
@@ -83,7 +91,8 @@ class SettingsViewModelTest {
     fun `the user hears once what each rates update has done`() = runTest(dispatcher) {
         val rates = FakeRates()
         val data = userData()
-        val model = viewModel(data, rates)
+        val crash = MutableStateFlow<Instant?>(null)
+        val model = viewModel(data, rates, crash)
         RefreshResult.entries.forEach { result ->
             model.onUpdateRates()
             // A tap during the update.
@@ -102,5 +111,9 @@ class SettingsViewModelTest {
         val tomorrow = LocalDate.of(2026, 12, 30)
         rates.downloaded.value = ExchangeRates(tomorrow, emptyMap())
         assertEquals(tomorrow, model.state.first { it?.ratesDate == tomorrow }?.ratesDate)
+
+        assertNull(model.state.first { it != null }?.crashTime)
+        crash.value = Instant.EPOCH
+        assertEquals(Instant.EPOCH, model.state.first { it?.crashTime != null }?.crashTime)
     }
 }

@@ -79,9 +79,9 @@
     <string name="names_of_units">Mga pangalan ng yunit at petsa</string>
     <string name="libraries">Mga library</string>
 
-    <string name="crashed">Biglang nagsara ang app</string>
+    <string name="crash_report">Ulat ng pag-crash</string>
     <string name="save_report">I-save ang ulat</string>
     <string name="share_report">Ibahagi ang ulat</string>
-    <string name="dismiss">Isara</string>
+    <string name="report_not_saved">Hindi na-save ang ulat</string>
     <string name="with_last_query">Kasama ang huling input: %1$s</string>
 </resources>

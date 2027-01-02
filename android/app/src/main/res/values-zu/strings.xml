@@ -79,9 +79,9 @@
     <string name="names_of_units">Amagama ezilinganiso nezinsuku</string>
     <string name="libraries">Imitapo yolwazi</string>
 
-    <string name="crashed">I-app ivaleke kungalindelekile</string>
+    <string name="crash_report">Umbiko wokuphahlazeka</string>
     <string name="save_report">Londoloza umbiko</string>
     <string name="share_report">Yabelana ngombiko</string>
-    <string name="dismiss">Vala</string>
+    <string name="report_not_saved">Umbiko awukwazanga ukulondolozwa</string>
     <string name="with_last_query">Nombuzo wokugcina: %1$s</string>
 </resources>

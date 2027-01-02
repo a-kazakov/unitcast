@@ -80,9 +80,9 @@
     <string name="names_of_units">Mērvienību un datumu nosaukumi</string>
     <string name="libraries">Bibliotēkas</string>
 
-    <string name="crashed">Lietotne negaidīti aizvērās</string>
+    <string name="crash_report">Avārijas ziņojums</string>
     <string name="save_report">Saglabāt ziņojumu</string>
     <string name="share_report">Kopīgot ziņojumu</string>
-    <string name="dismiss">Aizvērt</string>
+    <string name="report_not_saved">Ziņojumu neizdevās saglabāt</string>
     <string name="with_last_query">Ar pēdējo vaicājumu: %1$s</string>
 </resources>

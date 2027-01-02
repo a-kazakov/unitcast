@@ -48,7 +48,6 @@ import net.akazakov.unitcast.ui.theme.inPosterFont
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
-import java.util.Locale
 
 private const val TURN_MILLIS = 1_000
 
@@ -64,6 +63,7 @@ internal fun SettingsScreen(
     onUseModel: (Boolean) -> Unit,
     onDownloadModel: () -> Unit,
     onAddLanguage: () -> Unit,
+    onCrashReport: () -> Unit,
     onAbout: () -> Unit,
     onAttempts: () -> Unit,
     onBack: () -> Unit,
@@ -100,6 +100,7 @@ internal fun SettingsScreen(
                 Facts(
                     state,
                     onUpdateRates,
+                    onCrashReport,
                     onAbout,
                     Modifier.padding(vertical = 24.dp),
                     model = { ModelRow(state, onUseModel, onDownloadModel, onAttempts, it) },
@@ -201,27 +202,32 @@ private fun AddRow(position: Position, onClick: () -> Unit) {
     }
 }
 
-/** Facts (only the exchange rates can be updated), the [model], and the way to the page about the app. */
+/** Facts (only the exchange rates can be updated), the [model], and the ways to the other pages. */
 @Composable
 private fun Facts(
     state: SettingsState,
     onUpdateRates: () -> Unit,
+    onCrashReport: () -> Unit,
     onAbout: () -> Unit,
     modifier: Modifier = Modifier,
     model: @Composable (Position) -> Unit,
 ) {
+    val rows = if (state.crashTime == null) 4 else 5
     Column(modifier, spacedBy(ListItemDefaults.SegmentedGap)) {
         Fact(
             R.string.exchange_rates,
             longDate(state.ratesDate, stringResource(R.string.language)),
-            Position(0, 4),
+            Position(0, rows),
             trailingContent = { UpdateButton(state.isUpdatingRates, onUpdateRates) },
         )
-        model(Position(1, 4))
-        Fact(R.string.version, state.version, Position(2, 4))
+        model(Position(1, rows))
+        Fact(R.string.version, state.version, Position(2, rows))
+        if (state.crashTime != null) {
+            CrashReportRow(state.crashTime, onCrashReport, Position(3, rows))
+        }
         SegmentedListItem(
             onAbout,
-            ListItemDefaults.segmentedShapes(3, 4),
+            ListItemDefaults.segmentedShapes(rows - 1, rows),
             colors = rowColors(),
         ) {
             Text(stringResource(R.string.about))
