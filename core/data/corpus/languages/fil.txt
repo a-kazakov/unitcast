@@ -32,7 +32,7 @@ Disyembre 25, 2026 | December 25, 2026
 ika-12 ng Hunyo 2026 | June 12, 2026
 ilang araw mula Enero 1 hanggang Marso 15 | March 15, 2027 − January 1, 2027 → days
 kalahating oras sa minuto | (1 ÷ 2) hours → minutes
-2 at kalahating kilo sa pounds | (2 + 1 ÷ 2) kilograms → pounds
+2 at kalahating kilo sa pounds | (2 + 1 ÷ 2) kilograms → pounds (lb)
 isa't kalahating litro sa ml | 1.5 liters → ml (mL)
 square root ng 16 | sqrt(16)
 100 hati sa 4 | 100 ÷ 4
@@ -41,7 +41,7 @@ square root ng 16 | sqrt(16)
 2 ektarya sa sqm | 2 hectares → meters^2
 2 tasa sa ml | 2 US cups → ml (mL)
 bente singko pesos beses 4 | 25 PHP × 4
-dalawampu't limang kilo sa libra | 25 kilograms → pounds
+dalawampu't limang kilo sa libra | 25 kilograms → libra (lb)
 ilang gramo ang isang libra | 1 pound → grams
 ilang cm sa isang pulgada | 1 inch → centimeters
 mula 9 ng umaga hanggang 5 ng hapon | 5:00 pm − 9:00 am

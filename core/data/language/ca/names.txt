@@ -17,15 +17,15 @@ quintal|one=quintar mètric;quintars mètrics||
 >megabit/second|=Mbps
 >gigabit/second|=Gbps
 +day|-d
-tonne|one=tona;tones|t|t,t m,tona mètrica,tones mètriques
-gallon|one=galó;galons|gal EUA|gal EUA
-pint|one=pinta;pintes|pt EUA|pt EUA
-fluid-ounce|one=unça líquida;unces líquides|fl oz EUA|fl oz EUA
-imperial-gallon|one=galó imperial;galons imperials|gal imp.|gal imp.
-short-ton|one=tona curta;tones curtes||tn,tona americana,tones americanes
-long-ton|one=tona llarga;tones llargues||tona britànica,tones britàniques
-imperial-pint|one=pinta imperial;pintes imperials|pt imp.|imp pt,pt imp.
-quart|one=quart de galó;quarts de galó|qt EUA|qt,qt EUA
+tonne|one=tona;tones|t|t,t m
+gallon|one=galó;galons|gal EUA|
+pint|one=pinta;pintes|pt EUA|
+fluid-ounce|one=unça líquida;unces líquides|fl oz EUA|
+imperial-gallon|one=galó imperial;galons imperials|gal imp.|
+short-ton|one=tona curta;tones curtes||tn
+long-ton|one=tona llarga;tones llargues||
+imperial-pint|one=pinta imperial;pintes imperials|pt imp.|
+quart|one=quart de galó;quarts de galó|qt EUA|qt
 fortnight|one=quinzena;quinzenes||
 month|one=mes;mesos|one=mes;mesos|
 light-speed|one=velocitat de la llum;velocitats de la llum|c|
@@ -89,3 +89,11 @@ square-decameter|one=àrea;àrees||
 >mile/hour|=mph
 >mile/gallon|=mpg EUA,mpg
 +degree|gr,gr.
+
+@us|* EUA,* americà,* americans,* americana,* americanes
+@uk|* imp.,* imperial,* imperials,* britànic,* britànics,* britànica,* britàniques
+@short|* curta,* curtes
+@long|* llarga,* llargues
+@metric|* mètrica,* mètriques
+@only|t m
++nautical-mile|milla nàut.,milles nàut.

@@ -15,10 +15,10 @@
 100°F sang C | 100 degrees Fahrenheit → degrees Celsius
 37,5 độ | 37,5 degrees Celsius
 3 lạng sang gam | 3 hectograms → grams
-5 cân bằng bao nhiêu pao | 5 kilograms → pounds
+5 cân bằng bao nhiêu pao | 5 kilograms → pao (lb)
 2 tạ sang kg | 2 quintals → kilograms
 1 tấn bằng bao nhiêu tạ | 1 metric ton → quintals
-70 ký sang pound | 70 kilograms → pounds
+70 ký sang pound | 70 kilograms → pound (lb)
 10 cây số | 10 kilometers
 2 cốc sang ml | 0,5 liters → ml (mL)
 2 thìa canh sang ml | 2 US tablespoons → ml (mL)

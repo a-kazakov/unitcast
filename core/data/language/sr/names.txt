@@ -33,9 +33,9 @@ square-decameter|one=ар;few=ара;ари||ar,ara,ari
 >revolution/minute|=rpm,обртаја у минути,обртаја у минуту,о/мин,обрт/мин,obrtaja u minuti,obrtaja u minutu,o/min,obrt/min
 stone|one=стон;alone=стони;стона|st|ston,stoni,stona,ст,st
 tonne|one=тона;few=тоне;alone=тоне;тона|t|tona,tone,метричка тона,метричке тоне,метричких тона,тону,тоном,тонама,metrička tona,metričke tone,metričkih tona,tonu,tonom,tonama
-imperial-gallon|one=имп. галон;alone=империјални галон;имп. галона||gal Imp.,Imp. gal,imp. galon,imp. galona,imperijalni galon
-short-ton|one=кратка тона;few=кратке тоне;alone=кратке тоне;кратких тона||kratka tona,kratke tone,kratkih tona,америчка тона,америчке тоне,америчких тона,тона,тоне,američka tona,američke tone,američkih tona,tona,tone
-long-ton|one=дуга тона;few=дуге тоне;alone=дуге тоне;дугих тона||duga tona,duge tone,dugih tona,енглеска тона,енглеских тона,тона,engleska tona,engleskih tona,tona
+imperial-gallon|one=имп. галон;alone=империјални галон;имп. галона||imperijalni galon
+short-ton|one=кратка тона;few=кратке тоне;alone=кратке тоне;кратких тона||kratka tona,kratke tone,kratkih tona
+long-ton|one=дуга тона;few=дуге тоне;alone=дуге тоне;дугих тона||duga tona,duge tone,dugih tona,енглеска тона,енглеских тона,engleska tona,engleskih tona
 troy-ounce|one=тројска унца;few=тројске унце;alone=тројске унце;тројских унци|oz t|trojska unca,trojske unce,trojskih unci,оз т,фина унца,фине унце,финих унци,oz t,fina unca,fine unce,finih unci
 therm|one=терм;alone=терми;терма||term,termi,terma
 carat|one=карат;alone=карати;карата|ct|karat,karati,karata,каратом,цт,karatom,ct
@@ -58,7 +58,7 @@ arcsecond|one=угаона секунда;few=угаоне секунде;alone=
 watt-hour|one=ват-сат;few=ват-сата;ват-сати|Wh|vat-sat,vat-sata,vat-sati,+ват-сат,+ват-сата,+ват-сати,+ватсат,+ватсати,+vat-sat,+vat-sata,+vat-sati,+vatsat,+vatsati
 ampere-hour|one=ампер-сат;few=ампер-сата;ампер-сати|Ah|amper-sat,amper-sata,amper-sati,+ампер-сат,+ампер-сата,+ампер-сати,+amper-sat,+amper-sata,+amper-sati
 metric-horsepower|one=коњска снага;few=коњске снаге;alone=коњске снаге;коњских снага|КС|konjska snaga,konjske snage,konjskih snaga,KS,КС,ks,к.с.,коњ,коња,k.s.,konj,konja
-horsepower|one=британска коњска снага;few=британске коњске снаге;alone=британске коњске снаге;британских коњских снага|hp|britanska konjska snaga,britanske konjske snage,britanskih konjskih snaga,коњска снага,коњске снаге,коњских снага,konjska snaga,konjske snage,konjskih snaga
+horsepower|one=британска коњска снага;few=британске коњске снаге;alone=британске коњске снаге;британских коњских снага|hp|
 turn|one=пун окрет;few=пуна окрета;alone=пуни окрети;пуних окрета||pun okret,puna okreta,puni okreti,punih okreta,окрет,окрета,okret,okreta
 revolution|one=обртај;alone=обртаји;обртаја|обрт.|obrtaj,obrtaji,obrtaja,обрт.,обртајем,obrt.,obrtajem
 beat|one=откуцај;alone=откуцаји;откуцаја||otkucaj,otkucaji,otkucaja,ударац,удараца,udarac,udaraca
@@ -183,3 +183,12 @@ light-speed|one=брзина светлости;few=брзине светлос�
 +oil-barrel|barelu,барелу
 +atmosphere|atmosferi,атмосфери
 +bar|baru,бару
+
+@us|америчка *,америчке *,америчких *,САД *,američka *,američke *,američkih *,SAD *
+@uk|британска *,британске *,британских *,имп. *,britanska *,britanske *,britanskih *,енглеска *,енглеских *,engleska *,engleskih *,империјални *,imperijalni *
+@short|кратка *,кратке *,кратких *,kratka *,kratke *,kratkih *
+@long|дуга *,дуге *,дугих *,duga *,duge *,dugih *
+@metric|метричка *,метричке *,метричких *,metrička *,metričke *,metričkih *
+@troy|тројска *,тројске *,тројских *,тројску *,trojska *,trojske *,trojskih *,trojsku *,фина *,фине *,финих *,fina *,fine *,finih *
++nautical-mile|наут. миља,наут. миље,naut. milja,naut. milje
+@only|оз т

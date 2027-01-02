@@ -13,7 +13,7 @@
 500000 ដុងជារៀល | 500,000 VND → KHR
 5 ហ្វីត 7 អ៊ីញជាសង់ទីម៉ែត្រ | 5 feet + 7 inches → centimeters
 170 សម ជាហ្វីត | 170 centimeters → feet
-60 គីឡូក្រាមជាផោន | 60 kilograms → pounds
+60 គីឡូក្រាមជាផោន | 60 kilograms → ផោន (lb)
 120 ផោនប៉ុន្មានគីឡូ | 120 pounds → kilograms
 2 ខាំប៉ុន្មានក្រាម | 2 hectograms → grams
 1 តោនប៉ុន្មានគីឡូ | 1 metric ton → kilograms

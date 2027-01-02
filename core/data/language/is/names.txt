@@ -37,17 +37,17 @@ gram|one=gramm;grömm|g|+grammi,+gramms,+grömmum,+gramma,+gramm,gr,gr.
 ounce|one=únsa;únsur|oz|únsu,únsum,únsna
 tonne|tonn|t|+tonni,+tonns,+tonnum,+tonna,~t,tn,tonnið
 gallon|gallon|BNA gal.|BNA gal.
-fluid-ounce|one=vökvaúnsa;vökvaúnsur|BNA fl oz|BNA fl oz
-short-ton|one=bandarískt tonn;bandarísk tonn|BNA tn|BNA tn,BNA tonn
+fluid-ounce|one=vökvaúnsa;vökvaúnsur|BNA fl oz|
+short-ton|one=bandarískt tonn;bandarísk tonn|BNA tn|
 long-ton|one=breskt tonn;bresk tonn||
 stone|one=stone;stones|st|steinn,steinar
 carat|one=karat;karöt|kt.|karati,karats,karötum,karata,kt.
 grain|one=korn;korn||ögn,agnir
 liter|one=lítri;lítrar|l|+lítra,+lítrum,~l,+lítrinn,+lítrann
-pint|one=pint;pint|BNA pt|hálfpottur,hálfpottar,pinta,pintur,pintu,pintum,pt,BNA pt
-imperial-pint|bresk pint|bresk pt|pt Imp.,bresk pt
-imperial-gallon|breskt gallon|breskt gal.|breskt gal.,bresk gallon
-quart|one=kvart;kvartar|BNA qt|kvarta,qt,BNA qt
+pint|one=pint;pint|BNA pt|hálfpottur,hálfpottar,pinta,pintur,pintu,pintum,pt
+imperial-pint|bresk pint|bresk pt|
+imperial-gallon|breskt gallon|breskt gal.|breskt gal.
+quart|one=kvart;kvartar|BNA qt|kvarta,qt
 cup|one=bolli;bollar||bolla,bollum
 fortnight|one=tveggja vikna tímabil;tveggja vikna tímabil||
 decade|one=áratugur;áratugir|árat.|áratug,áratugi,áratugs,áratugum,áratuga,árat.
@@ -147,3 +147,7 @@ byte|bæti|B|bætis,bætum,bæta
 >/kilogram|<kílóið á,<kílóið
 >/liter|<lítrinn á,<lítrinn
 +USD|dollars
+
+@us|BNA *,bandarísk *,bandarískt *
+@uk|bresk *,breskt *
+@troy|troyes*

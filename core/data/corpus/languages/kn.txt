@@ -6,9 +6,9 @@
 5 ಅಡಿ 6 ಇಂಚು ಎಷ್ಟು ಸೆಂಟಿಮೀಟರ್ | 5 feet + 6 inches → centimeters
 5 ಅಡಿ 6 ಇಂಚು ಸೆಂ.ಮೀ ನಲ್ಲಿ | 5 feet + 6 inches → centimeters
 150 ಪೌಂಡ್ ಎಷ್ಟು ಕೆಜಿ | 150 pounds → kilograms
-70 ಕೆಜಿ ಪೌಂಡ್‌ಗಳಲ್ಲಿ | 70 kilograms → pounds
+70 ಕೆಜಿ ಪೌಂಡ್‌ಗಳಲ್ಲಿ | 70 kilograms → ಪೌಂಡ್‌ (lb)
 ಎರಡೂವರೆ ಕೆಜಿ ಗ್ರಾಂನಲ್ಲಿ | 2.5 kilograms → grams
-ಇಪ್ಪತ್ತೈದು ಕೆಜಿ ಎಷ್ಟು ಪೌಂಡ್ | 25 kilograms → pounds
+ಇಪ್ಪತ್ತೈದು ಕೆಜಿ ಎಷ್ಟು ಪೌಂಡ್ | 25 kilograms → ಪೌಂಡ್ (lb)
 100 ಡಾಲರ್ ಎಷ್ಟು ರೂಪಾಯಿ | 100 USD → INR
 100 ಡಾಲರ್‌ಗೆ ಎಷ್ಟು ರೂಪಾಯಿ | 100 USD → INR
 5000 ರೂಪಾಯಿ ಡಾಲರಿನಲ್ಲಿ | 5000 INR → USD

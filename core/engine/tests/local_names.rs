@@ -1338,14 +1338,18 @@ fn a_prefix_that_can_also_mean_per_keeps_the_denominator_readings() {
     {
         let mut r = request("en");
         let a = e.answer(query, &r);
-        assert_eq!(a.parsed.unwrap().text, "1 kilogram → pounds");
+        assert_eq!(a.parsed.unwrap().text, "1 kilogram → פאונד");
         assert_eq!(a.readings.len(), 1);
         assert_eq!(a.readings[0].reading, "1*pound^1");
         r.picks
             .push(unitcast::Pick::decode(&format!("{span}:1*GBP^1")).unwrap());
         assert_eq!(e.answer(query, &r).parsed.unwrap().text, "1 kilogram/GBP");
     }
-    assert!(e.answer("1 kg פאונד", &request("en")).readings.is_empty());
+    let direct = e.answer("1 kg פאונד", &request("en"));
+    assert!(direct.menus.is_empty());
+    assert_eq!(direct.readings.len(), 1);
+    assert_eq!(direct.readings[0].reading, "1*pound^1");
+    assert_eq!(direct.answers.len(), 2);
 }
 
 #[test]

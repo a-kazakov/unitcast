@@ -233,7 +233,7 @@ fn corpus_meanings_readings_and_printed_trees() {
         failures.iter().take(18).collect::<Vec<_>>()
     );
     assert!(stated >= 29);
-    assert_eq!((printed, deferred), (3253, 51));
+    assert_eq!((printed, deferred), (3254, 51));
 }
 
 #[path = "support/stream.rs"]

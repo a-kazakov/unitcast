@@ -7,7 +7,7 @@ kthe 5 milje në kilometra | 5 miles → kilometers
 180 paund në kilogramë | 180 pounds → kilograms
 6 këmbë 2 inç në cm | 6 feet + 2 inches → centimeters
 6 këmbë e 2 inç në centimetra | 6 feet + 2 inches → centimeters
-250 gramë në onsë | 250 grams → ounces
+250 gramë në onsë | 250 grams → onsë (oz)
 gjysmë kilogrami në gramë | (1 ÷ 2) kilograms → grams
 një litër e gjysmë në ml | 1 liter + 0,5 liters → ml (mL)
 2 filxhanë në ml | 2 US cups → ml (mL)

@@ -9,13 +9,13 @@ square-decameter|are||
 >decimeter^3|desimeter kubik,dm kubik
 >meter^2|m persegi
 tonne|ton|t|ton metrik,metrik ton
-gallon|galon|gal AS|gal AS
-pint|pint|pt AS|pt AS
-imperial-pint|pint Inggris|pt Inggris|pt Inggris,pint Imp.,pt Imp.
-quart|quart|qt AS|qt AS
-fluid-ounce|fluid ounce|fl oz AS|fl oz AS
-imperial-gallon|galon Imp.|gal Inggris|gal Imp.,gal Inggris
-short-ton|ton Amerika|tn AS|tn AS,ton AS
+gallon|galon|gal AS|
+pint|pint|pt AS|
+imperial-pint|pint Inggris|pt Inggris|
+quart|quart|qt AS|
+fluid-ounce|fluid ounce|fl oz AS|
+imperial-gallon|galon Imp.|gal Inggris|
+short-ton|ton Amerika|tn AS|tn AS
 long-ton|ton Inggris||
 metric-horsepower|daya kuda|PS|!PS,tenaga kuda,dk,tk
 horsepower|daya kuda Inggris|hp|hp
@@ -89,3 +89,8 @@ ton-of-oil|ton setara minyak|toe|
 =BTC||bitcoin
 +liter-per-100-km|liter per 100 km,l per 100 km
 +degree|der,der.
+
+@us|* AS,* Amerika
+@uk|* Inggris,* Imp.
+@metric|metrik *,* metrik
+@only|ons

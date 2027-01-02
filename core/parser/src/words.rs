@@ -8,9 +8,13 @@ use crate::{
 use std::collections::{BTreeMap, BTreeSet};
 use unitcast_number::One;
 
+const MAX_OPTIONS: usize = 12_000;
+
 #[derive(Clone, Debug, Default)]
 pub(crate) struct Alternative {
     pub unit: Option<usize>,
+    // A pick teaches only languages where that meaning is preferred.
+    pub primary: BTreeSet<String>,
     pub adjacent_rank: Option<i32>,
     pub uses: Vec<Sense>,
     pub zone: Option<NamedZone>,
@@ -34,6 +38,8 @@ pub(crate) struct Alternative {
 #[derive(Debug)]
 pub(crate) struct Term {
     pub token: Token,
+    // The competing grammatical word can be shorter than the menu span.
+    pub first_word: Option<Box<Token>>,
     pub rate_factor: bool,
     pub options: Vec<Alternative>,
     pub languages: BTreeSet<String>,
@@ -580,11 +586,86 @@ impl Parser {
         let mut terms = self.terms(q, tokens, &phrases, short)?;
         Self::paired_endings(&mut terms);
         disambiguate_connectors(&mut terms);
+        self.independent_words(q, tokens, &mut terms)?;
         Ok(Sentence {
             terms,
             compound,
             language_count: self.active_languages.len(),
         })
+    }
+
+    // An undotted qualifier may also be a grammatical word.
+    // Keep both spans in the same lexical choice when every part can
+    // stand independently. Each occurrence uses its own search slot.
+    fn independent_words(
+        &self,
+        q: &Query,
+        tokens: &[Token],
+        terms: &mut Vec<Term>,
+    ) -> Result<(), ParseError> {
+        let mut added = false;
+        for index in (0..terms.len()).rev() {
+            let Some(term) = terms.get_mut(index) else {
+                continue;
+            };
+            let Some((first, _)) = term.token.text.split_once(' ') else {
+                continue;
+            };
+            let span = term.token.span;
+            if !term.options.iter().all(|a| {
+                a.unit
+                    .and_then(|i| self.data.spellings.get(i))
+                    .is_some_and(|s| s.abbreviated && s.qualified)
+            }) || !self.role_in(&folded_key(first), |_| true)
+            {
+                continue;
+            }
+            let start = tokens.partition_point(|t| t.span.start < span.start);
+            let end = tokens.partition_point(|t| t.span.end <= span.end);
+            let Some(group) = tokens.get(start..end) else {
+                continue;
+            };
+            let Some((head, rest)) = group.split_first() else {
+                continue;
+            };
+            // Only the boundary after the qualifier is disputed. The
+            // remainder may itself name a unit in several words.
+            let (mut phrases, _) = self.phrases(q, std::slice::from_ref(head), false)?;
+            phrases.extend(self.phrases(q, rest, false)?.0);
+            let Ok(mut parts) = self.terms(q, group, &phrases, false) else {
+                q.check_cancelled()?;
+                continue;
+            };
+            let Some(first) = parts.first_mut() else {
+                continue;
+            };
+            first.options.retain(|a| a.unit.is_none());
+            if first.options.is_empty() {
+                continue;
+            }
+            for option in &mut first.options {
+                option
+                    .reading
+                    .get_or_insert_with(|| Reading::Word(folded_key(&term.token.text)));
+            }
+            first.first_word = Some(Box::new(std::mem::replace(
+                &mut first.token,
+                term.token.clone(),
+            )));
+            first.options.append(&mut term.options);
+            terms.splice(index..=index, parts);
+            added = true;
+        }
+        if added && terms.iter().map(|t| t.options.len()).sum::<usize>() > MAX_OPTIONS {
+            return Err(ParseError {
+                span: Span {
+                    start: 0,
+                    end: q.text.encode_utf16().count(),
+                },
+                reason: Reason::TooComplex,
+            });
+        }
+        Ok(())
     }
 
     // Test a recognized multiword spelling before combining its tokens.
@@ -713,6 +794,10 @@ impl Parser {
         let [first, tail @ ..] = group else {
             return false;
         };
+        // The arrow already is the connector, and only a target follows it.
+        if phrases.last().is_some_and(|p| p.token.text == "→") {
+            return false;
+        }
         if tail.first().is_some_and(|t| t.space)
             && phrases
                 .last()
@@ -850,27 +935,29 @@ impl Parser {
         (!names.is_empty()).then_some(names)
     }
 
-    // Split only an unambiguous rate whose factors have the same
-    // preferred readings in isolation. Otherwise the language of the
-    // full spelling can decide between competing meanings.
+    // Split only a rate whose factors have the same preferred readings in
+    // isolation, and its other meanings among their readings. Otherwise the
+    // language of the full spelling can decide between competing meanings.
     fn same_rate(&self, q: &Query, name: &str, numerator: &Token, denominator: &Token) -> bool {
         let rates = self.spellings(name, q);
-        let [rate] = rates.as_slice() else {
-            return false;
-        };
-        let same = |token: &Token, above: bool| {
-            let Some(unit) = self.spellings(&token.text, q).first().copied() else {
-                return false;
-            };
-            let [(id, 1)] = unit.reading.factors.as_slice() else {
-                return false;
-            };
-            rate.reading
-                .factors
-                .iter()
-                .any(|(factor, power)| id == factor && (*power > 0) == above)
-        };
-        rate.reading.factors.len() == 2 && same(numerator, true) && same(denominator, false)
+        let above = self.spellings(&numerator.text, q);
+        let below = self.spellings(&denominator.text, q);
+        let single = |unit: &UnitSpelling, id: &str| matches!(unit.reading.factors.as_slice(), [(unit, 1)] if unit == id);
+        !rates.is_empty()
+            && rates.iter().enumerate().all(|(i, rate)| {
+                let limit = if i == 0 { 1 } else { usize::MAX };
+                rate.reading.factors.len() == 2
+                    && [(&above, true), (&below, false)]
+                        .iter()
+                        .all(|(units, above)| {
+                            units.iter().take(limit).any(|unit| {
+                                rate.reading
+                                    .factors
+                                    .iter()
+                                    .any(|(id, power)| single(unit, id) && (*power > 0) == *above)
+                            })
+                        })
+            })
     }
 
     fn phrases(
@@ -953,7 +1040,11 @@ impl Parser {
                     {
                         continue;
                     }
-                    let known = self.known(&folded);
+                    let after_number = phrases
+                        .last()
+                        .is_some_and(|p: &Phrase| p.token.value().is_some());
+                    let known = self.known(&folded)
+                        && !(n > 1 && after_number && self.derived_before(&folded));
                     let possible_zone =
                         (first.kind == TokenKind::Word || first.text == "'" || first.text == "’")
                             && text.len() > 1;
@@ -1186,7 +1277,7 @@ impl Parser {
             } else {
                 0
             };
-            if size > 12_000 || adjacent_units > 128 {
+            if size > MAX_OPTIONS || adjacent_units > 128 {
                 return Err(too_large);
             }
             // An optional ending after a complete interval adds no
@@ -1218,6 +1309,7 @@ impl Parser {
                 self.question_unit(&mut token, &mut options);
             }
             terms.push(Term {
+                first_word: None,
                 rate_factor: phrase.rate_factor,
                 token,
                 options,
@@ -1689,9 +1781,11 @@ impl Parser {
             if attached_constant && option.has(|r| matches!(r, Production::Target)) {
                 option.cost = option.cost.saturating_add(weights::TARGET_BEFORE_PERCENT);
             }
+            // A half-day mark completes a time, so a sign may follow it.
+            // Every other word still waits for its operand.
             if before
                 && before_sign
-                && (option.roles().next().is_some()
+                && (option.has(|r| !matches!(r, Production::Meridiem(_)))
                     || option
                         .uses
                         .iter()
@@ -1898,13 +1992,18 @@ impl Parser {
         let mut out = Vec::new();
         let symbol = after_number
             && name.chars().any(char::is_uppercase)
-            && name.chars().any(char::is_lowercase)
             && self.entries(&folded).any(|(_, s)| s.text == *name);
         let mut groups: BTreeMap<Option<usize>, Vec<&Word>> = BTreeMap::new();
         for w in self.words.get(&folded).into_iter().flatten() {
             if w.exact.as_ref().is_some_and(|s| s != name)
                 || after
-                    && (capital(name) || symbol)
+                    && (capital(name)
+                        || symbol
+                            && (name.chars().any(char::is_lowercase)
+                                || matches!(
+                                    w.sense,
+                                    Sense::Role(Production::Ignore | Production::ImpliedOne, _)
+                                )))
                     && matches!(w.sense, Sense::Role(..))
                     && w.exact.is_none()
                 || matches!(&w.sense, Sense::Scale(scale) if !after_number || scale.text.to_lowercase() != name.to_lowercase())
@@ -1916,11 +2015,12 @@ impl Parser {
         // Only the first meaning of a spelling in each language
         // identifies that language when the user selects a unit.
         let pick = q.choices.iter().find(|choice| choice.span == p.token.span);
-        let mut evidence = BTreeSet::new();
+        let mut evidence = BTreeMap::<_, BTreeSet<_>>::new();
         let ranked = self.ranked(name, q, weights, |language, unit| {
-            if matches!(pick.map(|c| &c.reading), Some(Reading::Unit(r)) if r == unit) {
-                evidence.insert(language.to_owned());
-            }
+            evidence
+                .entry(unit.clone())
+                .or_default()
+                .insert(language.to_owned());
         });
         let mut prior = 0f64;
         for &(index, points, usual) in &ranked {
@@ -1929,8 +2029,9 @@ impl Parser {
             };
             prior = prior.max(usual);
             let reading = Reading::Unit(spelling.reading.clone());
+            let primary = evidence.remove(&spelling.reading).unwrap_or_default();
             let langs = if pick.is_some_and(|c| c.reading == reading) {
-                evidence.clone()
+                primary.clone()
             } else {
                 self.entries(&folded)
                     .filter(|(_, s)| s.reading == spelling.reading)
@@ -1942,6 +2043,7 @@ impl Parser {
                 Alternative {
                     unit: Some(index),
                     shared_join: self.shared_rate(spelling),
+                    primary,
                     reading: Some(reading),
                     languages: langs,
                     ..Default::default()
@@ -2176,26 +2278,28 @@ impl Parser {
                 ));
             }
         }
-        // A shared mathematical name can participate in the grammar of
-        // any language. It does not create a choice between languages.
-        for (_, alt) in out.iter_mut().skip(unit_count) {
-            if alt.languages.is_empty() {
-                alt.reading = None;
-            }
-        }
         // An article can mark an hour and have the spelling of a place.
         if !p.zones.is_empty() && self.role_in(&folded, |r| matches!(r, Production::Ignore)) {
             for (_, alt) in &mut out {
                 alt.or_place = alt.has(|r| matches!(r, Production::ClockPrefix));
             }
         }
-        // A number scale or a place changes the value even in a single
-        // language. Other grammatical roles alone do not create a menu.
-        if choose_words.len() == 1 && (p.languages.len() < 2 || unit_count == 0) {
-            for (_, alt) in out.iter_mut().skip(unit_count) {
-                if (unit_count == 0 || alt.scale().is_none()) && !alt.or_place {
-                    alt.reading = None;
-                }
+        // An omitted stop or a difference in case can make a symbol
+        // read as a constant or a scale. Keep both complete readings.
+        for (_, alt) in out.iter_mut().skip(unit_count) {
+            let distinct = unit_count > 0
+                && alt.uses.iter().any(|s| match s {
+                    Sense::Constant(_) | Sense::Scale(_) => true,
+                    Sense::Number(n) => n.kind == NumberWordKind::Scale,
+                    _ => false,
+                });
+            if !distinct
+                && (alt.languages.is_empty()
+                    || choose_words.len() == 1
+                        && (p.languages.len() < 2 || unit_count == 0)
+                        && !alt.or_place)
+            {
+                alt.reading = None;
             }
         }
         // In a run of adjacent quantities a word of a later language

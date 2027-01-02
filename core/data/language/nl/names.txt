@@ -24,11 +24,11 @@ metric-horsepower|one=paardenkracht;paardenkrachten|pk|pk,pk's
 horsepower|one=Britse paardenkracht;Britse paardenkrachten|hp|hp
 decade|one=decennium;decennia||
 kilowatt-hour-per-100-km|kilowattuur per 100 kilometer|kWh/100 km|kWh/100km
-short-ton|Amerikaanse ton||short ton
+short-ton|Amerikaanse ton||
 carat|karaat|ct|ct
 cup|one=kop;koppen|cup|cup,cups,kopje,kopjes
-imperial-gallon|Britse gallon||imp gal
-imperial-pint|one=Britse pint;Britse pints||imp pt
+imperial-gallon|Britse gallon||
+imperial-pint|one=Britse pint;Britse pints||
 fortnight|one=veertien dagen;alone=veertien dagen;periodes van veertien dagen||
 light-speed|one=lichtsnelheid;alone=lichtsnelheid;lichtsnelheden|c|
 pound-force|pondkracht|lbf|
@@ -112,3 +112,7 @@ square-decameter|are||ares
 +liter-per-100-km|l op 100 km,liter op 100 km,l per 100 km,liter per 100 km,liters per 100 km
 quintal|kwintaal||
 +degree|gr,gr.
+
+@us|Amerikaanse *,Amerikaans *
+@uk|Britse *,Brits *
+@metric|metrische *,metrisch *

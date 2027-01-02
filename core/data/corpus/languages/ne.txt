@@ -11,7 +11,7 @@
 दुई करोड रुपैयाँ युरोमा | 20,000,000 NPR → EUR
 1000 भारु नेपाली रुपैयाँमा | 1000 INR → NPR
 500 रियाल रुपैयाँमा | 500 SAR → NPR
-पच्चीस किलो पाउन्डमा | 25 kilograms → pounds
+पच्चीस किलो पाउन्डमा | 25 kilograms → पाउन्ड (lb)
 150 पाउन्डलाई किलोमा | 150 pounds → kilograms
 1 तोला ग्राममा | 1 tola → grams
 37 डिग्री सेल्सियस फरेनहाइटमा | 37 degrees Celsius → degrees Fahrenheit

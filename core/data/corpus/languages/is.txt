@@ -4,7 +4,7 @@ hvað eru 5 mílur margir kílómetrar | 5 miles → kilometers
 hversu margir kílómetrar eru í 5 mílum | 5 miles → kilometers
 55 tommur í sentimetrum | 55 inches → centimeters
 180 pund í kíló | 180 pounds → kilograms
-70 kg í pundum | 70 kilograms → pounds
+70 kg í pundum | 70 kilograms → pundum (lb)
 hvað er 1 únsa mörg grömm | 1 ounce → grams
 2,5 lítrar í ml | 2,5 liters → ml (mL)
 3 bollar í ml | 3 US cups → ml (mL)

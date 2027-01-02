@@ -1,0 +1,63 @@
+# language | source menu, target rows or single reading | expected ids | queries
+en|menu|short-ton,tonne,long-ton|5 tons
+de|rows|tonne,short-ton,long-ton|12345 kg in t
+es|rows|tonne,short-ton,long-ton|12345 kg en t
+ja|rows|tonne,short-ton,long-ton|12345kgをトン
+ko|menu|tonne,short-ton,long-ton|5톤
+ja|menu|tonne,short-ton,long-ton|5トン
+ar|menu|tonne,short-ton,long-ton|5 طن
+es|menu|tonne,short-ton,long-ton|5 t
+fr|menu|tonne,short-ton,long-ton|5 t
+ru|menu|gallon,imperial-gallon|5 галлонов
+it|rows|gallon,imperial-gallon|100 L → gal
+sv|rows|quart,imperial-quart|5 L → qt
+nb|rows|ounce,troy-ounce|5 kg → oz
+nl|rows|pound,troy-pound|5 kg → lb
+da|one|troy-ounce|5 troy oz|5 troy ounces
+en|rows|fluid-ounce,imperial-fluid-ounce|5 L to fl oz|5 L to fl. oz.|5 L to fl.oz.|5 L to floz
+fi|rows|hundredweight,imperial-hundredweight|5 kg → cwt
+fi|rows|liter|1 am. gal → L|1 am. pt → L|1 am. qt → L
+fi|rows|pint|1 L → am. pt
+pt|rows|horsepower,metric-horsepower|5 kW → hp
+bg|one|short-ton|5 амер. т|5 амер т
+ru|one|short-ton|5 ам т|5 амер. тонн|5 амер тонн
+be|one|long-ton|5 брыт. т|5 брыт т
+uk|rows|short-ton|5000 кг в амер т|5000 кг в ам. т|5000 кг в ам т
+pl|one|gallon|5 amer. gal|5 amer gal|5 amer.gal|5 amergal
+fr|one|imperial-gallon|5 gal imp
+ru|one|arcminute|5 угл мин
+bg|one|nautical-mile|5 мор. мили|5 мор мили
+el|one|nautical-mile|5 ν. μίλια|5 ν μίλια
+hr|one|nautical-mile|5 naut. milja|5 naut milja
+en|one|short-ton|5 US tons|5 US t|5 U.S. tons|5 U. S. tons|5 U S tons|5 short tons
+tr|one|long-ton|5 UK t|5 uzun ton
+ca|one|tonne|5 metric t
+zh|one|short-ton|5短吨
+zh|one|long-ton|5長噸
+ro|one|tonne|5 tone metrice
+de|one|short-ton|5 US-Tonnen|5 amerik. Tonnen|5 US t
+es|one|short-ton|5 ton. cortas
+id|one|hectogram|5 ons
+sr|one|short-ton|1 америчка тона|2 америчке тоне|5 америчких тона
+uk|rows|kilometer|1000м милі в км|1000 м милі в км
+sq|rows|fahrenheit|300k f
+uk|one|troy-ounce|1 тройська унц.|2 тройські унції|5 тройських унц
+be|one|troy-ounce|1 тройская унц.|2 тройскія унцыі|5 тройскіх унц
+be|one|troy-pound|1 тройскі фунт
+pl|one|troy-pound|1 funt trojański
+ko|one|troy-ounce|1 트로이 oz
+fa|one|troy-pound|1 lb تروا
+fil|one|troy-ounce|1 troy na onsa|5 na troy na onsa
+kk|one|troy-pound|1 тр. фунт|1 тр фунт
+ky|one|troy-pound|1 тр. фунт|1 тр фунт
+uz|one|troy-pound|1 troya funt|1 троя фунт
+hi|one|nautical-mile|1 नॉ॰ मील|1 नॉ मील
+hy|one|nautical-mile|1 ծով․ մղոն|1 ծով մղոն
+hi|one|imperial-gallon|1 इम्पी॰ गैलन|1 इम्पी गैलन
+hy|one|imperial-gallon|1 անգլ․ gal|1 անգլ gal
+bs|one|pint|1 америчка пинта|1 američka pinta
+bs|one|imperial-pint|1 британска пинта|1 britanska pinta
+bs|one|troy-pound|1 фина фунта|1 fina funta
+as|one|nautical-mile|1 ন’টিঃ মাইল|1 ন’টি মাইল
+as|one|imperial-pint|1 ইম্পেঃ পিণ্ট|1 ইম্পে পিণ্ট
+he|one|imperial-gallon|1 גל׳ בריטי|1 גל בריטי

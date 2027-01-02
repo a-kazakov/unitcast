@@ -17,8 +17,8 @@
 180 λίβρες σε κιλά | 180 pounds → kilograms
 μισό κιλό σε γραμμάρια | (1 ÷ 2) kilograms → grams
 ενάμισι κιλό σε γραμμάρια | 1,5 kilograms → grams
-500 γρ. σε ουγγιές | 500 grams → ounces
-διακόσια πενήντα γραμμάρια σε ουγγιές | 250 grams → ounces
+500 γρ. σε ουγγιές | 500 grams → ουγγιές (oz)
+διακόσια πενήντα γραμμάρια σε ουγγιές | 250 grams → ουγγιές (oz)
 2 τόνοι σε κιλά | 2 metric tons → kilograms
 2 φλιτζάνια σε ml | 2 US cups → ml (mL)
 3 κουταλιές της σούπας σε ml | 3 US tablespoons → ml (mL)
@@ -135,7 +135,7 @@ sin(30 μοίρες) | sin(30 degrees)
 5 παραγοντικό | factorial(5)
 100 Mbps σε MB/s | 100 megabits/second → MB/second (MB/s)
 150 χιλ. ευρώ σε δολάρια | 150.000 EUR → δολάρια (USD)
-70 κ. σε λίβρες | 70 kilograms → pounds
+70 κ. σε λίβρες | 70 kilograms → λίβρες (lb)
 100 ελβετικά φράγκα σε ευρώ | 100 CHF → EUR
 ποσα χιλιομετρα ειναι 5 μιλια | 5 miles → kilometers
 χιλια διακοσια ευρω σε δολαρια | 1200 EUR → δολαρια (USD)
@@ -153,7 +153,7 @@ sin(30 μοίρες) | sin(30 degrees)
 3 φορές το 5 | 3 × 5
 40 λίτρα προς 1,85 ευρώ το λίτρο | 40 liters × 1,85 EUR/liter
 40 λίτρα με 1,85 €/λίτρο | 40 liters × 1,85 EUR/liter
-75 kg σε λίβρες | 75 kilograms → pounds
+75 kg σε λίβρες | 75 kilograms → λίβρες (lb)
 περασμένη Παρασκευή | December 25, 2026
 5 στρ. σε εκτάρια | 5 dunams → hectares
 100 ΕΥΡΩ ΣΕ ΔΟΛΑΡΙΑ | 100 EUR → ΔΟΛΑΡΙΑ (USD)

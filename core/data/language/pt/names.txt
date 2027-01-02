@@ -28,16 +28,16 @@ millimeter|one=milímetro;milímetros|mm|mm
 micrometer|one=micrômetro;micrômetros|μm|μm
 nanometer|one=nanômetro;nanômetros|nm|nm
 metric-horsepower|one=cavalo-vapor;cavalos-vapor|cv|!CV,cv,cavalo,cavalos
-gallon|one=galão;galões|gal EUA|gal EUA
-pint|one=pint;pints|pt EUA|pt EUA
-fluid-ounce|one=onça fluida;onças fluidas|fl oz EUA|fl oz EUA
+gallon|one=galão;galões|gal EUA|
+pint|one=pint;pints|pt EUA|
+fluid-ounce|one=onça fluida;onças fluidas|fl oz EUA|
 short-ton|one=tonelada americana;toneladas americanas||tn
-imperial-gallon|one=galão imperial;galões imperiais|gal imp.|gal. imp.,gal imp.
+imperial-gallon|one=galão imperial;galões imperiais|gal imp.|gal. imp.
 horsepower|one=cavalo de força;cavalos de força|hp|hp
 light-speed|one=velocidade da luz;velocidades da luz|c|
 fortnight|one=quinzena;quinzenas||
-imperial-pint|one=pint imperial;pints imperiais|pt imp.|imp pt,pt imp.
-quart|one=quarto de galão;quartos de galão|qt EUA|qts,quarto,quartos,qt,qt EUA
+imperial-pint|one=pint imperial;pints imperiais|pt imp.|
+quart|one=quarto de galão;quartos de galão|qt EUA|qts,quarto,quartos,qt
 watt-hour|one=watt-hora;watts-hora|Wh|+watt-hora,+watts-hora
 ampere-hour|one=ampere-hora;amperes-hora|Ah|+ampere-hora,+amperes-hora
 pound-force|one=libra-força;libras-força|lbf|libra de força,libras de força
@@ -56,7 +56,7 @@ revolution|one=rotação;rotações|rev|rev,revolução,revoluções
 beat|one=batimento;batimentos||batida,batidas
 millennium|one=milênio;milênios||
 angstrom|one=angstrom;angstroms|Å|
-long-ton|one=tonelada longa;toneladas longas||tonelada inglesa,toneladas inglesas
+long-ton|one=tonelada longa;toneladas longas||
 league|one=légua;léguas||
 cubit|one=côvado;côvados||
 span|one=palmo;palmos||
@@ -73,7 +73,6 @@ square-decameter|one=are;ares||
 +US-cent|cêntimo de dólar,cêntimos de dólar,cent,cents,&centavo,&centavos
 +gram|gr,grs
 +tonne|tonelada,toneladas,ton,tons
-+short-ton|tonelada curta,toneladas curtas
 +cup|xícara de chá,xícaras de chá,chávena,chávenas,xíc
 +pint|pinta,pintas
 +fluid-ounce|onça líquida,onças líquidas
@@ -111,4 +110,11 @@ square-decameter|one=are;ares||
 =UAH||grívnia,grívnias
 =BTC||bitcoin,bitcoins
 +liter-per-100-km|l aos 100 km,litros aos 100 km,litro aos 100 km,l aos 100,litros aos 100,l por 100 km,l a cada 100 km,litros a cada 100 km
+
 +degree|gr,gr.,g
+@us|* EUA,* americano,* americanos,* americana,* americanas
+@uk|* imp.,* imperial,* imperiais,* britânico,* britânicos,* inglesa,* inglesas
+@metric|* métrica,* métricas
+@short|* curta,* curtas
+@long|* longa,* longas
++nautical-mile|milha náut.,milhas náut.

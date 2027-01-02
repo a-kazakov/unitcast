@@ -2821,7 +2821,7 @@
 {"id": "92-105", "domain": "currency spellings", "query": "10 pounds", "expect": "ok", "parsed": "10 pounds", "value": "10", "unit": "lb", "note": "the mass stays first"}
 {"id": "92-106", "domain": "currency spellings", "query": "10 kips in usd", "expect": "ok", "parsed": "10 LAK → USD", "value": "0.00044254017734941928", "unit": "USD", "note": "the units say which kip"}
 {"id": "92-107", "domain": "currency spellings", "query": "10 m/s/50", "expect": "ok", "parsed": "10 meters/second ÷ 50", "value": "0.2", "unit": "m/s", "note": "s/ is not the sol"}
-{"id": "92-108", "domain": "currency spellings", "query": "10 R", "expect": "error", "error": "unknown_word", "note": "after the number the letter means nothing"}
+{"id": "92-108", "domain": "currency spellings", "query": "10 R", "expect": "ok", "parsed": "10 roentgens", "value": "10", "unit": "R", "note": "after a number the displayed unit symbol is readable"}
 {"id": "92-109", "domain": "currency spellings", "query": "10 dB", "expect": "ok", "parsed": "10 decibels", "value": "10", "unit": "dB", "note": "decibels are not the dobra"}
 {"id": "93-01", "domain": "suffixes and letter case", "query": "100m krw", "expect": "ok", "parsed": "100000000 KRW", "value": "100000000", "unit": "KRW", "note": "a suffix before any unit multiplies"}
 {"id": "93-02", "domain": "suffixes and letter case", "query": "100M INR", "expect": "ok", "parsed": "100000000 INR", "value": "100000000", "unit": "INR", "note": "as people type it"}
@@ -3038,8 +3038,8 @@
 {"id": "95-110", "domain": "general rules", "query": "jan 5, 2027 5 pm GMT-3:30", "expect": "ok", "parsed": "January 5, 2027, 5:00 pm UTC-03:30", "value": "2027-01-05T17:00:00-03:30", "unit": "UTC-03:30", "note": "an offset after any name of universal time"}
 {"id": "95-111", "domain": "general rules", "query": "now tokyo", "expect": "ok", "parsed": "now at time zone Tokyo", "value": "2026-12-30T14:36:00+09:00", "unit": "Asia/Tokyo", "note": "a zone needs no word"}
 {"id": "95-112", "domain": "general rules", "query": "5 pm pt et", "expect": "ok", "parsed": "December 29, 2026, 5:00 pm Pacific at time zone Eastern", "value": "2026-12-29T20:00:00-05:00", "unit": "America/New_York", "note": "a zone needs no word"}
-{"id": "95-113", "domain": "general rules", "query": "5 t", "expect": "ok", "parsed": "5 metric tons", "value": "5", "unit": "t", "readings": "tonne, short-ton, t=1000000000000", "note": "the letter means both tons, the metric one by default"}
-{"id": "95-114", "domain": "general rules", "query": "5 T", "expect": "ok", "parsed": "5 metric tons", "value": "5", "unit": "t", "readings": "tonne, t=1000000000000+iso-separator, short-ton", "note": "the letter means both tons in any case"}
+{"id": "95-113", "domain": "general rules", "query": "5 t", "expect": "ok", "parsed": "5 metric tons", "value": "5", "unit": "t", "readings": "tonne, short-ton, long-ton, t=1000000000000", "note": "the letter means all three tons, the metric one by default"}
+{"id": "95-114", "domain": "general rules", "query": "5 T", "expect": "ok", "parsed": "5 metric tons", "value": "5", "unit": "t", "readings": "tonne, t=1000000000000+iso-separator, short-ton, long-ton", "note": "the letter means all three tons in any case"}
 {"id": "95-115", "domain": "general rules", "query": "5 tn", "expect": "ok", "parsed": "5 short tons", "value": "5", "unit": "short ton", "readings": "short-ton, tn=1000000000000, teranewton", "note": "the abbreviation of NIST Handbook 44"}
 {"id": "95-116", "domain": "general rules", "query": "5 TN", "expect": "ok", "parsed": "5 teranewtons", "value": "5", "unit": "TN", "readings": "teranewton, tn=1000000000000, short-ton", "note": "the exact case comes first"}
 {"id": "95-117", "domain": "general rules", "query": "2tn vnd", "expect": "ok", "parsed": "2000000000000 VND", "value": "2000000000000", "unit": "VND", "note": "next to a unit it is a trillion"}

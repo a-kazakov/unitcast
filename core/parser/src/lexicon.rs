@@ -78,9 +78,11 @@ impl Parser {
                 .or_default()
                 .push(index);
         }
+        // A derived abbreviation has the dimension of its source.
         let dimensions = data
             .spellings
             .iter()
+            .filter(|s| !s.abbreviated)
             .filter_map(|s| {
                 let [(id, 1)] = s.reading.factors.as_slice() else {
                     return None;
@@ -241,6 +243,15 @@ impl Parser {
     pub(crate) fn known(&self, key: &str) -> bool {
         self.units.contains_key(key) || self.words.contains_key(key)
     }
+    /// Whether the word is only the derived abbreviation of a unit before an
+    /// amount. After a number its parts can still be a unit and an ending.
+    pub(crate) fn derived_before(&self, key: &str) -> bool {
+        self.units.contains_key(key)
+            && !self.words.contains_key(key)
+            && self
+                .entries(key)
+                .all(|(_, s)| s.abbreviated && s.written_before && !s.written_after)
+    }
     pub(crate) fn language_weights(&self, q: &Query) -> Weights {
         let mut weights: Weights = self
             .data
@@ -318,7 +329,11 @@ impl Parser {
             let Some(list) = known.get_mut(&language) else {
                 continue;
             };
-            list.sort_by_key(|(_, s, exact, _)| (!exact, s.unlikely));
+            // A generated abbreviation follows every established spelling
+            // with the same letters, even one that is typed in another case.
+            list.sort_by_key(|(_, s, exact, _)| {
+                (s.abbreviated && s.exact_alternative, !exact, s.unlikely)
+            });
             let mut order = Vec::new();
             for (_, s, _, _) in list.iter() {
                 if !order.contains(&&s.reading) {

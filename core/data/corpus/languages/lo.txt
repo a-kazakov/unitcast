@@ -14,7 +14,7 @@
 100 ຢວນເປັນກີບ | 100 CNY → LAK
 5 ຟຸດ 7 ນິ້ວເປັນຊັງຕີແມັດ | 5 feet + 7 inches → centimeters
 170 ຊມ ເປັນຟຸດ | 170 centimeters → feet
-60 ກິໂລເປັນປອນ | 60 kilograms → pounds
+60 ກິໂລເປັນປອນ | 60 kilograms → ປອນ (lb)
 120 ປອນເທົ່າກັບຈັກກິໂລ | 120 pounds → kilograms
 3 ຂີດເທົ່າກັບຈັກກຣາມ | 3 hectograms → grams
 1 ໂຕນເທົ່າກັບຈັກກິໂລ | 1 metric ton → kilograms

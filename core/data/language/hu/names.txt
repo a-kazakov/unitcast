@@ -51,18 +51,18 @@ quintal|mázsa||
 >/person|<fejenként,<személyenként
 >/piece|<darabonként
 +day|-n
-tonne|tonna|t|metrikus tonna
+tonne|tonna|t|
 cup|amerikai csésze|cup|csésze,bögre,cup,cups
 fortnight|kéthetes időszak||
 light-speed|fénysebesség|c|
 standard-gravity|nehézségi gyorsulás|G|
 kilowatt-hour-per-100-km|kilowattóra/100 kilométer|kWh/100 km|kWh/100km,kWh/100 km,kWh 100 km-en
-imperial-pint|angol pint|bir. pt|imp pt,bir. pt
+imperial-pint|angol pint|bir. pt|
 arcminute|ívperc||
 arcsecond|ívmásodperc||
 metric-horsepower|lóerő|LE|!LE,ló
 short-ton|amerikai tonna||tn
-imperial-gallon|birodalmi gallon|bir. gal|bir. gal
+imperial-gallon|birodalmi gallon|bir. gal|
 horsepower|angol lóerő|hp|hp
 watt-hour|wattóra|Wh|+wattóra
 ampere-hour|amperóra|Ah|+amperóra
@@ -130,3 +130,7 @@ funt|orosz font||
 +second|másodpercben,másodpercre
 +minute|percben,percre
 +hour|órában,órára
+
+@us|amerikai *
+@uk|angol *,birodalmi *,bir. *
+@metric|metrikus *

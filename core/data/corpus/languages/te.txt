@@ -5,8 +5,8 @@
 10 అంగుళాలు ఎన్ని సెం.మీ | 10 inches → centimeters
 5 అడుగుల 6 అంగుళాలు సెంటీమీటర్లలో | 5 feet + 6 inches → centimeters
 150 పౌండ్లు ఎన్ని కిలోలు | 150 pounds → kilograms
-70 కిలోలు పౌండ్లలో | 70 kilograms → pounds
-ఇరవై ఐదు కిలోలు ఎన్ని పౌండ్లు | 25 kilograms → pounds
+70 కిలోలు పౌండ్లలో | 70 kilograms → పౌండ్ల (lb)
+ఇరవై ఐదు కిలోలు ఎన్ని పౌండ్లు | 25 kilograms → పౌండ్లు (lb)
 అరకిలో ఎన్ని గ్రాములు | (1 ÷ 2) kilograms → grams
 2 తులాలు ఎన్ని గ్రాములు | 2 tolas → grams
 100 డాలర్లు ఎన్ని రూపాయలు | 100 USD → రూపాయలు (INR)

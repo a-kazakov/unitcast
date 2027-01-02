@@ -45,6 +45,10 @@ pub struct UnitSpelling {
     pub written_before: bool,
     pub written_after: bool,
     pub regions: Vec<String>,
+    /// Derived punctuation variants follow established spellings.
+    pub abbreviated: bool,
+    /// The spelling combines a qualifier with a plain name.
+    pub qualified: bool,
     pub unlikely: bool,
     /// Only offer this alternative if its case matches or there is no exact spelling.
     pub exact_alternative: bool,

@@ -14,7 +14,7 @@
 50 ตารางวาเป็นตารางเมตร | 200 meters^2 → meters^2
 5 ฟุต 7 นิ้ว เป็นเซนติเมตร | 5 feet + 7 inches → centimeters
 170 ซม. เป็นฟุต | 170 centimeters → feet
-60 กก. เป็นปอนด์ | 60 kilograms → pounds
+60 กก. เป็นปอนด์ | 60 kilograms → ปอนด์ (lb)
 120 ปอนด์กี่กิโล | 120 pounds → kilograms
 2 ขีดกี่กรัม | 2 hectograms → grams
 1 กิโลกี่ขีด | 1 kilogram → hectograms
@@ -78,12 +78,12 @@
 8 ลิตรต่อ 100 กม. | 8 liters/100 kilometers
 1000 บาทหาร 5 คน | 1000 THB ÷ 5 people
 100 กม. ใน 2 ชั่วโมง | 100 kilometers ÷ 2 hours
-500 กรัมเป็นออนซ์ | 500 grams → ounces
-2 ลิตรกี่แกลลอน | 2 liters → US gallons
+500 กรัมเป็นออนซ์ | 500 grams → ออนซ์ (oz)
+2 ลิตรกี่แกลลอน | 2 liters → แกลลอน (US gal)
 3 กิโล ราคากิโลละ 50 บาท | 3 kilograms × 50 THB/kilogram
 พันล้าน | 1,000,000,000
 3 แสน 5 หมื่นบาท | 350,000 THB
-ลิตรละ 35 บาทเป็นดอลลาร์ต่อแกลลอน | 35 THB/liter → USD/US gallon
+ลิตรละ 35 บาทเป็นดอลลาร์ต่อแกลลอน | 35 THB/liter → USD/แกลลอน (USD/US gal)
 9 โมงเช้าเวลาไทยเป็นเวลาลอนดอน | December 31, 2026, 9:00 Bangkok at time zone London, United Kingdom
 100 วันหลังจาก 1 มกราคม 2026 | January 1, 2026 + 100 days
 60 กม. ด้วยความเร็ว 80 กม./ชม. | 60 kilometers ÷ 80 kilometers/hour

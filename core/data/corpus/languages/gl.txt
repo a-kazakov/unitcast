@@ -66,7 +66,7 @@ cantos gramos ten unha libra | 1 pound → grams
 5 kg a 10 € | 5 kilograms × 10 EUR/kilogram
 60 km a hora | 60 kilometers/hour
 100 km á hora | 100 kilometers/hour
-5 kg a libras | 5 kilograms → pounds
+5 kg a libras | 5 kilograms → libras (lb)
 desconto 20% en 80 | 80 − 20% × 80
 desconto do 20% sobre 80 | 80 − 20% × 80
 80 cun 20% de desconto | 80 − 20% × 80

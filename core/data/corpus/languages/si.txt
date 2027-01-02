@@ -13,9 +13,9 @@
 රුපියල් පන්දහසක් ඩොලර් වලින් | 5000 LKR → ඩොලර් (USD)
 පවුම් 50 රුපියල් වලින් | 50 GBP → රුපියල් (LKR)
 කුවේට් ඩිනාර් 100 රුපියල් වලින් | 100 KWD → රුපියල් (LKR)
-කිලෝ 70ක් රාත්තල් වලින් | 70 kilograms → pounds
+කිලෝ 70ක් රාත්තල් වලින් | 70 kilograms → රාත්තල් (lb)
 රාත්තල් 150 කිලෝග්‍රෑම් වලින් | 150 pounds → kilograms
-ග්‍රෑම් 500 අවුන්ස වලින් | 500 grams → ounces
+ග්‍රෑම් 500 අවුන්ස වලින් | 500 grams → අවුන්ස (oz)
 සෙල්සියස් අංශක 37 ෆැරන්හයිට් වලින් | 37 degrees Celsius → degrees Fahrenheit
 ෆැරන්හයිට් 100 සෙල්සියස් වලට | 100 degrees Fahrenheit → degrees Celsius
 37°C ෆැරන්හයිට් වලින් | 37 degrees Celsius → degrees Fahrenheit

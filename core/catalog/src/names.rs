@@ -24,6 +24,25 @@ pub(crate) struct Name {
 }
 
 impl Name {
+    pub(crate) fn prefixed_symbol(&self, prefix: &PrefixName, symbol: &str) -> Option<String> {
+        if !self
+            .forms
+            .iter()
+            .any(|(s, _)| s.starts_with(['~', '%']) && crate::spellings::form_text(s) == symbol)
+        {
+            return None;
+        }
+        let symbols = if self.latin_symbol {
+            &prefix.latin_symbols
+        } else {
+            &prefix.symbols
+        };
+        Some(format!(
+            "{}{symbol}",
+            symbols.first().copied().unwrap_or_default()
+        ))
+    }
+
     fn parse(line: &'static str) -> Result<Self> {
         let mut parts = line.split('|');
         Ok(Self {
@@ -89,6 +108,7 @@ pub(crate) struct Names {
     pub prefixes: Vec<PrefixName>,
     pub parts: Vec<(&'static str, &'static str)>,
     pub aliases: Vec<(&'static str, &'static str)>,
+    pub qualifiers: Vec<(&'static str, &'static str)>,
     pub priorities: Vec<(&'static str, &'static str)>,
     pub compounds: Vec<(&'static str, &'static str)>,
     pub international_compounds: usize,
@@ -103,13 +123,14 @@ impl Names {
             let Some(mark) = row.chars().next() else {
                 continue;
             };
-            if !"+*>^=?".contains(mark) {
+            if !"+*>^=?@".contains(mark) {
                 names.push(Name::parse(row)?);
                 continue;
             }
             let body = row.trim_start_matches(mark);
             let (id, fields) = body.split_once('|').unwrap_or((body, ""));
             match mark {
+                '@' => table.qualifiers.push((id, fields)),
                 '+' => match fields.strip_prefix("&:") {
                     Some(source) => table.parts.push((id, source)),
                     None => table.aliases.push((id, fields)),
@@ -340,15 +361,8 @@ impl Language {
         {
             let symbol = forms.at(place, &self.rules);
             if let Some(prefix) = prefix {
-                if line.forms.iter().any(|(s, _)| {
-                    s.starts_with(['~', '%']) && crate::spellings::form_text(s) == symbol
-                }) {
-                    let symbols = if line.latin_symbol {
-                        &prefix.latin_symbols
-                    } else {
-                        &prefix.symbols
-                    };
-                    return format!("{}{symbol}", symbols.first().copied().unwrap_or_default());
+                if let Some(text) = line.prefixed_symbol(prefix, symbol) {
+                    return text;
                 }
             } else {
                 return symbol.into();

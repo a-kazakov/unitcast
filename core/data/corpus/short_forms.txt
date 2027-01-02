@@ -39,9 +39,9 @@ it | 45 gr. | 45 degrees
 it | 45 gr a rad | 45 degrees → radians | grams / [degrees]
 it | 45 gr in rad | 45 degrees → radians
 it | 45 gr. in rad | 45 degrees → radians
-lv | 45 gr | 45 grams | [grams] / degrees
+lv | 45 gr | 45 grams | [grams] / degrees / grains
 lv | 45 gr. | 45 grams | [grams] / grains / degrees
-lv | 45 gr uz rad | 45 degrees → radians | grams / [degrees]
+lv | 45 gr uz rad | 45 degrees → radians | grams / [degrees] / grains
 lv | 45 gr. uz rad | 45 degrees → radians | grams / grains / [degrees]
 nb | 45 gr | 45 grams | [grams] / degrees
 nb | 45 gr. | 45 degrees

@@ -12,10 +12,10 @@ carat|karat|ct|
 grain|qran|gr|
 stone|stoun||
 fathom|dəniz sajını|fth|fth
-tonne|ton|t|metrik ton
-gallon|qallon|ABŞ qal|qal,ABŞ qal
-quart|kvart|ABŞ qt|ABŞ qt
-fluid-ounce|maye unsiyası|ABŞ fl oz|ABŞ fl oz
+tonne|ton|t|
+gallon|qallon|ABŞ qal|qal
+quart|kvart|ABŞ qt|
+fluid-ounce|maye unsiyası|ABŞ fl oz|
 short-ton|qısa ton||ABŞ tonu,tn
 long-ton|uzun ton||ingilis tonu,İngiltərə tonu
 troy-ounce|troya unsiyası|oz t|oz t,troy unsiyası
@@ -23,9 +23,9 @@ celsius|dərəcə Selsi|°C|Selsi,Selsi dərəcəsi,Selsi dərəcə,Selsiy,Selsi
 fahrenheit|dərəcə Farenheyt|°F|Farenheyt,Farenheyt dərəcəsi,Farenheyt dərəcə,dərəcə Farengeyt,Farengeyt,Farengeyt dərəcəsi,derece Farenheyt,Fahrenheyt
 kelvin|kelvin|K|dərəcə Kelvin
 oil-barrel|barrel|bbl|barel,neft barreli
-imperial-gallon|ingilis qallonu|imp. qal|İmp. qallon,imp. qallon,İmp. qal,imp. qal
-imperial-pint|ingilis pintası|imp. pt|pt Imp.,imp. pt
-pint|pint|ABŞ pt|pinta,pt,ABŞ pt
+imperial-gallon|ingilis qallonu|imp. qal|
+imperial-pint|ingilis pintası|imp. pt|
+pint|pint|ABŞ pt|pinta,pt
 fortnight|on dörd gün||iki həftəlik
 decade|onillik||dekada,dek
 century|əsr|əsr|yüzillik
@@ -144,3 +144,11 @@ AZN-cent|qəpik|qəp.|qepik,qəp
 +minute|dəqiqəyə
 +hour|saata
 +degree|dər.
+
+@us|ABŞ *,Amerika *
+@uk|ingilis *,imp. *,Britaniya *,İmp. *,İngiltərə *
+@short|qısa *
+@long|uzun *
+@mechanical|mexaniki *
+@metric|metrik *
+@troy|troya *

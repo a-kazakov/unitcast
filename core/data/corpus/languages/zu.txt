@@ -4,8 +4,8 @@ amakhilomitha angu-5 ngamamayela | 5 kilometers → miles
 amamayela ayi-10 angamakhilomitha amangaki | 10 miles → kilometers
 amasentimitha angu-180 ngezinyawo | 180 centimeters → feet
 izinyawo ezi-5 nama-intshi angu-7 ngamasentimitha | 5 feet + 7 inches → centimeters
-amakhilogremu angu-75 ngamaphawundi | 75 kilograms → pounds
-amakhilo angu-50 ngamaphawundi | 50 kilograms → pounds
+amakhilogremu angu-75 ngamaphawundi | 75 kilograms → maphawundi (lb)
+amakhilo angu-50 ngamaphawundi | 50 kilograms → maphawundi (lb)
 R100 ngamadola | 100 ZAR → USD
 amarandi angu-100 ngamadola | 100 ZAR → USD
 $20 ngamarandi | 20 USD → ZAR
@@ -18,7 +18,7 @@ R150 ngehora | 150 ZAR/hour
 R150 ngehora x amahora angu-8 | 150 ZAR/hour × 8 hours
 amadigri angu-37 ku-Fahrenheit | 37 degrees Celsius → degrees Fahrenheit
 100 °F ku-Celsius | 100 degrees Fahrenheit → degrees Celsius
-amalitha angu-20 ngamagaloni | 20 liters → US gallons
+amalitha angu-20 ngamagaloni | 20 liters → magaloni (US gal)
 izinkomishi ezi-3 ngamamililitha | 3 US cups → milliliters
 izipuni ezi-2 ku-ml | 2 US tablespoons → ml (mL)
 100 m² ku-ft² | 100 meters^2 → feet^2

@@ -3,7 +3,7 @@
 5 milni kilometrga aylantir | 5 miles → kilometers
 10 dyuym necha sm | 10 inches → centimeters
 180 sm necha fut | 180 centimeters → feet
-70 kilo necha funt | 70 kilograms → pounds
+70 kilo necha funt | 70 kilograms → funt (lb)
 180 funt necha kilogramm | 180 pounds → kilograms
 3 tonna necha kg | 3 metric tons → kilograms
 2,5 litr necha ml | 2,5 liters → ml (mL)

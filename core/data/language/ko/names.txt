@@ -6,10 +6,10 @@ celsius|°C|°C|섭씨,<섭씨,섭씨도
 fahrenheit|°F|°F|화씨,<화씨,화씨도
 rankine|란씨도|°R|
 reaumur|열씨도|°Ré|
-tonne|톤||미터톤,메트릭 톤
-imperial-gallon|영국식 갤런||gal Imp.,Imp. gal
-short-ton|미국 톤||톤,숏톤,tn
-long-ton|영국 톤||롱톤,톤
+tonne|톤||
+imperial-gallon|영국식 갤런||
+short-ton|미국 톤||tn
+long-ton|영국 톤||
 carat|캐럿|ct|
 grain|그레인|gr|
 light-speed|광속|c|
@@ -17,7 +17,7 @@ standard-gravity|중력가속도|G|지
 century|세기||
 therm|섬||
 metric-horsepower|마력|PS|!PS,마력
-horsepower|영국 마력|hp|hp,마력
+horsepower|영국 마력|hp|hp
 arcminute|각분|′|분각
 arcsecond|각초|″|
 watt-hour|와트시|Wh|+와트시,+와트아워
@@ -63,7 +63,7 @@ kin|근||
 hundredweight|헌드레드웨이트||cwt
 troy-pound|트로이 파운드||
 pennyweight|페니웨이트|dwt|
-imperial-pint|영국식 파인트||imp pt
+imperial-pint|영국식 파인트||
 pyeong|평||
 tsubo|쓰보||
 tatami|다다미||
@@ -144,3 +144,10 @@ diopter|디옵터|dpt|
 +second|초로,몇 초
 +minute|분으로,몇 분
 +hour|시간으로,몇 시간
+
+@us|미국 *,미국식 *,미*
+@uk|영국 *,영국식 *,영*,Imp. *,* Imp.
+@metric|미터*,메트릭 *
+@short|숏*
+@long|롱*
+@troy|트로이 *

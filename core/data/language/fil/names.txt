@@ -18,11 +18,11 @@ PHP-cent|one=sentimo;sentimo||sentimos,centavo,centavos,na sentimo
 *celsius|c
 *KES|shilling,shillings
 +second|-seg
-tonne|one=metrikong tonelada;alone=metrikong tonelada;na metrikong tonelada|t|metriko tonelada,na metriko tonelada,metric ton,metric tons
+tonne|one=metrikong tonelada;alone=metrikong tonelada;na metrikong tonelada|t|metriko tonelada,na metriko tonelada
 gallon|one=galon;alone=galon;na galon||na gal,gal
-imperial-pint|one=imperial pint;imperial pints||pint Imp.,pt Imp.
+imperial-pint|one=imperial pint;imperial pints||
 imperial-gallon|alone=Imp. gal;gal Imp.||
-short-ton|one=short ton;short tons||tn,tonelada
+short-ton|one=short ton;short tons||tn
 long-ton|one=long ton;long tons||
 troy-ounce|troy ounce|oz t|oz t,oz troy,troy ounces,troy na onsa,na troy na onsa
 carat|one=karat;alone=karat;na karat|ct|ct
@@ -156,3 +156,9 @@ ton-of-oil|tonelada ng katumbas na langis|toe|toe
 =BTC||bitcoin,bitcoins
 +celsius|grado,digri
 +fahrenheit|grado,digri
+
+@us|Amerikano *,* US
+@uk|* Imp.,* Britaniko
+@metric|metrikong *,na metrikong *,metriko *,na metriko *
+@troy|na troy *
++nautical-mile|naut. mile,naut. miles

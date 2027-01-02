@@ -22,8 +22,8 @@ půl kilogramu v gramech | (1 ÷ 2) kilograms → grams
 20 deka v gramech | 20 decagrams → grams
 2 tuny v kg | 2 metric tons → kilograms
 5 metráků v kg | 5 quintals → kilograms
-250 gramů v uncích | 250 grams → ounces
-dvě stě padesát gramů v uncích | 250 grams → ounces
+250 gramů v uncích | 250 grams → uncích (oz)
+dvě stě padesát gramů v uncích | 250 grams → uncích (oz)
 2 deci v ml | 2 deciliters → ml (mL)
 3 lžíce v ml | 3 US tablespoons → ml (mL)
 1 hrnek v ml | 0,25 liters → ml (mL)

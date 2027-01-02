@@ -8,7 +8,7 @@ mitu km on 5 miili | 5 miles → kilometers
 180 naela kg | 180 pounds → kilograms
 6 jalga 2 tolli cm | 6 feet + 2 inches → centimeters
 6 jalga ja 2 tolli sentimeetrites | 6 feet + 2 inches → centimeters
-250 grammi untsides | 250 grams → ounces
+250 grammi untsides | 250 grams → untsides (oz)
 pool kilo grammides | (1 ÷ 2) kilograms → grams
 poolteist liitrit ml | 1,5 liters → ml (mL)
 2 tassi ml | 2 US cups → ml (mL)

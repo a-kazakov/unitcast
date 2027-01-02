@@ -7,17 +7,17 @@ square-decameter|are||
 >centimeter^3|cm padu,cc
 >decimeter^3|dm padu,desimeter padu
 >meter^2|m persegi
-tonne|tan|t|tan metrik,tan metric
-gallon|gelen|gal AS|gal AS
-pint|pain|pt AS|pt AS
-quart|kuart|qt AS|qt AS
-fluid-ounce|auns cecair|fl oz AS|fl oz AS
-short-ton|tan Amerika|tn AS|tn AS,tan AS
-long-ton|tan British||tan Inggeris
+tonne|tan|t|
+gallon|gelen|gal AS|
+pint|pain|pt AS|
+quart|kuart|qt AS|
+fluid-ounce|auns cecair|fl oz AS|
+short-ton|tan Amerika|tn AS|tn AS
+long-ton|tan British||
 *metric-horsepower|kuasa kuda
 metric-horsepower|kuasa kuda metrik|PS|!PS,kk
 picogram|pikogram|pikogram|
-horsepower|kuasa kuda British|hp|hp,kuasa kuda
+horsepower|kuasa kuda British|hp|hp
 celsius|darjah Celsius||darjah Celcius,Celsius,Celcius,Selsius,darjah C,darjah selsius,darjah
 fahrenheit|darjah Fahrenheit||Fahrenheit,Farenheit,darjah Farenheit,darjah F,darjah
 degree|darjah sudut|°|darjah
@@ -53,8 +53,8 @@ cup|cawan||cwn
 tablespoon|sudu besar||sudu makan,camca besar,sb,sudu
 teaspoon|sudu teh||sudu kecil,camca teh,camca,st
 stone|stone||
-imperial-gallon|gelen British|gal British|gal British
-imperial-pint|pain British|pt British|pt British
+imperial-gallon|gelen British|gal British|
+imperial-pint|pain British|pt British|
 kilogram-force|kilogram daya|kgf|
 poundal|poundal|pdl|
 dyne|dyne|dyn|
@@ -106,3 +106,7 @@ ton-of-oil|tan setara minyak|toe|
 =BND|B$|dolar Brunei
 =BTC||bitcoin
 +liter-per-100-km|liter per 100 km,l per 100 km
+
+@us|* AS,* Amerika
+@uk|* British,* Inggeris
+@metric|* metrik,* metric

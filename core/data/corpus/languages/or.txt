@@ -5,9 +5,9 @@
 5 ଫୁଟ 6 ଇଞ୍ଚ କେତେ ସେଣ୍ଟିମିଟର | 5 feet + 6 inches → centimeters
 5 ଫୁଟ 6 ଇଞ୍ଚ ସେମିରେ | 5 feet + 6 inches → centimeters
 150 ପାଉଣ୍ଡ କେତେ କେଜି | 150 pounds → kilograms
-70 କେଜି ପାଉଣ୍ଡରେ | 70 kilograms → pounds
+70 କେଜି ପାଉଣ୍ଡରେ | 70 kilograms → ପାଉଣ୍ଡ (lb)
 ଅଢ଼େଇ କିଲୋ ଗ୍ରାମରେ | 2.5 kilograms → grams
-ପଚିଶ କେଜି କେତେ ପାଉଣ୍ଡ | 25 kilograms → pounds
+ପଚିଶ କେଜି କେତେ ପାଉଣ୍ଡ | 25 kilograms → ପାଉଣ୍ଡ (lb)
 100 ଡଲାର କେତେ ଟଙ୍କା | 100 USD → INR
 100 ଡଲାରକୁ ଟଙ୍କାରେ | 100 USD → INR
 5000 ଟଙ୍କା କେତେ ଡଲାର ହେବ | 5000 INR → ଡଲାର (USD)

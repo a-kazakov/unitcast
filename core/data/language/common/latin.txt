@@ -14,26 +14,31 @@ gram||g|~g
 ounce||oz|oz
 pound||lb|lb,lbs
 tonne||t|t
+short-ton||US t|
+long-ton||UK t|
 troy-ounce||troy oz|troy oz,ozt
 troy-pound||troy lb|troy lb
 pennyweight||dwt|dwt
 carat||ct|ct
 hundredweight||US cwt|cwt
+imperial-hundredweight||imp cwt|
 solar-mass||M☉|
 liter||L|~L,~l
 gallon||US gal|gal
 imperial-gallon||imp gal|imp gal
 fluid-ounce||US fl oz|fl oz
+imperial-fluid-ounce||imp fl oz|
 pint||US pt|pt
 imperial-pint||imp pt|imp pt
 quart||US qt|qt
+imperial-quart||imp qt|
 tablespoon||tbsp|tbsp
 teaspoon||tsp|tsp
 bushel||bu|bu
 oil-barrel||bbl|bbl
 acre-foot||acre·ft|
 hectare||ha|ha
-second||s|~s
+second||s|~s,sec
 minute||min|min,!!m
 hour||h|!h
 celsius||°C|!C,°C,° C

@@ -8,7 +8,7 @@ Rp500.000 ke USD | 500.000 IDR → USD
 50rb + 25rb | 50.000 + 25.000
 5 kaki 7 inci berapa cm | 5 feet + 7 inches → centimeters
 berapa km dalam 5 mil | 5 miles → kilometers
-75 kg ke pon | 75 kilograms → pounds
+75 kg ke pon | 75 kilograms → pon (lb)
 36,6 derajat celcius ke fahrenheit | 36,6 degrees Celsius → degrees Fahrenheit
 100 °F ke celcius | 100 degrees Fahrenheit → degrees Celsius
 2 ons ke gram | 2 hectograms → grams

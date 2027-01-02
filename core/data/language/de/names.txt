@@ -9,13 +9,13 @@
 +week|-Wo
 +day|-T
 metric-horsepower|one=Pferdestärke;Pferdestärken|PS|!PS,ps
-imperial-pint|one=Imp. Pint;Imp. Pints|Imp. pt|Imp. pt,pint Imp.,pt Imp.
+imperial-pint|one=Imp. Pint;Imp. Pints|Imp. pt|pint Imp.
 short-ton|one=Short Ton;Short Tons||tn. sh.
-imperial-gallon|one=Imp. Gallone;Imp. Gallonen|Imp. gal|Imp. gal
+imperial-gallon|one=Imp. Gallone;Imp. Gallonen|Imp. gal|
 *metric-tablespoon|Esslöffel,Esslöffels,Esslöffeln
 *metric-teaspoon|Teelöffel,Teelöffels,Teelöffeln
-tablespoon|US-Esslöffel|US-EL|US-EL,Esslöffel,Esslöffels,Esslöffeln
-teaspoon|US-Teelöffel|US-TL|US-TL,Teelöffel,Teelöffels,Teelöffeln
+tablespoon|US-Esslöffel|US-EL|Esslöffel,Esslöffels,Esslöffeln
+teaspoon|US-Teelöffel|US-TL|Teelöffel,Teelöffels,Teelöffeln
 metric-tablespoon|Esslöffel|EL|EL,Esslöffels,Esslöffeln
 metric-teaspoon|Teelöffel|TL|TL,Teelöffels,Teelöffeln
 horsepower|one=britische Pferdestärke;britische Pferdestärken|hp|hp
@@ -56,7 +56,6 @@ diopter|one=Dioptrie;Dioptrien|dpt|
 +pint|Pint,Pints
 +quart|Quart,Quarts
 +fluid-ounce|Flüssigunze,Flüssigunzen
-+short-ton|amerikanische Tonne,amerikanische Tonnen
 +hour|Std,Std.,Stunden
 +minute|Min,Min.
 +second|Sek,Sek.
@@ -84,4 +83,11 @@ quintal|Doppelzentner||
 light-speed|Lichtgeschwindigkeit||-fache Lichtgeschwindigkeit,-fache Lichtg.,Lichtgeschw.
 >50 kilogram|Zentner,Zentnern
 >15 minute|Viertelstunde,Viertelstunden
+
 +degree|Gr,Gr.
+@us|US-*,amerik. *,amerikanische *,amerikanischer *,amerikanischen *
+@uk|UK-*,brit. *,britische *,britischer *,britischen *,Imp. *,* Imp.
+@short|Short *,kurze *,kurzen *
+@only|tn. sh.,Feinunze,Feinunzen
+@long|lange *,langen *
+@metric|metrische *,metrischen *

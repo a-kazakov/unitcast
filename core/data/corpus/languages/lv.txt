@@ -6,7 +6,7 @@ cik km ir 5 jūdzēs | 5 miles → kilometers
 180 mārciņas kg | 180 pounds → kilograms
 6 pēdas 2 collas cm | 6 feet + 2 inches → centimeters
 6 pēdas un 2 collas centimetros | 6 feet + 2 inches → centimeters
-250 grami uncēs | 250 grams → ounces
+250 grami uncēs | 250 grams → uncēs (oz)
 puskilograms gramos | (1 ÷ 2) kilograms → grams
 pusotrs litrs ml | 1,5 liters → ml (mL)
 2 glāzes ml | 2 US cups → ml (mL)
@@ -117,7 +117,7 @@ plkst. 3 dienā | 15:00
 cik dienas ir līdz 1. maijam | May 1, 2027 − December 30, 2026 → days
 cik ilgi līdz 1. maijam | May 1, 2027, 0:00 Luxembourg − now
 2 stundas ar 80 km/h | 2 hours × 80 kilometers/hour
-110 kw zirgspēkos | 110 kilowatts → metric horsepower
+110 kw zirgspēkos | 110 kilowatts → zirgspēkos (PS)
 ceturtdaļstunda minūtēs | 15 minutes → minutes
 nākampiektdien | January 8, 2027
 cik ir stunda minūtēs | 1 hour → minutes

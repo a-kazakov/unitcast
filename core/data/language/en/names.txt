@@ -20,10 +20,7 @@
 # --- second readings of abbreviations that people use for two units; the usual one is with its unit
 +nautical-mile|!nm,!NM
 +gram|gr
-+tonne|ton,tons
-+short-ton|t
 +kilocalorie|cal,calorie,calories
-+metric-horsepower|hp
 +kiloton-of-tnt|!kt
 +celsius|deg,degree,degrees
 +fahrenheit|deg,degree,degrees
@@ -93,8 +90,8 @@ ounce|one=ounce;ounces|oz|oz
 pound|one=pound;pounds|lb|lb,lbs
 stone|stone|st|stones,st
 tonne|one=metric ton;metric tons|t|tonne,tonnes,metric tonne,metric tonnes,t
-short-ton|one=short ton;short tons||ton,tons,us ton,us tons,net ton,net tons
-long-ton|one=long ton;long tons||uk ton,uk tons,imperial ton,imperial tons,gross ton,gross tons
+short-ton|one=short ton;short tons|US t|ton,tons
+long-ton|one=long ton;long tons|UK t|
 troy-ounce|one=troy ounce;troy ounces|troy oz|troy oz,ozt
 troy-pound|one=troy pound;troy pounds|troy lb|troy lb
 pennyweight|one=pennyweight;pennyweights|dwt|dwt
@@ -103,7 +100,8 @@ grain|one=grain;grains|gr|gr
 scruple|one=scruple;scruples||
 slug|one=slug;slugs||
 blob|one=blob;blobs||
-hundredweight|US hundredweight|US cwt|hundredweight,cwt,hundredweight@GB
+hundredweight|US hundredweight|US cwt|hundredweight,cwt
+imperial-hundredweight|imperial hundredweight|imp cwt|
 solar-mass|one=solar mass;solar masses|M☉|
 don|don||
 funt|one=funt;funts||
@@ -118,15 +116,17 @@ tola|one=tola;tolas||
 liter|one=liter;liters|L|+litre,+litres,~L,~l
 cup|one=US cup;US cups|one=cup;cups|cup,cups,!c
 gallon|one=US gallon;US gallons|US gal|gallon,gallons,gal
-imperial-gallon|one=imperial gallon;imperial gallons|imp gal|gallon@GB,gallons@GB,gal@GB,imp gal,uk gallon,uk gallons,uk gal
-fluid-ounce|one=US fluid ounce;US fluid ounces|US fl oz|fluid ounce,fluid ounces,fl oz,oz,ounce,ounces
+imperial-gallon|one=imperial gallon;imperial gallons|imp gal|
+fluid-ounce|one=US fluid ounce;US fluid ounces|US fl oz|fluid ounce,fluid ounces,fl. oz.,fl oz,oz,ounce,ounces
+imperial-fluid-ounce|one=imperial fluid ounce;imperial fluid ounces|imp fl oz|
 pint|one=US pint;US pints|US pt|pint,pints,pt
-imperial-pint|one=imperial pint;imperial pints|imp pt|pint@GB,pints@GB,pt@GB,imp pt,uk pint,uk pints,uk pt
+imperial-pint|one=imperial pint;imperial pints|imp pt|
 quart|one=US quart;US quarts|US qt|quart,quarts,qt
+imperial-quart|one=imperial quart;imperial quarts|imp qt|
 tablespoon|one=US tablespoon;US tablespoons|tbsp|tablespoon,tablespoons,tbsp
 teaspoon|one=US teaspoon;US teaspoons|tsp|teaspoon,teaspoons,tsp
-metric-tablespoon|one=metric tablespoon;metric tablespoons|metric tbsp|metric tbsp
-metric-teaspoon|one=metric teaspoon;metric teaspoons|metric tsp|metric tsp
+metric-tablespoon|one=metric tablespoon;metric tablespoons|metric tbsp|
+metric-teaspoon|one=metric teaspoon;metric teaspoons|metric tsp|
 gill|one=US gill;US gills||gill,gills
 hogshead|one=US hogshead;US hogsheads|one=hogshead;hogsheads|hogshead,hogsheads
 bushel|one=US bushel;US bushels|bu|bushel,bushels,bu
@@ -539,3 +539,10 @@ gwei|gwei||
 =DOGE||dogecoin|
 =ETH||ethereum|
 >15 minute|quarter hour,quarter of an hour,quarter-hour
+
+@us|American *,amer. *,am. *
+@uk|British *
+@short|net *
+@long|gross *
+@only|tonne,tonnes,tn
++nautical-mile|naut. mile,naut. miles

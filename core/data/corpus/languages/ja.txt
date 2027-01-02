@@ -13,11 +13,11 @@
 時速60キロ | 60 kilometers/hour
 時速60キロを秒速に | 60 kilometers/hour → meters/second
 摂氏20度を華氏に | 20 degrees Celsius → degrees Fahrenheit
-5キロは何ポンド | 5 kilograms → pounds
+5キロは何ポンド | 5 kilograms → ポンド (lb)
 三万五千円をドルに | 35,000 JPY → ドル (USD)
 5万円をドルに | 50,000 JPY → ドル (USD)
 180センチは何フィート | 180 centimeters → feet
-500グラムをオンスに | 500 grams → ounces
+500グラムをオンスに | 500 grams → オンス (oz)
 1時間30分は何分 | 1 hour + 30 minutes → minutes
 ５ｋｍをマイルに | 5 kilometers → miles
 2+3 | 2 + 3

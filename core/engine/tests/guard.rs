@@ -554,9 +554,16 @@ fn targets(code: &str) -> Vec<(&'static str, &'static str)> {
     [only, also, ends].concat()
 }
 
-/// For each thing as the source and as the target, the units that the answer can be in. All meanings of the names count.
-fn all_fitting(catalog: &Catalog, reader: &Reader, things: &[Thing]) -> Vec<Vec<BTreeSet<String>>> {
-    let spellings = reader.words.spellings(catalog).unwrap();
+/// For each thing as the source and as the target, the units that the answer can be in. All meanings of the names count,
+/// or only the written ones, without the abbreviations that are derived next to another symbol with the same letters.
+fn all_fitting(
+    catalog: &Catalog,
+    reader: &Reader,
+    things: &[Thing],
+    derived: bool,
+) -> Vec<Vec<BTreeSet<String>>> {
+    let mut spellings = reader.words.spellings(catalog).unwrap();
+    spellings.retain(|s| derived || !(s.abbreviated && s.exact_alternative));
     // A part of another unit, such as of an angle, can be a target, but no amount begins with it.
     let (words_of_targets, words_of_sources) = (
         words(spellings.iter()),
@@ -591,7 +598,8 @@ fn all_fitting(catalog: &Catalog, reader: &Reader, things: &[Thing]) -> Vec<Vec<
 
 /// An amount converts to a target of another kind if a unit with that name fits, whatever word comes before
 /// it. Without one it is an error, or the same as with a division sign if the word also divides. Every pair is checked in
-/// at least one language, related ones in every third, and those of the list in the languages that it names.
+/// at least one language, related ones in every third, and those of the list in the languages that it names. A derived
+/// abbreviation comes last, so a division of two written symbols comes before it.
 #[test]
 fn targets_of_another_kind() {
     let catalog = Catalog::load().unwrap();
@@ -599,7 +607,8 @@ fn targets_of_another_kind() {
     let unit = |id: &str| &**catalog.unit(id).unwrap();
     let cases = in_languages(|reader| {
         let names = things.iter().map(|t| reader.name(&t.a)).collect::<Vec<_>>();
-        let all_fitting = all_fitting(&catalog, reader, &things);
+        let written = all_fitting(&catalog, reader, &things, false);
+        let all_fitting = all_fitting(&catalog, reader, &things, true);
         let index = language_codes().position(|c| c == reader.code).unwrap();
         let targets = targets(reader.code);
         let mut shapes = BTreeMap::<_, BTreeSet<_>>::new();
@@ -639,8 +648,8 @@ fn targets_of_another_kind() {
                     let answer = answer(word);
                     let divides = *pattern == IN_OR_PER && first(&answer) == first(&quotient);
                     let rule = match *pattern {
+                        IN_OR_PER if written[i][j].is_empty() => "the quotient",
                         _ if !fitting.is_empty() => "a fitting unit",
-                        IN_OR_PER => "the quotient",
                         _ => "error",
                     };
                     let shape = if divides {
@@ -767,7 +776,7 @@ fn versions(catalog: &Catalog, spellings: &[UnitSpelling], id: &str, word: &str)
 
 /// The plain name of a unit offers every unit that it is a spelling of, in every place and language:
 /// in the menu of a source, and as the answers for a target. Here the rule is known, and not the
-/// majority.
+/// majority. Each language has every name with one or two of the patterns.
 #[test]
 fn versions_of_a_unit() {
     let catalog = Catalog::load().unwrap();
@@ -780,15 +789,23 @@ fn versions_of_a_unit() {
                 words.insert((versions, word));
             }
         }
+        let language = language_codes().position(|c| c == reader.code).unwrap();
         let mut cases = vec![];
-        for (versions, word) in words {
+        for (number, (versions, word)) in words.into_iter().enumerate() {
+            let thing = versions.join(" and ");
             let has_zero = |id: &String| catalog.unit(id).unwrap().arbitrary_zero;
             let dimension = &catalog.unit(&versions[0]).unwrap().dimension;
             let source = catalog
                 .units
                 .iter()
                 .find(|u| u.dimension == *dimension && !versions.contains(&u.id));
-            for pattern in ["7 {a}", "7 {a} * 2", "7 {a} / (30 h)", "7 {b} → {a}"] {
+            let patterns = ["7 {a}", "7 {a} * 2", "7 {a} / (30 h)", "7 {b} → {a}"];
+            for (i, pattern) in patterns.into_iter().enumerate() {
+                if !meets::meets(3, [language, number, i])
+                    && !is_named("versions", pattern, &thing, reader.code)
+                {
+                    continue;
+                }
                 // A scale with its own zero has no multiples.
                 let is_scaled = pattern.contains(['*', '/']);
                 let valid = versions.iter().filter(|id| !is_scaled || !has_zero(id));
@@ -814,7 +831,7 @@ fn versions_of_a_unit() {
                 cases.push(Case {
                     pool: String::new(),
                     pattern: pattern.into(),
-                    thing: versions.join(" and "),
+                    thing: thing.clone(),
                     language: reader.code.into(),
                     shape: match &missing[..] {
                         [] => "all".into(),

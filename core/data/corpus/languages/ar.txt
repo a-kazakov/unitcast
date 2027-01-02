@@ -17,13 +17,13 @@
 37 درجة مئوية بالفهرنهايت | 37 degrees Celsius → degrees Fahrenheit
 60 كم في الساعة | 60 kilometers/hour
 ساعتان ونصف بالدقائق | 2 hours + 0.5 hours → minutes
-خمسة وعشرون كيلو بالرطل | 25 kilograms → pounds
+خمسة وعشرون كيلو بالرطل | 25 kilograms → رطل (lb)
 مئة دولار بالجنيه | 100 USD → جنيه (EGP)
 ١٬٢٣٤٫٥٦ يورو بالدولار | 1234.56 EUR → USD
 الوقت في طوكيو | now at time zone Tokyo
 يوم الاثنين القادم | January 4, 2027
 100 حصان بالكيلوواط | 100 metric horsepower → kilowatts
-5 كيلو بالباوند | 5 kilograms → pounds
+5 كيلو بالباوند | 5 kilograms → باوند (lb)
 3 أكواب بالمل | 3 US cups → milliliters
 بعد يومين | December 30, 2026 + 2 days
 قبل ساعتين | now − 2 hours

@@ -15,7 +15,7 @@ gray|ग्रे||
 bar|बार||
 solar-mass|सौर्य द्रव्यमान||
 gallon|ग्यालोन||
-short-ton|सर्ट टन||टन
+short-ton|सर्ट टन||
 parsec|पार्सेक||
 light-speed|प्रकाशको गति||
 standard-gravity|गुरुत्व त्वरण|G|G
@@ -30,7 +30,7 @@ dunam|डुनाम||
 ohm|ओम|Ω|
 knot|नट|kn|kn
 atmosphere|वायुमण्डलीय चाप|atm|वायुमण्डल
-long-ton|लङ टन||टन
+long-ton|लङ टन||
 troy-ounce|ट्रोय आउन्स|oz t|oz t
 celsius|डिग्री सेल्सियस|°C|°से,सेल्सियस्
 fahrenheit|डिग्री फरेनहाइट|°F|°फ
@@ -78,8 +78,8 @@ roentgen|रोन्टजेन|R|
 erg|अर्ग|erg|
 dyne|डाइन|dyn|
 poundal|पाउन्डल|pdl|
-imperial-gallon|इम्पेरियल ग्यालोन||imp gal
-imperial-pint|इम्पेरियल पिन्ट||imp pt
+imperial-gallon|इम्पेरियल ग्यालोन||
+imperial-pint|इम्पेरियल पिन्ट||
 ton-of-tnt|टन टीएनटी|t TNT|
 ton-of-oil|टन तेल बराबर|toe|
 diopter|डायोप्टर|dpt|
@@ -97,7 +97,6 @@ tola|तोला||
 +milligram|मिग्रा,मि.ग्रा.,मिलिग्राम
 +pound|पाउण्ड,पौण्ड
 +ounce|औंस,आउन्स
-+tonne|मेट्रिक टन
 +liter|लिटर,लीटर,लि,लि.
 +milliliter|मिलि,मिलिलिटर,मि.लि.,मिली,एमएल
 +gallon|ग्यालन,गेलन
@@ -191,3 +190,10 @@ quintal|क्विन्टल||
 +BHD|बहराइन दिनार,बहराइनी दिनार
 +SGD|सिंगापुर डलर
 +KWD|कुवेती दिनार,कुवेत दिनार
+
+@us|अमेरिकी *
+@uk|ब्रिटिश *,इम्पेरियल *
+@metric|मेट्रिक *
+@short|सर्ट *
+@long|लङ *
+@troy|ट्रोय *,* ट्रोय

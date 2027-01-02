@@ -62,9 +62,9 @@ day|one=päev;alone=päevad;päeva|one=päev;päeva|ööpäev,ööpäeva,ööpä
 year|one=aasta;alone=aastad;aastat||
 cup|one=USA tass;alone=USA tassid;USA tassi||tass,tassi,tassid
 metric-horsepower|one=hobujõud;alone=hobujõud;hobujõudu|hj|hj,hobust
-imperial-gallon|one=inglise gallon;alone=inglise gallonid;inglise gallonit||gal Imp.,Imp. gal
+imperial-gallon|one=inglise gallon;alone=inglise gallonid;inglise gallonit||
 horsepower|one=inglise hobujõud;alone=inglise hobujõud;inglise hobujõudu|hp|hp
-long-ton|one=inglise tonn;alone=inglise tonnid;inglise tonni||pikk tonn,pikka tonni
+long-ton|one=inglise tonn;alone=inglise tonnid;inglise tonni||
 decade|one=aastakümme;alone=aastakümned;aastakümmet||kümnend,kümnendit,dekaad,dekaadi
 millennium|one=aastatuhat;alone=aastatuhanded;aastatuhandet||
 fortnight|one=kahenädalane periood;alone=kahenädalased perioodid;kahenädalast perioodi||
@@ -210,3 +210,9 @@ pood|one=puud;alone=puudad;puuda||
 +GBP|naeltes
 # "9st 17ni" is from 9 to 17, not a weight.
 stone|alone=kivid;kivi||
+
+@us|USA *,Ameerika *
+@uk|inglise *,Briti *
+@short|lühike *,lühikest *,lüh *,lühikesed *
+@long|pikk *,pikka *
+@troy|troi*

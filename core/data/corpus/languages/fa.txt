@@ -8,7 +8,7 @@
 ۱۰ اینچ به سانتیمتر | 10 inches → centimeters
 ۱۸۰ سانت به فوت | 180 centimeters → feet
 ۱۵۰ پوند چند کیلوئه | 150 pounds → kilograms
-۷۰ کیلو به پوند | 70 kilograms → pounds
+۷۰ کیلو به پوند | 70 kilograms → پوند (lb)
 ۲ مثقال چند گرم | 9.216 grams → grams
 ۵۰۰ هزار تومان به دلار | 500,000 tomans → دلار (USD)
 پنج میلیون تومان چند دلار می‌شود | 5,000,000 tomans → دلار (USD)
@@ -48,7 +48,7 @@
 نیم ساعت چند دقیقه است | (1 ÷ 2) hours → minutes
 یک ساعت و نیم به دقیقه | 1 hour + 0.5 hours → minutes
 ۱ ساعت و ۳۰ دقیقه به ثانیه | 1 hour + 30 minutes → seconds
-بیست و پنج کیلو به پوند | 25 kilograms → pounds
+بیست و پنج کیلو به پوند | 25 kilograms → پوند (lb)
 جذر ۱۶ | sqrt(16)
 ریشه دوم ۱۶ | sqrt(16)
 ۱۰۰ تقسیم بر ۴ | 100 ÷ 4

@@ -32,7 +32,7 @@ header explains the lines. The checks of the app in `:architecture-tests` use th
 | line | the parsed line of patterns with signs and with words |
 | buttons, digits, copies | what is offered above the keyboard and to copy, and how an amount is rounded |
 | sums | an amount in several units, and the same amounts alone |
-| targets | targets of another kind: a conversion if the catalog has a unit with that name that fits, otherwise an error, or a quotient if the word also divides |
+| targets | targets of another kind: a conversion if the catalog has a unit with that name that fits, otherwise an error, or a quotient if the word also divides, also before a derived abbreviation |
 | words | words that every language has |
 | versions | every unit that the spellings of a plain name mean too, in the menu and among the answers |
 | numbers | a number and the next one in the same query of a language |

@@ -21,6 +21,7 @@ EB: exabyte, exbibyte
 F: fahrenheit, farad
 FCFA: XOF, XAF
 GB: gigabyte, gibibyte
+Gs: PYG, gigasecond
 K: kelvin, MMK, ZMW, PGK
 KB: kilobyte, kibibyte
 L: liter, HNL
@@ -29,6 +30,7 @@ MK: MWK, megakelvin
 Mb: megabit, megabar
 P: PHP, BWP
 PB: petabyte, pebibyte
+R: ZAR, roentgen
 Rs.: INR, PKR, NPR, LKR, MUR, SCR
 Rs: INR, PKR, NPR, LKR, MUR, SCR
 SOL: SOL, PEN
@@ -36,6 +38,9 @@ SR: SAR, SCR
 Sh.: TZS, KES, UGX, SOS
 Sh: TZS, KES, UGX, SOS
 TB: terabyte, tebibyte
+TK: BDT, terakelvin
+TL: TRY, teraliter
+ZL: PLN, zettaliter
 c: celsius, cup, light-speed
 cal: calorie, kilocalorie
 calorie: calorie, kilocalorie
@@ -46,6 +51,7 @@ cfa franc: XOF, XAF
 cfa francs: XOF, XAF
 crown: SEK, NOK, DKK, CZK, ISK
 crowns: SEK, NOK, DKK, CZK, ISK
+cwt: hundredweight, imperial-hundredweight
 deg: degree, celsius, fahrenheit
 degree: degree, celsius, fahrenheit
 degrees: degree, celsius, fahrenheit
@@ -55,16 +61,30 @@ dirham: AED, MAD
 dirhams: AED, MAD
 dollar: USD, AUD, CAD, HKD, SGD, NZD, TWD, LRD, JMD, NAD, TTD, FJD, GYD, SBD, SRD, XCD, BND, BZD, BSD, BBD, BMD, KYD
 dollars: USD, AUD, CAD, HKD, SGD, NZD, TWD, LRD, JMD, NAD, TTD, FJD, GYD, SBD, SRD, XCD, BND, BZD, BSD, BBD, BMD, KYD
+fL: foot-lambert, femtoliter
+fl oz.: fluid-ounce, imperial-fluid-ounce
+fl oz: fluid-ounce, imperial-fluid-ounce
+fl. oz.: fluid-ounce, imperial-fluid-ounce
+fl. oz: fluid-ounce, imperial-fluid-ounce
+fl.oz.: fluid-ounce, imperial-fluid-ounce
+fl.oz: fluid-ounce, imperial-fluid-ounce
+floz.: fluid-ounce, imperial-fluid-ounce
+floz: fluid-ounce, imperial-fluid-ounce
+fluid ounce: fluid-ounce, imperial-fluid-ounce
+fluid ounces: fluid-ounce, imperial-fluid-ounce
 franc: CHF, XOF, CDF, XAF, GNF, RWF, BIF, DJF, KMF, XPF
 francs: CHF, XOF, CDF, XAF, GNF, RWF, BIF, DJF, KMF, XPF
 g: gram, standard-gravity
 gal: gallon, imperial-gallon
 gallon: gallon, imperial-gallon
 gallons: gallon, imperial-gallon
+gpm: gallon*minute^-1, imperial-gallon*minute^-1
 gr: grain, gram
 guilder: XCG, ANG
 guilders: XCG, ANG
+horsepower: horsepower, metric-horsepower
 hp: horsepower, metric-horsepower
+hundredweight: hundredweight, imperial-hundredweight
 kb: kilobyte, kilobit
 kip: kip, LAK
 kips: kip, LAK
@@ -76,8 +96,8 @@ kroner: NOK, DKK
 kt: knot, kiloton-of-tnt
 kwacha: MWK, ZMW
 kwachas: MWK, ZMW
-lb: pound, pound-force
-lbs: pound, pound-force
+lb: pound, pound-force, troy-pound
+lbs: pound, pound-force, troy-pound
 lei: RON, MDL
 leu: RON, MDL
 lira: TRY, SYP, LBP
@@ -90,19 +110,23 @@ min: minute, arcminute
 mins: minute, arcminute
 minute: minute, arcminute
 minutes: minute, arcminute
+mpg: mile*gallon^-1, mile*imperial-gallon^-1
 nm: nanometer, nautical-mile
-ounce: ounce, fluid-ounce
-ounces: ounce, fluid-ounce
-oz: ounce, fluid-ounce
+ounce: ounce, fluid-ounce, imperial-fluid-ounce, troy-ounce
+ounces: ounce, fluid-ounce, imperial-fluid-ounce, troy-ounce
+oz: ounce, fluid-ounce, imperial-fluid-ounce, troy-ounce
 pennies: penny, US-cent
 penny: penny, US-cent
 peso: MXN, CLP, PHP, COP, ARS, CUP, DOP, UYU
 pesos: MXN, CLP, PHP, COP, ARS, CUP, DOP, UYU
 pint: pint, imperial-pint
 pints: pint, imperial-pint
-pound: pound, pound-force, GBP, EGP, SDG, SYP, SSP, LBP, GIP, SHP, FKP
-pounds: pound, pound-force, GBP, EGP, SDG, SYP, SSP, LBP, GIP, SHP, FKP
+pound: pound, pound-force, GBP, EGP, SDG, SYP, SSP, LBP, GIP, SHP, FKP, troy-pound
+pounds: pound, pound-force, GBP, EGP, SDG, SYP, SSP, LBP, GIP, SHP, FKP, troy-pound
 pt: pint, imperial-pint
+qt: quart, imperial-quart
+quart: quart, imperial-quart
+quarts: quart, imperial-quart
 rad: radian, rad
 rial: IRR, YER, OMR
 rials: IRR, YER, OMR
@@ -123,9 +147,15 @@ shilling: TZS, KES, UGX, SOS
 shillings: TZS, KES, UGX, SOS
 som: UZS, KGS
 soms: UZS, KGS
-t: tonne, short-ton
-ton: short-ton, tonne
-tons: short-ton, tonne
+t: tonne, short-ton, long-ton
+tablespoon: tablespoon, metric-tablespoon
+tablespoons: tablespoon, metric-tablespoon
+tbsp: tablespoon, metric-tablespoon
+teaspoon: teaspoon, metric-teaspoon
+teaspoons: teaspoon, metric-teaspoon
+ton: short-ton, tonne, long-ton
+tons: short-ton, tonne, long-ton
+tsp: teaspoon, metric-teaspoon
 w: watt, week
 won: KRW, KPW
 £: GBP, EGP, LBP, GIP, SHP, FKP

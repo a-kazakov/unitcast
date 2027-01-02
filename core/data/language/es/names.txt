@@ -7,13 +7,13 @@ nautical-mile|one=milla náutica;millas náuticas|M|!!M
 joule|one=joule;joules|J|julio,julios,+joule,+joules
 +week|-sem
 metric-horsepower|one=caballo de vapor;caballos de vapor|CV|!CV,cv,caballo,caballos
-gallon|one=galón;galones|gal EE. UU.|gal EE. UU.
-pint|one=pinta;pintas|pt EE. UU.|p,pt EE. UU.
-imperial-pint|one=pinta imperial;pintas imperiales|pt imp.|pt imp.,pint Imp.,pt Imp.
-quart|one=cuarto;cuartos|qt EE. UU.|qt EE. UU.
-fluid-ounce|one=onza líquida;onzas líquidas|fl oz EE. UU.|fl oz EE. UU.
+gallon|one=galón;galones|gal EE. UU.|
+pint|one=pinta;pintas|pt EE. UU.|p
+imperial-pint|one=pinta imperial;pintas imperiales|pt imp.|pint Imp.
+quart|one=cuarto;cuartos|qt EE. UU.|
+fluid-ounce|one=onza líquida;onzas líquidas|fl oz EE. UU.|
 short-ton|one=tonelada corta;toneladas cortas||tc
-imperial-gallon|one=galón imperial;galones imperiales|gal imp.|gal imp.
+imperial-gallon|one=galón imperial;galones imperiales|gal imp.|
 horsepower|one=caballo de fuerza;caballos de fuerza|hp|hp
 arcminute|one=minuto de arco;minutos de arco|arcmin|minuto de arco
 arcsecond|one=segundo de arco;segundos de arco|arcsec|segundo de arco
@@ -76,4 +76,13 @@ square-decameter|one=área;áreas||
 quintal|one=quintal;quintales||
 light-speed|one=velocidad de la luz;velocidades de la luz||luz
 grain|one=grano;granos|one=grano;granos|gr
-+degree|gr,gr.,g
++degree|gr,gr.,g,grad
+
+@us|* EE. UU.,* estadounidense,* estadounidenses,* americano,* americanos,* americana,* americanas
+@uk|* imp.,* imperial,* imperiales,* británica,* británicas,* británico,* británicos
+@short|* corta,* cortas
+@long|* larga,* largas
+@metric|* métrica,* métricas
+@only|tc
++tonne|ton.
++nautical-mile|milla náut.,millas náut.
