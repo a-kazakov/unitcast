@@ -1,7 +1,8 @@
 //! A button is an edit to the query. Offer it only if parsing the edited
 //! text selects the intended unit and leaves the original amount intact.
 use crate::{
-    Engine, Error, Kind, Request, Response, UnitWord, preferences::usual, session::calculable,
+    Engine, Error, Kind, Reason, Request, Response, UnitWord, preferences::usual,
+    session::calculable,
 };
 use std::collections::{BTreeMap, BTreeSet};
 use std::sync::{
@@ -333,21 +334,29 @@ impl Engine {
     fn unread(&self, q: &Query, r: &Request, error: &Error) -> usize {
         let eval = self.evaluator(r);
         let mut part = q.clone();
-        let mut works = |end: usize| {
+        let mut failure = |end: usize| -> Option<Reason> {
             let text = Span { start: 0, end }.text(&q.text);
             text.unwrap_or_default().clone_into(&mut part.text);
             let parsed = self.parser.analyze(&part);
-            let parsed = parsed.and_then(|analysis| calculable(&analysis, &eval));
-            let failure = match parsed {
+            match parsed.and_then(|analysis| calculable(&analysis, &eval)) {
                 Ok(parsed) => eval.evaluate(&parsed.tree).err().map(|e| e.reason.into()),
                 Err(e) => Some(e.reason.into()),
-            };
-            failure != Some(error.reason)
+            }
         };
-        let starts = self.parser.word_starts(&q.text, error.span);
+        // An error can mark an amount that has a meaning without the words after it.
+        let mut words = error.span;
+        let readable = failure(words.end).is_none();
+        if readable {
+            words.start = words.end;
+            words.end = q.text.encode_utf16().count();
+        }
+        let starts = self.parser.word_starts(&q.text, words);
         let later = starts.get(1..).unwrap_or_default();
-        let first = later.partition_point(|start| works(*start));
-        starts.get(first).copied().unwrap_or(error.span.start)
+        let first = later.partition_point(|start| match failure(*start) {
+            Some(reason) => !readable && reason != error.reason,
+            None => true,
+        });
+        starts.get(first).copied().unwrap_or(words.start)
     }
 
     /// The row of the text before `end`, and that row as it can follow the whole text: after a
