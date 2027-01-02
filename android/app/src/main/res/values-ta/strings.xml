@@ -71,4 +71,10 @@
     <string name="places">இடங்கள்</string>
     <string name="names_of_units">அலகுகள் மற்றும் தேதிகளின் பெயர்கள்</string>
     <string name="libraries">நூலகங்கள்</string>
+
+    <string name="crashed">ஆப்ஸ் எதிர்பாராமல் மூடப்பட்டது</string>
+    <string name="save_report">அறிக்கையைச் சேமி</string>
+    <string name="share_report">அறிக்கையைப் பகிர்</string>
+    <string name="dismiss">மூடு</string>
+    <string name="with_last_query">கடைசி உள்ளீட்டுடன்: %1$s</string>
 </resources>

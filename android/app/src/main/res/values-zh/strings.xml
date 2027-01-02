@@ -70,4 +70,10 @@
     <string name="places">地名</string>
     <string name="names_of_units">单位和日期名称</string>
     <string name="libraries">库</string>
+
+    <string name="crashed">应用意外关闭</string>
+    <string name="save_report">保存报告</string>
+    <string name="share_report">分享报告</string>
+    <string name="dismiss">关闭</string>
+    <string name="with_last_query">包含上次的输入：%1$s</string>
 </resources>

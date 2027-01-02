@@ -66,17 +66,17 @@ class UnitcastViewModel(
     /** Draws the examples. It is the same until the app starts anew, also if Android ends the process in between. */
     private val draw: Int = saved[DRAW] ?: Random.nextInt().also { saved[DRAW] = it }
 
-    /** How often the screen has become visible. The user may have chosen another language for the app since. */
+    /** How often the screen has become visible. The user may have chosen another country or format of numbers since. */
     private val starts = MutableStateFlow(0)
 
     /** The other parts of the state do not wait for the languages. */
     private val activeLanguages: Flow<List<String>?> =
         languages.active.map<List<String>, List<String>?> { it }.onStart { emit(null) }
 
-    /** The files get ready while the languages are not known yet. */
+    /** They are queries, so the first language of the queries decides. Until it is known, there are none. */
     private val drawnExamples: Flow<List<Example>?> =
-        combine(activeLanguages, starts) { active, _ -> examples.draw(active, draw).takeIf { active != null } }
-            .onStart { emit(null) }
+        combine(languages.active, starts) { active, _ -> examples.draw(active.first(), draw) }
+            .onStart<List<Example>?> { emit(null) }
 
     @OptIn(ExperimentalCoroutinesApi::class)
     val state: StateFlow<ScreenState> =
@@ -103,7 +103,9 @@ class UnitcastViewModel(
         viewModelScope.launch { languages.active.drop(1).collect { change(Input::again) } }
     }
 
-    fun onTextChange(text: String) {
+    fun onTextChange(typed: String) {
+        // Some keyboards delete only a half of an emoji. The library does not take the other half, so it gets a `?`.
+        val text = typed.encodeToByteArray().decodeToString()
         val old = input.value
         when (old.text) {
             text -> Unit

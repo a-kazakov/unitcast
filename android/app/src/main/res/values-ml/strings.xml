@@ -71,4 +71,10 @@
     <string name="places">സ്ഥലങ്ങൾ</string>
     <string name="names_of_units">യൂണിറ്റുകളുടെയും തീയതികളുടെയും പേരുകൾ</string>
     <string name="libraries">ലൈബ്രറികൾ</string>
+
+    <string name="crashed">ആപ്പ് അപ്രതീക്ഷിതമായി അടഞ്ഞു</string>
+    <string name="save_report">റിപ്പോർട്ട് സംരക്ഷിക്കുക</string>
+    <string name="share_report">റിപ്പോർട്ട് പങ്കിടുക</string>
+    <string name="dismiss">അടയ്ക്കുക</string>
+    <string name="with_last_query">അവസാന ഇൻപുട്ടിനൊപ്പം: %1$s</string>
 </resources>

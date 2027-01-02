@@ -71,4 +71,10 @@
     <string name="places">સ્થળો</string>
     <string name="names_of_units">એકમો અને તારીખોનાં નામ</string>
     <string name="libraries">લાઇબ્રેરી</string>
+
+    <string name="crashed">ઍપ અણધારી રીતે બંધ થઈ ગઈ</string>
+    <string name="save_report">રિપોર્ટ સાચવો</string>
+    <string name="share_report">રિપોર્ટ શેર કરો</string>
+    <string name="dismiss">બંધ કરો</string>
+    <string name="with_last_query">છેલ્લા ઇનપુટ સાથે: %1$s</string>
 </resources>

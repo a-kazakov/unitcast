@@ -71,4 +71,10 @@
     <string name="places">Orte</string>
     <string name="names_of_units">Namen der Einheiten und Daten</string>
     <string name="libraries">Bibliotheken</string>
+
+    <string name="crashed">Die App wurde unerwartet beendet</string>
+    <string name="save_report">Bericht speichern</string>
+    <string name="share_report">Bericht teilen</string>
+    <string name="dismiss">Schließen</string>
+    <string name="with_last_query">Mit der letzten Eingabe: %1$s</string>
 </resources>

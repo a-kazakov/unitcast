@@ -18,7 +18,8 @@ const ROW_SIZE: usize = 24;
 /// Store indices into the parser's immutable spellings, preserving table order.
 /// Only names that have another version of the same dimension need reparsing.
 pub(super) struct ButtonWords {
-    spellings: BTreeMap<String, Vec<usize>>,
+    /// By language, then by unit: buttons have the typed one, the printed query the shown one.
+    spellings: BTreeMap<String, BTreeMap<String, Vec<usize>>>,
     shared: Vec<(String, String)>,
     previous: Mutex<Option<Previous>>,
 }
@@ -81,7 +82,7 @@ impl ButtonWords {
         shown: &str,
         rows: &[UnitSpelling],
     ) -> Self {
-        let mut spellings = BTreeMap::<String, Vec<usize>>::new();
+        let mut spellings = BTreeMap::<String, BTreeMap<String, Vec<usize>>>::new();
         let mut plain = BTreeMap::<String, Vec<_>>::new();
         for (id, word) in &typed.plain_names {
             if let Some(unit) = catalog.unit(id) {
@@ -93,14 +94,20 @@ impl ButtonWords {
             let [(id, power)] = row.reading.factors.as_slice() else {
                 continue;
             };
-            if row.language.as_deref() == Some(shown)
+            if let Some(language) = row.language.as_deref()
+                && (language == typed.code || language == shown)
                 && row.written_after
                 && !row.unlikely
                 && !row.part
                 && *power == 1
                 && row.reading.count.is_one()
             {
-                spellings.entry(id.clone()).or_default().push(index);
+                spellings
+                    .entry(language.to_owned())
+                    .or_default()
+                    .entry(id.clone())
+                    .or_default()
+                    .push(index);
             }
             if let Some(names) = plain.get(&row.text.to_lowercase())
                 && let Some(other) = catalog.unit(id)
@@ -137,11 +144,12 @@ fn without_choices(query: &Query) -> (Query, Arc<ZoneUse>) {
 }
 
 impl Engine {
-    pub(crate) fn spellings(&self, unit: &[Factor]) -> Vec<String> {
+    pub(crate) fn spellings(&self, language: &Language, unit: &[Factor]) -> Vec<String> {
         let [(id, 1)] = unit else { return vec![] };
         self.words
             .spellings
-            .get(id)
+            .get(language.code)
+            .and_then(|units| units.get(id))
             .into_iter()
             .flatten()
             .filter_map(|&index| self.parser.data.spellings.get(index))
@@ -221,7 +229,7 @@ impl Engine {
             .chain(std::iter::once_with(|| {
                 self.unit_text(self.typed(), unit, UnitPlace::After(None), false)
             }))
-            .chain(std::iter::once_with(|| self.spellings(unit)).flatten())
+            .chain(std::iter::once_with(|| self.spellings(self.typed(), unit)).flatten())
             .find(|s| seen.insert(s.clone()) && understood(s))?;
         Some(UnitWord {
             key: key.to_owned(),

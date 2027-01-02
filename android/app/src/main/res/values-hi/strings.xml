@@ -71,4 +71,10 @@
     <string name="places">जगहें</string>
     <string name="names_of_units">इकाइयों और तारीखों के नाम</string>
     <string name="libraries">लाइब्रेरी</string>
+
+    <string name="crashed">ऐप अचानक बंद हो गया</string>
+    <string name="save_report">रिपोर्ट सेव करें</string>
+    <string name="share_report">रिपोर्ट शेयर करें</string>
+    <string name="dismiss">बंद करें</string>
+    <string name="with_last_query">पिछले इनपुट के साथ: %1$s</string>
 </resources>

@@ -71,4 +71,10 @@
     <string name="places">Vendet</string>
     <string name="names_of_units">Emrat e njësive dhe të datave</string>
     <string name="libraries">Libraritë</string>
+
+    <string name="crashed">Aplikacioni u mbyll papritur</string>
+    <string name="save_report">Ruaj raportin</string>
+    <string name="share_report">Ndaj raportin</string>
+    <string name="dismiss">Mbyll</string>
+    <string name="with_last_query">Me kërkesën e fundit: %1$s</string>
 </resources>

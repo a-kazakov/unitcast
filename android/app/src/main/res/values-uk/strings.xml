@@ -73,4 +73,10 @@
     <string name="places">Міста й країни</string>
     <string name="names_of_units">Назви одиниць і дат</string>
     <string name="libraries">Бібліотеки</string>
+
+    <string name="crashed">Застосунок несподівано закрився</string>
+    <string name="save_report">Зберегти звіт</string>
+    <string name="share_report">Поділитися звітом</string>
+    <string name="dismiss">Закрити</string>
+    <string name="with_last_query">З останнім запитом: %1$s</string>
 </resources>

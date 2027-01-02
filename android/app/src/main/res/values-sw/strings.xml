@@ -71,4 +71,10 @@
     <string name="places">Mahali</string>
     <string name="names_of_units">Majina ya vipimo na tarehe</string>
     <string name="libraries">Maktaba</string>
+
+    <string name="crashed">Programu ilijifunga bila kutarajiwa</string>
+    <string name="save_report">Hifadhi ripoti</string>
+    <string name="share_report">Shiriki ripoti</string>
+    <string name="dismiss">Funga</string>
+    <string name="with_last_query">Pamoja na swali la mwisho: %1$s</string>
 </resources>

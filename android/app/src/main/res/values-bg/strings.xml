@@ -71,4 +71,10 @@
     <string name="places">Места</string>
     <string name="names_of_units">Имена на единици и дати</string>
     <string name="libraries">Библиотеки</string>
+
+    <string name="crashed">Приложението се затвори неочаквано</string>
+    <string name="save_report">Запазване на отчета</string>
+    <string name="share_report">Споделяне на отчета</string>
+    <string name="dismiss">Затваряне</string>
+    <string name="with_last_query">С последната заявка: %1$s</string>
 </resources>

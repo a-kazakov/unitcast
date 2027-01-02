@@ -71,4 +71,10 @@
     <string name="places">Қалалар мен елдер</string>
     <string name="names_of_units">Бірліктер мен күндердің атаулары</string>
     <string name="libraries">Кітапханалар</string>
+
+    <string name="crashed">Қолданба күтпеген жерден жабылды</string>
+    <string name="save_report">Есепті сақтау</string>
+    <string name="share_report">Есеппен бөлісу</string>
+    <string name="dismiss">Жабу</string>
+    <string name="with_last_query">Соңғы сұраумен бірге: %1$s</string>
 </resources>

@@ -71,4 +71,10 @@
     <string name="places">مقامات</string>
     <string name="names_of_units">اکائیوں اور تاریخوں کے نام</string>
     <string name="libraries">لائبریریاں</string>
+
+    <string name="crashed">ایپ غیر متوقع طور پر بند ہو گئی</string>
+    <string name="save_report">رپورٹ محفوظ کریں</string>
+    <string name="share_report">رپورٹ شیئر کریں</string>
+    <string name="dismiss">بند کریں</string>
+    <string name="with_last_query">آخری ان پٹ کے ساتھ: %1$s</string>
 </resources>

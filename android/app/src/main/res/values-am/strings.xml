@@ -71,4 +71,10 @@
     <string name="places">ቦታዎች</string>
     <string name="names_of_units">የመለኪያዎች እና የቀኖች ስሞች</string>
     <string name="libraries">ቤተ-ፍርግሞች</string>
+
+    <string name="crashed">መተግበሪያው ሳይታሰብ ተዘግቷል</string>
+    <string name="save_report">ሪፖርት አስቀምጥ</string>
+    <string name="share_report">ሪፖርት አጋራ</string>
+    <string name="dismiss">ዝጋ</string>
+    <string name="with_last_query">ከመጨረሻው ጥያቄ ጋር፦ %1$s</string>
 </resources>

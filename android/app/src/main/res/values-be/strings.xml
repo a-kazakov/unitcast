@@ -73,4 +73,10 @@
     <string name="places">Гарады і краіны</string>
     <string name="names_of_units">Назвы адзінак і дат</string>
     <string name="libraries">Бібліятэкі</string>
+
+    <string name="crashed">Праграма нечакана закрылася</string>
+    <string name="save_report">Захаваць справаздачу</string>
+    <string name="share_report">Падзяліцца справаздачай</string>
+    <string name="dismiss">Закрыць</string>
+    <string name="with_last_query">З апошнім запытам: %1$s</string>
 </resources>

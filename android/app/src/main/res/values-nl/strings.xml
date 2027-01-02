@@ -71,4 +71,10 @@
     <string name="places">Plaatsen</string>
     <string name="names_of_units">Namen van eenheden en datums</string>
     <string name="libraries">Bibliotheken</string>
+
+    <string name="crashed">De app is onverwacht gesloten</string>
+    <string name="save_report">Rapport opslaan</string>
+    <string name="share_report">Rapport delen</string>
+    <string name="dismiss">Sluiten</string>
+    <string name="with_last_query">Met de laatste invoer: %1$s</string>
 </resources>

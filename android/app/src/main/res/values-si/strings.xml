@@ -71,4 +71,10 @@
     <string name="places">ස්ථාන</string>
     <string name="names_of_units">ඒකක සහ දිනවල නම්</string>
     <string name="libraries">පුස්තකාල</string>
+
+    <string name="crashed">යෙදුම අනපේක්ෂිත ලෙස වැසී ගියේය</string>
+    <string name="save_report">වාර්තාව සුරකින්න</string>
+    <string name="share_report">වාර්තාව බෙදාගන්න</string>
+    <string name="dismiss">වසන්න</string>
+    <string name="with_last_query">අවසන් ආදානය සමඟ: %1$s</string>
 </resources>

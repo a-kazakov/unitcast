@@ -71,4 +71,10 @@
     <string name="places">ადგილები</string>
     <string name="names_of_units">ერთეულებისა და თარიღების სახელები</string>
     <string name="libraries">ბიბლიოთეკები</string>
+
+    <string name="crashed">აპი მოულოდნელად დაიხურა</string>
+    <string name="save_report">ანგარიშის შენახვა</string>
+    <string name="share_report">ანგარიშის გაზიარება</string>
+    <string name="dismiss">დახურვა</string>
+    <string name="with_last_query">ბოლო მოთხოვნით: %1$s</string>
 </resources>

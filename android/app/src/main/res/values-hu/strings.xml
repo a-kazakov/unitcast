@@ -71,4 +71,10 @@
     <string name="places">Helyek</string>
     <string name="names_of_units">Mértékegységek és dátumok nevei</string>
     <string name="libraries">Könyvtárak</string>
+
+    <string name="crashed">Az alkalmazás váratlanul bezárult</string>
+    <string name="save_report">Jelentés mentése</string>
+    <string name="share_report">Jelentés megosztása</string>
+    <string name="dismiss">Bezárás</string>
+    <string name="with_last_query">Az utolsó kifejezéssel: %1$s</string>
 </resources>
