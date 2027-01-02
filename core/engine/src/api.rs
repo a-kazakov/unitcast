@@ -16,6 +16,8 @@ pub struct Request {
     pub cancelled: Option<Arc<dyn unitcast_parser::Cancellation>>,
     pub locale: LocaleData,
     pub count: usize,
+    /// Whether the response has the buttons. They take a third of its time.
+    pub buttons: bool,
     pub picks: Vec<Pick>,
     pub favourites: Scores,
     pub languages: Scores,
@@ -37,6 +39,7 @@ impl Request {
             rates: rates.into(),
             cancelled: None,
             count: 24,
+            buttons: true,
             picks: vec![],
             favourites: Scores::default(),
             languages: Scores::default(),

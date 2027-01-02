@@ -38,7 +38,7 @@ impl World {
             c,
             p,
             shown,
-            r: support::request("en"),
+            r: support::request_without_buttons("en"),
         }
     }
     fn parse(&self, text: &str) -> Result<Parsed, ParseError> {

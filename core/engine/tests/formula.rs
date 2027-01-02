@@ -4,7 +4,7 @@
 mod batches;
 mod support;
 use std::collections::{BTreeMap, BTreeSet};
-use support::*;
+use support::{request_without_buttons as request, *};
 use unitcast::{Engine, Request};
 use unitcast_catalog::language_codes;
 

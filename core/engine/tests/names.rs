@@ -6,7 +6,7 @@ mod batches;
 mod support;
 use crate::vocabulary;
 use std::collections::{BTreeMap, BTreeSet};
-use support::*;
+use support::{request_without_buttons as request, *};
 use unitcast::{language_codes, locale_of};
 use unitcast_catalog::{BundledZones, Catalog, language_files};
 use unitcast_number::decimal;

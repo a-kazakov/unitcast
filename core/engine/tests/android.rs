@@ -169,7 +169,7 @@ fn all_examples() -> Vec<Examples> {
             let xml = fs::read_to_string(format!("{RESOURCES}/{name}/strings.xml")).ok()?;
             let (_, language) = xml.split_once(r#"<string name="language">"#)?;
             let code = language.split_once("</string>").unwrap().0.to_owned();
-            let mut request = request(&code);
+            let mut request = request_without_buttons(&code);
             if suffix == "-b+zh+Hant" {
                 request.locale.region = "TW".into();
             }
@@ -267,7 +267,7 @@ fn examples_have_the_right_answer_in_every_language() {
     let seen = all.iter().map(|x| x.code.clone()).collect::<BTreeSet<_>>();
     assert_eq!(seen, language_codes().map(String::from).collect());
     let shared = lines("raw/shared_examples.txt");
-    let mut english = request("en");
+    let mut english = request_without_buttons("en");
     english.locale.hour24 = true;
     english.zone = "UTC".into();
     english.now = DAYS[0].parse().unwrap();

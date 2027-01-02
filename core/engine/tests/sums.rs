@@ -15,7 +15,7 @@ mod batches;
 mod meets;
 #[path = "support/mod.rs"]
 mod support;
-use support::{engine, request};
+use support::{engine, request_without_buttons as request};
 
 /// Units that are not a set of the catalog, but a target can name them together.
 /// The number is a long one for the last unit.

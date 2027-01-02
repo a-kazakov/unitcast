@@ -2,7 +2,7 @@
 #![allow(clippy::unwrap_used)]
 
 mod support;
-use support::{engine, request};
+use support::{engine, request_without_buttons as request};
 
 #[test]
 fn now_ends_a_range_after_a_zoned_time() {

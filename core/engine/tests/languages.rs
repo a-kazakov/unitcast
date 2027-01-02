@@ -1,7 +1,7 @@
 #![forbid(unsafe_code)]
 #![allow(clippy::unwrap_used, clippy::indexing_slicing)]
 mod support;
-use support::{engine, request};
+use support::{engine, request_without_buttons as request};
 use unitcast::{Engine, Pick, Response, Scores};
 
 fn answer(

@@ -102,7 +102,7 @@ fn parsed_lines_keep_their_meaning_with_either_clock() {
 /// How many lines there are, and how many of them have a time, which the other clock writes in another way.
 fn lines_keep_their_meaning(rows: &[Value]) -> (usize, usize) {
     let e = engine(&["en"], "en");
-    let mut r = request("en");
+    let mut r = request_without_buttons("en");
     r.count = 1;
     let (mut lines, mut times) = (0, 0);
     // Many queries have the same line, or are their own line already.
@@ -167,7 +167,7 @@ fn each_language(limit: usize, check: impl Fn(&str) -> Vec<String> + Sync) {
 fn all_language_rows_and_localized_round_trips() {
     each_language(24, |code| {
         let mut errors = vec![];
-        let mut r = request(code);
+        let mut r = request_without_buttons(code);
         r.now = "2026-12-30T18:00:00Z".parse().unwrap();
         r.zone = "Europe/Luxembourg".to_owned();
         r.count = 5;
@@ -229,7 +229,7 @@ fn all_language_rows_and_localized_round_trips() {
 
 #[test]
 fn english_keeps_its_answers_beside_every_language() {
-    let mut r = request("en");
+    let mut r = request_without_buttons("en");
     r.count = 1;
     let english = engine(&["en"], "en");
     let queries = rows()
@@ -284,7 +284,7 @@ fn english_keeps_its_answers_beside_every_language() {
 #[test]
 fn common_questions_have_the_listed_parsed_line_and_first_answer() {
     let e = engine(&["en"], "en");
-    let mut r = request("en");
+    let mut r = request_without_buttons("en");
     r.count = 5;
     let mut checked = 0;
     let mut answered = 0;

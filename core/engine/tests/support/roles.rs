@@ -407,6 +407,7 @@ fn request(code: &str) -> Request {
         Rates::parse(include_str!("../../../data/corpus/rates-usd.json")).unwrap(),
     );
     r.count = 1;
+    r.buttons = false;
     r
 }
 

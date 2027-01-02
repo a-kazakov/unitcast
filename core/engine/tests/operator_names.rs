@@ -1,6 +1,6 @@
 #![forbid(unsafe_code)]
 mod support;
-use support::{engine, request};
+use support::{engine, request_without_buttons as request};
 
 #[test]
 fn denominator_and_product_adjustments_apply_to_the_measured_price() {
