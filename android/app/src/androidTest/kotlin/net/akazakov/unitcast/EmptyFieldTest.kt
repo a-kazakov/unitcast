@@ -35,7 +35,6 @@ class EmptyFieldTest {
     fun open() {
         device.setOrientationNatural()
         app.open()
-        awaitKeyboard(true)
         await("There are no examples") { chips().isNotEmpty() }
     }
 
@@ -45,48 +44,38 @@ class EmptyFieldTest {
         device.unfreezeRotation()
     }
 
-    /** The JVM test `ExamplesTest` covers taps on and between the examples. */
+    /**
+     * One start of the app for everything that needs the real keyboard. On the JVM, `ExamplesTest` and
+     * `ScreenLayoutTest` cover every size of the window, and `MainActivityTest` when the keyboard opens.
+     */
     @Test
-    fun theKeyboardAndTheWindowMoveWithTheExamples() {
-        val few = settledChips()
+    fun theScreenFollowsTheKeyboardAndTheWindow() {
+        val few = untilRest(true) { chips() }.last()
+        checkExamples(few)
         device.pressBack()
-        val closing = samples { chips() }
-        awaitKeyboard(false)
-        val many = settledChips()
-        assertTrue("The field has lost the focus", app.field.isFocused)
-        app.field.click()
-        val opening = samples { chips() }
-        awaitKeyboard(true)
-        assertEquals(few, settledChips())
-        (closing + opening).flatten().forEach { assertTrue("$it moves", it in few || it in many) }
+        val closing = untilRest(false) { chips() }
+        val many = closing.last()
+        checkExamples(many)
+        closing.flatten().forEach { assertTrue("$it moves", it in few || it in many) }
 
         // A closed keyboard stays closed after a turn. If it opens late, it takes the place of the examples.
-        closeKeyboard()
         device.setOrientationLandscape()
-        awaitKeyboard(false)
-        assertTrue("There are no examples without the keyboard", settledChips().isNotEmpty())
+        val wide = untilRest(false, TURN_MILLIS) { chips() }.last()
+        assertTrue("The window has not turned", device.displayWidth > device.displayHeight)
+        assertTrue("There are no examples without the keyboard", wide.isNotEmpty())
+        checkExamples(wide)
         app.field.click()
-        awaitKeyboard(true)
-        settledChips()
+        checkExamples(untilRest(true) { chips() }.last())
         device.setOrientationNatural()
-        awaitKeyboard(true)
-        assertEquals(few, settledChips())
-        assertTrue("The field has lost the focus", app.field.isFocused)
-    }
+        assertEquals(few, untilRest(true, TURN_MILLIS) { chips() }.last())
 
-    /** `ScreenLayoutTest` on the JVM covers an answer in a short window, and the test above turns the real one. */
-    @Test
-    fun theKeyboardMovesWithAnAnswer() {
-        enter()
+        app.field.text = QUERY
+        await("The query, the formula and the answer are not all there") { queryParts().size == 3 }
+        checkQuery(untilRest(true) { queryParts() })
         device.pressBack()
-        val closing = samples { queryParts() }
-        awaitKeyboard(false)
-        checkQuery()
+        checkQuery(untilRest(false) { queryParts() })
         app.field.click()
-        val opening = samples { queryParts() }
-        awaitKeyboard(true)
-        checkQuery()
-        (closing + opening).forEach { assertEquals("$it", 3, it.size) }
+        checkQuery(untilRest(true) { queryParts() })
         assertEquals(QUERY, app.field.text)
     }
 
@@ -94,18 +83,15 @@ class EmptyFieldTest {
     private fun await(what: String, isThere: () -> Boolean) = try {
         net.akazakov.unitcast.await(what, isThere)
     } catch (failure: AssertionError) {
-        throw AssertionError("$what. On the screen: ${parts().filter { it.text.isNotEmpty() }}", failure)
+        throw AssertionError("$what. ${onTheScreen()}", failure)
     }
 
-    private fun enter() {
-        app.field.text = QUERY
-        checkQuery()
-    }
+    private fun onTheScreen() = "On the screen: ${parts().filter { it.text.isNotEmpty() }}"
 
-    /** The query, the parsed line and the main answer are whole and above the keyboard. */
-    private fun checkQuery() {
-        await("The query, the formula and the answer are not all there") { queryParts().size == 3 }
-        val parts = settled { queryParts() }
+    /** All three are there at all [moments]. At the last one they are whole and above the keyboard. */
+    private fun checkQuery(moments: List<List<Part>>) {
+        moments.forEach { assertEquals("$it", 3, it.size) }
+        val parts = moments.last()
         val end = freeEnd()
         parts.forEach { assertTrue("$it is not above $end", it.place.height() > 0 && it.place.bottom <= end) }
         // In a short window the field is shorter than its touch area, which reaches over the line below it.
@@ -114,9 +100,8 @@ class EmptyFieldTest {
         assertTrue("The field has lost the focus", app.field.isFocused)
     }
 
-    /** The examples when nothing moves any more: whole rows between the field and the units. */
-    private fun settledChips(): List<Part> {
-        val chips = settled { chips() }
+    /** They are whole rows between the field and the units. */
+    private fun checkExamples(chips: List<Part>) {
         val end = freeEnd()
         // In a short window the field is shorter than its touch area, which reaches over the line below it.
         val field = app.field.visibleBounds.centerY()
@@ -127,7 +112,7 @@ class EmptyFieldTest {
         chips.forEachIndexed { index, one ->
             chips.drop(index + 1).forEach { assertFalse("$one, $it", Rect.intersects(one.place, it.place)) }
         }
-        return chips
+        assertTrue("The field has lost the focus", app.field.isFocused)
     }
 
     private fun chips(): List<Part> = parts().filter { it.isButton && it.text.isNotEmpty() }
@@ -164,39 +149,24 @@ class EmptyFieldTest {
 
     private fun AccessibilityNodeInfo.children() = (0 until childCount).mapNotNull(::getChild)
 
-    /** What [read] finds while something moves. */
-    private fun <T> samples(read: () -> T): List<T> {
-        val end = SystemClock.uptimeMillis() + MOVE_MILLIS
-        return generateSequence { read() }.takeWhile { SystemClock.uptimeMillis() < end }.toList()
-    }
-
-    /** What [read] finds as soon as it has been the same for some time. */
-    private fun <T> settled(read: () -> T): T {
-        var last = read()
-        await("The screen does not come to rest") {
-            SystemClock.sleep(REST_MILLIS)
-            val now = read()
-            (now == last).also { last = now }
+    /**
+     * Everything that [read] finds until the keyboard has been open or closed, as it should, and nothing has moved for
+     * some time. It reads without a pause, so it also finds what is there only for a moment.
+     */
+    private fun <T> untilRest(isShown: Boolean, millis: Long = REST_MILLIS, read: () -> T): List<T> {
+        val found = mutableListOf(read())
+        val start = SystemClock.uptimeMillis()
+        var since = start
+        while (SystemClock.uptimeMillis() - since < millis) {
+            val last = found.last()
+            found += read()
+            val isAtRest = found.last() == last && (keyboardHeight() > 0) == isShown && app.isKeyboardShown() == isShown
+            if (!isAtRest) since = SystemClock.uptimeMillis()
+            if (since - start > LONGEST_MILLIS) {
+                throw AssertionError("No rest with the keyboard ${if (isShown) "open" else "closed"}. ${onTheScreen()}")
+            }
         }
-        return last
-    }
-
-    /** Waits until the keyboard has been so for some time: a slow one closes late. */
-    private fun awaitKeyboard(isShown: Boolean) {
-        var since = SystemClock.uptimeMillis()
-        await("The keyboard is there: ${!isShown}") {
-            val isRight = app.isKeyboardShown() == isShown && (keyboardHeight() > 0) == isShown
-            val now = SystemClock.uptimeMillis()
-            if (!isRight) since = now
-            now - since >= KEYBOARD_REST_MILLIS
-        }
-    }
-
-    /** Back is for the keyboard, and must not leave the app. */
-    private fun closeKeyboard() {
-        device.pressBack()
-        awaitKeyboard(false)
-        assertEquals(instrumentation.targetContext.packageName, device.currentPackageName)
+        return found
     }
 
     private fun keyboardHeight(): Int = insets { getInsets(WindowInsetsCompat.Type.ime()).bottom }
@@ -223,8 +193,10 @@ class EmptyFieldTest {
 
         /** In dp, a little less than the height of a chip, because its edges are rounded to pixels. */
         const val LOWEST_CHIP = 33
-        const val MOVE_MILLIS = 1_500L
         const val REST_MILLIS = 400L
-        const val KEYBOARD_REST_MILLIS = 1_000L
+
+        /** The window loses the focus for a moment when it turns, and the keyboard could open late after that. */
+        const val TURN_MILLIS = 1_500L
+        const val LONGEST_MILLIS = 10_000L
     }
 }
