@@ -1,10 +1,38 @@
-USD/hour + US cents/hour|*
-acres + feet^2|*
-days + hours|ar fa vi
-days + minutes|ar fa vi
-days + seconds|ar fa vi
-kilometers/hour + centimeters/second|*
-liters/minute + milliliters/hour|*
-meters^2/minute + centimeters^2/hour|*
-meters^3 + liters|*
-years + months|es km lo th
+USD/hour + US cents/hour|copied|another value|fa ro si sw|-1 1, -1 2, -12345 99, -2 2, -2 5, -3 1, -3 2.5, -5 2.5, -5 5, 1 1, 1 2, 12345 99, 2 2, 2 5, 3 1, 3 2.5, 5 2.5, 5 5
+USD/hour + US cents/hour|copied|invalid_number|az he km uz|-12345 99, 12345 99
+USD/hour + US cents/hour|copied|missing_operator|af am ar as az be bg bn bs ca cs da de el en es et eu fi fil fr gl gu he hi hr hu hy id is it ja ka kk km kn ko ky lo lt lv mk ml mn mr ms my nb ne nl or pa pl pt rm ru sk sl sq sr sv ta te th tr uk ur uz vi zh zu|-1 1, -1 2, -2 2, -2 5, -3 1, -3 2.5, -5 2.5, -5 5, 1 1, 1 2, 2 2, 2 5, 3 1, 3 2.5, 5 2.5, 5 5
+USD/hour + US cents/hour|copied|missing_operator|af am ar as be bg bn bs ca cs da de el en es et eu fi fil fr gl gu hi hr hu hy id is it ja ka kk kn ko ky lo lt lv mk ml mn mr ms my nb ne nl or pa pl pt rm ru sk sl sq sr sv ta te th tr uk ur vi zh zu|-12345 99, 12345 99
+USD/hour + US cents/hour|shown|another value|fa ro si sw|-1 1, -1 2, -12345 99, -2 2, -2 5, -3 1, -3 2.5, -5 2.5, -5 5, 1 1, 1 2, 12345 99, 2 2, 2 5, 3 1, 3 2.5, 5 2.5, 5 5
+USD/hour + US cents/hour|shown|invalid_number|az he km uz|-12345 99, 12345 99
+USD/hour + US cents/hour|shown|missing_operator|af am ar as az be bg bn bs ca cs da de el en es et eu fi fil fr gl gu he hi hr hu hy id is it ja ka kk km kn ko ky lo lt lv mk ml mn mr ms my nb ne nl or pa pl pt rm ru sk sl sq sr sv ta te th tr uk ur uz vi zh zu|-1 1, -1 2, -2 2, -2 5, -3 1, -3 2.5, -5 2.5, -5 5, 1 1, 1 2, 2 2, 2 5, 3 1, 3 2.5, 5 2.5, 5 5
+USD/hour + US cents/hour|shown|missing_operator|af am ar as be bg bn bs ca cs da de el en es et eu fi fil fr gl gu hi hr hu hy id is it ja ka kk kn ko ky lo lt lv mk ml mn mr ms my nb ne nl or pa pl pt rm ru sk sl sq sr sv ta te th tr uk ur vi zh zu|-12345 99, 12345 99
+acres + feet^2|copied|missing_operator|*|-1 1, -1 2, -12345 21780, -2 2, -2 5, -3 1, -3 2.5, -5 2.5, -5 5, 1 1, 1 2, 12345 21780, 2 2, 2 5, 3 1, 3 2.5, 5 2.5, 5 5
+acres + feet^2|shown|missing_operator|*|-1 1, -1 2, -12345 21780, -2 2, -2 5, -3 1, -3 2.5, -5 2.5, -5 5, 1 1, 1 2, 12345 21780, 2 2, 2 5, 3 1, 3 2.5, 5 2.5, 5 5
+days + hours|copied|another value|ar fa vi|-1 1, -1 2, -2 2, -2 5, 1 1, 1 2, 2 2, 2 5
+days + hours|copied|another value|fa vi|-12345 5.25, -3 1, -3 2.5, -5 2.5, -5 5, 12345 5.25, 3 1, 3 2.5, 5 2.5, 5 5
+days + hours|shown|another value|ar fa vi|-1 1, -1 2, -2 2, -2 5, 1 1, 1 2, 2 2, 2 5
+days + hours|shown|another value|fa vi|-12345 5.25, -3 1, -3 2.5, -5 2.5, -5 5, 12345 5.25, 3 1, 3 2.5, 5 2.5, 5 5
+days + minutes|copied|another value|ar fa vi|-1 1, -1 2, -2 2, -2 5, 1 1, 1 2, 2 2, 2 5
+days + minutes|copied|another value|fa vi|-12345 5.25, -3 1, -3 2.5, -5 2.5, -5 5, 12345 5.25, 3 1, 3 2.5, 5 2.5, 5 5
+days + minutes|shown|another value|ar fa vi|-1 1, -1 2, -2 2, -2 5, 1 1, 1 2, 2 2, 2 5
+days + minutes|shown|another value|fa vi|-12345 5.25, -3 1, -3 2.5, -5 2.5, -5 5, 12345 5.25, 3 1, 3 2.5, 5 2.5, 5 5
+days + seconds|copied|another value|ar fa vi|-1 1, -1 2, -2 2, -2 5, 1 1, 1 2, 2 2, 2 5
+days + seconds|copied|another value|fa vi|-12345 5.25, -3 1, -3 2.5, -5 2.5, -5 5, 12345 5.25, 3 1, 3 2.5, 5 2.5, 5 5
+days + seconds|shown|another value|ar fa vi|-1 1, -1 2, -2 2, -2 5, 1 1, 1 2, 2 2, 2 5
+days + seconds|shown|another value|fa vi|-12345 5.25, -3 1, -3 2.5, -5 2.5, -5 5, 12345 5.25, 3 1, 3 2.5, 5 2.5, 5 5
+kilometers/hour + centimeters/second|copied|another value|sw|-1 1, -1 2, -12345 27.5, -2 2, -2 5, -3 1, -3 2.5, -5 2.5, -5 5, 1 1, 1 2, 12345 27.5, 2 2, 2 5, 3 1, 3 2.5, 5 2.5, 5 5
+kilometers/hour + centimeters/second|copied|missing_operator|af am ar as az be bg bn bs ca cs da de el en es et eu fa fi fil fr gl gu he hi hr hu hy id is it ja ka kk km kn ko ky lo lt lv mk ml mn mr ms my nb ne nl or pa pl pt rm ro ru si sk sl sq sr sv ta te th tr uk ur uz vi zh zu|-1 1, -1 2, -12345 27.5, -2 2, -2 5, -3 1, -3 2.5, -5 2.5, -5 5, 1 1, 1 2, 12345 27.5, 2 2, 2 5, 3 1, 3 2.5, 5 2.5, 5 5
+kilometers/hour + centimeters/second|shown|another value|sw|-1 1, -1 2, -12345 27.5, -2 2, -2 5, -3 1, -3 2.5, -5 2.5, -5 5, 1 1, 1 2, 12345 27.5, 2 2, 2 5, 3 1, 3 2.5, 5 2.5, 5 5
+kilometers/hour + centimeters/second|shown|missing_operator|af am ar as az be bg bn bs ca cs da de el en es et eu fa fi fil fr gl gu he hi hr hu hy id is it ja ka kk km kn ko ky lo lt lv mk ml mn mr ms my nb ne nl or pa pl pt rm ro ru si sk sl sq sr sv ta te th tr uk ur uz vi zh zu|-1 1, -1 2, -12345 27.5, -2 2, -2 5, -3 1, -3 2.5, -5 2.5, -5 5, 1 1, 1 2, 12345 27.5, 2 2, 2 5, 3 1, 3 2.5, 5 2.5, 5 5
+liters/minute + milliliters/hour|copied|another value|si sw|-1 1, -1 2, -12345 21600, -2 2, -2 5, -3 1, -3 2.5, -5 2.5, -5 5, 1 1, 1 2, 12345 21600, 2 2, 2 5, 3 1, 3 2.5, 5 2.5, 5 5
+liters/minute + milliliters/hour|copied|missing_operator|af am ar as az be bg bn bs ca cs da de el en es et eu fa fi fil fr gl gu he hi hr hu hy id is it ja ka kk km kn ko ky lo lt lv mk ml mn mr ms my nb ne nl or pa pl pt rm ro ru sk sl sq sr sv ta te th tr uk ur uz vi zh zu|-1 1, -1 2, -12345 21600, -2 2, -2 5, -3 1, -3 2.5, -5 2.5, -5 5, 1 1, 1 2, 12345 21600, 2 2, 2 5, 3 1, 3 2.5, 5 2.5, 5 5
+liters/minute + milliliters/hour|shown|another value|si sw|-1 1, -1 2, -12345 21600, -2 2, -2 5, -3 1, -3 2.5, -5 2.5, -5 5, 1 1, 1 2, 12345 21600, 2 2, 2 5, 3 1, 3 2.5, 5 2.5, 5 5
+liters/minute + milliliters/hour|shown|missing_operator|af am ar as az be bg bn bs ca cs da de el en es et eu fa fi fil fr gl gu he hi hr hu hy id is it ja ka kk km kn ko ky lo lt lv mk ml mn mr ms my nb ne nl or pa pl pt rm ro ru sk sl sq sr sv ta te th tr uk ur uz vi zh zu|-1 1, -1 2, -12345 21600, -2 2, -2 5, -3 1, -3 2.5, -5 2.5, -5 5, 1 1, 1 2, 12345 21600, 2 2, 2 5, 3 1, 3 2.5, 5 2.5, 5 5
+meters^2/minute + centimeters^2/hour|copied|another value|si sw|-1 1, -1 2, -12345 21600, -2 2, -2 5, -3 1, -3 2.5, -5 2.5, -5 5, 1 1, 1 2, 12345 21600, 2 2, 2 5, 3 1, 3 2.5, 5 2.5, 5 5
+meters^2/minute + centimeters^2/hour|copied|missing_operator|af am ar as az be bg bn bs ca cs da de el en es et eu fa fi fil fr gl gu he hi hr hu hy id is it ja ka kk km kn ko ky lo lt lv mk ml mn mr ms my nb ne nl or pa pl pt rm ro ru sk sl sq sr sv ta te th tr uk ur uz vi zh zu|-1 1, -1 2, -12345 21600, -2 2, -2 5, -3 1, -3 2.5, -5 2.5, -5 5, 1 1, 1 2, 12345 21600, 2 2, 2 5, 3 1, 3 2.5, 5 2.5, 5 5
+meters^2/minute + centimeters^2/hour|shown|another value|si sw|-1 1, -1 2, -12345 21600, -2 2, -2 5, -3 1, -3 2.5, -5 2.5, -5 5, 1 1, 1 2, 12345 21600, 2 2, 2 5, 3 1, 3 2.5, 5 2.5, 5 5
+meters^2/minute + centimeters^2/hour|shown|missing_operator|af am ar as az be bg bn bs ca cs da de el en es et eu fa fi fil fr gl gu he hi hr hu hy id is it ja ka kk km kn ko ky lo lt lv mk ml mn mr ms my nb ne nl or pa pl pt rm ro ru sk sl sq sr sv ta te th tr uk ur uz vi zh zu|-1 1, -1 2, -12345 21600, -2 2, -2 5, -3 1, -3 2.5, -5 2.5, -5 5, 1 1, 1 2, 12345 21600, 2 2, 2 5, 3 1, 3 2.5, 5 2.5, 5 5
+meters^3 + liters|copied|missing_operator|*|-1 1, -1 2, -12345 999.5, -2 2, -2 5, -3 1, -3 2.5, -5 2.5, -5 5, 1 1, 1 2, 12345 999.5, 2 2, 2 5, 3 1, 3 2.5, 5 2.5, 5 5
+meters^3 + liters|shown|missing_operator|*|-1 1, -1 2, -12345 999.5, -2 2, -2 5, -3 1, -3 2.5, -5 2.5, -5 5, 1 1, 1 2, 12345 999.5, 2 2, 2 5, 3 1, 3 2.5, 5 2.5, 5 5
+years + months|copied|another value|km lo th|-1 1, -1 2, -12345 11.5, -2 2, -2 5, -3 1, -3 2.5, -5 2.5, -5 5, 1 1, 1 2, 12345 11.5, 2 2, 2 5, 3 1, 3 2.5, 5 2.5, 5 5
+years + months|shown|another value|km lo th|-1 1, -1 2, -12345 11.5, -2 2, -2 5, -3 1, -3 2.5, -5 2.5, -5 5, 1 1, 1 2, 12345 11.5, 2 2, 2 5, 3 1, 3 2.5, 5 2.5, 5 5

@@ -74,7 +74,9 @@ impl Render<'_> {
             Some(Target::NumberBase(radix)) => self.digits(value, *radix)?,
             Some(Target::Units(units)) => {
                 let units = units.iter().map(|u| factors(u)).collect::<Vec<_>>();
-                let row = display::split(&eval.conversion, value, &units)?;
+                let row = display::split(&eval.conversion, value, &units, |unit, n| {
+                    self.numbers.write(n, self.precision(unit), None).value
+                })?;
                 self.combination(a, eval, &row, true)?
             }
             None if a.dimension.is_none() => {

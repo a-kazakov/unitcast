@@ -350,7 +350,7 @@ impl<'a> Render<'a> {
             numbers,
         }
     }
-    fn precision(&self, unit: &[Factor]) -> Precision {
+    pub(crate) fn precision(&self, unit: &[Factor]) -> Precision {
         let catalog = &self.engine.catalog;
         if let [(id, 1)] = unit
             && id == &catalog.circular
@@ -483,8 +483,9 @@ impl<'a> Render<'a> {
         a
     }
 
-    /// If a sum would be read as other units, each symbol that means another
-    /// unit when it is alone gives way to the next longer name that does not.
+    /// If a sum would be read as something else, symbols give way to the next
+    /// longer name: first those that mean another unit when they are alone,
+    /// then the first one that helps, then all of them.
     fn distinguish(&self, units: &[Expression], parts: &mut [(WrittenNumber, String)]) {
         let Some(parser) = self.engine.shown_parser() else {
             return;
@@ -502,28 +503,46 @@ impl<'a> Render<'a> {
                 .map(|unit| usual(&unitcast_evaluator::factors(unit)));
             Some(found.eq(units.iter().map(|unit| usual(unit))))
         };
-        let text = parts
-            .iter()
-            .map(|(n, symbol)| amount(&n.text, symbol))
-            .collect::<Vec<_>>()
-            .join(" ");
-        if means(text, units) != Some(false) {
+        let sum = |parts: &[(WrittenNumber, String)]| {
+            let texts = parts.iter().map(|(n, symbol)| amount(&n.text, symbol));
+            means(texts.collect::<Vec<_>>().join(" "), units)
+        };
+        if sum(parts) != Some(false) {
             return;
         }
-        for (unit, (n, symbol)) in units.iter().zip(parts) {
-            let alone = |symbol: &str| means(amount(&n.text, symbol), std::slice::from_ref(unit));
-            if alone(symbol) != Some(false) {
-                continue;
+        let names = units
+            .iter()
+            .zip(parts.iter())
+            .map(|(unit, (n, symbol))| {
+                let alone = |name: &str| means(amount(&n.text, name), std::slice::from_ref(unit));
+                let place = UnitPlace::After(Some(&n.value));
+                let longer = [true, false]
+                    .map(|short| {
+                        self.engine
+                            .composed_text(&self.engine.shown, unit, place, short)
+                    })
+                    .into_iter()
+                    .find(|name| name != symbol && alone(name) == Some(true));
+                (alone(symbol) == Some(false), longer)
+            })
+            .collect::<Vec<_>>();
+        let replaced = |chosen: &dyn Fn(usize, bool) -> bool| {
+            let mut result = parts.to_vec();
+            for (i, ((_, symbol), (ambiguous, longer))) in result.iter_mut().zip(&names).enumerate()
+            {
+                if chosen(i, *ambiguous)
+                    && let Some(name) = longer
+                {
+                    symbol.clone_from(name);
+                }
             }
-            let place = UnitPlace::After(Some(&n.value));
-            let language = &self.engine.shown;
-            let longer = [true, false]
-                .map(|short| self.engine.composed_text(language, unit, place, short))
-                .into_iter()
-                .find(|name| alone(name) == Some(true));
-            if let Some(name) = longer {
-                *symbol = name;
-            }
+            (sum(&result) == Some(true)).then_some(result)
+        };
+        let found = replaced(&|_, ambiguous| ambiguous)
+            .or_else(|| (0..units.len()).find_map(|one| replaced(&|i, _| i == one)))
+            .or_else(|| replaced(&|_, _| true));
+        if let Some(found) = found {
+            parts.clone_from_slice(&found);
         }
     }
 
@@ -551,7 +570,7 @@ impl<'a> Render<'a> {
         for (i, part) in row.parts.iter().enumerate() {
             let value = signed(i, part);
             let (n, symbol) = self.written(&value, &part.unit, None);
-            rounded |= n.value != value;
+            rounded |= n.value != part.value;
             parts.push((n, symbol));
         }
         self.distinguish(&units, &mut parts);

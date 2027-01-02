@@ -66,10 +66,13 @@ fn amounts(family: &Family) -> Vec<Vec<(&str, &str)>> {
     units.dedup();
     let mut result = vec![];
     for units in units {
-        for round in 0..WHOLE.len() {
+        for (step, round) in [1, 2]
+            .iter()
+            .flat_map(|n| (0..WHOLE.len()).map(move |m| (n, m)))
+        {
             let parts = units.iter().enumerate().map(|(i, unit)| {
                 let list = if i + 1 == units.len() { LAST } else { WHOLE };
-                (list[(round + i) % list.len()], *unit)
+                (list[(round + i * step) % list.len()], *unit)
             });
             result.push(parts.collect::<Vec<_>>());
         }
@@ -108,7 +111,7 @@ fn listed(result: Response, sign: &str) -> String {
 struct Report {
     sums: usize,
     longer: usize,
-    unread: BTreeSet<(String, String)>,
+    unread: BTreeMap<(String, String), BTreeSet<String>>,
     errors: Vec<String>,
 }
 
@@ -125,6 +128,7 @@ fn language(code: &str, families: &[Family], report: &mut Report) {
                 .collect::<Vec<_>>()
                 .join(" + ");
             let target = parts.iter().map(|p| p.1).collect::<Vec<_>>().join(" + ");
+            let numbers = parts.iter().map(|p| p.0).collect::<Vec<_>>().join(" ");
             for sign in ["", "-"] {
                 let signed = if sign.is_empty() {
                     source.clone()
@@ -157,23 +161,29 @@ fn language(code: &str, families: &[Family], report: &mut Report) {
                 let minus = if sign.is_empty() { "" } else { "−" };
                 let expected = value(&reader, minus, &line.text, &r);
                 let read = |text: &str| value(&reader, "", text, &r) == expected;
-                // Only a symbol that means another unit when it is alone may
-                // be a longer name here, and only if that helps.
+                let shown_is_read = read(&sum.text);
+                // A longer name stands here only if the symbols alone are not
+                // read as this sum, and the longer name is.
                 if sum.text != shown.join(" ") || copy(sum) != copied.join(" ") {
-                    let ambiguous = parts.iter().zip(&shown).any(|((n, unit), part)| {
-                        let line = writer.answer(&format!("{n} {unit}"), &r).parsed.unwrap();
-                        let alone = part.trim_start_matches('−');
-                        value(&reader, "", alone, &r) != value(&reader, "", &line.text, &r)
-                    });
-                    if !ambiguous || read(&shown.join(" ")) || !read(&sum.text) {
+                    if read(&shown.join(" ")) || !shown_is_read {
                         report.errors.push(format!("{code} {source}: {}", sum.text));
                     }
                     report.longer += 1;
                 }
-                for text in [sum.text.as_str(), copy(sum)] {
+                for (way, text) in [("shown", sum.text.as_str()), ("copied", copy(sum))] {
                     report.sums += 1;
-                    if !read(text) {
-                        report.unread.insert((target.clone(), code.to_owned()));
+                    if !(if text == sum.text {
+                        shown_is_read
+                    } else {
+                        read(text)
+                    }) {
+                        let error = reader.answer(text, &r).error;
+                        let found = error.map_or("another value", |e| e.reason.code());
+                        let row = (
+                            format!("{target}|{way}|{found}"),
+                            format!("{sign}{numbers}"),
+                        );
+                        report.unread.entry(row).or_default().insert(code.into());
                     }
                 }
             }
@@ -196,19 +206,23 @@ fn a_sum_is_its_parts_as_they_are_written_alone_in_every_language() {
     assert!(errors.is_empty(), "{} {errors:#?}", errors.len());
     assert!(reports.iter().map(|r| r.sums).sum::<usize>() > 400 * codes.len());
     assert!(reports.iter().any(|r| r.longer > 0));
-    // The parser does not read these yet. A sum that it learns leaves the list.
-    let mut unread = BTreeMap::<&str, Vec<&str>>::new();
-    for (target, code) in reports.iter().flat_map(|r| &r.unread) {
-        unread.entry(target).or_default().push(code);
+    // The parser does not read these yet. A row has the target, the way to
+    // copy, what happens instead, the languages and the numbers of the parts.
+    let mut unread = BTreeMap::<&(String, String), BTreeSet<&str>>::new();
+    for (row, found) in reports.iter().flat_map(|r| &r.unread) {
+        let all = unread.entry(row).or_default();
+        all.extend(found.iter().map(String::as_str));
     }
-    let list = unread
+    let mut rows = BTreeMap::<(&str, String), Vec<&str>>::new();
+    for ((case, numbers), found) in unread {
+        let all = found.len() == codes.len();
+        let found = found.into_iter().collect::<Vec<_>>().join(" ");
+        let found = if all { "*".to_owned() } else { found };
+        rows.entry((case, found)).or_default().push(numbers);
+    }
+    let list = rows
         .into_iter()
-        .map(|(target, mut found)| {
-            found.sort();
-            let all = found.len() == codes.len();
-            let found = if all { "*".into() } else { found.join(" ") };
-            format!("{target}|{found}\n")
-        })
+        .map(|((case, found), numbers)| format!("{case}|{found}|{}\n", numbers.join(", ")))
         .collect::<String>();
     assert_eq!(list, include_str!("fixtures/unread_sums.txt"));
 }
@@ -249,6 +263,10 @@ fn rounding_is_the_same_for_one_part_and_for_several() {
         ("-1.99999 ft to yd+ft+in", "−2 ft", true),
         ("4.99999 ft to yd+ft+in", "1 yd 2 ft", true),
         ("2 ft to yd+ft+in", "2 ft", false),
+        ("-90 min to h+min", "−1 h 30 min", false),
+        ("-5.5 ft to ft+in", "−5 ft 6 in", false),
+        ("-4.99999 ft to yd+ft+in", "−1 yd 2 ft", true),
+        ("1.9999 USD/h to USD/h + USD/day", "2.00 USD/h", true),
         ("5 ft to yd+ft+in", "1 yd 2 ft", false),
         (
             "1.1234 USD/min to USD/min + USD/h",
@@ -297,4 +315,12 @@ fn a_symbol_of_another_unit_gives_way_to_a_longer_name() {
             );
         }
     }
+    // The symbol for years is also the word before a target.
+    let first = |text: &str| {
+        engine(&["en"], "es").answer(text, &r).answers[0]
+            .text
+            .clone()
+    };
+    assert_eq!(first("2 years + 5 months to years + months"), "2 años 5 m.");
+    assert_eq!(first("2 years to years"), "2 a");
 }
