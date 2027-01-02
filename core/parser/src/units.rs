@@ -123,6 +123,9 @@ impl<'a> Reader<'a> {
     }
 
     pub fn read_units(&mut self, target: bool, inverted: bool) -> Result<Written> {
+        // An inverted list starts at its connector. Only the tokens
+        // consumed for this unit belong to it, including grouped factors.
+        let begin = self.at.saturating_sub(usize::from(inverted));
         let mut sign = if inverted { -1i32 } else { 1 };
         let mut list = Vec::new();
         let mut count = Fraction::one();
@@ -313,9 +316,11 @@ impl<'a> Reader<'a> {
                     return Err(self.failure(Reason::Syntax));
                 }
                 list.extend(nested.list);
-                // After a grouped denominator, another slash still
-                // belongs to this unit, even on the right of a product.
-                if self.is("/") && self.unit_after(1).is_some_and(|u| u.reading.count.is_one()) {
+                // A following divisor still belongs to this unit after
+                // a grouped factor, even on the right of a product.
+                if (self.is("/") || self.has(|p| matches!(p, JoinUnits)))
+                    && self.unit_after(1).is_some_and(|u| u.reading.count.is_one())
+                {
                     self.step();
                     sign = -1;
                     continue;
@@ -340,6 +345,12 @@ impl<'a> Reader<'a> {
             }
             sign = if slash { -1 } else { 1 };
             self.step();
+        }
+        let words = self.words.get(begin..self.at).unwrap_or_default();
+        if words.iter().any(|w| w.alt.shared_join)
+            && words.iter().any(|w| w.token.text.contains('/'))
+        {
+            return Err(incompatible(self.from(start)));
         }
         Ok(Written { list, part, count })
     }

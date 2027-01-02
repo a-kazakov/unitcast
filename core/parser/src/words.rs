@@ -19,6 +19,7 @@ pub(crate) struct Alternative {
     pub shifted: bool,
     pub splits_power: bool,
     pub multiple: bool,
+    pub shared_join: bool,
     pub list_member: bool,
     pub weaker_word: bool,
     pub requires_conversion: bool,
@@ -125,6 +126,57 @@ impl Parser {
 
     pub(crate) fn role_in(&self, name: &str, accepts: impl Fn(Production) -> bool) -> bool {
         self.has_sense(name, |s| matches!(s, Sense::Role(role,_) if accepts(*role)))
+    }
+
+    fn shared_connector(&self, word: &str) -> bool {
+        self.words.get(&folded_key(word)).is_some_and(|entries| {
+            entries.iter().any(|a| {
+                matches!(a.sense, Sense::Role(Production::JoinUnits, _))
+                    && entries.iter().any(|b| {
+                        b.lang == a.lang && matches!(b.sense, Sense::Role(Production::Target, _))
+                    })
+            })
+        })
+    }
+
+    // A rate name can spell out a connector, including a particle
+    // attached to the denominator. Look for the written denominator
+    // itself: a preposition inside a power phrase does not divide.
+    fn shared_rate(&self, spelling: &UnitSpelling) -> bool {
+        let name = spelling.text.as_str();
+        if !name.contains(' ') {
+            return false;
+        }
+        let Some((id, _)) = spelling.reading.factors.iter().find(|(_, n)| *n < 0) else {
+            return false;
+        };
+        for (index, _) in name.char_indices().skip(1) {
+            let (start, right) = name.split_at(index);
+            let Some((_, marker)) = start.trim_end().rsplit_once(' ') else {
+                continue;
+            };
+            let attached;
+            let marker = if start.ends_with(' ') {
+                marker
+            } else {
+                attached = format!("{marker}_");
+                &attached
+            };
+            // A power can precede or follow its base.
+            if self.shared_connector(marker)
+                && right
+                    .split_whitespace()
+                    .chain(std::iter::once(right))
+                    .any(|base| {
+                        self.entries(&folded_key(base)).any(|(_, s)| {
+                            matches!(s.reading.factors.as_slice(), [(unit, 1)] if unit == id)
+                        })
+                    })
+            {
+                return true;
+            }
+        }
+        false
     }
 
     fn joins_units(&self, key: &str) -> bool {
@@ -1805,6 +1857,7 @@ impl Parser {
                 points,
                 Alternative {
                     unit: Some(index),
+                    shared_join: self.shared_rate(spelling),
                     reading: Some(reading),
                     languages: langs,
                     ..Default::default()
@@ -1996,6 +2049,12 @@ impl Parser {
                     out.push((
                         points,
                         Alternative {
+                            shared_join: uses
+                                .iter()
+                                .any(|s| matches!(s, Sense::Role(Production::Target, _)))
+                                && senses
+                                    .iter()
+                                    .any(|s| matches!(s, Sense::Role(Production::JoinUnits, _))),
                             uses: senses,
                             multiple: true,
                             reading: Some(id.clone()),
