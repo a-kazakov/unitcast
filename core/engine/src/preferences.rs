@@ -64,6 +64,23 @@ pub(crate) fn usual(c: &Catalog, unit: &[Factor]) -> String {
 }
 
 impl Engine {
+    /// A query without the preferences of the user, for checking a text that is shown.
+    pub(crate) fn plain_query(r: &Request) -> Query {
+        Query {
+            cancelled: r.cancelled.clone(),
+            text: String::new(),
+            now: r.now,
+            zone: r.zone.clone(),
+            locale: r.locale.clone(),
+            zones: r.zones.clone(),
+            preferred: Default::default(),
+            local: Default::default(),
+            choices: vec![],
+            seen: vec![],
+            languages: Default::default(),
+        }
+    }
+
     pub(crate) fn settings(&self, text: &str, r: &Request) -> (Query, Preferences) {
         let now = r
             .now
@@ -132,12 +149,7 @@ impl Engine {
             }
         }
         let query = Query {
-            cancelled: r.cancelled.clone(),
             text: text.into(),
-            now: r.now,
-            zone: r.zone.clone(),
-            locale: r.locale.clone(),
-            zones: r.zones.clone(),
             preferred,
             local,
             choices,
@@ -148,6 +160,7 @@ impl Engine {
                 .into_iter()
                 .map(|(k, v)| (k.to_owned(), v))
                 .collect(),
+            ..Self::plain_query(r)
         };
         (query, prefs)
     }

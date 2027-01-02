@@ -3,7 +3,6 @@
 *metric-horsepower|馬力
 *IRR|リアル
 degree|角度||度,度角
-&week:週間,day:日,hour:時間,minute:分,second:秒|joined
 metric-horsepower|仏馬力|PS|!PS,馬力
 gallon|ガロン|米ガロン|米ガロン
 pint|パイント|米パイント|米パイント

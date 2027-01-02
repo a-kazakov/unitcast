@@ -2,8 +2,8 @@
 75 kg | 165.35 lb · 165 lb 5.55 oz
 5.5 ft | 1.6764 m · 5 ft 6 in
 100 oz | 2.83 kg · 6.25 lb · 6 lb 4 oz
-90 min | 1.5 h · 1h30m
-100000 s | 1.16 days · 27.78 h · 1,666.67 min · 1d3h46m40s
+90 min | 1.5 h · 1 h 30 min
+100000 s | 1.16 days · 27.78 h · 1,666.67 min · 1 day 3 h 46 min 40 s
 2 ns | 0.002 µs · 0.000002 ms
 2 s | 2,000 ms · 0.0333 min
 5 km | 3.11 mi · 5,468.07 yd

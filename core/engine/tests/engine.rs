@@ -184,7 +184,7 @@ fn combined_units_and_numeric_spans() {
     for (q, want, parts) in [
         ("176 cm to ft+in", "5 ft 9.29 in", &["5", "9.29"][..]),
         ("-176 cm to ft+in", "−5 ft 9.29 in", &["−5", "9.29"]),
-        ("100000 s to h+m+s", "27h46m40s", &["27", "46", "40"]),
+        ("100000 s to h+m+s", "27 h 46 min 40 s", &["27", "46", "40"]),
         ("8 oz", "226.8 g", &["226.8"]),
     ] {
         let response = e.answer(q);

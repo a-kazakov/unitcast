@@ -16,7 +16,7 @@ quintal|one=quintar mètric;quintars mètrics||
 >kilobit/second|=kbps
 >megabit/second|=Mbps
 >gigabit/second|=Gbps
-&week:setm,day:d,hour:h,minute:min,second:s|joined
++day|-d
 tonne|one=tona;tones|t|t,t m,tona mètrica,tones mètriques
 gallon|one=galó;galons|gal EUA|gal EUA
 pint|one=pinta;pintes|pt EUA|pt EUA

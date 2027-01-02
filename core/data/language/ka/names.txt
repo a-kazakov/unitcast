@@ -15,7 +15,6 @@
 >kilometer^2|კვ.კმ
 square-decameter|სოტკა||სოტკ
 >0.5 liter|ნახევარი ლიტრი
-&week:კვრ,day:დღ,hour:სთ,minute:წთ,second:წმ
 arcminute|კუთხური წუთი|კუთხ. წთ|მინუტი
 arcsecond|კუთხური წამი|კუთხ. წმ|სეკუნდი
 tonne|ტონა|ტ|~ტ,მეტრული ტონა

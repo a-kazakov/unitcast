@@ -31,7 +31,6 @@ square-decameter|one=ар;few=ара;ари||ar,ara,ari
 >mile/hour|=mph,миљама на сат,миља на час,miljama na sat,milja na čas,мпх
 >megabit/second|=Mbps,мегабита у секунди,мегабит у секунди,megabita u sekundi,megabit u sekundi
 >revolution/minute|=rpm,обртаја у минути,обртаја у минуту,о/мин,обрт/мин,obrtaja u minuti,obrtaja u minutu,o/min,obrt/min
-&week:нед,day:д,hour:ч,minute:мин,second:с
 stone|one=стон;alone=стони;стона|st|ston,stoni,stona,ст,st
 tonne|one=тона;few=тоне;alone=тоне;тона|t|tona,tone,метричка тона,метричке тоне,метричких тона,тону,тоном,тонама,metrička tona,metričke tone,metričkih tona,tonu,tonom,tonama
 imperial-gallon|one=имп. галон;alone=империјални галон;имп. галона||gal Imp.,Imp. gal,imp. galon,imp. galona,imperijalni galon

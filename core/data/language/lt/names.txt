@@ -29,7 +29,6 @@ square-decameter|one=aras;few=arai;arų||aro,arą,arui,aru,are,arus,arams,arais,
 >meter/second|metrais per sekundę
 >mile/hour|=mph,my/val.,myliomis per valandą
 >mile/gallon|=my/JAV gal,mpg,mylių už galoną
-&week:sav.,day:d.,hour:val.,minute:min.,second:s
 tonne|one=tona;few=tonos;many=tonos;alone=tonos;tonų|t|+toną,+tonai,+tonoje,+tonas,+tonoms,+tonomis,+tonose,metrinė tona,metrinės tonos,metrinių tonų
 gallon|one=galonas;few=galonai;many=galono;alone=galonai;galonų|JAV gal|JAV gal
 pint|one=pinta;few=pintos;many=pintos;alone=pintos;pintų|JAV pt|JAV pt

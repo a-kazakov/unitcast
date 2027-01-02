@@ -8,7 +8,6 @@
 >meter^2|м кв,м кв.
 >kilometer^2|км кв,км кв.
 >centimeter^2|см кв,см кв.
-&week:апта,day:күн,hour:ст,minute:мүн,second:сек
 parsec|парсек|пк|~пк
 light-year|жарык жылы|ж. ж.|жарык жыл,жар.ж.
 kelvin|кельвин|К|~К

@@ -2,7 +2,6 @@
 # The unit stands before its amount: `amakhilomitha angu-5`. The mark `$` says so; the amount may also stand first.
 # The forms without a vowel or without a prefix follow the joined words: `ngamakhilomitha`, `ngekhilomitha`.
 ZAR-cent|one=isenti;amasenti||masenti,senti
-&week:iviki,day:usuku,hour:h,minute:min,second:s
 ^pico|i-pico|p
 ^yocto|i-yocto|y
 picometer|picometer|pm|

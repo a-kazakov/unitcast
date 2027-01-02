@@ -1,6 +1,6 @@
 # Swahili names that CLDR does not have. The header of ../common/units.txt explains the lines.
 # The unit stands before its amount: `kilomita 5`. The mark `$` says so; the amount may also stand first.
-&week:wk,day:siku,hour:saa,minute:dk,second:sek
++week|-wk
 ^deca|deka|
 meter|mita||$mita,$mta
 mile|maili||$maili

@@ -17,7 +17,7 @@
 >0.5 liter|хагас литр
 >0.5 year|хагас жил,хагас жилийн
 >0.5 kilometer|хагас километр
-&week:д.х,day:хоног,hour:ц,minute:мин,second:сек
++hour|-ц
 stone|чулуу||
 furlong|фурлонг||
 fathom|фатом||

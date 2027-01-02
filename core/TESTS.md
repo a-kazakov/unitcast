@@ -25,6 +25,7 @@ Paths in this table are relative to `engine/tests` unless otherwise indicated.
 | AlternativesTest | `examples.rs` checks every convertible unit with peers and the order of other answers. |
 | BoundsTest | `meaning.rs` checks parsing, printing and UTF-16 limits. `support/growth.rs` measures allocations and stack limits. |
 | CombinedAnswersTest | `support/combined.rs` lists, requests, retypes and prefers each set of units and checks order through the first combined answer. |
+| No former suite | `sums.rs` checks in every language that a sum is its parts as they are written alone, with a longer name only for a symbol that is read as another unit, and that it can be typed again. `fixtures/unread_sums.txt` lists the sums that the parser does not read yet. Joined durations are still read. |
 | CorpusTest | `corpus.rs` checks the shared rows, disputes and both clock formats. `meaning.rs` checks printed trees and meanings, and that the words after the last arrow describe the first answer, for every kind of target. |
 | NextToEnglishTest | `corpus.rs` checks English beside every other language. |
 | OtherReadingsTest | `support/readings.rs` compares each change of reading against a fresh parse. |

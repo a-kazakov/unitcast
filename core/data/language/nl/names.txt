@@ -19,7 +19,7 @@
 >kilobit/second|=kbps
 >megabit/second|=Mbps
 >gigabit/second|=Gbps
-&week:wk,day:d,hour:u,minute:m,second:s|joined
++day|-d
 metric-horsepower|one=paardenkracht;paardenkrachten|pk|pk,pk's
 horsepower|one=Britse paardenkracht;Britse paardenkrachten|hp|hp
 decade|one=decennium;decennia||

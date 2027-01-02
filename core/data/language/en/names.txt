@@ -1,5 +1,6 @@
 # The English names of the units. The header of ../common/units.txt explains the lines.
-&week:w,day:d,hour:h,minute:m,second:s|joined
++week|-w
++minute|-m
 # --- the usual readings of abbreviations that would mean something rarer first
 *watt|!w
 *kilobyte|!kb

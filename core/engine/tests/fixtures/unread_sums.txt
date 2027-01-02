@@ -1,0 +1,26 @@
+USD/hour + US cents/hour|copied|*|1 2.5, 2 1, 5 2, 3 5, 12345 99, -12345 99
+USD/hour + US cents/hour|shown|*|1 2.5, 2 1, 5 2, 3 5, 12345 99, -12345 99
+acres + feet^2|copied|*|1 2.5, 2 1, 5 2, 3 5, 12345 21780, -12345 21780
+acres + feet^2|shown|*|1 2.5, 2 1, 5 2, 3 5, 12345 21780, -12345 21780
+days + hours|copied|ar fa vi|1 2.5, 2 1
+days + hours|copied|fa vi|5 2, 3 5, 12345 5.25, -12345 5.25
+days + hours|shown|ar fa vi|1 2.5, 2 1
+days + hours|shown|fa vi|5 2, 3 5, 12345 5.25, -12345 5.25
+days + minutes|copied|ar fa vi|1 2.5, 2 1
+days + minutes|copied|fa vi|5 2, 3 5, 12345 5.25, -12345 5.25
+days + minutes|shown|ar fa vi|1 2.5, 2 1
+days + minutes|shown|fa vi|5 2, 3 5, 12345 5.25, -12345 5.25
+days + seconds|copied|ar fa vi|1 2.5, 2 1
+days + seconds|copied|fa vi|5 2, 3 5, 12345 5.25, -12345 5.25
+days + seconds|shown|ar fa vi|1 2.5, 2 1
+days + seconds|shown|fa vi|5 2, 3 5, 12345 5.25, -12345 5.25
+kilometers/hour + centimeters/second|copied|*|1 2.5, 2 1, 5 2, 3 5, 12345 27.5, -12345 27.5
+kilometers/hour + centimeters/second|shown|*|1 2.5, 2 1, 5 2, 3 5, 12345 27.5, -12345 27.5
+liters/minute + milliliters/hour|copied|*|1 2.5, 2 1, 5 2, 3 5, 12345 21600, -12345 21600
+liters/minute + milliliters/hour|shown|*|1 2.5, 2 1, 5 2, 3 5, 12345 21600, -12345 21600
+meters^2/minute + centimeters^2/hour|copied|*|1 2.5, 2 1, 5 2, 3 5, 12345 21600, -12345 21600
+meters^2/minute + centimeters^2/hour|shown|*|1 2.5, 2 1, 5 2, 3 5, 12345 21600, -12345 21600
+meters^3 + liters|copied|*|1 2.5, 2 1, 5 2, 3 5, 12345 999.5, -12345 999.5
+meters^3 + liters|shown|*|1 2.5, 2 1, 5 2, 3 5, 12345 999.5, -12345 999.5
+years + months|copied|km lo th|1 2.5, 2 1, 5 2, 3 5, 12345 11.5, -12345 11.5
+years + months|shown|km lo th|1 2.5, 2 1, 5 2, 3 5, 12345 11.5, -12345 11.5

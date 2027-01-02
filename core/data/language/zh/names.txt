@@ -3,7 +3,6 @@
 jiao|角||毛
 *metric-horsepower|马力,馬力,匹
 degree|度角||度,角度
-&week:周,day:天,hour:小时,minute:分,second:秒|joined
 *kilometer|公里
 metric-horsepower|公制马力|PS|!PS,马力,馬力,匹,匹马力,公制馬力
 gallon|加仑|美制加仑|加侖,美制加仑

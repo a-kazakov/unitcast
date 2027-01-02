@@ -37,7 +37,6 @@ DKK-cent|øre||
 >gigabit/second|=Gbps
 >kilometer/hour|=km/t,km i timen,kmt,kmh,km/time
 >mile/hour|mph,miles i timen,miles pr. time
-&week:u,day:d,hour:t,minute:min,second:s
 metric-horsepower|one=hestekraft;hestekræfter|hk|hk,heste
 imperial-gallon|one=engelsk gallon;engelske gallons|eng. gal|eng. gal
 horsepower|one=britisk hestekraft;britiske hestekræfter|hp|hp

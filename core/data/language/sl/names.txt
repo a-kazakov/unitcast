@@ -33,7 +33,6 @@ square-decameter|one=ar;ari||ara,arov,arih
 >gigabit/second|=Gbps
 >kilometer/hour|kmh,km na uro,km na h,km/uro
 >mile/hour|=mph
-&week:ted.,day:d,hour:h,minute:min,second:s
 hour|one=ura;two=uri;few=ure;alone=ure;each=uro;ur||uro,urama,urah,uram,urami
 week|one=teden;two=tedna;few=tedni;alone=tedni;tednov|ted.|tednu,tednom,tednoma,tednih,tedne,ted.,ted
 month|one=mesec;two=meseca;few=meseci;alone=meseci;mesecev|mes.|mesecu,mesecem,mesecema,mesecih,mesece,mes.,mes

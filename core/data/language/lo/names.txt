@@ -6,7 +6,6 @@
 *THB|ບາດ
 imperial-pint|ພິນອັງກິດ||
 hectogram|ຂີດ|ຂີດ|
-&week:ອາທິດ,day:ມື້,hour:ຊົ່ວໂມງ,minute:ນາທີ,second:ວິ
 meter|ແມັດ|ມ|~ມ,ແມດ,ແມັດຕ໌,ມ.
 tonne|ໂຕນ|ຕ|ເມທຣິກໂຕນ,ໂຕນເມຕຣິກ,ໂຕ່ນ
 gallon|ແກລລອນ||

@@ -7,7 +7,8 @@
 *INR|rupia,rupias
 *GBP|glivra sterlina
 quintal|quintal||quintals
-&week:emn,day:d,hour:h,minute:min,second:s|joined
++week|-emn
++day|-d
 hour|one=ura;uras|h|in'ura
 month|one=mais;mais|mais|mais.
 pound|one=glivra;glivras|lb|lb

@@ -48,6 +48,8 @@ mod product_menus;
 mod rates;
 #[path = "stored_choices.rs"]
 mod stored_choices;
+#[path = "sums.rs"]
+mod sums;
 #[path = "values.rs"]
 mod values;
 #[path = "weekday_intervals.rs"]

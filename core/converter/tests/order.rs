@@ -104,7 +104,7 @@ fn split_carries_and_omits_empty_parts() {
         ("63.5", vec![("foot", "5"), ("inch", "3.5")]),
     ] {
         let value = decimal(n).unwrap() * conv.factor_of(&units[0]).unwrap();
-        let row = split(&conv, &value, &units).unwrap();
+        let row = split(&conv, &value, &units, |_, n| n.clone()).unwrap();
         assert_eq!(
             row.parts
                 .iter()

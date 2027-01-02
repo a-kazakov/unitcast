@@ -49,7 +49,7 @@ private val NumberGap = SpanStyle(letterSpacing = NUMBER_GAP.em)
 /** Between a unit and the next number of the same amount: clearly wider. */
 private val PartGap = SpanStyle(letterSpacing = 0.4.em)
 
-/** Widens the spaces around the numbers of the [answer], but not those around a sign like the one in `5 ft + 9 in`. */
+/** Widens the spaces around the numbers of the [answer]. */
 private fun AnnotatedString.Builder.addSpaces(answer: ShownAnswer, shown: ShownText, first: SpanStyle) {
     val label = answer.label
     fun widen(index: Int, style: SpanStyle) {
@@ -58,11 +58,8 @@ private fun AnnotatedString.Builder.addSpaces(answer: ShownAnswer, shown: ShownT
         addStyle(style, space.start, space.end)
     }
     answer.numbers.forEachIndexed { index, number -> widen(number.end, if (index == 0) first else NumberGap) }
-    answer.numbers.drop(1).filter { label.getOrNull(it.start - 2) !in signs }.forEach { widen(it.start - 1, PartGap) }
+    answer.numbers.drop(1).forEach { widen(it.start - 1, PartGap) }
 }
-
-private val signs = setOf('+', '-', MINUS)
-private const val MINUS = '\u2212'
 
 /** A [text] whose first number, or all of it if it is no amount, ends at this [end]. */
 internal class AmountText(val text: AnnotatedString, val end: Int)

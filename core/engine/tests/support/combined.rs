@@ -140,10 +140,10 @@ fn order_up_to_the_first_combined_answer() {
         ("75 kg", "165.35 lb · 165 lb 5.55 oz"),
         ("5.5 ft", "1.6764 m · 5 ft 6 in"),
         ("100 oz", "2.83 kg · 6.25 lb · 6 lb 4 oz"),
-        ("90 min", "1.5 h · 1h30m"),
+        ("90 min", "1.5 h · 1 h 30 min"),
         (
             "100000 s",
-            "1.16 days · 27.78 h · 1,666.67 min · 1d3h46m40s",
+            "1.16 days · 27.78 h · 1,666.67 min · 1 day 3 h 46 min 40 s",
         ),
     ] {
         let rows = answers(&e, text, &BTreeMap::new());

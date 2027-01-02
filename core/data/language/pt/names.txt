@@ -9,7 +9,7 @@ BRL-cent|one=centavo;centavos||centavo de real,centavos de real
 >15 kilogram|arroba,arrobas
 quintal|one=quintal;quintais||
 >200 milliliter|copo,copos
-&week:sem,day:d,hour:h,minute:min,second:s|joined
++day|-d
 ^kilo|quilo,kilo|
 ^deci|deci|
 ^centi|centi|
