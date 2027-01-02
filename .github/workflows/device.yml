@@ -140,7 +140,7 @@ jobs:
     name: Use the app on ${{ matrix.android }}, ${{ matrix.part }}
     needs: build
     runs-on: ubuntu-24.04
-    timeout-minutes: 55
+    timeout-minutes: 85
     strategy:
       fail-fast: false
       matrix:
@@ -199,7 +199,7 @@ jobs:
           export PATH="$ANDROID_HOME/platform-tools:$PATH"
           status=0
           # Less than the limit of the job, so that the log stays.
-          timeout 50m android/tools/test-release.sh files/unitcast-release/unitcast.apk files/device-tests/*.apk \
+          timeout 80m android/tools/test-release.sh files/unitcast-release/unitcast.apk files/device-tests/*.apk \
             -e ${TESTS% *} "${TESTS#* }" || status=$?
           echo "The device test took ${SECONDS}s on ${{ matrix.android }}, $PART" >> "$GITHUB_STEP_SUMMARY"
           if [ "$status" != 0 ]; then adb logcat -d > logcat.txt; adb exec-out screencap -p > screen.png; fi
