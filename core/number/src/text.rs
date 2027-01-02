@@ -156,41 +156,45 @@ impl Digits {
     }
 }
 
+/// The digits on the screen, and whether they need a power of ten.
+fn shown(value: &Fraction, precision: Precision) -> (Digits, bool) {
+    use Precision::*;
+    let x = value.abs();
+    let work = Digits::significant(&x, 40);
+    let scientific = work.scientific();
+    let work_value = work.value();
+    let digits = match precision {
+        _ if x.is_zero() => work,
+        _ if scientific => {
+            Digits::significant(&work_value, if precision == Plain { 10 } else { 6 })
+        }
+        Plain if x.is_integer() => work,
+        Plain => Digits::significant(&work_value, 10),
+        PreciousMoney => Digits::significant(&work_value, 6),
+        Money if work.exponent() >= -1 => Digits::new(&work_value, 2),
+        Quantity if work.coefficient.len() <= 6 => work,
+        Quantity if work.exponent() >= -1 => Digits::new(&work_value, 2).trim(),
+        _ => Digits::significant(&work_value, 3),
+    };
+    // Digits to the left of the separator are never dropped.
+    let digits = if !scientific && digits.places < 0 {
+        Digits::new(&work_value, 0).trim()
+    } else {
+        digits
+    };
+    (digits, scientific)
+}
+
+impl Precision {
+    /// The size of a number as it is on the screen.
+    pub fn round(self, value: &Fraction) -> Fraction {
+        shown(value, self).0.value()
+    }
+}
+
 impl NumberText {
-    pub fn write(
-        &self,
-        value: &Fraction,
-        precision: Precision,
-        step: Option<&Fraction>,
-    ) -> WrittenNumber {
-        use Precision::*;
-        let x = value.abs();
-        let work = Digits::significant(&x, 40);
-        let scientific = work.scientific();
-        let work_value = work.value();
-        let written = match precision {
-            _ if x.is_zero() => work,
-            _ if scientific => {
-                Digits::significant(&work_value, if precision == Plain { 10 } else { 6 })
-            }
-            Plain if x.is_integer() => work,
-            Plain => Digits::significant(&work_value, 10),
-            PreciousMoney => Digits::significant(&work_value, 6),
-            Money if work.exponent() >= -1 => Digits::new(&work_value, 2),
-            Quantity if work.coefficient.len() <= 6 => work,
-            Quantity if work.exponent() >= -1 => Digits::new(&work_value, 2).trim(),
-            _ => Digits::significant(&work_value, 3),
-        };
-        // The display never drops significant digits to the left of the
-        // separator, even when rounding to a short precision would do so.
-        let places = step
-            .filter(|v| precision == Quantity && !v.is_zero())
-            .map_or(0, |v| exponent(v).saturating_neg().max(0));
-        let written = if !scientific && places > written.places {
-            Digits::new(&work_value, places).trim()
-        } else {
-            written
-        };
+    pub fn write(&self, value: &Fraction, precision: Precision) -> WrittenNumber {
+        let (written, scientific) = shown(value, precision);
         let exp = if scientific { written.exponent() } else { 0 };
         let suffix = if scientific {
             format!("e{exp}")

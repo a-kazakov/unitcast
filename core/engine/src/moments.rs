@@ -74,7 +74,7 @@ impl Render<'_> {
                     words.passed(&name, text, place)
                 }
             };
-            let n = self.numbers.write(&size, Precision::Quantity, None).text;
+            let n = self.numbers.write(&size, Precision::Quantity).text;
             let kind = (Kind::FromNow, Way::WithUnits);
             let mut answer = self.composed(
                 kind.0,

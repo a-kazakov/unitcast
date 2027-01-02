@@ -11,6 +11,7 @@ mod support;
 use std::collections::BTreeSet;
 use unitcast::{Answer, Engine, Kind, Request, Way, Way::*};
 use unitcast_number::{Fraction, Signed, decimal, integer};
+use unitcast_number::{ToPrimitive, Zero};
 
 struct Reader {
     engine: Engine,
@@ -636,7 +637,10 @@ fn problem(reader: &Reader, query: &str, answer: &Answer) -> Option<String> {
     let known = numbers(&longest.text);
     for copy in std::iter::once(&answer.copies[0]).chain(&copies) {
         let digits = if copy.way == Decimals {
-            9
+            // Ten places are fewer digits of a number below one.
+            let small = known.iter().filter(|n| !n.is_zero()).map(|n| n.abs()).min();
+            let size = small.and_then(|n| n.to_f64()).unwrap_or(1_f64).min(1.);
+            (9_f64 + size.log10().floor()).max(2.) as u32
         } else if copy.way == Precise {
             90
         } else {
