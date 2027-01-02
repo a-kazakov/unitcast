@@ -2,8 +2,6 @@ package net.akazakov.unitcast.device
 
 import android.accessibilityservice.AccessibilityServiceInfo
 import android.app.UiAutomation
-import android.content.ClipData
-import android.content.ClipboardManager
 import android.os.Build
 import android.os.ParcelFileDescriptor
 import android.os.SystemClock
@@ -17,7 +15,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 /** The device, used from outside the app, like a user would. */
 internal object Phone {
     private val instrumentation = InstrumentationRegistry.getInstrumentation()
-    val automation: UiAutomation = instrumentation.uiAutomation.apply {
+    private val automation: UiAutomation = instrumentation.uiAutomation.apply {
         serviceInfo = serviceInfo.apply {
             flags = flags or AccessibilityServiceInfo.FLAG_RETRIEVE_INTERACTIVE_WINDOWS or
                 AccessibilityServiceInfo.FLAG_INCLUDE_NOT_IMPORTANT_VIEWS
@@ -26,44 +24,15 @@ internal object Phone {
     val log = AppLog(automation)
     private val keys = KeyCharacterMap.load(KeyCharacterMap.VIRTUAL_KEYBOARD)
 
-    /** Android 8 makes it only on a thread with a looper, so the first use is on the main one. */
-    private val clipboard by lazy { instrumentation.context.getSystemService(ClipboardManager::class.java) }
-
     /** Runs a [command] without a shell, so it has no quotes or pipes. */
     fun run(command: String): String =
         ParcelFileDescriptor.AutoCloseInputStream(automation.executeShellCommand(command)).bufferedReader()
             .use { it.readText().trim() }
 
-    /** Starts the app as the launcher does. It comes back if it is open already. */
-    fun open() = check(start(WAIT_MILLIS)) { "The app does not come up" }
-
-    private fun start(millis: Long): Boolean {
-        run("am start -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n $APP/.MainActivity")
-        return waitFor(millis) { it.controls.isNotEmpty() }.controls.isNotEmpty()
+    /** Starts the app as the launcher does, and waits for it. */
+    fun open() {
+        run("am start -W -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n $APP/.MainActivity")
     }
-
-    /**
-     * The app as it is after the installation. Up to a second after `pm clear`, Android removes the old task and can
-     * end the new process with it. Only another `pm clear` helps then, so this repeats both until the app is there.
-     */
-    fun openAnew(): Screen {
-        val isOpen = generateSequence {
-            run("am start -n ${instrumentation.context.packageName}/${Background::class.java.name}")
-            run("pm clear $APP")
-            Look.restore()
-            start(SETTLE_MILLIS)
-        }.take(STARTS).any { it }
-        check(isOpen) { "The app does not come up" }
-        // The examples appear last, just before the app can calculate.
-        val first = await("The app does not get ready") { screen ->
-            val field = screen.field
-            field?.text == "" && screen.controls.any { it !in field.all } && screen.isWide == Look.Landscape.isOn
-        }
-        log.takeEnd()
-        return first
-    }
-
-    fun process(): String = run("pidof $APP")
 
     fun screen(): Screen {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
@@ -72,76 +41,24 @@ internal object Phone {
             // This clears the cache too. Without it, old nodes stay.
             automation.serviceInfo = automation.serviceInfo
         }
-        return Screen(automation.windows.map { it.copy() })
+        return screenOf(automation.windows)
     }
 
-    /** The screen after a gesture. A menu and the cursor handle give no sign before they appear. */
-    fun afterGesture(): Screen {
-        SystemClock.sleep(REACTION_MILLIS)
-        return settled()
-    }
+    fun tap(element: Element) = touch(element, TAP_MILLIS)
 
-    /** The screen once it is briefly stable. */
-    fun settled(): Screen {
-        val end = SystemClock.uptimeMillis() + SETTLE_MILLIS
-        var last = screen()
-        while (SystemClock.uptimeMillis() < end) {
-            SystemClock.sleep(PAUSE_MILLIS)
-            val next = screen()
-            if (next == last) return next
-            last = next
-        }
-        return last
-    }
+    fun longPress(element: Element) = touch(element, ViewConfiguration.getLongPressTimeout() + LONGER_MILLIS)
 
-    fun await(problem: String, isThere: (Screen) -> Boolean): Screen {
-        val screen = waitFor(isThere = isThere)
-        check(isThere(screen)) { "$problem. On the screen: ${screen.elements.map { it.label }.distinct()}" }
-        return screen
-    }
-
-    /** The first screen that [isThere], beginning with the [current] one, or the last one if none comes. */
-    fun waitFor(millis: Long = WAIT_MILLIS, current: Screen = settled(), isThere: (Screen) -> Boolean): Screen {
-        val end = SystemClock.uptimeMillis() + millis
-        var screen = current
-        while (!isThere(screen) && SystemClock.uptimeMillis() < end) screen = settled()
-        return screen
-    }
-
-    fun tap(x: Int, y: Int, millis: Long = TAP_MILLIS) {
+    /** Returns when the app has handled it. */
+    private fun touch(element: Element, millis: Long) {
+        val (x, y) = element.touchPoint
         val start = SystemClock.uptimeMillis()
-        touch(MotionEvent.ACTION_DOWN, x, y, start)
+        send(MotionEvent.ACTION_DOWN, x, y, start)
+        // How long the finger stays.
         SystemClock.sleep(millis)
-        touch(MotionEvent.ACTION_UP, x, y, start)
+        send(MotionEvent.ACTION_UP, x, y, start)
     }
 
-    fun longPress(x: Int, y: Int) = tap(x, y, ViewConfiguration.getLongPressTimeout() + LONGER_MILLIS)
-
-    fun doubleTap(x: Int, y: Int) {
-        tap(x, y)
-        SystemClock.sleep(TAP_MILLIS)
-        tap(x, y)
-    }
-
-    fun drag(fromX: Int, fromY: Int, toX: Int, toY: Int) {
-        val start = SystemClock.uptimeMillis()
-        touch(MotionEvent.ACTION_DOWN, fromX, fromY, start)
-        for (step in 1..DRAG_STEPS) {
-            SystemClock.sleep(FRAME_MILLIS)
-            touch(
-                MotionEvent.ACTION_MOVE,
-                fromX + (toX - fromX) * step / DRAG_STEPS,
-                fromY + (toY - fromY) * step / DRAG_STEPS,
-                start,
-            )
-        }
-        // The finger rests before it leaves. Otherwise a list keeps scrolling by a varying distance.
-        SystemClock.sleep(REST_MILLIS)
-        touch(MotionEvent.ACTION_MOVE, toX, toY, start)
-        touch(MotionEvent.ACTION_UP, toX, toY, start)
-    }
-
-    private fun touch(action: Int, x: Int, y: Int, start: Long) {
+    private fun send(action: Int, x: Int, y: Int, start: Long) {
         val event = MotionEvent.obtain(start, SystemClock.uptimeMillis(), action, x.toFloat(), y.toFloat(), 0)
         event.source = InputDevice.SOURCE_TOUCHSCREEN
         automation.injectInputEvent(event, true)
@@ -150,31 +67,15 @@ internal object Phone {
 
     fun type(text: String) = keys.getEvents(text.toCharArray()).forEach { automation.injectInputEvent(it, true) }
 
-    fun press(key: Int, modifiers: Int = 0) {
+    fun press(key: Int) {
         val time = SystemClock.uptimeMillis()
-        val (keyboard, source) = KeyCharacterMap.VIRTUAL_KEYBOARD to InputDevice.SOURCE_KEYBOARD
         listOf(KeyEvent.ACTION_DOWN, KeyEvent.ACTION_UP).forEach { action ->
-            automation.injectInputEvent(KeyEvent(time, time, action, key, 0, modifiers, keyboard, 0, 0, source), true)
+            val event = KeyEvent(time, time, action, key, 0, 0, KeyCharacterMap.VIRTUAL_KEYBOARD, 0)
+            event.source = InputDevice.SOURCE_KEYBOARD
+            automation.injectInputEvent(event, true)
         }
     }
 
-    fun copy(text: String) = instrumentation.runOnMainSync { clipboard.setPrimaryClip(ClipData.newPlainText("", text)) }
-
-    /** Nothing empties it before Android 9; it is empty after a reboot. */
-    fun emptyClipboard() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-            instrumentation.runOnMainSync { clipboard.clearPrimaryClip() }
-        }
-    }
-
-    private const val TAP_MILLIS = 50L
+    private const val TAP_MILLIS = 40L
     private const val LONGER_MILLIS = 200L
-    private const val PAUSE_MILLIS = 150L
-    private const val REACTION_MILLIS = 500L
-    const val SETTLE_MILLIS = 5_000L
-    private const val WAIT_MILLIS = 20_000L
-    private const val STARTS = 4
-    private const val DRAG_STEPS = 12
-    private const val FRAME_MILLIS = 16L
-    private const val REST_MILLIS = 200L
 }

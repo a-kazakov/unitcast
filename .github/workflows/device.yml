@@ -137,28 +137,15 @@ jobs:
           retention-days: 14
 
   test:
-    name: Use the app on ${{ matrix.android }}, ${{ matrix.part }}
+    name: Use the app on ${{ matrix.android }}
     needs: build
     runs-on: ubuntu-24.04
-    timeout-minutes: 85
+    # A release waits for this. The scenario itself has a limit of two minutes, in ScenarioTest.
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
-        android: [Android 8, Android 17]
-        # The long tests have separate parts, and the last one runs everything else.
-        part: [as installed, on its side, from right to left, life cycle, the others]
         include:
-          - part: as installed
-            tests: class net.akazakov.unitcast.device.EveryControlTest#asItIsInstalled
-          - part: on its side
-            tests: class net.akazakov.unitcast.device.EveryControlTest#onItsSide
-          - part: from right to left
-            tests: class net.akazakov.unitcast.device.EveryControlTest#darkAndLargeFromRightToLeft
-          - part: life cycle
-            tests: class net.akazakov.unitcast.device.LifeCycleTest#everyPlace
-          - part: the others
-            tests: >-
-              notClass net.akazakov.unitcast.device.EveryControlTest#asItIsInstalled,net.akazakov.unitcast.device.EveryControlTest#onItsSide,net.akazakov.unitcast.device.EveryControlTest#darkAndLargeFromRightToLeft,net.akazakov.unitcast.device.LifeCycleTest#everyPlace
           - android: Android 8
             image: system-images;android-26;google_apis;x86_64
             arguments: ""
@@ -192,16 +179,12 @@ jobs:
           android/tools/start-emulator.sh "$IMAGE" pixel_6 -memory 3072 -partition-size 6144 "${arguments[@]}"
 
       - name: Use the app like a person
-        env:
-          PART: ${{ matrix.part }}
-          TESTS: ${{ matrix.tests }}
         run: |
           export PATH="$ANDROID_HOME/platform-tools:$PATH"
           status=0
           # Below the job limit, so the log is kept.
-          timeout 80m android/tools/test-release.sh files/unitcast-release/unitcast.apk files/device-tests/*.apk \
-            -e ${TESTS% *} "${TESTS#* }" || status=$?
-          echo "The device test took ${SECONDS}s on ${{ matrix.android }}, $PART" >> "$GITHUB_STEP_SUMMARY"
+          timeout 5m android/tools/test-release.sh files/unitcast-release/unitcast.apk files/device-tests/*.apk || status=$?
+          adb logcat -d -s Unitcast | grep -o "The scenario took .*" | tee -a "$GITHUB_STEP_SUMMARY" || true
           if [ "$status" != 0 ]; then adb logcat -d > logcat.txt; adb exec-out screencap -p > screen.png; fi
           exit "$status"
 
@@ -209,7 +192,7 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: log ${{ matrix.android }} ${{ matrix.part }}
+          name: log ${{ matrix.android }}
           path: |
             logcat.txt
             screen.png

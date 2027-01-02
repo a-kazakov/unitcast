@@ -70,7 +70,7 @@ proposes updates every week.
   suites are experimental, so we use Roborazzi, which is stable and runs on Robolectric, already needed
   for the behaviour tests.
 - `testing-setup` and the architecture page propose Hilt. One screen does not need it.
-- `testing-setup` proposes UI Automator or the Compose rule for tests of the whole app. `:device-tests` finds the controls by itself, needs the layers of the windows for that, and must not be linked to the app.
+- `testing-setup` proposes UI Automator or the Compose rule for tests of the whole app. `:device-tests` needs only what Android provides, and must not be linked to the app.
 - `testing-setup` proposes JaCoCo. Coverage can be added when there is logic to measure.
 - `adaptive` requires Navigation 3. The app has one screen and few pages on top of it, so one enum and
   Navigation Event for the back gesture are enough, and the panes of a large window are places in one custom layout.
