@@ -143,3 +143,40 @@ number pi min(90 min, 2 h) in min | 90π min
 round(atan(1) * 45 deg) | 45π/4°
 2 h 30 min / (from 9 to 17:30) | 5/17
 (from 9 to 17) / 3 days | 1/9
+1 oz in lb | 1/16 lb
+5 oz in lb | 5/16 lb
+9 oz in lb | 9/16 lb
+11 oz in lb | 11/16 lb
+13 oz in lb | 13/16 lb
+15 oz in lb | 15/16 lb
+8 oz in lb | -
+24 oz in lb | -
+3 in in ft | 1/4 ft
+-9 in in ft | −3/4 ft
+6 in in ft | -
+18 in in ft | -
+45 min in h | 3/4 h
+7.5 min in h | 1/8 h
+12 min in h | -
+3 min in h | -
+36 s in h | -
+21 min in h | -
+90 min in h | -
+2 tbsp in cups | 1/8 cups
+6 fl oz in cups | 3/4 cups
+4 fl oz in cups | -
+3/8 + 1/4 | 5/8
+2^-4 | 1/16
+1 - 1/4 | 3/4
+1 - 1/2 | -
+1 + 1/2 | -
+1 + 9/32 | -
+1/4 | -
+5/16 lb in lb | -
+5 + 2/3 + 1 | -
+1 - 11/36 | -
+1 usd - $1/4 | 3/4 USD
+1 usd + $1/2 | -
+1 usd - $1/2 | -
+4 usd + $1/2 | -
+1 usd + $2 | -

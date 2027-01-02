@@ -139,11 +139,26 @@ impl Answer {
             .clone()
     }
 
-    fn exact(&mut self, source: &Scalar, node: &Node, unit: &[Factor], symbol: &str) {
-        if self.rounded_at.is_none() {
+    /// A rounded number needs its exact form. Below a complete decimal, a
+    /// fraction is worth a line only if it is shorter than the decimal
+    /// without the zeros at its end.
+    fn exact(
+        &mut self,
+        source: &Scalar,
+        shown: &WrittenNumber,
+        node: &Node,
+        unit: &[Factor],
+        symbol: &str,
+    ) {
+        let complete = self.rounded_at.is_none();
+        if complete && shown.value.is_integer() {
             return;
         }
         if let Some(form) = source.exact_form() {
+            let decimal = shown.plain.trim_end_matches('0');
+            if complete && form.text.chars().count() >= decimal.chars().count() {
+                return;
+            }
             let mut symbols = vec![];
             if collect(node, unit, self.kind == Kind::Percent, &mut symbols).is_some() {
                 symbols.retain(|s| s != "1");
@@ -447,12 +462,12 @@ impl<'a> Render<'a> {
             let n = self.numbers.write(shown, Precision::Plain, step);
             (n, sign.to_owned())
         };
-        let mut a = Answer::new(kind, n.text);
+        let mut a = Answer::new(kind, n.text.clone());
         a.unit(symbol.clone(), (!unit.is_empty()).then(|| key(unit)));
         a.rounded_at = value.rounded(&n.value).then_some(0);
         a.copy(Way::Number, n.plain.clone());
         if main {
-            a.exact(value, self.tree, unit, &symbol);
+            a.exact(value, &n, self.tree, unit, &symbol);
         }
         a.copy(Way::WithUnits, amount(&n.plain, &symbol));
         a.formatted();
