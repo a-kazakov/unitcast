@@ -12,7 +12,8 @@ remove() {
     adb uninstall "$package.test" || true
 } > /dev/null 2>&1
 trap 'remove; rm -f "$output"' EXIT
-remove
+# The device of ci is new, and its package manager is slow at first.
+[[ ${CI:-} ]] || remove
 adb install debug/app-debug.apk
 adb install androidTest/debug/app-debug-androidTest.apk
 echo "Installed after ${SECONDS}s"
