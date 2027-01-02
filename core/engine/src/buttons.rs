@@ -301,12 +301,12 @@ impl Engine {
         // Only the converter knows which reciprocal destinations apply.
         // Fill remaining space with direct conversions of the same dimension,
         // including named amounts with an empty physical dimension.
+        let source = amount.source.as_ref().map(|_| amount.unit());
         let extra = self.starters(q, p).into_iter().filter(|key| {
-            self.catalog
-                .expression(key)
-                .and_then(|u| self.catalog.dimension(&u))
-                .as_ref()
-                == Some(&amount.dimension)
+            self.catalog.expression(key).is_some_and(|u| {
+                self.catalog.dimension(&u).as_ref() == Some(&amount.dimension)
+                    && unitcast_converter::may_suggest(&self.catalog, source.as_deref(), &u)
+            })
         });
         keys.chain(extra)
             .filter(|key| seen.insert(key.clone()))
