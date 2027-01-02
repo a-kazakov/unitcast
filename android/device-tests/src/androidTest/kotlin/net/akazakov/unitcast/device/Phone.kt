@@ -43,13 +43,15 @@ internal object Phone {
     }
 
     /**
-     * The app as it is after the installation. Up to a second after `pm clear`, Android removes the old task and can
-     * end the new process with it. Only another `pm clear` helps then, so this repeats both until the app is there.
+     * The app as it is after the installation. Android removes the old task up to a second after `pm clear`. If the app
+     * starts before that, Android ends the new process together with the old task: at once, or only when another app
+     * covers it, such as a browser, which looks like a crash. If the app does not come up, this repeats everything.
      */
     fun openAnew(): Screen {
         val isOpen = generateSequence {
             run("am start -n ${instrumentation.context.packageName}/${Background::class.java.name}")
             run("pm clear $APP")
+            awaitNoTask()
             Look.restore()
             start(SETTLE_MILLIS)
         }.take(STARTS).any { it }
@@ -61,6 +63,13 @@ internal object Phone {
         }
         log.takeEnd()
         return first
+    }
+
+    private fun awaitNoTask() {
+        val end = SystemClock.uptimeMillis() + SETTLE_MILLIS
+        while (TASK in run("dumpsys activity activities") && SystemClock.uptimeMillis() < end) {
+            SystemClock.sleep(PAUSE_MILLIS)
+        }
     }
 
     fun process(): String = run("pidof $APP")
@@ -166,6 +175,9 @@ internal object Phone {
             instrumentation.runOnMainSync { clipboard.clearPrimaryClip() }
         }
     }
+
+    /** A task of the app in the list of Android. Newer versions write the user id of the app before its name. */
+    private val TASK = Regex("""\bA=(\d+:)?${Regex.escape(APP)}[ }]""")
 
     private const val TAP_MILLIS = 50L
     private const val LONGER_MILLIS = 200L
