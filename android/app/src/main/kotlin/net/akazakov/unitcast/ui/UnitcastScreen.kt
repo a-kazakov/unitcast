@@ -205,20 +205,18 @@ private fun MainScreen(
     Surface(modifier.fillMaxSize().guardedBy(guard)) {
         ScreenLayout(
             field = { style, isCompact ->
-                PlainCopies {
-                    QueryField(
-                        field,
-                        shown.problem,
-                        style,
-                        isCompact,
-                        guard,
-                        actions.onDone,
-                        actions.onClear,
-                        onHistoryClick,
-                        onSettingsClick,
-                        Modifier.focusRequester(focus),
-                    )
-                }
+                QueryField(
+                    field,
+                    shown.problem,
+                    style,
+                    isCompact,
+                    guard,
+                    actions.onDone,
+                    actions.onClear,
+                    onHistoryClick,
+                    onSettingsClick,
+                    Modifier.focusRequester(focus),
+                )
             },
             parsed = { ParsedLineText(shown, guard, actions.onPick) },
             answers = { isAlone -> Answers(shown, copy, isAlone) },

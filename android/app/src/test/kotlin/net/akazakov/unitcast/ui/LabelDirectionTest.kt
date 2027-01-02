@@ -4,6 +4,7 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.SemanticsNodeInteraction
+import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.v2.createComposeRule
@@ -11,6 +12,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextInputSelection
+import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.style.ResolvedTextDirection
@@ -50,13 +52,30 @@ class LabelDirectionTest {
     }
 
     @Test
-    fun `the field shows the words in the order of an example, and keeps the text as it was typed`() {
+    fun `the field shows exactly what was typed`() {
         val query = "5 ft 4 in + 8 cm إلى ft+in"
         screen.show(null, 340)
         rule.onNodeWithTag(Tags.FIELD).performTextInput(query)
-        assertEquals("ft+in ${"إلى".reversed()} cm 8 + in 4 ft 5", charactersOf(rule.onNodeWithTag(Tags.FIELD)))
+        rule.onNodeWithTag(Tags.FIELD).assertTextEquals(query)
         assertEquals(query, screen.field.text.toString())
         assertEquals(TextRange(query.length), screen.field.selection)
+    }
+
+    @Test
+    @Config(qualifiers = "ar-ldrtl-w411dp-h915dp-mdpi")
+    fun `the first letter in the field gives the direction`() {
+        screen.show(null, 340)
+        val field = rule.onNodeWithTag(Tags.FIELD)
+        listOf(
+            "5 km إلى m" to ResolvedTextDirection.Ltr,
+            "200 - 10" to ResolvedTextDirection.Ltr,
+            "5 أمتار إلى km" to ResolvedTextDirection.Rtl,
+        ).forEach { (query, direction) ->
+            field.performTextReplacement(query)
+            val layouts = mutableListOf<TextLayoutResult>()
+            field.performSemanticsAction(SemanticsActions.GetTextLayoutResult) { assertTrue(it(layouts)) }
+            assertEquals(query, direction, layouts.single().getParagraphDirection(0))
+        }
     }
 
     @Test
