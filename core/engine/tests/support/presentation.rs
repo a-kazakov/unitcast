@@ -7,9 +7,9 @@
 use super::*;
 use crate::render::{Render, printed_factors};
 use unitcast_converter::Preferences;
-use unitcast_evaluator::{Amount, Evaluation, Evaluator};
+use unitcast_evaluator::{Amount, Evaluation, Evaluator, Source};
 use unitcast_number::{Scalar, decimal, integer};
-use unitcast_parser::{Expr, Node, Target, UnitPlace};
+use unitcast_parser::{Expr, Node, Target, Tree, UnitPlace};
 
 fn fixture() -> (Engine, Request) {
     let reader = Engine::new(vec!["en".into()], "en").unwrap();
@@ -130,9 +130,8 @@ fn requested_quantities_and_split_units_are_single_answers() {
         let (count, key) = query.split_once(' ').unwrap();
         let unit = catalog.expression(key).unwrap();
         let number = decimal(count).unwrap();
-        let tree = Node::number(number.clone(), Span::default());
-        let render = Render::new(&engine, &req, &tree, &[]);
-        let source = Target::Unit(printed_factors(&unit));
+        let mut tree = Tree::from(Node::number(number.clone(), Span::default()));
+        let source = printed_factors(&unit);
         let split = key == "inch";
         let target = if split {
             Target::Units(
@@ -141,13 +140,14 @@ fn requested_quantities_and_split_units_are_single_answers() {
                     .into(),
             )
         } else {
-            source.clone()
+            Target::Unit(source.clone())
         };
+        tree.target = Some(target);
+        let render = Render::new(&engine, &req, &tree, &[]);
         let amount = Amount {
             value: (number * eval.conversion.factor_of(&unit).unwrap()).into(),
             dimension: catalog.dimension(&unit).unwrap(),
-            source: Some(source),
-            target: Some(target),
+            source: Some(Source::Units(source)),
             is_written: true,
             parts: vec![],
         };
@@ -177,12 +177,13 @@ fn single_numbers_infinity_and_polar_forms() {
         engine.parser.data.zones.name_of(&req.zone),
         req.zones.as_ref(),
     );
-    let tree = Node::number(integer(1), Span::default());
-    let render = Render::new(&engine, &req, &tree, &[]);
     let answers =
-        |value: Scalar, source: Option<Target>, target: Option<Target>, favorites: &[&str]| {
+        |value: Scalar, source: Option<Source>, target: Option<Target>, favorites: &[&str]| {
+            let mut tree = Tree::from(Node::number(integer(1), Span::default()));
+            tree.target = target;
+            let render = Render::new(&engine, &req, &tree, &[]);
             let dimension = match &source {
-                Some(Target::Unit(expr)) => catalog
+                Some(Source::Units(expr)) => catalog
                     .dimension(&unitcast_evaluator::factors(expr))
                     .unwrap(),
                 _ => Default::default(),
@@ -199,7 +200,6 @@ fn single_numbers_infinity_and_polar_forms() {
                 value,
                 dimension,
                 source,
-                target,
                 is_written: false,
                 parts: vec![],
             };
@@ -210,28 +210,32 @@ fn single_numbers_infinity_and_polar_forms() {
     for (source, target, kind, text) in [
         (None, None, Kind::Number, "0.25"),
         (None, Some(Target::Percent), Kind::Percent, "25%"),
-        (Some(Target::Percent), None, Kind::Percent, "25%"),
+        (Some(Source::Percent), None, Kind::Percent, "25%"),
         (None, Some(Target::NumberBase(16)), Kind::Digits, "0.4"),
     ] {
         let rows = answers(decimal("0.25").unwrap().into(), source, target, &[]);
         assert_eq!(rows.len(), 1);
         assert_eq!((rows[0].kind, rows[0].text.as_str()), (kind, text));
     }
-    let unit = |key: &str| Target::Unit(printed_factors(&catalog.expression(key).unwrap()));
+    let unit = |key: &str| printed_factors(&catalog.expression(key).unwrap());
     for (key, expected) in [
         ("kilometer/hour", "kilometer/hour"),
         ("gigabyte*second/megabit", "second"),
     ] {
-        let rows = answers(Scalar::infinity(false), Some(unit(key)), None, &[]);
+        let rows = answers(
+            Scalar::infinity(false),
+            Some(Source::Units(unit(key))),
+            None,
+            &[],
+        );
         assert_eq!(rows.len(), 1);
         assert_eq!(rows[0].number, "∞");
         assert_eq!(rows[0].key.as_deref(), Some(expected));
     }
-    // An explicit conversion sets the evaluated source to the destination.
     let rows = answers(
         Scalar::infinity(false),
-        Some(unit("fahrenheit")),
-        Some(unit("fahrenheit")),
+        Some(Source::Units(unit("fahrenheit"))),
+        Some(Target::Unit(unit("fahrenheit"))),
         &[],
     );
     assert_eq!(rows.len(), 1);
@@ -282,7 +286,7 @@ fn clock_answers(
         } else {
             tree
         };
-        Render::new(engine, req, &node, &[])
+        Render::new(engine, req, &node.into(), &[])
             .dates(date, &eval)
             .unwrap()
     } else {
@@ -290,14 +294,16 @@ fn clock_answers(
         let at = local
             .to_zoned_datetime(req.zones.resolve(id).unwrap())
             .unwrap();
+        let is_unix = matches!(target, Some(Written::Unix));
         let kind = match (written, target) {
-            (_, Some(Written::Unix)) => Expr::Convert(Box::new(tree), Target::Timestamp, false),
-            (_, Some(_)) => Expr::AtZone(Box::new(tree), zone.clone()),
+            (_, Some(Written::Place | Written::Date)) => Expr::AtZone(Box::new(tree), zone.clone()),
             (Some(Written::Unix), _) => Expr::Timestamp(Box::new(tree)),
             (Some(_), _) => Expr::Moment(local, zone.clone()),
             _ => tree.kind,
         };
-        Render::new(engine, req, &Node::new(kind, Span::default()), &[])
+        let mut tree = Tree::from(Node::new(kind, Span::default()));
+        tree.target = is_unix.then_some(Target::Timestamp);
+        Render::new(engine, req, &tree, &[])
             .moments(&unitcast_evaluator::PointInTime { at, zone }, &eval)
             .unwrap()
     };

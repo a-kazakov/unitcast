@@ -2,7 +2,7 @@
 use super::{World, batches, rows, support};
 use unitcast_catalog::language_codes;
 use unitcast_number::integer;
-use unitcast_parser::{Expr, Operator};
+use unitcast_parser::{Expr, Operator, Tree};
 
 fn check(world: &World, code: &str, text: &str, failures: &mut Vec<String>) -> usize {
     let eval = world.eval();
@@ -10,12 +10,12 @@ fn check(world: &World, code: &str, text: &str, failures: &mut Vec<String>) -> u
     let wrapped = world.parse(&format!("({text}) / 2"));
     // Dates, temperatures and other quantities can forbid division.
     let Ok(outer) = wrapped else { return 0 };
-    if eval.evaluate(&outer.tree).is_err() {
+    if eval.evaluate(&outer.tree.value).is_err() {
         return 0;
     }
     let Some(original) = original
         .ok()
-        .filter(|parsed| eval.evaluate(&parsed.tree).is_ok())
+        .filter(|parsed| eval.evaluate(&parsed.tree.value).is_ok())
     else {
         failures.push(format!(
             "{code} {text} failed alone, grouped as {}",
@@ -23,18 +23,19 @@ fn check(world: &World, code: &str, text: &str, failures: &mut Vec<String>) -> u
         ));
         return 0;
     };
-    if let Expr::Binary(Operator::Divide, inner, divisor) = &outer.tree.kind
+    let original = original.tree;
+    if let Some(Expr::Binary(Operator::Divide, inner, divisor)) = outer.tree.calculation()
         && matches!(&divisor.kind, Expr::Number(n, _) if n == &integer(2))
         && eval
             .with_lengths(inner)
-            .same_meaning(&eval.with_lengths(&original.tree))
-        && world.print(inner, true) == world.print(&original.tree, true)
+            .same_meaning(&eval.with_lengths(&original.value))
+        && world.print(&Tree::from(*inner.clone()), true) == world.print(&original, true)
     {
         return 1;
     }
     failures.push(format!(
         "{code} {text}: {} became {}",
-        world.print(&original.tree, true),
+        world.print(&original, true),
         world.print(&outer.tree, true)
     ));
     0
@@ -77,7 +78,8 @@ fn every_answer_keeps_its_reading_inside_a_quotient() {
         failures.len(),
         failures.join("\n")
     );
-    // Rejecting every group cannot satisfy this test. Count only successful
+    // A group cannot contain a query with a target, and rejecting
+    // every other group cannot satisfy this test. Count only successful
     // divisions whose left operand retained the complete original reading.
-    assert!(count >= 6000, "only {count} comparisons");
+    assert!(count >= 3800, "only {count} comparisons");
 }

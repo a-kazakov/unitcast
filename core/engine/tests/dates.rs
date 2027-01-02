@@ -76,7 +76,7 @@ fn each_calendar_uses_the_same_interval_rule() {
         };
         let p = Parser::new(data, unitcast_rules::rules()).unwrap();
         let pair = p.parse(&query).ok().and_then(|parsed| {
-            if let Expr::Binary(Operator::Subtract, left, right) = parsed.tree.kind
+            if let Expr::Binary(Operator::Subtract, left, right) = parsed.tree.value.kind
                 && let (Expr::Date(a), Expr::Date(b)) = (left.kind, right.kind)
             {
                 return Some((a, b));
@@ -480,21 +480,6 @@ fn a_relative_phrase_uses_the_written_day_and_time() {
 }
 
 #[test]
-fn a_duration_target_can_be_marked_by_the_unit_itself_inside_parentheses() {
-    let r = request("en");
-    let e = engine(&["tr"], "en");
-    for source in [
-        "1:30 kaç dakika",
-        "19:30 kaç saat kaldı",
-        "09:00-17:00 kaç saat var",
-    ] {
-        let direct = e.answer(source, &r).parsed.unwrap().text;
-        let nested = e.answer(&format!("({source}) / 2"), &r);
-        assert!(nested.parsed.unwrap().text.contains(&direct), "{source}");
-    }
-}
-
-#[test]
 fn a_wait_needs_a_time_of_day_but_a_duration_can_exceed_twenty_four_hours() {
     let r = request("en");
     for (code, text, duration) in [
@@ -723,21 +708,12 @@ fn an_explicit_clock_can_anchor_a_relative_duration() {
 fn grouped_ranges_keep_their_complete_opening_phrase() {
     let e = engine(&["fil"], "en");
     let settings = request("fil");
-    for (query, expected) in [
-        (
-            "mula Enero 1 hanggang Marso 15",
-            "March 15, 2027 − January 1, 2027",
-        ),
-        (
-            "ilang araw mula Enero 1 hanggang Marso 15",
-            "March 15, 2027 − January 1, 2027 → days",
-        ),
-    ] {
-        let plain = e.answer(query, &settings);
-        assert_eq!(plain.parsed.unwrap().text, expected);
-        let half = e.answer(&format!("({query}) / 2"), &settings);
-        assert_eq!(half.parsed.unwrap().text, format!("({expected}) ÷ 2"));
-    }
+    let query = "mula Enero 1 hanggang Marso 15";
+    let expected = "March 15, 2027 − January 1, 2027";
+    let plain = e.answer(query, &settings);
+    assert_eq!(plain.parsed.unwrap().text, expected);
+    let half = e.answer(&format!("({query}) / 2"), &settings);
+    assert_eq!(half.parsed.unwrap().text, format!("({expected}) ÷ 2"));
 }
 
 #[test]
@@ -958,23 +934,6 @@ fn today_has_a_separate_answer_for_each_city_with_the_same_name() {
         let response = e.answer(text, &r);
         let labels: Vec<_> = response.answers.iter().map(|a| a.label.as_str()).collect();
         assert_eq!(labels, days, "{text}");
-    }
-}
-
-#[test]
-fn a_divisor_after_a_grouped_countdown_applies_to_the_time_left() {
-    let e = engine(&["az"], "en");
-    let r = request("en");
-    for inner in [
-        "19:30-a neçə saat qalıb",
-        "19:30-a qədər nece saat qalıb",
-        "19:30 neçə saat qalıb",
-    ] {
-        let text = format!("({inner}) / 2");
-        let a = e.answer(&text, &r);
-        let bare = e.answer(inner, &r).parsed.unwrap();
-        assert_eq!(a.parsed.unwrap().text, format!("({}) ÷ 2", bare.text));
-        assert_eq!(a.answers[0].text, "10.95 h", "{text}");
     }
 }
 
@@ -1510,18 +1469,8 @@ fn composed_clock_endpoints_keep_their_calendar_and_source() {
             "3 pm + (Jan 4 + 1 day) Tokyo to UTC",
             "3 pm + (Jan 5) Tokyo to UTC",
         ),
-        (
-            "(3 pm to time) Jan 5 Tokyo to UTC",
-            "3 pm Jan 5 Tokyo to UTC",
-        ),
         ("1 to 5 pm Pacific", "1 pm to 5 pm Pacific"),
         ("5 pm Pacific to 8", "5 pm Pacific to 8 pm"),
-        ("1 to (5 pm to time)", "1 pm to 5 pm"),
-        ("(5 pm to time) to 8", "5 pm to 8 pm"),
-        ("(17:00 to time) to 8", "17:00 to 8"),
-        ("1 to (now in Tokyo to time)", "1 pm to 2:36 pm"),
-        ("1 to (now to time) Pacific", "1 pm to 9:36 pm Pacific"),
-        ("from now to (10 pm to time)", "from now to 10 pm"),
         ("from now to midnight", "time until midnight"),
         ("from tomorrow to 3 pm", "from tomorrow at midnight to 3 pm"),
         (
@@ -1544,14 +1493,6 @@ fn composed_clock_endpoints_keep_their_calendar_and_source() {
             "Jan 5 + (today in UTC - today in Tokyo) to UTC",
             "Jan 5 to UTC",
         ),
-        ("9 pm to (3 am to time)", "9 pm to 3 am"),
-        ("9 am - (5 pm to time)", "9 am - 5 pm"),
-        ("9 pm to (now in Tokyo to time)", "9 pm to 2:36 pm"),
-        ("9 am - (now to time)", "9 am - 9:36 pm"),
-        (
-            "(now to time) Jan 5 Tokyo to UTC",
-            "9:36 pm Jan 5 Tokyo to UTC",
-        ),
         ("time until 3 pm + 1 month", "time until 3 pm"),
         ("3 pm Wednesday at time zone UTC", "tomorrow 3 pm to UTC"),
         ("3 pm December 30 at time zone UTC", "tomorrow 3 pm to UTC"),
@@ -1564,7 +1505,6 @@ fn composed_clock_endpoints_keep_their_calendar_and_source() {
         ("local time tomorrow + 1 hour", "now + 1 day + 1 hour"),
         ("time until Jan 5 d+h", "time until Jan 5 in h+d"),
         ("time until midnight - 3 hours", "time until 9 pm"),
-        ("time until (3 pm to time)", "time until 3 pm"),
         ("(today + 3 days) 15:00", "(today + 3 days) at 15:00"),
         ("3 days ago 3 pm", "3 days ago at 3 pm"),
         ("local time tomorrow", "now + 1 day"),
@@ -1602,13 +1542,11 @@ fn composed_clock_endpoints_keep_their_calendar_and_source() {
         let line = shifted.parsed.unwrap().text;
         assert_eq!(e.answer(&line, &r).answers[0].text, "48 h", "{line}");
     }
-    for clock in ["3 pm", "(3 pm to time)", "(now to time)"] {
-        let query = format!("Dec 31 3 pm to ({clock} Jan 1 Pacific)");
-        let result = e.answer(&query, &r);
-        assert_eq!(result.answers[0].text, "24 h", "{query}");
-        let line = result.parsed.unwrap().text;
-        assert_eq!(e.answer(&line, &r).answers[0].text, "24 h", "{line}");
-    }
+    let query = "Dec 31 3 pm to (3 pm Jan 1 Pacific)";
+    let result = e.answer(query, &r);
+    assert_eq!(result.answers[0].text, "24 h", "{query}");
+    let line = result.parsed.unwrap().text;
+    assert_eq!(e.answer(&line, &r).answers[0].text, "24 h", "{line}");
     r.now = "2026-12-30T08:30:00Z".parse().unwrap();
     let early = e.answer("time until 11 pm + 2 hours", &r);
     assert_eq!(early.answers[0].text, "30 min");
@@ -1638,10 +1576,6 @@ fn each_destination_supplies_its_own_endpoint() {
         "time until tomorrow in Birmingham",
         "from (today in Birmingham at noon) to midnight",
         "today in Birmingham + 1 hour",
-        "9 pm to (now in Birmingham to time)",
-        "from now to (now in Birmingham to time)",
-        "1 am to (now in Birmingham to time)",
-        "(now in Birmingham to time) to 2 am",
     ] {
         let response = e.answer(q, &r);
         assert!(

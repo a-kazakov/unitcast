@@ -149,6 +149,14 @@ pub fn parser_violations(raw: &str) -> Vec<String> {
     found
 }
 
+/// The form of an answer, known only beside a complete expression.
+pub fn names_target(raw: &str) -> bool {
+    let code = Source::read(raw).code;
+    Regex::new(r"\b(?:Target|Tree)\b|\bunitcast_parser\s*::\s*\*")
+        .unwrap()
+        .is_match(&code)
+}
+
 pub fn rule_leak(raw: &str) -> bool {
     let code = Source::read(raw).code;
     Regex::new(concat!(

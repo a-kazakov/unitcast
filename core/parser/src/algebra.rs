@@ -49,7 +49,6 @@ pub(crate) struct Value {
     pub node: Box<Node>,
     pub shape: Shape,
     pub units: Vec<UnitFactor>,
-    pub reciprocal: bool,
     pub decimal: bool,
     pub article: Option<Article>,
     pub grouped: bool,
@@ -66,6 +65,25 @@ pub(crate) struct Value {
     pub explicit_half: bool,
     pub year_inferred: bool,
 }
+/// What the start symbol reads: a value and the requested form.
+#[derive(Debug)]
+pub(crate) struct Request {
+    pub value: Value,
+    pub target: Option<Target>,
+    /// The shape of the answer. A reciprocal target does not have that of the value.
+    pub shape: Shape,
+    pub span: Span,
+}
+impl From<Value> for Request {
+    fn from(value: Value) -> Self {
+        Self {
+            span: value.span(),
+            shape: value.shape.clone(),
+            target: None,
+            value,
+        }
+    }
+}
 pub(crate) fn error(reason: Reason, span: Span) -> ParseError {
     ParseError { reason, span }
 }
@@ -78,7 +96,6 @@ impl Value {
             node: Box::new(Node::new(kind, span)),
             shape,
             units: vec![],
-            reciprocal: false,
             decimal: false,
             article: None,
             grouped: false,
@@ -593,7 +610,17 @@ impl Reader<'_> {
             }
         }
         if value.kind() == Kind::Angle {
-            return self.convert(value, Target::Unit(units), span);
+            let shape = self.parser.shape(&units);
+            let [unit] = units.as_slice() else {
+                return Err(incompatible(span));
+            };
+            if !shape.stated_angle() || !count.is_one() {
+                return Err(incompatible(span));
+            }
+            let unit = unit.clone();
+            value.units = units;
+            value.shape = Shape::of(Kind::Angle);
+            return value.wrap(|n| Expr::Angle(n, unit, false), span);
         }
         if !value.plain() || value.moment() {
             return Err(incompatible(span));
@@ -908,13 +935,6 @@ impl Reader<'_> {
             return Err(incompatible(span));
         }
         let operator = match action {
-            Share | ReverseShare => {
-                if action == ReverseShare {
-                    std::mem::swap(&mut left, &mut right);
-                }
-                let ratio = self.binary(Operator::Divide, left, right)?;
-                return self.convert(ratio, Target::Percent, span);
-            }
             Skip => return Err(error(Reason::MissingOperator, right.span())),
             Reject => return Err(incompatible(span)),
             Add => Operator::Add,

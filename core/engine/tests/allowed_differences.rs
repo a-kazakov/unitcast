@@ -16,7 +16,7 @@ const FINDINGS: &[(&str, usize)] = &[
     ("ENGINE-5", 102),
     ("ENGINE-9", 4),
     ("ENGINE-10", 3),
-    ("ENGINE-18", 396),
+    ("ENGINE-18", 359),
     ("ENGINE-33", 204),
     ("GUARD-1", 4),
     ("GUARD-2", 9),

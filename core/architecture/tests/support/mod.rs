@@ -7,7 +7,7 @@ use std::{
 };
 mod syntax;
 mod vocabulary;
-pub use syntax::{parser_violations, rule_leak, word_branch};
+pub use syntax::{names_target, parser_violations, rule_leak, word_branch};
 pub use vocabulary::Forbidden;
 
 type Graph = BTreeMap<String, BTreeSet<String>>;

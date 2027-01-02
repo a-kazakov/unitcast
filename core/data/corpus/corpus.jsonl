@@ -3335,8 +3335,6 @@
 {"id": "98-176", "domain": "functions", "query": "var(1)", "expect": "error", "error": "out_of_domain", "note": "function"}
 {"id": "98-177", "domain": "functions", "query": "factorial(-1)", "expect": "error", "error": "out_of_domain", "note": "function"}
 {"id": "98-178", "domain": "functions", "query": "factorial(2.5)", "expect": "error", "error": "out_of_domain", "note": "function"}
-{"id": "98-179", "domain": "functions", "query": "floor(atan(1) in deg)", "expect": "ok", "parsed": "floor(atan(1) → degrees)", "value": "45", "unit": "°", "note": "exactly 45"}
-{"id": "98-180", "domain": "functions", "query": "(asin(0.5) in deg) + 1", "expect": "ok", "parsed": "(asin(0.5) → degrees) + 1", "value": "31", "unit": "", "note": "the unit that the query names"}
 {"id": "98-181", "domain": "functions", "query": "sinh(5 kg)", "expect": "error", "error": "incompatible_units", "note": "function"}
 {"id": "98-182", "domain": "functions", "query": "log(8, 2, 2)", "expect": "error", "error": "syntax", "note": "function"}
 {"id": "98-183", "domain": "functions", "query": "hypot(3 m, 4 kg)", "expect": "error", "error": "incompatible_units", "note": "function"}
@@ -3376,7 +3374,7 @@
 {"id": "98-217", "domain": "functions", "query": "ln 10 kg", "expect": "error", "error": "incompatible_units", "note": "function"}
 {"id": "98-218", "domain": "functions", "query": "2 sqrt 16", "expect": "ok", "parsed": "2 × sqrt(16)", "value": "8", "unit": "", "note": "a number directly before a function multiplies it"}
 {"id": "98-219", "domain": "functions", "query": "atan(10) → degrees", "expect": "ok", "parsed": "atan(10) → degrees", "value": "84.2894068625004", "unit": "°", "note": "no assumption, so the line says nothing about radians"}
-{"id": "98-220", "domain": "functions", "query": "atan(10) deg", "expect": "ok", "parsed": "atan(10) → degrees", "value": "84.2894068625004", "unit": "°", "note": "function"}
+{"id": "98-220", "domain": "functions", "query": "atan(10) deg", "expect": "ok", "parsed": "atan(10) degrees", "value": "84.2894068625004", "unit": "°", "note": "function"}
 {"id": "98-221", "domain": "functions", "query": "atan(10) in rad", "expect": "ok", "parsed": "atan(10) → radians", "value": "1.47112767430373", "unit": "rad", "note": "function"}
 {"id": "98-222", "domain": "functions", "query": "atan(1) + 10 deg", "expect": "ok", "parsed": "atan(1) + 10 degrees", "value": "55", "unit": "°", "note": "an angle and an angle"}
 {"id": "98-223", "domain": "functions", "query": "90 deg - atan(1)", "expect": "ok", "parsed": "90 degrees − atan(1)", "value": "45", "unit": "°", "note": "function"}
@@ -3394,20 +3392,18 @@
 {"id": "98-235", "domain": "functions", "query": "360 deg / acos(0.5)", "expect": "ok", "parsed": "360 degrees ÷ acos(0.5)", "value": "6", "unit": "", "note": "function"}
 {"id": "98-236", "domain": "functions", "query": "atan(1) / 2 s in rad/s", "expect": "ok", "parsed": "atan(1) ÷ 2 seconds → radians/second", "value": "0.392699081698724", "unit": "rad/s", "note": "function"}
 {"id": "98-237", "domain": "functions", "query": "atan(1)/s in rad/s", "expect": "ok", "parsed": "atan(1)/second → radians/second", "value": "0.785398163397448", "unit": "rad/s", "note": "function"}
-{"id": "98-238", "domain": "functions", "query": "asin(0.5) + 1", "expect": "ok", "parsed": "(asin(0.5) → radians) + 1", "value": "1.5235987755983", "unit": "", "note": "a plain number, so the line says radians"}
-{"id": "98-239", "domain": "functions", "query": "asin(0.5) * 180 / pi", "expect": "ok", "parsed": "(asin(0.5) → radians) × 180 ÷ pi", "value": "30", "unit": "", "note": "a plain number, so the line says radians"}
-{"id": "98-240", "domain": "functions", "query": "180 / pi * asin(0.5)", "expect": "ok", "parsed": "180 ÷ pi × (asin(0.5) → radians)", "value": "30", "unit": "", "note": "a plain number, so the line says radians"}
-{"id": "98-241", "domain": "functions", "query": "asin(0.5) * 360 / tau", "expect": "ok", "parsed": "(asin(0.5) → radians) × 360 ÷ tau", "value": "30", "unit": "", "note": "a plain number, so the line says radians"}
-{"id": "98-242", "domain": "functions", "query": "acos(-1) / pi", "expect": "ok", "parsed": "(acos(−1) → radians) ÷ pi", "value": "1", "unit": "", "note": "a plain number, so the line says radians"}
-{"id": "98-243", "domain": "functions", "query": "atan(1)^2", "expect": "ok", "parsed": "(atan(1) → radians)^2", "value": "0.616850275068085", "unit": "", "note": "a plain number, so the line says radians"}
-{"id": "98-244", "domain": "functions", "query": "ln(atan(1))", "expect": "ok", "parsed": "ln(atan(1) → radians)", "value": "-0.24156447527049", "unit": "", "note": "a plain number, so the line says radians"}
-{"id": "98-245", "domain": "functions", "query": "1 / atan(1)", "expect": "ok", "parsed": "1 ÷ (atan(1) → radians)", "value": "1.27323954473516", "unit": "", "note": "a plain number, so the line says radians"}
-{"id": "98-246", "domain": "functions", "query": "pi - atan(1) * 2", "expect": "ok", "parsed": "pi − (atan(1) → radians) × 2", "value": "1.5707963267949", "unit": "", "note": "a plain number, so the line says radians"}
+{"id": "98-238", "domain": "functions", "query": "asin(0.5) + 1", "expect": "ok", "parsed": "asin(0.5) radians + 1", "value": "1.5235987755983", "unit": "", "note": "a plain number, so the line says radians"}
+{"id": "98-239", "domain": "functions", "query": "asin(0.5) * 180 / pi", "expect": "ok", "parsed": "asin(0.5) radians × 180 ÷ pi", "value": "30", "unit": "", "note": "a plain number, so the line says radians"}
+{"id": "98-240", "domain": "functions", "query": "180 / pi * asin(0.5)", "expect": "ok", "parsed": "180 ÷ pi × asin(0.5) radians", "value": "30", "unit": "", "note": "a plain number, so the line says radians"}
+{"id": "98-241", "domain": "functions", "query": "asin(0.5) * 360 / tau", "expect": "ok", "parsed": "asin(0.5) radians × 360 ÷ tau", "value": "30", "unit": "", "note": "a plain number, so the line says radians"}
+{"id": "98-242", "domain": "functions", "query": "acos(-1) / pi", "expect": "ok", "parsed": "acos(−1) radians ÷ pi", "value": "1", "unit": "", "note": "a plain number, so the line says radians"}
+{"id": "98-243", "domain": "functions", "query": "atan(1)^2", "expect": "ok", "parsed": "(atan(1) radians)^2", "value": "0.616850275068085", "unit": "", "note": "a plain number, so the line says radians"}
+{"id": "98-244", "domain": "functions", "query": "ln(atan(1))", "expect": "ok", "parsed": "ln(atan(1) radians)", "value": "-0.24156447527049", "unit": "", "note": "a plain number, so the line says radians"}
+{"id": "98-245", "domain": "functions", "query": "1 / atan(1)", "expect": "ok", "parsed": "1 ÷ atan(1) radians", "value": "1.27323954473516", "unit": "", "note": "a plain number, so the line says radians"}
+{"id": "98-246", "domain": "functions", "query": "pi - atan(1) * 2", "expect": "ok", "parsed": "pi − atan(1) radians × 2", "value": "1.5707963267949", "unit": "", "note": "a plain number, so the line says radians"}
 {"id": "98-247", "domain": "functions", "query": "5 m * asin(0.5)", "expect": "ok", "parsed": "5 meters × asin(0.5)", "value": "2.61799387799149", "unit": "m", "note": "the same in every unit of angles"}
-{"id": "98-248", "domain": "functions", "query": "sin(asin(0.5) + 1)", "expect": "ok", "parsed": "sin(((asin(0.5) → radians) + 1) radians)", "value": "0.998886402325218", "unit": "", "note": "a plain number, so the line says radians"}
-{"id": "98-249", "domain": "functions", "query": "(asin(0.5) in rad) * 180 / pi", "expect": "ok", "parsed": "(asin(0.5) → radians) × 180 ÷ pi", "value": "30", "unit": "", "note": "the same if the query says it"}
-{"id": "98-250", "domain": "functions", "query": "sin(90 deg in rad)", "expect": "ok", "parsed": "sin(90 degrees → radians)", "value": "1", "unit": "", "note": "function"}
-{"id": "98-251", "domain": "functions", "query": "(90 deg in rad) / 2 s in rad/s", "expect": "ok", "parsed": "(90 degrees → radians) ÷ 2 seconds → radians/second", "value": "0.785398163397448", "unit": "rad/s", "note": "function"}
+{"id": "98-248", "domain": "functions", "query": "sin(asin(0.5) + 1)", "expect": "ok", "parsed": "sin((asin(0.5) radians + 1) radians)", "value": "0.998886402325218", "unit": "", "note": "a plain number, so the line says radians"}
+{"id": "98-250", "domain": "functions", "query": "sin(90 deg in rad)", "expect": "error", "error": "syntax", "note": "a target belongs to the whole query"}
 {"id": "98-252", "domain": "arc minutes and seconds", "query": "40deg21m3s", "expect": "ok", "parsed": "40 degrees + 21 arcminutes + 3 arcseconds", "value": "40.3508333333333", "unit": "°", "note": "minutes and seconds next to an angle are parts of it"}
 {"id": "98-253", "domain": "arc minutes and seconds", "query": "40deg + 21m + 3s", "expect": "ok", "parsed": "40 degrees + 21 arcminutes + 3 arcseconds", "value": "40.3508333333333", "unit": "°", "note": "minutes and seconds next to an angle are parts of it"}
 {"id": "98-254", "domain": "arc minutes and seconds", "query": "40 degrees 21 minutes 3 seconds", "expect": "ok", "parsed": "40 degrees + 21 arcminutes + 3 arcseconds", "value": "40.3508333333333", "unit": "°", "note": "minutes and seconds next to an angle are parts of it"}
@@ -3497,13 +3493,12 @@
 {"id": "98-339", "domain": "multiple factorials", "query": "(-3)!!", "expect": "error", "error": "out_of_domain", "note": "a negative number"}
 {"id": "98-340", "domain": "angles without a unit", "query": "acos(-1)/degree", "expect": "ok", "parsed": "acos(−1)/degree", "value": "180", "unit": "", "note": "a division by a unit is not a conversion"}
 {"id": "98-341", "domain": "angles without a unit", "query": "acos(-1) per degree", "expect": "ok", "parsed": "acos(−1)/degree", "value": "180", "unit": "", "note": "the same in words"}
-{"id": "98-342", "domain": "angles without a unit", "query": "round(atan(1))", "expect": "ok", "parsed": "round(atan(1) → radians)", "value": "1", "unit": "rad", "note": "the line shows the rounding unit"}
-{"id": "98-343", "domain": "angles without a unit", "query": "round(atan(1) + 45 deg)", "expect": "ok", "parsed": "round((atan(1) → degrees) + 45 degrees)", "value": "90", "unit": "deg", "note": "rounded in the unit of the written angle"}
-{"id": "98-344", "domain": "angles without a unit", "query": "atan(1) * (0.5 in %) + 1", "expect": "ok", "parsed": "(atan(1) → radians) × (0.5 → %) + 1", "value": "1.3926990816987241", "unit": "", "note": "a percentage is not an angle"}
+{"id": "98-342", "domain": "angles without a unit", "query": "round(atan(1))", "expect": "ok", "parsed": "round(atan(1) radians)", "value": "1", "unit": "rad", "note": "the line shows the rounding unit"}
+{"id": "98-343", "domain": "angles without a unit", "query": "round(atan(1) + 45 deg)", "expect": "ok", "parsed": "round(atan(1) degrees + 45 degrees)", "value": "90", "unit": "deg", "note": "rounded in the unit of the written angle"}
 {"id": "98-345", "domain": "angles without a unit", "query": "atan(1) + 30 min + 1 deg", "expect": "ok", "parsed": "atan(1) + 30 arcminutes + 1 degree", "value": "46.5", "unit": "deg", "note": "parts of an angle next to a function"}
-{"id": "98-346", "domain": "angles without a unit", "query": "round(atan(1)/pi * 180°)", "expect": "ok", "parsed": "round((atan(1) → radians) ÷ pi × 180 degrees)", "value": "45", "unit": "deg", "note": "a number stays a number in a rounding function"}
-{"id": "98-347", "domain": "angles without a unit", "query": "round(atan(1) / 2 s) in deg/s", "expect": "ok", "parsed": "round((atan(1) → radians) ÷ 2 seconds) → degrees/second", "value": "0", "unit": "deg/s", "note": "the line shows the rounding unit of a rate"}
-{"id": "98-348", "domain": "angles without a unit", "query": "atan(1)/pi * 180 deg + 1", "expect": "ok", "parsed": "(atan(1) → radians) ÷ pi × 180 degrees + 1 degree", "value": "46", "unit": "deg", "note": "the unit next to the number is the one that is written"}
+{"id": "98-346", "domain": "angles without a unit", "query": "round(atan(1)/pi * 180°)", "expect": "ok", "parsed": "round(atan(1) radians ÷ pi × 180 degrees)", "value": "45", "unit": "deg", "note": "a number stays a number in a rounding function"}
+{"id": "98-347", "domain": "angles without a unit", "query": "round(atan(1) / 2 s) in deg/s", "expect": "ok", "parsed": "round(atan(1) radians ÷ 2 seconds) → degrees/second", "value": "0", "unit": "deg/s", "note": "the line shows the rounding unit of a rate"}
+{"id": "98-348", "domain": "angles without a unit", "query": "atan(1)/pi * 180 deg + 1", "expect": "ok", "parsed": "atan(1) radians ÷ pi × 180 degrees + 1 degree", "value": "46", "unit": "deg", "note": "the unit next to the number is the one that is written"}
 {"id": "100-30", "domain": "complex numbers", "query": "sqrt(-4)", "expect": "ok", "parsed": "sqrt(−4)", "value": "2i", "unit": "", "note": "a root of a negative number"}
 {"id": "100-01", "domain": "complex numbers", "query": "i", "expect": "ok", "parsed": "i", "value": "i", "unit": "", "note": "the imaginary unit"}
 {"id": "100-02", "domain": "complex numbers", "query": "2i", "expect": "ok", "parsed": "2 × i", "value": "2i", "unit": "", "note": "a coefficient of i"}
@@ -3682,7 +3677,7 @@
 {"id": "101-25", "domain": "several units", "query": "100000 s in hours, minutes, and seconds", "expect": "ok", "parsed": "100,000 seconds → hours + minutes + seconds", "value": "100000", "unit": "s", "answer": "27 h 46 min 40 s", "note": "a comma before and"}
 {"id": "101-26", "domain": "several units", "query": "5 ft in", "expect": "ok", "parsed": "5 feet → inches", "value": "60", "unit": "in", "answer": "60 in", "note": "a single target as before"}
 {"id": "101-27", "domain": "several units", "query": "5 ft in in", "expect": "ok", "parsed": "5 feet → inches", "value": "60", "unit": "in", "answer": "60 in", "note": "a word and a single target"}
-{"id": "101-28", "domain": "several units", "query": "5 km to ft in cm", "expect": "ok", "parsed": "5 kilometers → feet → centimeters", "value": "500000", "unit": "cm", "answer": "500,000 cm", "note": "a word before another target converts"}
+{"id": "101-28", "domain": "several units", "query": "5 km to ft in cm", "expect": "error", "error": "syntax", "note": "a query has one target"}
 {"id": "101-29", "domain": "several units", "query": "176 cm in ft", "expect": "ok", "parsed": "176 centimeters → feet", "value": "5.7742782152230971128609", "unit": "ft", "answer": "5.77 ft", "note": "one unit as before"}
 {"id": "101-30", "domain": "several units", "query": "1 mile to ft+in", "expect": "ok", "parsed": "1 mile → feet + inches", "value": "1", "unit": "mi", "answer": "5,280 ft", "note": "no zero inches"}
 {"id": "101-31", "domain": "several units", "query": "mile ft+in", "expect": "ok", "parsed": "1 mile → feet + inches", "value": "1", "unit": "mi", "answer": "5,280 ft", "note": "a unit without a number is one"}
@@ -3703,7 +3698,7 @@
 {"id": "101-46", "domain": "several units", "query": "1.5 acres to acres + sq ft", "expect": "ok", "parsed": "1.5 acres → acres + square feet", "value": "1.5", "unit": "acres", "answer": "1 acre 21,780 ft²", "answer_error": "missing_operator", "note": "a power of a unit is a part like any other"}
 {"id": "101-47", "domain": "several units", "query": "5.5 usd/h in usd+cents", "expect": "ok", "parsed": "5.5 USD/hour → USD/hour + US cents/hour", "value": "5.5", "unit": "USD/h", "answer": "5.00 USD/h 50 ¢/h", "answer_error": "missing_operator", "note": "a target keeps the units in the denominator"}
 {"id": "101-48", "domain": "several units", "query": "100 rpm in Hz + rpm", "expect": "ok", "parsed": "100 revolutions/minute → hertz + revolutions/minute", "value": "1.6666666666666666666667", "unit": "Hz", "answer": "1 Hz 40 rpm", "answer_error": "missing_operator", "note": "turns and cycles"}
-{"id": "101-49", "domain": "several units", "query": "(176 cm to ft+in) * 2 in cm", "expect": "ok", "parsed": "(176 centimeters → feet + inches) × 2 → centimeters", "value": "352", "unit": "cm", "answer": "352 cm", "note": "a step of a longer formula"}
+{"id": "101-49", "domain": "several units", "query": "(176 cm to ft+in) * 2 in cm", "expect": "error", "error": "syntax", "note": "no step of a formula has a target"}
 {"id": "101-50", "domain": "several units", "query": "1/0 m in ft+in", "expect": "ok", "parsed": "(1 ÷ 0) meters → feet + inches", "value": "inf", "unit": "m", "answer": "∞ ft", "note": "infinity needs no parts"}
 {"id": "101-51", "domain": "several units", "query": "5 m to ft+kg", "expect": "error", "error": "incompatible_units", "note": "units of different dimensions"}
 {"id": "101-52", "domain": "several units", "query": "5 h to ft+in", "expect": "error", "error": "incompatible_units", "note": "the value is not a length"}
@@ -3714,7 +3709,6 @@
 {"id": "101-57", "domain": "several units", "query": "5 m to ft kg", "expect": "error", "error": "syntax", "note": "nothing announces the second unit, and it does not fit"}
 {"id": "101-58", "domain": "several units", "query": "2.5 acre-feet in acre-feet + gallons", "expect": "ok", "parsed": "2.5 acre-feet → acre-feet + US gallons", "value": "2.5", "unit": "acre-feet", "answer": "2 acre·ft 162,925.71 US gal", "note": "a symbol that is a product"}
 {"id": "101-59", "domain": "several units", "query": "5.5 EUR to EUR cents", "expect": "ok", "parsed": "5.5 EUR → EUR + euro cents", "value": "5.5", "unit": "EUR", "answer": "5.00 EUR 50 euro cents", "note": "one target of two units, and not two targets"}
-{"id": "101-60", "domain": "several units", "query": "(45 deg to deg+m+s) + 1", "expect": "ok", "parsed": "(45 degrees → degrees + arcminutes + arcseconds) + 1", "value": "46", "unit": "", "note": "the number in the first unit, as after a target of one unit"}
 {"id": "101-61", "domain": "several units", "query": "3605 s to h+m+s", "expect": "ok", "parsed": "3605 seconds → hours + minutes + seconds", "value": "3605", "unit": "s", "answer": "1 h 5 s", "note": "nothing is said about a unit whose number is zero"}
 {"id": "101-62", "domain": "several units", "query": "27h46m40s in s", "expect": "ok", "parsed": "27 hours + 46 minutes + 40 seconds → seconds", "value": "100000", "unit": "s", "answer": "100,000 s", "note": "an answer can be typed"}
 {"id": "101-63", "domain": "several units", "query": "6d22.67h in h", "expect": "ok", "parsed": "6 days + 22.67 hours → hours", "value": "166.67", "unit": "h", "answer": "166.67 h", "note": "an answer can be typed"}
@@ -3838,7 +3832,6 @@
 {"id": "98-470", "domain": "search habits", "query": "July 4 2027 Monday", "expect": "error", "error": "invalid_number", "note": "the date with a different day of the week"}
 {"id": "98-471", "domain": "search habits", "query": "Monday July 4 2027", "expect": "error", "error": "invalid_number", "note": "the date with a different day of the week"}
 {"id": "98-472", "domain": "search habits", "query": "-20k of 80k as a percentage", "expect": "ok", "parsed": "−20,000 ÷ 80,000 → %", "value": "-25", "unit": "%", "note": "the part with a sign and a suffix"}
-{"id": "98-473", "domain": "search habits", "query": "(20 of 80 in %) * 2", "expect": "ok", "parsed": "(20 ÷ 80 → %) × 2", "value": "0.5", "unit": "", "note": "the question ends what is in parentheses"}
 {"id": "98-474", "domain": "search habits", "query": "$30/month each for 3 people", "expect": "ok", "parsed": "3 people × 30 USD/30 days/person", "value": "90", "unit": "USD/mo", "note": "a rate for one, and how many there are"}
 {"id": "98-475", "domain": "search habits", "query": "3 people for $30/month each", "expect": "ok", "parsed": "3 people × 30 USD/30 days/person", "value": "90", "unit": "USD/mo", "note": "the same in the other order"}
 {"id": "98-476", "domain": "search habits", "query": "3 people at $30/month each", "expect": "ok", "parsed": "3 people × 30 USD/30 days/person", "value": "90", "unit": "USD/mo", "note": "the same with at"}
@@ -3849,7 +3842,7 @@
 {"id": "98-481", "domain": "search habits", "query": "least common multiple of 50,100 and 150", "expect": "ok", "parsed": "lcm(50, 100, 150)", "value": "300", "unit": "", "note": "a long name of a function before values with commas"}
 {"id": "98-482", "domain": "search habits", "query": "(average of 50,100 and 150) + 1,000", "expect": "ok", "parsed": "average(50, 100, 150) + 1000", "value": "1100", "unit": "", "note": "the commas after the list group digits"}
 {"id": "98-483", "domain": "search habits", "query": "average of 50,100 and 150 + 1,000", "expect": "ok", "parsed": "average(50, 100, 150) + 1000", "value": "1100", "unit": "", "note": "an operator ends the list"}
-{"id": "98-484", "domain": "search habits", "query": "(days in 2028) * 2", "expect": "ok", "parsed": "(January 1, 2029 − January 1, 2028 → days) × 2", "value": "732", "unit": "day", "note": "a period in parentheses"}
+{"id": "98-484", "domain": "search habits", "query": "(days in 2028) * 2", "expect": "error", "error": "syntax", "note": "a period is a question of its own"}
 {"id": "98-485", "domain": "search habits", "query": "-$3 each for 5 items", "expect": "ok", "parsed": "5 items × (−3 USD/item)", "value": "-15", "unit": "USD", "note": "a negative amount for one"}
 {"id": "98-486", "domain": "search habits", "query": "5 at $3 each", "expect": "ok", "parsed": "5 × 3 USD", "value": "15", "unit": "USD", "note": "things without a name"}
 {"id": "98-487", "domain": "search habits", "query": "8 hours each at $30/hour", "expect": "error", "error": "incompatible_units", "note": "a price for what each one has"}
@@ -3882,7 +3875,7 @@
 {"id": "98-514", "domain": "search habits", "query": "time in Tokyo today", "expect": "ok", "parsed": "now at time zone Tokyo", "value": "2026-12-30T14:36:00+09:00", "unit": "Asia/Tokyo", "note": "the same with the day last"}
 {"id": "98-515", "domain": "search habits", "query": "today in Birmingham", "expect": "ok", "parsed": "now at time zone Birmingham, United Kingdom → date", "value": "2026-12-30", "unit": "date", "note": "a place that several cities have"}
 {"id": "98-516", "domain": "search habits", "query": "what day is 3 hours from now in Tokyo", "expect": "ok", "parsed": "now at time zone Tokyo + 3 hours", "value": "2026-12-30T17:36:00+09:00", "unit": "Asia/Tokyo", "note": "a moment that is calculated"}
-{"id": "98-517", "domain": "search habits", "query": "90 days from today in Tokyo", "expect": "ok", "parsed": "(now at time zone Tokyo → date) + 90 days", "value": "2027-03-30", "unit": "date", "note": "the calendar starts on the local date in Tokyo"}
+{"id": "98-517", "domain": "search habits", "query": "90 days from today in Tokyo", "expect": "ok", "parsed": "date(now at time zone Tokyo) + 90 days", "value": "2027-03-30", "unit": "date", "note": "the calendar starts on the local date in Tokyo"}
 {"id": "98-518", "domain": "search habits", "query": "average of 50,100 and 150 /1,000", "expect": "ok", "parsed": "average(50, 100, 150) ÷ 1000", "value": "0.1", "unit": "", "note": "a slash after a space divides the list"}
 {"id": "98-519", "domain": "search habits", "query": "max 3,7 – 1,000", "expect": "ok", "parsed": "max(3, 7) − 1000", "value": "-993", "unit": "", "note": "a dash ends the list"}
 {"id": "98-520", "domain": "search habits", "query": "max 3,7 · 1,000", "expect": "ok", "parsed": "max(3, 7) × 1000", "value": "7000", "unit": "", "note": "a dot for a product ends the list"}

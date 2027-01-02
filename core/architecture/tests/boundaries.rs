@@ -107,6 +107,34 @@ fn no_rule_knowledge_or_environment_reads() {
     }
 }
 
+/// A target chooses how a value is shown. Neither an expression nor its
+/// evaluation can depend on one.
+#[test]
+fn a_target_stays_outside_expressions() {
+    for broken in [
+        "use unitcast_parser::{Node, Target};",
+        "fn evaluate(tree: &unitcast_parser::Tree) {}",
+        "use unitcast_parser::*;",
+        "enum Expr { Number(u8), Convert(Box<Node>, Target) }",
+        "enum Expr { Group(Box<Tree>) }",
+    ] {
+        assert!(names_target(broken), "{broken}");
+    }
+    assert!(!names_target("enum Expr { Number(u8) } // Target"));
+    let evaluator = sources("evaluator", "src");
+    assert!(!evaluator.is_empty());
+    for (path, source) in evaluator {
+        assert!(!path.ends_with(".rs") || !names_target(&source), "{path}");
+    }
+    let tree = &sources("parser", "src")["parser/src/tree.rs"];
+    for name in ["enum Expr {", "struct Node {"] {
+        let (_, rest) = tree.split_once(name).unwrap();
+        let (body, _) = rest.split_once("\n}").unwrap();
+        let body = format!("{name}{body}}}");
+        assert!(!names_target(&body), "{body}");
+    }
+}
+
 #[test]
 fn no_word_branches() {
     for broken in [

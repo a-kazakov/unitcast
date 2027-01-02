@@ -1413,17 +1413,38 @@ impl Parser {
             Self::contested_connector(options, phrase, terms.last(), next);
         }
         let Some(next) = next else { return };
-        let weaker = |o: &Alternative| o.weaker_word && o.has(|r| matches!(r, Production::Target));
-        if !before || !options.iter().any(weaker) || !options.iter().any(|o| o.unit.is_some()) {
+        let converts = |o: &Alternative| o.has(|r| matches!(r, Production::Target));
+        let weaker = |o: &Alternative| o.weaker_word && converts(o);
+        if !before || !options.iter().any(converts) || !options.iter().any(|o| o.unit.is_some()) {
             return;
         }
-        // A numeric divisor of a constant or the last count of a mixed
-        // quantity can finish the value before the conversion word.
-        let quotient = matches!(terms, [.., numerator, operator, _] if operator.token.text == "/"
-            && numerator.options.iter().any(|a| a.uses.iter().any(|s| matches!(s, Sense::Constant(_)))));
-        if next.token.text == phrase.token.text {
-            options.retain(|o| !weaker(o));
-        } else if quotient
+        // The count of a smaller part needs its unit, so only the second of
+        // two equal words converts it. Otherwise the whole query decides.
+        let repeated = next.token.text == phrase.token.text;
+        if repeated && self.part_spelling(terms, &phrase.token.text, |_| true) {
+            options.retain(|o| !converts(o));
+            return;
+        }
+        if !options.iter().any(weaker) {
+            return;
+        }
+        // A numeric divisor of a constant, a scaled amount or the last count
+        // of a mixed quantity can finish the value before the conversion word.
+        let scaled = match terms {
+            [.., number, operator, _] => match operator.token.text.as_str() {
+                "/" => {
+                    repeated
+                        || number
+                            .options
+                            .iter()
+                            .any(|a| a.uses.iter().any(|s| matches!(s, Sense::Constant(_))))
+                }
+                "*" => repeated,
+                _ => false,
+            },
+            _ => false,
+        };
+        if scaled
             || self.implied_part(terms, &phrase.token.text)
                 && self.entries(&folded_key(&next.token.text)).next().is_some()
         {

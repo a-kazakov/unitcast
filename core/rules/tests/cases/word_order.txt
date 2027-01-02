@@ -164,7 +164,7 @@ kiom blorps bloops + blips	1 blorp → bloops + blips
 kiom blips in in bloop	Syntax: in
 kiom blips in / bloop	Syntax: /
 50 blips ies 20% rabato 5 glims	MissingOperator: 5
-5 blips in bloops rabatante 20%	MissingOperator: rabatante
+5 blips in bloops rabatante 20%	Syntax: rabatante
 kiom blips per zork 3 bloops/zorklet	3 bloops/zorklet → blips/zork
 kiom blips per bloop 255	255 → blips/bloop
 kiom blips per bloop squareroot 16	squareroot(16) → blips/bloop

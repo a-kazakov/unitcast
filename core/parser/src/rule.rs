@@ -167,8 +167,6 @@ impl Facts {
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Action {
-    Share,
-    ReverseShare,
     Skip,
     Reject,
     Add,
@@ -197,6 +195,8 @@ pub enum Action {
     Choose,
     Modulo,
 }
+/// Only the start symbol reads this level. It gives a ratio, shown as a percentage.
+pub const QUERY: u8 = 0;
 pub const CONVERSION: u8 = 1;
 pub const SUM: u8 = 2;
 pub const PRODUCT: u8 = 3;

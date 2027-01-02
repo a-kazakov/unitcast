@@ -1,20 +1,6 @@
 use super::*;
-use unitcast_catalog::{Turning, single_id};
-use unitcast_number::{CheckedDiv, Function, Function::*, ToPrimitive, roman};
-
-fn writable(number: &Fraction, target: &Target) -> bool {
-    match target {
-        Target::Roman(_) => {
-            number.is_integer()
-                && number
-                    .numer()
-                    .to_u32()
-                    .is_some_and(|n| roman::POSSIBLE.contains(&n))
-        }
-        Target::Rational(_) => number.denom().to_u32().is_some_and(|n| n <= 1_000_000),
-        _ => true,
-    }
-}
+use unitcast_catalog::Turning;
+use unitcast_number::{CheckedDiv, Function, Function::*};
 
 impl Measure {
     fn multiplicative(&self) -> Calc<()> {
@@ -50,103 +36,13 @@ impl Evaluator<'_> {
         }
     }
 
-    /// Preserve symbolic powers of π instead of inferring them from digits.
-    fn size(&self, u: &[Factor]) -> Calc<Scalar> {
-        let size = self.conversion.factor_of(u).ok_or(MissingRate)?;
-        let mut power = 0i32;
-        for (name, n) in u {
-            let scale = &self
-                .catalog
-                .unit(single_id(name).ok_or(OutOfDomain)?)
-                .ok_or(OutOfDomain)?
-                .scale;
-            power = power
-                .checked_add(scale.power_of_pi.checked_mul(*n).ok_or(TooLarge)?)
-                .ok_or(TooLarge)?;
-        }
-        if power == 0 {
-            return Ok(size.into());
-        }
-        if power.unsigned_abs() > 128 {
-            return Err(TooLarge);
-        }
-        let coefficient = size
-            .checked_div(&unitcast_number::pi().pow(power))
-            .ok_or(OutOfDomain)?;
-        Ok(Scalar::scaled(coefficient, power)?)
-    }
-
-    fn turn(&self, value: &Scalar, source: &[Factor], target: &[Factor]) -> Calc<Scalar> {
-        let n = self.conversion.power_of_turn(source, target);
-        if n == 0 {
-            return Ok(value.clone());
-        }
-        if n.unsigned_abs() > 128 {
-            return Err(TooLarge);
-        }
-        let turn = Scalar::scaled(integer(2).pow(n), n)?;
-        Ok(value.mul(&turn)?)
-    }
-
-    fn translated(
-        &self,
-        value: &Scalar,
-        dimension: &Dimension,
-        from: &[Factor],
-        to: &[Factor],
-    ) -> Calc<Scalar> {
-        let target = self.catalog.dimension(to).ok_or(OutOfDomain)?;
-        let v = self.turn(value, from, to)?;
-        if target == *dimension {
-            Ok(v)
-        } else if target == dimension.inverse() {
-            Ok(Scalar::from(1).div(&v)?)
-        } else {
-            Err(OutOfDomain)
-        }
-    }
-
-    /// The digits in the requested unit, assuming the value already has
-    /// its dimension and convention for counting turns.
-    pub fn number_of(&self, value: &Scalar, u: &[Factor]) -> Option<Scalar> {
-        let step = value.sub(&self.conversion.zero_of(u).into()).ok()?;
-        step.div(&self.size(u).ok()?).ok()
-    }
-
-    /// Also handle inverse dimensions and conversions between turn conventions.
-    pub fn converted(&self, amount: &Amount, u: &[Factor]) -> Option<Scalar> {
-        let value = self
-            .translated(&amount.value, &amount.dimension, &amount.unit(), u)
-            .ok()?;
-        self.number_of(&value, u)
-    }
-
-    /// What the larger parts of a sum leave for its last unit. The value comes from a target of
-    /// several units, so it counts turns as the first of them does.
-    pub fn rest(
-        &self,
-        amount: &Amount,
-        parts: &[(&[Factor], Fraction)],
-        last: &[Factor],
-    ) -> Option<Scalar> {
-        let size = self.size(last).ok()?;
-        let count = |value: &Scalar, from: &[Factor]| {
-            let value = self.translated(value, &amount.dimension, from, last).ok()?;
-            value.div(&size).ok()
-        };
-        let mut rest = count(&amount.value, &amount.unit())?;
-        for (unit, number) in parts {
-            let part = self.size(unit).ok()?.mul(&number.clone().into()).ok()?;
-            rest = rest.sub(&count(&part, unit)?).ok()?;
-        }
-        Some(rest)
-    }
-
     pub(super) fn quantity(&self, magnitude: Scalar, units: &[UnitFactor]) -> Calc<Measure> {
         let u = factors(units);
         let dimension = self.catalog.dimension(&u).ok_or(OutOfDomain)?;
         let zero = self.conversion.zero_of(&u);
-        let mut value = magnitude.mul(&self.size(&u)?)?.add(&zero.clone().into())?;
+        let mut value = magnitude
+            .mul(&self.conversion.size(&u)?)?
+            .add(&zero.clone().into())?;
         if self.logarithmic(units) {
             value = value.without_form()?;
         }
@@ -167,50 +63,26 @@ impl Evaluator<'_> {
         self.defined(Measure {
             value,
             dimension,
-            source: Some(Target::Unit(units.to_owned())),
+            source: Some(Source::Units(units.to_owned())),
             zero,
             calendar,
             step: false,
         })
     }
 
-    pub(super) fn convert(&self, mut m: Measure, target: &Target, numeric: bool) -> Calc<Measure> {
-        let units = match target {
-            Target::Unit(u) => u,
-            Target::Units(all) => {
-                for u in all {
-                    self.size(&factors(u))?;
-                }
-                all.first().ok_or(OutOfDomain)?
-            }
-            _ => {
-                if !writable(m.real()?, target) {
-                    return Err(OutOfDomain);
-                }
-                return Ok(Measure {
-                    dimension: m.dimension,
-                    source: Some(target.clone()),
-                    ..Measure::plain(m.value)
-                });
-            }
-        };
-        let to = factors(units);
-        let factor = self.size(&to)?;
-        let dimension = self.catalog.dimension(&to).ok_or(OutOfDomain)?;
-        let value = self.translated(&m.value, &m.dimension, &factors(unit(&m.source)), &to)?;
+    /// State the unit of an angle, or count it if only the number is needed.
+    pub(super) fn angle(&self, m: Measure, unit: &UnitFactor, numeric: bool) -> Calc<Measure> {
+        let units = vec![unit.clone()];
+        let to = factors(&units);
+        let value = self
+            .conversion
+            .turned(&m.value, &factors(super::unit(&m.source)), &to)?;
         if numeric {
-            return Ok(Measure::plain(value.div(&factor)?));
-        }
-        if dimension != m.dimension {
-            m.calendar = None;
+            return Ok(Measure::plain(value.div(&self.conversion.size(&to)?)?));
         }
         Ok(Measure {
-            value,
-            dimension,
-            source: Some(Target::Unit(units.clone())),
-            zero: self.conversion.zero_of(&to),
-            calendar: m.calendar,
-            step: false,
+            source: Some(Source::Units(units)),
+            ..m.with_value(value)
         })
     }
 
@@ -226,7 +98,7 @@ impl Evaluator<'_> {
         if a.dimension != b.dimension || self.logarithmic(unit(&a.source)) {
             return Err(OutOfDomain);
         }
-        let turned = self.turn(
+        let turned = self.conversion.turned(
             &b.value,
             &factors(unit(&b.source)),
             &factors(unit(&a.source)),
@@ -243,7 +115,7 @@ impl Evaluator<'_> {
             .zip(b.calendar)
             .map(|(x, y)| x.plus(if subtract { y.scale(&integer(-1)) } else { y }));
         let source = match a.source {
-            None | Some(Target::Percent) => b.source,
+            None | Some(Source::Percent) => b.source,
             source => source,
         };
         self.defined(Measure {
@@ -260,7 +132,7 @@ impl Evaluator<'_> {
         &self,
         value: Scalar,
         dimension: Dimension,
-        source: Option<Target>,
+        source: Option<Source>,
         calendar: Option<CalendarSpan>,
     ) -> Calc<Measure> {
         let zero = self.conversion.zero_of(&factors(unit(&source)));
@@ -342,10 +214,10 @@ impl Evaluator<'_> {
     }
 
     fn in_unit(&self, f: Function, m: Measure) -> Calc<Measure> {
-        let size = if m.source == Some(Target::Percent) {
+        let size = if m.source == Some(Source::Percent) {
             Scalar::from(Fraction::new(1.into(), 100.into()))
         } else {
-            self.size(&factors(unit(&m.source)))?
+            self.conversion.size(&factors(unit(&m.source)))?
         };
         let zero: Scalar = m.zero.clone().into();
         let number = m.value.sub(&zero)?.div(&size)?;
@@ -395,7 +267,11 @@ impl Evaluator<'_> {
         let mut values = vec![first.value.clone()];
         for arg in args {
             has_scale |= scaled(&arg);
-            values.push(self.turn(&arg.value, &factors(unit(&arg.source)), &reference)?)
+            values.push(self.conversion.turned(
+                &arg.value,
+                &factors(unit(&arg.source)),
+                &reference,
+            )?)
         }
         let mut value = f.apply(&values)?;
         if has_scale {
@@ -428,7 +304,7 @@ impl Evaluator<'_> {
                     ),
                 };
                 Ok(Measure {
-                    source: Some(Target::Unit(vec![source])),
+                    source: Some(Source::Units(vec![source])),
                     ..Measure::plain(value)
                 })
             }

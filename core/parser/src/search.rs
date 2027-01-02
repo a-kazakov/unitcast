@@ -68,7 +68,7 @@ impl Analysis<'_> {
     pub fn with_matching_choices(
         &self,
         choices: Vec<ReadingChoice>,
-        accept: impl Fn(&Node) -> bool,
+        accept: impl Fn(&Tree) -> bool,
     ) -> Result<Parsed> {
         let mut q = self.query.clone();
         q.choices = choices;
@@ -76,16 +76,17 @@ impl Analysis<'_> {
     }
     /// Rank complete readings by viability, then by the normal grammar and
     /// vocabulary scores. Keep the best failure for its diagnostic.
-    pub fn read_matching(&self, accept: impl Fn(&Node) -> bool) -> Result<Parsed> {
+    pub fn read_matching(&self, accept: impl Fn(&Tree) -> bool) -> Result<Parsed> {
         self.read_query(self.query, &accept)
     }
-    fn read_query(&self, q: &Query, accept: &dyn Fn(&Node) -> bool) -> Result<Parsed> {
+    fn read_query(&self, q: &Query, accept: &dyn Fn(&Tree) -> bool) -> Result<Parsed> {
         let parsed = self.resolve(q, accept)?;
         q.check_cancelled()?;
         // Scaling a complete group must not rescue an invalid product
         // by reinterpreting an affine point or a moment as another quantity.
         // Check the operand once, without descending into nested groups.
-        if let Expr::Binary(Operator::Multiply | Operator::Divide, left, right) = &parsed.tree.kind
+        if let Some(Expr::Binary(Operator::Multiply | Operator::Divide, left, right)) =
+            parsed.tree.calculation()
             && let [open, rest @ ..] = self.split.as_slice()
             && open.text == "("
             && let Some(end) = closing(rest)
@@ -97,7 +98,7 @@ impl Analysis<'_> {
         {
             let sentence = self.parser.prepare(q, inner, false)?;
             let original = self.resolve_phrases(q, inner, &sentence, accept)?;
-            if !left.same_meaning(&original.tree) {
+            if original.tree.target.is_some() || !left.same_meaning(&original.tree.value) {
                 return Err(ParseError {
                     span: open.span.union(close.span),
                     reason: Reason::IncompatibleUnits,
@@ -111,7 +112,7 @@ impl Analysis<'_> {
         q: &Query,
         split: &[Token],
         sentence: &Sentence,
-        accept: &dyn Fn(&Node) -> bool,
+        accept: &dyn Fn(&Tree) -> bool,
     ) -> Result<Parsed> {
         let parser = self.parser;
         let large = self.large;
@@ -125,7 +126,7 @@ impl Analysis<'_> {
         {
             // A complete conversion phrase still needs a destination.
             // Its last word alone might also name a divisor.
-            if !matches!(parsed.tree.kind, Expr::Convert(..))
+            if parsed.tree.target.is_none()
                 && sentence.terms.last().is_some_and(|last| {
                     last.token.text.contains(' ')
                         && last
@@ -155,7 +156,7 @@ impl Analysis<'_> {
         first
     }
 
-    fn resolve(&self, q: &Query, accept: &dyn Fn(&Node) -> bool) -> Result<Parsed> {
+    fn resolve(&self, q: &Query, accept: &dyn Fn(&Tree) -> bool) -> Result<Parsed> {
         let tokens = &self.tokens;
         let sentence = &self.sentence;
         let large = self.large;
@@ -306,7 +307,7 @@ impl Parser {
     fn resolve_readings(
         &self,
         text: &str,
-        tree: &Node,
+        tree: &Tree,
         word: &mut AmbiguousWord,
         alive: &BTreeSet<Reading>,
     ) {
@@ -318,8 +319,8 @@ impl Parser {
                 .get(id)
                 .is_some_and(|u| u.standard.is_some())
         };
-        let denomination = match &tree.kind {
-            Expr::Convert(_, Target::Units(units), _) => {
+        let denomination = match &tree.target {
+            Some(Target::Units(units)) => {
                 units.iter().zip(units.iter().skip(1)).any(|(prior, next)| {
                     let Some(factor) = prior.first() else {
                         return false;
@@ -340,8 +341,8 @@ impl Parser {
                 || denomination
                     && matches!(r,Reading::Unit(u) if u.factors.iter().any(|(id,_)| monetary(id)))
         });
-        if let Expr::Convert(source, Target::Unit(factors), _) = &tree.kind
-            && word.span.end <= source.span.start
+        if let Some(Target::Unit(factors)) = &tree.target
+            && word.span.end <= tree.value.span.start
             && let [factor] = factors.as_slice()
             && factor.span == word.span
             && let Some(unit) = self.data.units.get(&factor.id)
@@ -366,7 +367,7 @@ impl Parser {
         q: &Query,
         s: &Sentence,
         large: ParseError,
-        accept: &dyn Fn(&Node) -> bool,
+        accept: &dyn Fn(&Tree) -> bool,
     ) -> Result<Parsed> {
         q.check_cancelled()?;
         let plan = Plan::new(self, s, q)?;
@@ -376,7 +377,7 @@ impl Parser {
         let mut best: Option<(Rank, Parsed)> = None;
         let mut menus = BTreeMap::<Span, BTreeSet<Reading>>::new();
         let mut simple = BTreeMap::<Span, BTreeSet<Reading>>::new();
-        let mut meanings = BTreeMap::<(Span, Reading), (Rank, Arc<Node>)>::new();
+        let mut meanings = BTreeMap::<(Span, Reading), (Rank, Arc<Tree>)>::new();
         let mut failure = None;
         let mut selected = vec![0usize; plan.radices.len()];
         for _ in 0..plan.limit {
@@ -463,8 +464,9 @@ impl Parser {
             }
             let mut reader = Reader::new(self, q, words);
             let result = reader.finish().and_then(|answer| {
-                let unanswered = question
-                    .filter(|_| answer.0.target().is_none() && answer.0.destination().is_none());
+                let unanswered = question.filter(|_| {
+                    answer.0.target.is_none() && answer.0.value.destination().is_none()
+                });
                 if let Some(span) = missing_part.or(unanswered) {
                     Err(ParseError {
                         span,
@@ -525,9 +527,9 @@ impl Parser {
                         // An alternative that reads the connector as
                         // division need not cancel a product's divisor.
                         if known_dimension && written_product(&tree)
-                            || matches!(&tree.kind, Expr::Binary(Operator::Divide, _, amount)
+                            || matches!(tree.calculation(), Some(Expr::Binary(Operator::Divide, _, amount))
                                 if known_dimension || term.token.span.start >= amount.span.start || !written_rate_or_power(amount))
-                            || matches!(&tree.kind, Expr::PerUnit(_, units)
+                            || matches!(tree.calculation(), Some(Expr::PerUnit(_, units))
                                 if units.iter().any(|u| u.span == term.token.span))
                         {
                             simple.entry(term.token.span).or_default().extend(
@@ -544,7 +546,7 @@ impl Parser {
                             // when the article doubles as a conversion word.
                             if term.token.span.start == tree.span.start
                                 && matches!(reading, Reading::Word(_))
-                                && matches!(&tree.kind, Expr::Binary(_, start, _) if matches!(start.kind, Expr::Date(_) | Expr::Moment(..)))
+                                && matches!(tree.calculation(), Some(Expr::Binary(_, start, _)) if matches!(start.kind, Expr::Date(_) | Expr::Moment(..)))
                                 && term.options.iter().any(|a| {
                                     a.has(|role| matches!(role, Production::RelativePrefix(_)))
                                 })
@@ -1058,8 +1060,8 @@ fn interchangeable(
 
 // A direct product can resolve a written power or cancel a denominator.
 // Keep the independent choices inside more complex expressions.
-fn written_product(tree: &Node) -> bool {
-    let Expr::Binary(Operator::Multiply, left, right) = &tree.kind else {
+fn written_product(tree: &Tree) -> bool {
+    let Some(Expr::Binary(Operator::Multiply, left, right)) = tree.calculation() else {
         return false;
     };
     fn direct(node: &Node) -> bool {
@@ -1093,15 +1095,13 @@ impl Term {
             .iter()
             .position(|a| a.reading.as_ref() == Some(wanted))
     }
-    fn options(&self, parser: &Parser, selected: &Reading, tree: &Node) -> Vec<Reading> {
+    fn options(&self, parser: &Parser, selected: &Reading, tree: &Tree) -> Vec<Reading> {
         // After a complete amount, a choice of numeral or article
         // does not disable a compatible conversion in another language.
-        let converting = matches!(
-            tree.kind,
-            Expr::Convert(_, Target::Unit(_) | Target::Units(_), _)
-        ) && self.options.iter().any(|a| {
-            a.reading.as_ref() == Some(selected) && a.has(|r| matches!(r, Production::Target))
-        });
+        let converting = matches!(tree.target, Some(Target::Unit(_) | Target::Units(_)))
+            && self.options.iter().any(|a| {
+                a.reading.as_ref() == Some(selected) && a.has(|r| matches!(r, Production::Target))
+            });
         // A language's grammatical reading represents all its roles in
         // this position. Only another language that knows it solely as
         // a unit can introduce a competing unit reading.

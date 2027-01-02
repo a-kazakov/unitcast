@@ -8,15 +8,15 @@ pub(super) fn rule() -> Rule {
         .bind("share-of", WholeFirst)
         .bind(
             "share-of",
-            Infix(row!(CONVERSION, Left, |_f| always: true => Share)),
+            Infix(row!(QUERY, Left, |_f| always: true => Divide)),
         )
         .bind(
             "share-after",
-            Infix(row!(CONVERSION, Left, |_f| always: true => ReverseShare)),
+            Infix(row!(QUERY, Left, |_f| always: true => ReverseDivide)),
         )
         .bind(
             "share-after",
-            Postposed(row!(CONVERSION, Left, |_f| always: true => Share)),
+            Postposed(row!(QUERY, Left, |_f| always: true => Divide)),
         )
         .bind("out-of", Divisor)
         .bind(

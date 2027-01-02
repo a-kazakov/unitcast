@@ -1,14 +1,15 @@
 use crate::{
     Answer, AnswerCopy, Kind, Way,
     render::{Render, amount},
+    session::measured,
 };
 use std::collections::BTreeSet;
 use std::ops::Mul;
 use unitcast_catalog::{Factor, single_id};
 use unitcast_converter::{self as display, Preferences};
-use unitcast_evaluator::{Amount, Evaluation, Evaluator, factors};
+use unitcast_evaluator::{Amount, Evaluation, Evaluator, Source, factors};
 use unitcast_number::{BigInt, Fraction, Function, One, PreciseCopy, Precision, Scalar};
-use unitcast_number::{CheckedDiv, Signed};
+use unitcast_number::{CheckedDiv, Signed, ToPrimitive, roman};
 use unitcast_parser::{Target, UnitPlace};
 
 impl Render<'_> {
@@ -37,84 +38,90 @@ impl Render<'_> {
         eval: &Evaluator<'_>,
         prefs: &Preferences,
     ) -> Option<Vec<Answer>> {
+        if let Some(target) = &self.tree.target {
+            return Some(vec![self.requested(a, eval, target)?]);
+        }
         let Some(value) = a.value.real() else {
             return self.unusual_forms(a, eval, prefs);
         };
-        let target = a.target.as_ref().or(a.source.as_ref());
-        let answer = match target {
-            Some(Target::Percent) => {
-                self.single(Kind::Percent, &a.value.mul(&100.into()).ok()?, &[], None)?
-            }
-            Some(Target::Roman(_)) => {
-                use unitcast_number::{ToPrimitive, roman};
-                let n = value;
-                if !n.is_integer() {
-                    return None;
+        if a.source == Some(Source::Percent) {
+            let number = a.value.mul(&100.into()).ok()?;
+            return Some(vec![self.single(Kind::Percent, &number, &[], None)?]);
+        }
+        if a.source.is_none() && a.dimension.is_none() {
+            return Some(vec![self.single(Kind::Number, &a.value, &[], None)?]);
+        }
+        let amount = display::Amount {
+            value: value.clone(),
+            dimension: a.dimension.clone(),
+            source: a.source.as_ref().map(|_| a.unit()),
+            written: a.is_written,
+            inputs: self.inputs.to_vec(),
+            parts: a
+                .parts
+                .iter()
+                .map(|p| (p.unit.clone(), p.number.clone()))
+                .collect(),
+        };
+        let rows = self.engine.families.rank(
+            &self.engine.catalog,
+            &self.request.rates.values,
+            &amount,
+            prefs,
+            self.request.count.clamp(1, 256),
+        );
+        rows.iter()
+            .enumerate()
+            .map(|(i, row)| {
+                if row.key.contains('+') {
+                    return self.combined(a, eval, row);
                 }
-                let text = roman::encode(n.to_integer().to_u32()?)?;
-                self.notation(text, &a.value, |_| None)?
+                let part = row.parts.first()?;
+                let scalar = measured(eval, a).number_in(&part.unit).ok()?;
+                let step = if i == 0 {
+                    self.step(a, eval, &part.unit)
+                } else {
+                    None
+                };
+                self.single(Kind::Quantity, &scalar, &part.unit, step.as_ref())
+            })
+            .collect()
+    }
+
+    fn requested(&self, a: &Amount, eval: &Evaluator<'_>, target: &Target) -> Option<Answer> {
+        let measured = measured(eval, a);
+        let number = measured.number_for(target).ok()?;
+        let units = target.units().iter().map(|u| factors(u));
+        let units = units.collect::<Vec<_>>();
+        if let Some(unit) = units.first()
+            && number.real().is_none()
+        {
+            return self.unusual(&number, unit);
+        }
+        match (target, units.as_slice()) {
+            (Target::Unit(_), [unit]) => {
+                let step = self.step(a, eval, unit);
+                self.single(Kind::Quantity, &number, unit, step.as_ref())
             }
-            Some(Target::Rational(_)) => {
-                self.notation(value.to_string().replace('-', "−"), &a.value, |_| None)?
-            }
-            Some(Target::NumberBase(radix)) => self.digits(&a.value, *radix)?,
-            Some(Target::Units(units)) => {
-                let units = units.iter().map(|u| factors(u)).collect::<Vec<_>>();
-                let row = display::split(&eval.conversion, value, &units, |unit, n| {
+            (Target::Units(_), [first, ..]) => {
+                let value = measured.value_for(first).ok()?;
+                let row = display::split(&eval.conversion, value.real()?, &units, |unit, n| {
                     self.numbers.write(n, self.precision(unit), None).value
                 })?;
-                self.combined(a, eval, &row)?
+                self.combined(a, eval, &row)
             }
-            None if a.dimension.is_none() => self.single(Kind::Number, &a.value, &[], None)?,
-            Some(Target::Unit(u)) if a.target.is_some() => {
-                let unit = factors(u);
-                self.single(
-                    Kind::Quantity,
-                    &eval.number_of(&a.value, &unit)?,
-                    &unit,
-                    self.step(a, eval, &unit).as_ref(),
-                )?
+            (Target::Percent, _) => self.single(Kind::Percent, &number, &[], None),
+            (Target::NumberBase(radix), _) => self.digits(&number, *radix),
+            (Target::Roman(_), _) => {
+                let n = number.real()?.to_integer().to_u32()?;
+                self.notation(roman::encode(n)?, &number, |_| None)
             }
-            _ => {
-                let amount = display::Amount {
-                    value: value.clone(),
-                    dimension: a.dimension.clone(),
-                    source: a.source.as_ref().map(|_| a.unit()),
-                    written: a.is_written,
-                    inputs: self.inputs.to_vec(),
-                    parts: a
-                        .parts
-                        .iter()
-                        .map(|p| (p.unit.clone(), p.number.clone()))
-                        .collect(),
-                };
-                let rows = self.engine.families.rank(
-                    &self.engine.catalog,
-                    &self.request.rates.values,
-                    &amount,
-                    prefs,
-                    self.request.count.clamp(1, 256),
-                );
-                return rows
-                    .iter()
-                    .enumerate()
-                    .map(|(i, row)| {
-                        if row.key.contains('+') {
-                            return self.combined(a, eval, row);
-                        }
-                        let part = row.parts.first()?;
-                        let scalar = eval.converted(a, &part.unit)?;
-                        let step = if i == 0 {
-                            self.step(a, eval, &part.unit)
-                        } else {
-                            None
-                        };
-                        self.single(Kind::Quantity, &scalar, &part.unit, step.as_ref())
-                    })
-                    .collect();
+            (Target::Rational(_), _) => {
+                let text = number.real()?.to_string().replace('-', "−");
+                self.notation(text, &number, |_| None)
             }
-        };
-        Some(vec![answer])
+            _ => None,
+        }
     }
 
     // A displayed total should still show a change of one of the smallest
@@ -214,7 +221,7 @@ impl Render<'_> {
                     .and_then(|name| catalog.unit(name))
                     .is_some_and(|u| u.dimension.0.keys().all(|base| bases.insert(base)))
             });
-        let unit = if a.target.is_some() || simple {
+        let unit = if simple {
             source
         } else if a.dimension.is_none() {
             vec![]
@@ -237,7 +244,7 @@ impl Render<'_> {
         let value = if unit.is_empty() {
             a.value.clone()
         } else {
-            eval.number_of(&a.value, &unit)?
+            eval.conversion.number_of(&a.value, &unit).ok()?
         };
         let mut rows = vec![self.unusual(&value, &unit)?];
         if unit.is_empty()
@@ -268,7 +275,7 @@ impl Render<'_> {
             })?;
         let size = Function::Absolute.apply(std::slice::from_ref(value)).ok()?;
         let angle = Function::Argument.apply(std::slice::from_ref(value)).ok()?;
-        let angle = eval.number_of(&angle, &unit)?;
+        let angle = eval.conversion.number_of(&angle, &unit).ok()?;
         let symbol = self
             .engine
             .unit_text(&self.engine.shown, &unit, UnitPlace::After(None), true);

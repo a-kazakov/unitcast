@@ -1,6 +1,6 @@
 #![forbid(unsafe_code)]
-//! Resolve a parsed expression to base quantities or an instant. The original
-//! source and requested target travel with the result, independently of value.
+//! Resolve a parsed expression to base quantities or an instant. The units in
+//! which it was written travel with the result, independently of value.
 mod arithmetic;
 mod calendar;
 mod lengths;
@@ -10,11 +10,10 @@ use calendar::CalendarSpan;
 use jiff::civil::{Date, Time};
 pub use lengths::units_on_calendar;
 use std::collections::BTreeMap;
-use unitcast_catalog::{Catalog, Conversion, Factor};
+pub use unitcast_catalog::factors;
+use unitcast_catalog::{Catalog, Conversion, Factor, ScaleError};
 use unitcast_number::{Fraction, One, Scalar, Zero, integer};
-use unitcast_parser::{
-    Dimension, Expr, NamedZone, Node, Operator, Span, Target, UnitFactor, ZoneResolver,
-};
+use unitcast_parser::{Dimension, Expr, NamedZone, Node, Operator, Span, UnitFactor, ZoneResolver};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct EvaluationError {
@@ -40,6 +39,14 @@ impl From<unitcast_number::Error> for Reason {
         }
     }
 }
+impl From<ScaleError> for Reason {
+    fn from(error: ScaleError) -> Self {
+        match error {
+            ScaleError::MissingRate => MissingRate,
+            ScaleError::Number(error) => error.into(),
+        }
+    }
+}
 type Calc<T> = Result<T, Reason>;
 
 #[derive(Debug, Clone)]
@@ -50,12 +57,18 @@ pub enum Evaluation {
     PointInTime(PointInTime),
 }
 
+/// How the operands suggest writing their result.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Source {
+    Units(Vec<UnitFactor>),
+    Percent,
+}
+
 #[derive(Debug, Clone)]
 pub struct Amount {
     pub value: Scalar,
     pub dimension: Dimension,
-    pub source: Option<Target>,
-    pub target: Option<Target>,
+    pub source: Option<Source>,
     pub is_written: bool,
     pub parts: Vec<AmountPart>,
 }
@@ -86,22 +99,9 @@ pub struct Evaluator<'a> {
     cancellation: Option<&'a dyn unitcast_parser::Cancellation>,
 }
 
-pub fn factors(unit: &[UnitFactor]) -> Vec<Factor> {
-    unit.iter()
-        .map(|u| {
-            let id = if u.count.is_one() {
-                u.id.clone()
-            } else {
-                format!("{} {}", u.count, u.id)
-            };
-            (id, u.exponent)
-        })
-        .collect()
-}
-
-fn unit(source: &Option<Target>) -> &[UnitFactor] {
+fn unit(source: &Option<Source>) -> &[UnitFactor] {
     match source {
-        Some(Target::Unit(items)) => items,
+        Some(Source::Units(items)) => items,
         _ => &[],
     }
 }
@@ -112,7 +112,7 @@ fn unit(source: &Option<Target>) -> &[UnitFactor] {
 struct Measure {
     value: Scalar,
     dimension: Dimension,
-    source: Option<Target>,
+    source: Option<Source>,
     zero: Fraction,
     calendar: Option<CalendarSpan>,
     step: bool,
@@ -191,7 +191,6 @@ impl<'a> Evaluator<'a> {
 
     pub fn evaluate(&self, tree: &Node) -> Result<Evaluation, EvaluationError> {
         let value = self.value(tree)?;
-        let target = tree.target().cloned();
         match value {
             Value::Amount(m) if m.dimension.0.values().all(Fraction::is_integer) => {
                 let (is_written, parts) = source::written(self.catalog, tree);
@@ -199,7 +198,6 @@ impl<'a> Evaluator<'a> {
                     value: m.value.cleaned(),
                     dimension: m.dimension,
                     source: m.source,
-                    target,
                     is_written,
                     parts,
                 }))
@@ -277,7 +275,7 @@ impl<'a> Evaluator<'a> {
                 let n = next()?.amount()?;
                 n.real()?;
                 Measure {
-                    source: Some(Target::Percent),
+                    source: Some(Source::Percent),
                     ..Measure::plain(n.value.div(&100.into())?)
                 }
             }
@@ -287,15 +285,13 @@ impl<'a> Evaluator<'a> {
                 let arguments = args.map(Value::amount).collect::<Calc<Vec<_>>>()?;
                 self.call(*f, arguments, angle.as_ref())?
             }
-            Expr::Convert(_, target, numeric) => match (next()?, target) {
-                (Value::Amount(m), _) => self.convert(*m, target, *numeric)?,
-                (Value::Moment(p), Target::Date) => return Value::date(p.at.date()),
-                (Value::Moment(p), Target::Time) => {
-                    return Ok(Value::Clock(p.finish()?.at.time(), None));
-                }
-                (v @ Value::Moment(_), Target::Timestamp) => return Ok(v),
-                _ => return Err(OutOfDomain),
-            },
+            Expr::Angle(_, unit, numeric) => self.angle(next()?.amount()?, unit, *numeric)?,
+            Expr::Day(_) => {
+                let Value::Moment(p) = next()? else {
+                    return Err(OutOfDomain);
+                };
+                return Value::date(p.at.date());
+            }
             Expr::Interval(a, b, reference) => {
                 let (end, start) = (next()?, next()?);
                 let clock = |v| match v {

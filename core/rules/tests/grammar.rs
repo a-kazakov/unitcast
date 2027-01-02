@@ -238,7 +238,7 @@ fn choices_and_habits() {
         ("8 dax", 1),
         ("8 dax in dollops", 0),
         ("8 dax + 3 dax", 2),
-        ("8 dax * (3 dax in dollops)", 1),
+        ("8 dax * (3 dax + 2 dollops)", 1),
         ("now in twin", 1),
         ("now in twin, down", 0),
         ("9:00 twin in twin", 2),

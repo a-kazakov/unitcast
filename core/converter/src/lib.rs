@@ -3,9 +3,11 @@
 mod families;
 mod ranking;
 mod split;
+mod target;
 pub use families::{Families, Form};
 pub use ranking::may_suggest;
 pub use split::split;
+pub use target::Measured;
 
 use std::collections::{BTreeMap, BTreeSet};
 use unitcast_catalog::Factor;

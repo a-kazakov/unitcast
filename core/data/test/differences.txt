@@ -79,10 +79,6 @@ targets | 7 {a} {in} {b} | error | liter-per-100-km → liter | am; as; bn; da; 
 targets | 7 {a} {is in or per} {b} | error | liter-per-100-km → liter | bg; da; gl; mk; sq; uk | to remove ENGINE-18: "per 100 km" is a part of two units
 targets | 7 {a} {is in or per} {b} | error and no target | liter-per-100-km → liter | bs; cs; nb; sk; sl; sv | to remove ENGINE-18: "per 100 km" is a part of two units
 targets | 7 {a} {is in or per} {b} | no target | liter-per-100-km → liter | af; hr; pl; sr | to remove ENGINE-18: "per 100 km" is a part of two units
-targets | 7 {a} → {b} | another unit | newton-meter → kilowatt-hour-per-100-km | cs; hr; is; lv; pl; sk | to remove ENGINE-18: "per 100 km" is a part of two units
-targets | 7 {a} → {b} | the unit | liter → liter-per-100-km | be; bs; ca; cs; es; gl; hr; is; it; lv; pl; pt; ru; sk; sl; sq; sr; sw; uk | to remove ENGINE-18: "per 100 km" is a part of two units
-targets | 7 {a} → {b} | another unit | liter → liter-per-100-km | mk; rm; ro | to remove ENGINE-18: "per 100 km" is a part of two units
-targets | 7 {a} {is in or per} {b} | another unit | liter → liter-per-100-km | rm | to remove ENGINE-18: "per 100 km" is a part of two units
 # --- words: words that every language has
 words | {word} alone | error | noon | az; el; fa; km; lo; ms; zh | to remove LANG-9: the word for noon is an error alone
 words | 20% {on} 80 | +× | on | en; de; fa; km | to remove LANG-20: a percentage "on" an amount is added in some languages

@@ -1,7 +1,9 @@
 //! A button is an edit to the query. Offer it only if parsing the edited
 //! text selects the intended unit and leaves the original amount intact.
 use crate::{
-    Engine, Error, Kind, Request, Response, UnitWord, preferences::usual, session::calculable,
+    Engine, Error, Kind, Request, Response, UnitWord,
+    preferences::usual,
+    session::{calculable, evaluate},
 };
 use std::collections::{BTreeMap, BTreeSet};
 use std::sync::{
@@ -12,7 +14,7 @@ use unitcast_catalog::{Catalog, Factor, Language};
 use unitcast_converter::Preferences;
 use unitcast_evaluator::{Amount, Evaluation, factors};
 use unitcast_number::One;
-use unitcast_parser::{Expr, Node, Query, Target, UnitPlace, UnitSpelling};
+use unitcast_parser::{Expr, Node, Query, Target, Tree, UnitPlace, UnitSpelling};
 use unitcast_parser::{LocaleData, Reading, Span, ZoneResolver, arrow_in};
 
 const ROW_SIZE: usize = 24;
@@ -173,7 +175,7 @@ impl Engine {
             let Ok(parsed) = self.parser.parse(&q) else {
                 continue;
             };
-            let Expr::Quantity(_, units) = parsed.tree.kind else {
+            let Some(Expr::Quantity(_, units)) = parsed.tree.calculation() else {
                 continue;
             };
             let [factor] = units.as_slice() else { continue };
@@ -261,10 +263,10 @@ impl Engine {
             let Ok(parsed) = self.parser.parse(edited) else {
                 return false;
             };
-            let Expr::Quantity(_, units) = parsed.tree.kind else {
+            let Some(Expr::Quantity(_, units)) = parsed.tree.calculation() else {
                 return false;
             };
-            usual(&self.catalog, &factors(&units)) == key
+            usual(&self.catalog, &factors(units)) == key
         })
     }
 
@@ -272,7 +274,7 @@ impl Engine {
         &self,
         key: &str,
         unit: &[Factor],
-        tree: &Node,
+        value: &Node,
         text: &str,
         edited: &mut Query,
     ) -> Option<UnitWord> {
@@ -281,19 +283,19 @@ impl Engine {
             let Ok(parsed) = self.parser.parse(edited) else {
                 return false;
             };
-            let Expr::Convert(value, Target::Unit(target), _) = parsed.tree.kind else {
+            let Some(Target::Unit(target)) = &parsed.tree.target else {
                 return false;
             };
-            usual(&self.catalog, &factors(&target)) == key && value.same_meaning(tree)
+            usual(&self.catalog, &factors(target)) == key && parsed.tree.value.same_meaning(value)
         })
     }
 
-    /// The other units of the amount in `tree`, as they can follow `text`.
+    /// The other units of an amount, as they can follow `text`.
     fn targets(
         &self,
         q: &Query,
         p: &Preferences,
-        tree: &Node,
+        value: &Node,
         amount: &Amount,
         response: &Response,
     ) -> Vec<UnitWord> {
@@ -322,7 +324,7 @@ impl Engine {
             .filter(|key| seen.insert(key.clone()))
             .filter_map(|key| {
                 let unit = self.catalog.expression(&key)?;
-                self.after_amount(&key, &unit, tree, &q.text, &mut edited)
+                self.after_amount(&key, &unit, value, &q.text, &mut edited)
             })
             .take(ROW_SIZE)
             .collect()
@@ -339,7 +341,7 @@ impl Engine {
             let parsed = self.parser.analyze(&part);
             let parsed = parsed.and_then(|analysis| calculable(&analysis, &eval));
             let failure = match parsed {
-                Ok(parsed) => eval.evaluate(&parsed.tree).err().map(|e| e.reason.into()),
+                Ok(parsed) => evaluate(&eval, &parsed.tree).err().map(|e| e.reason),
                 Err(e) => Some(e.reason.into()),
             };
             failure != Some(error.reason)
@@ -362,18 +364,18 @@ impl Engine {
         let (before, tree) = self.read(text, r);
         let after = tree
             .filter(|_| before.answers.iter().all(|a| a.kind != Kind::Number))
-            .map(|tree| self.introduced(q, &tree, &before.buttons))
+            .map(|tree| self.introduced(q, &tree.value, &before.buttons))
             .unwrap_or_default();
         (before.buttons, after)
     }
 
-    /// The `words` that convert the amount in `tree` when they follow the whole text. If the first
+    /// The `words` that convert an amount when they follow the whole text. If the first
     /// one does not, the text does not end in a conversion word.
-    fn introduced(&self, q: &Query, tree: &Node, words: &[UnitWord]) -> Vec<UnitWord> {
+    fn introduced(&self, q: &Query, value: &Node, words: &[UnitWord]) -> Vec<UnitWord> {
         let mut edited = q.clone();
         let mut after = words.iter().map(|word| {
             let unit = self.catalog.expression(&word.key)?;
-            self.after_amount(&word.key, &unit, tree, &q.text, &mut edited)
+            self.after_amount(&word.key, &unit, value, &q.text, &mut edited)
         });
         let Some(first) = after.next().flatten() else {
             return vec![];
@@ -387,7 +389,7 @@ impl Engine {
         q: &Query,
         p: &Preferences,
         r: &Request,
-        tree: Option<&Node>,
+        tree: Option<&Tree>,
         evaluation: Option<&Evaluation>,
         response: &Response,
     ) -> Vec<UnitWord> {
@@ -395,12 +397,11 @@ impl Engine {
         if let (Some(tree), Some(Evaluation::Amount(amount))) = (tree, evaluation)
             && kind.is_some_and(|kind| kind != Kind::Number)
         {
-            let Expr::Convert(_, Target::Unit(target), _) = &tree.kind else {
-                return if amount.target.is_some() {
-                    vec![]
-                } else {
-                    self.targets(q, p, tree, amount, response)
-                };
+            let Some(target) = &tree.target else {
+                return self.targets(q, p, &tree.value, amount, response);
+            };
+            let Target::Unit(target) = target else {
+                return vec![];
             };
             // A unit can be a word for a conversion too, as in `5 km in`.
             let end = q.text.trim_end().encode_utf16().count();

@@ -31,7 +31,7 @@ impl Expr {
     }
     pub fn calendar_base(&mut self) -> &mut Expr {
         let mut base = self;
-        while let Expr::AtZone(n, _) | Expr::Binary(_, n, _) | Expr::Convert(n, ..) = base {
+        while let Expr::AtZone(n, _) | Expr::Binary(_, n, _) | Expr::Day(n) = base {
             base = &mut n.kind;
         }
         base
@@ -88,6 +88,8 @@ impl Reader<'_> {
                 zones,
             )
             .ok_or_else(|| incompatible(span))?,
+            // Only a written number can stand for an hour.
+            _ if end.plain() || start.plain() => return Err(incompatible(span)),
             _ => Expr::Interval(end.node, start.node, reference),
         };
         Value::new(expr, span, self.duration_shape(span)?).sized(

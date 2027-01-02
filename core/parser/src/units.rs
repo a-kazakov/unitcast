@@ -383,24 +383,6 @@ impl<'a> Reader<'a> {
                     || w.alt.uses.iter().any(|s| matches!(s, Sense::Prefix(_)))
             })
     }
-    // A question word can separate two parts of a single name.
-    // Keep that reading when the first part already names the destination.
-    fn same_destination(&self, prior: &[UnitFactor], next: &[UnitFactor]) -> bool {
-        let ([previous], [last]) = (prior, next) else {
-            return false;
-        };
-        let gap = Span {
-            start: previous.span.end,
-            end: last.span.start,
-        };
-        gap.text(&self.query.text).is_some_and(|s| !s.trim().is_empty())
-            && previous.span.text(&self.query.text).is_some_and(|name| {
-                self.parser.entries(&folded_key(name)).any(|(_, unit)| {
-                    matches!(unit.reading.factors.as_slice(), [(id, exponent)] if id == &last.id && *exponent == last.exponent)
-                })
-            })
-    }
-
     /// A marker that ends an amount stays with it before a conversion.
     /// Recognize powered units as destinations. Resolve consecutive
     /// ambiguous spellings from the right.
@@ -491,7 +473,7 @@ impl<'a> Reader<'a> {
             .find(|phrase| self.parser.role_in(phrase, |r| matches!(r, CountQuestion)));
         question.is_some_and(|q| !self.parser.asks_when(&q, &name))
     }
-    pub fn target(&mut self, value: Value, explicit: bool) -> Result<Value> {
+    pub fn target(&mut self, value: Value, explicit: bool) -> Result<Request> {
         let first = self.span();
         let Some(word) = self.word() else {
             return Err(self.failure(Reason::Incomplete));
@@ -555,14 +537,6 @@ impl<'a> Reader<'a> {
             }
             let marker = !word.alt.list_member && self.converts(word.token);
             if !explicit && !self.has(|p| matches!(p, TargetForm)) {
-                // After a complete conversion the connector can either
-                // join its targets or start another explicit conversion.
-                if word.alt.list_member
-                    && self.get(1).is_some()
-                    && matches!(value.node.kind, Expr::Convert(..))
-                {
-                    return Err(self.failure(Reason::Syntax));
-                }
                 if self.ends_in_number(&value) {
                     return Err(self.failure(Reason::Syntax));
                 }
@@ -654,23 +628,11 @@ impl<'a> Reader<'a> {
                     if marker && list.len() == 1 {
                         self.penalty = self.penalty.saturating_add(weights::UNMARKED_LIST);
                     }
-                    if self.token().is_some_and(|t| self.converts(t))
-                        && self.get(1).is_some()
-                        && !self.unit().is_some_and(|next| {
-                            list.iter().any(|l| {
-                                l.iter().map(|f| (&f.id, f.exponent)).eq(next
-                                    .reading
-                                    .factors
-                                    .iter()
-                                    .map(|(id, n)| (id, *n)))
-                            })
-                        })
-                    {
+                    if self.token().is_some_and(|t| self.converts(t)) && self.get(1).is_some() {
                         break;
                     }
                 }
                 let before = self.span();
-                let (position, penalty) = (self.at, self.penalty);
                 let member = self.read_units(true, false)?;
                 let next = member.list;
                 let prior = list.first().ok_or_else(|| self.failure(Reason::Syntax))?;
@@ -709,20 +671,6 @@ impl<'a> Reader<'a> {
                         }
                     }
                     continue;
-                }
-                // An explicit conversion can be followed by a new
-                // destination. A written list still needs one standard.
-                if explicit
-                    && !sign
-                    && !conjunction
-                    && shape.dim == other.dim
-                    && (shape.point || other.point || standard(prior) != standard(&next))
-                    && self.word().is_none()
-                    && !self.same_destination(prior, &next)
-                {
-                    self.at = position;
-                    self.penalty = penalty.saturating_add(weights::REPEATED_DESTINATION);
-                    break;
                 }
                 parts_only &= member.part;
                 if shape.point
@@ -769,12 +717,18 @@ impl<'a> Reader<'a> {
             }
         };
         let span = value.span().union(self.previous());
-        let value = if value.moment() && self.has(|p| matches!(p, RangeEndSuffix)) {
+        let value = if !self.has(|p| matches!(p, RangeEndSuffix)) {
+            value
+        } else if value.moment() {
             let mark = self.span();
             self.step();
             let calendar = matches!(&target, crate::Target::Unit(u) if matches!(u.as_slice(), [f] if self.calendar_unit(&f.id)));
             self.remaining(value, mark, calendar)?
         } else {
+            // The interval before the target can already be complete.
+            if explicit && !self.has(|p| matches!(p, Infix(..))) {
+                self.step();
+            }
             value
         };
         let result = self.convert(value, target, span);
@@ -802,7 +756,7 @@ impl<'a> Reader<'a> {
         mut value: Value,
         mut target: crate::Target,
         span: Span,
-    ) -> Result<Value> {
+    ) -> Result<Request> {
         let shape = match &mut target {
             crate::Target::Timestamp | crate::Target::Date | crate::Target::Time
                 if value.moment() =>
@@ -817,23 +771,19 @@ impl<'a> Reader<'a> {
             crate::Target::Percent
                 if value.shape.dim.is_none() && !value.moment() && value.kind() != Kind::Part =>
             {
-                self.numeric(&mut value, false)?;
+                self.state_unit(&mut value.node, false, false, None);
                 Shape::of(Kind::Percent)
             }
             crate::Target::NumberBase(_) | crate::Target::Rational(_) | crate::Target::Roman(_)
                 if value.plain() || value.kind() == Kind::Angle =>
             {
-                self.numeric(&mut value, false)?;
+                self.state_unit(&mut value.node, false, false, None);
                 Shape::default()
             }
             crate::Target::Unit(_) | crate::Target::Units(_)
                 if !value.moment() && value.kind() != Kind::Part =>
             {
-                let entries: &mut [Vec<UnitFactor>] = match &mut target {
-                    crate::Target::Unit(u) => std::slice::from_mut(u),
-                    crate::Target::Units(list) => list,
-                    _ => return Err(incompatible(span)),
-                };
+                let entries = target.units_mut();
                 let first = entries.first().ok_or_else(|| incompatible(span))?;
                 let mut shape = self.parser.shape(first);
                 if shape.below.len() == 1
@@ -1005,8 +955,7 @@ impl<'a> Reader<'a> {
                             .shape(entries.first().ok_or_else(|| incompatible(span))?);
                     }
                 }
-                value.reciprocal = shape.dim != value.shape.dim;
-                if value.reciprocal
+                if shape.dim != value.shape.dim
                     && !(entries.len() == 1 && shape.dim == value.shape.dim.inverse())
                 {
                     return Err(incompatible(span));
@@ -1014,13 +963,16 @@ impl<'a> Reader<'a> {
                 if shape.dim.is_none() && shape.below.is_empty() && shape.above.len() == 1 {
                     shape = Shape::of(Kind::Angle)
                 }
-                value.units = entries.first().cloned().unwrap_or_default();
                 shape
             }
             _ => return Err(incompatible(span)),
         };
-        value.shape = shape;
-        value.wrap(|v| Expr::Convert(v, target, false), span)
+        Ok(Request {
+            value,
+            target: Some(target),
+            shape,
+            span,
+        })
     }
 }
 

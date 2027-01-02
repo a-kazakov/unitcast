@@ -99,17 +99,6 @@ fn a_group_still_has_a_start_and_an_end_for_rates_and_discounts() {
 }
 
 #[test]
-fn a_temperature_target_is_still_a_target_inside_parentheses() {
-    let reader = engine(&["si"], "en");
-    let settings = request("en");
-    let query = "අංශක 38 ෆැරන්හයිට් වලින්";
-    let plain = reader.answer(query, &settings);
-    assert_eq!(plain.answers[0].text, "100.4 °F");
-    let grouped = reader.answer(&format!("({query})"), &settings);
-    assert_eq!(grouped.answers, plain.answers);
-}
-
-#[test]
 fn grouped_prices_and_speeds_keep_their_written_divisor() {
     let reader = engine(&["en"], "en");
     let settings = request("en");

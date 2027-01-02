@@ -45,9 +45,6 @@ fn follows(catalog: &Catalog, a: &AmountPart, b: &AmountPart) -> Option<bool> {
 }
 
 pub(super) fn written(catalog: &Catalog, mut tree: &Node) -> (bool, Vec<AmountPart>) {
-    if let Expr::Convert(n, _, _) = &tree.kind {
-        tree = n
-    }
     while let Expr::Negate(n) = &tree.kind {
         tree = n
     }
@@ -77,7 +74,7 @@ pub(super) fn written(catalog: &Catalog, mut tree: &Node) -> (bool, Vec<AmountPa
     (false, vec![])
 }
 
-pub(super) fn raised(unit: &[UnitFactor], power: &Fraction) -> Option<Target> {
+pub(super) fn raised(unit: &[UnitFactor], power: &Fraction) -> Option<Source> {
     if unit.is_empty() {
         return None;
     }
@@ -92,7 +89,7 @@ pub(super) fn raised(unit: &[UnitFactor], power: &Fraction) -> Option<Target> {
             .to_i32()
             .filter(|n| *n != 0 && n.unsigned_abs() <= 99)?;
     }
-    Some(Target::Unit(result))
+    Some(Source::Units(result))
 }
 
 fn merge(
@@ -120,17 +117,17 @@ pub(super) fn product(
     right: &Measure,
     divide: bool,
     dimension: &Dimension,
-) -> Option<Target> {
+) -> Option<Source> {
     let a = unit(&left.source);
     let b = unit(&right.source);
     if a.is_empty() && !left.dimension.is_none() || b.is_empty() && !right.dimension.is_none() {
         return None;
     }
     if b.is_empty() {
-        return (!a.is_empty()).then(|| Target::Unit(a.to_owned()));
+        return (!a.is_empty()).then(|| Source::Units(a.to_owned()));
     }
     if a.is_empty() && !divide {
-        return Some(Target::Unit(b.to_owned()));
+        return Some(Source::Units(b.to_owned()));
     }
     let mut all = a.to_owned();
     for factor in b {
@@ -173,7 +170,7 @@ pub(super) fn product(
                     .is_some_and(|u| u.traits.turning.is_some())
             });
         if !counts {
-            return Some(Target::Unit(vec![one.clone()]));
+            return Some(Source::Units(vec![one.clone()]));
         }
     }
     if catalog.dimension(&factors(&merged))? != *dimension {
@@ -186,5 +183,5 @@ pub(super) fn product(
     {
         return None;
     }
-    Some(Target::Unit(merged))
+    Some(Source::Units(merged))
 }

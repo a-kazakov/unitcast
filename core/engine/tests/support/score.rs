@@ -215,7 +215,7 @@ fn selected(e: &Engine, q: &Query) -> Option<Reading> {
     if let [word] = parsed.ambiguous_words.as_slice() {
         return Some(word.selected.clone());
     }
-    let Expr::Quantity(_, unit) = parsed.tree.kind else {
+    let Some(Expr::Quantity(_, unit)) = parsed.tree.calculation() else {
         return None;
     };
     let [u] = unit.as_slice() else { return None };

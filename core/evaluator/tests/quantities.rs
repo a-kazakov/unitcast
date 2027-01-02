@@ -6,12 +6,12 @@ use std::collections::BTreeMap;
 use std::sync::OnceLock;
 use unitcast_catalog::{BundledZones, Catalog, factors_of, key};
 use unitcast_evaluator::{
-    Amount, Evaluation, EvaluationError, Evaluator, PointInTime, Reason::*, factors,
+    Amount, Evaluation, EvaluationError, Evaluator, PointInTime, Reason::*, Source, factors,
     units_on_calendar,
 };
-use unitcast_number::{Fraction, ToPrimitive, decimal, integer};
+use unitcast_number::{Fraction, Scalar, ToPrimitive, decimal, integer};
 use unitcast_parser::{
-    Constant, Expr, Function, NamedZone, Node, Operator, Operator::*, Span, Target, UnitFactor,
+    Constant, Expr, Function, NamedZone, Node, Operator, Operator::*, Span, UnitFactor,
 };
 
 const S: Span = Span { start: 0, end: 0 };
@@ -62,11 +62,10 @@ fn op(op: Operator, left: Node, right: Node) -> Node {
 fn neg(child: Node) -> Node {
     Node::new(Expr::Negate(Box::new(child)), S)
 }
-fn convert(from: Node, to: &str) -> Node {
-    target(from, Target::Unit(units(to)))
-}
-fn target(from: Node, to: Target) -> Node {
-    Node::new(Expr::Convert(Box::new(from), to, false), S)
+fn in_unit(amount: &Amount, to: &str) -> Scalar {
+    let (c, to) = (eval().conversion, factors(&units(to)));
+    let value = c.turned(&amount.value, &amount.unit(), &to).unwrap();
+    c.number_of(&value, &to).unwrap()
 }
 fn call(f: Function, args: Vec<Node>) -> Node {
     Node::new(Expr::Call(f, args, None), S)
@@ -83,36 +82,6 @@ fn same(expected: Node, actual: Node) {
     let b = amount(actual);
     assert_eq!(a.dimension, b.dimension);
     assert_eq!(a.value, b.value);
-}
-
-#[test]
-fn notation_limits_apply_at_the_conversion_even_inside_a_larger_expression() {
-    let roman = Target::Roman(String::new());
-    let fraction = Target::Rational(String::new());
-    for n in ["1", "3999"] {
-        same(num(n), target(num(n), roman.clone()));
-    }
-    for n in ["-0.000001", "1.5", "1000001"] {
-        same(num(n), target(num(n), fraction.clone()));
-    }
-    let span = Span { start: 4, end: 25 };
-    for mut term in [
-        target(num("0"), roman.clone()),
-        target(num("2.5"), roman.clone()),
-        target(num("4000"), roman),
-        target(op(Divide, num("1"), num("1000001")), fraction),
-    ] {
-        term.span = span;
-        let tree = op(Add, num("2"), term);
-        let error = eval().evaluate(&tree).unwrap_err();
-        assert_eq!(
-            error,
-            EvaluationError {
-                reason: OutOfDomain,
-                span
-            }
-        );
-    }
 }
 
 #[test]
@@ -164,7 +133,6 @@ fn units_and_written_chains() {
         op(Add, q("5 foot"), q("3 inch")),
         op(Add, op(Add, q("1 day"), q("2 hour")), q("3 minute")),
         q("60 mile/hour"),
-        convert(q("5 foot"), "meter"),
     ] {
         assert!(amount(written.clone()).is_written, "{written:?}");
     }
@@ -188,11 +156,10 @@ fn units_and_written_chains() {
         op(Add, q("8 kilometer"), q("1 mile")),
     );
     assert!(amount(op(Add, num("1"), num("2"))).source.is_none());
-    assert!(amount(num("1")).target.is_none());
     same(num(".2"), pct("20"));
     assert_eq!(
         amount(op(Add, pct("10"), pct("20"))).source,
-        Some(Target::Percent)
+        Some(Source::Percent)
     );
     assert_eq!(
         key(&amount(op(Multiply, pct("20"), q("80 USD"))).unit()),
@@ -305,30 +272,18 @@ fn affine_scales() {
 #[test]
 fn conversions_rates_and_turns() {
     same(q("12.5 USD"), q("10 EUR"));
-    for expr in [q("10 GBP"), convert(q("10 EUR"), "GBP")] {
-        assert_eq!(eval().evaluate(&expr).unwrap_err().reason, MissingRate);
-    }
-    same(q("1609.344 meter"), q("1 mile"));
-    same(
-        q("0.1 hour/kilometer"),
-        convert(q("10 kilometer/hour"), "hour/kilometer"),
-    );
-    assert!(
-        amount(convert(q("0 mile/gallon"), "liter-per-100-km"))
-            .value
-            .is_infinite()
-    );
     assert_eq!(
-        amount(convert(q("1 mile"), "meter")).target,
-        Some(Target::Unit(units("meter")))
+        eval().evaluate(&q("10 GBP")).unwrap_err().reason,
+        MissingRate
     );
+    same(q("1609.344 meter"), q("1 mile"));
     for tree in [
         q("60 revolution/minute"),
         op(Divide, q("60 revolution"), q("1 minute")),
-        op(Divide, q("1 minute"), q("60 revolution")),
         op(Divide, q("21600 degree"), q("1 minute")),
     ] {
-        same(q("1 hertz"), convert(tree, "hertz"));
+        let hertz = in_unit(&amount(tree), "hertz");
+        assert_eq!(hertz.exact_fraction(), Some(integer(1)));
     }
     same(
         q("90 beat/minute"),
@@ -344,6 +299,24 @@ fn conversions_rates_and_turns() {
         format!("{:.5}", watts.real().unwrap().to_f64().unwrap()),
         "94247.77961"
     );
+}
+
+/// The stated unit of an inverse function is a unit of its value. An enclosing
+/// operation can need just the number.
+#[test]
+fn a_stated_angle_keeps_its_value() {
+    let angle = |id: &str, numeric| {
+        let sine = Box::new(call(Function::ArcSine, vec![num("1")]));
+        let unit = units(id).remove(0);
+        amount(Node::new(Expr::Angle(sine, unit, numeric), S))
+    };
+    let plain = amount(call(Function::ArcSine, vec![num("1")]));
+    let stated = angle("degree", false);
+    assert_eq!(stated.value, plain.value);
+    assert_eq!(key(&stated.unit()), "degree");
+    let number = angle("degree", true);
+    assert_eq!(number.value.exact_fraction(), Some(integer(90)));
+    assert!(number.source.is_none());
 }
 
 #[test]
@@ -379,11 +352,10 @@ fn functions_use_the_written_scale() {
 #[test]
 fn exact_numbers_survive_conversion() {
     let e = eval();
-    let as_unit = |expr: Node, to: &str| e.converted(&amount(expr), &factors(&units(to))).unwrap();
+    let as_unit = |expr: Node, to: &str| in_unit(&amount(expr), to);
     for (expr, to, a, b) in [
         (q("20 fahrenheit"), "celsius", -20, 3),
         (op(Add, q("20 celsius"), q("5 celsius")), "celsius", 25, 1),
-        (q("3 second"), "hertz", 1, 3),
         (q("5 EUR"), "USD", 25, 4),
         (q("180 degree"), "revolution", 1, 2),
         (
@@ -444,7 +416,8 @@ fn exact_numbers_survive_conversion() {
             let Ok(Evaluation::Amount(a)) = e.evaluate(&q(&format!("12.5 {from}"))) else {
                 continue;
             };
-            let Some(x) = e.converted(&a, &[(to.to_string(), 1)]) else {
+            let to_unit = [(to.to_string(), 1)];
+            let Ok(x) = e.conversion.number_of(&a.value, &to_unit) else {
                 continue;
             };
             let estimate = x.exact().unwrap().estimate().unwrap();
@@ -552,8 +525,6 @@ fn clock_transitions_and_written_times() {
     );
     assert_eq!(away.at.offset().seconds(), 32400);
     assert_eq!(away.zone, there());
-    let timestamp = point(target(noon.clone(), Target::Timestamp));
-    assert_eq!(timestamp.at, point(noon).at);
 }
 
 #[test]
@@ -635,11 +606,8 @@ fn stated_lengths_follow_calendar_context() {
         panic!()
     };
     assert!(rate.last().unwrap().stated);
-    let Expr::Convert(_, Target::Unit(target), _) =
-        e.with_lengths(&convert(q("1000 day"), "month")).kind
-    else {
-        panic!()
-    };
+    let mut target = units("month");
+    e.mark(&mut target);
     assert!(target.first().unwrap().stated);
     let d = date("2027-01-31");
     for tree in [
@@ -647,7 +615,7 @@ fn stated_lengths_follow_calendar_context() {
         op(Subtract, d.clone(), q("2 year")),
         num("5"),
         q("5 week"),
-        convert(q("5 mile/hour"), "kilometer/hour"),
+        q("5 mile/hour"),
         pct("5"),
     ] {
         assert_eq!(tree, e.with_lengths(&tree));
@@ -710,17 +678,13 @@ fn flat_sums_and_large_operands_use_separate_limits() {
 }
 
 #[test]
-fn projections_take_the_calendar_fields_in_the_selected_zone() {
+fn the_date_of_a_moment_is_that_of_its_zone() {
     let here = moment("2027-01-01T12:00");
     let there = |n| Node::new(Expr::AtZone(Box::new(n), there()), S);
     assert_eq!(
-        civil(target(there(here.clone()), Target::Date)).to_string(),
+        civil(Node::new(Expr::Day(Box::new(there(here))), S)).to_string(),
         "2027-01-02"
     );
-    let Evaluation::Time(t) = eval().evaluate(&target(there(here), Target::Time)).unwrap() else {
-        panic!()
-    };
-    assert_eq!(t.hour(), 5);
     assert_eq!(
         eval()
             .evaluate(&there(date("2027-01-01")))

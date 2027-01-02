@@ -151,7 +151,7 @@ fn work_per_reading_in_arithmetic_chains() {
                         attempts.set(attempts.get() + 1);
                         let mut valid = false;
                         let work = allocation_counter::measure(|| {
-                            valid = eval.evaluate(tree).is_ok();
+                            valid = eval.evaluate(&tree.value).is_ok();
                         });
                         allocations.set(allocations.get() + work.count_total);
                         valid

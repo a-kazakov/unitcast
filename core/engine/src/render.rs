@@ -1,4 +1,5 @@
 use super::*;
+use crate::session::measured;
 use std::collections::BTreeSet;
 use std::ops::Neg;
 use std::sync::{Arc, OnceLock};
@@ -9,7 +10,9 @@ use unitcast_number::{
     ExactForm, Fraction, NumberText, PreciseCopy, Precision, Scalar, Signed, ToPrimitive,
     WrittenNumber, Zero, integer,
 };
-use unitcast_parser::{Constant, Expr, Function, Node, Operator, PrintedWords, Query, UnitPlace};
+use unitcast_parser::{
+    Constant, Expr, Function, Node, Operator, PrintedWords, Query, Tree, UnitPlace,
+};
 
 pub(crate) fn amount(number: &str, symbol: &str) -> String {
     // A superscript keeps the spacing of the base symbol.
@@ -219,7 +222,7 @@ fn collect(node: &Node, unit: &[Factor], percent: bool, out: &mut Vec<String>) -
             collect(n, unit, percent, out)?
         }
         Expr::Percent(n) if percent => collect(n, unit, percent, out)?,
-        Expr::Negate(n) | Expr::Convert(n, _, _) => collect(n, unit, percent, out)?,
+        Expr::Negate(n) | Expr::Angle(n, _, _) => collect(n, unit, percent, out)?,
         Expr::Binary(Operator::Power, b, p) => {
             let Expr::Number(count, _) = &p.kind else {
                 return None;
@@ -375,7 +378,7 @@ impl Engine {
 pub(crate) struct Render<'a> {
     pub engine: &'a Engine,
     pub request: &'a Request,
-    pub tree: &'a Node,
+    pub tree: &'a Tree,
     pub inputs: &'a [Expression],
     pub numbers: NumberText,
 }
@@ -384,7 +387,7 @@ impl<'a> Render<'a> {
     pub fn new(
         engine: &'a Engine,
         request: &'a Request,
-        tree: &'a Node,
+        tree: &'a Tree,
         inputs: &'a [Expression],
     ) -> Self {
         let numbers = NumberText {
@@ -498,7 +501,7 @@ impl<'a> Render<'a> {
         a.unit(symbol.clone(), (!unit.is_empty()).then(|| key(unit)));
         a.rounded_at = value.rounded(&n.value).then_some(0);
         a.copy(Way::Number, n.plain.clone());
-        a.exact(value.exact_form(), self.tree, unit, &symbol);
+        a.exact(value.exact_form(), &self.tree.value, unit, &symbol);
         a.copy(Way::WithUnits, amount(&n.plain, &symbol));
         a.formatted();
         a.longer(self.numbers, vec![(value.clone(), n.value)], |n| {
@@ -571,7 +574,7 @@ impl<'a> Render<'a> {
                 }
                 _ => String::new(),
             })?;
-            a.exact(exact, self.tree, unit, &symbol);
+            a.exact(exact, &self.tree.value, unit, &symbol);
             a
         };
         let plain = a.copies.first()?.text.clone();
@@ -663,7 +666,7 @@ impl<'a> Render<'a> {
         let units = row.parts.iter().map(|p| p.unit.clone()).collect::<Vec<_>>();
         let parts = signed(&row.parts, row.negative);
         let mut a = if let [part] = parts.as_slice() {
-            let value = eval.converted(amount, &part.unit)?;
+            let value = measured(eval, amount).number_in(&part.unit).ok()?;
             let mut a = self.rounded_to(Kind::Quantity, &value, &part.value, &part.unit, None)?;
             a.kind = Kind::Combined;
             a.key = None;
@@ -723,7 +726,7 @@ impl<'a> Render<'a> {
                 (p.unit.as_slice(), value)
             })
             .collect::<Vec<_>>();
-        let Some(rest) = eval.rest(amount, &larger, &last.unit) else {
+        let Ok(rest) = measured(eval, amount).rest(&larger, &last.unit) else {
             return Some(a);
         };
         let numbers = whole

@@ -39,9 +39,9 @@ The app is called "One-Line Unit Converter", "One-Line" under its icon, and its 
 ## Structure
 | Stage | Input | Output |
 |---|---|---|
-| **1. Parser**: what is written | text, locale, current date | operation tree with the units of the query |
-| **2. Evaluation**: how much it is | tree, table of units, rates | `value`, `unit` (powers of base units: SI, bit, USD; or a moment in UTC), `source` (what to show it in), `target` (if there is one) |
-| **3. Converter**: what to show it in | result of stage 2 | main answer and alternatives |
+| **1. Parser**: what is written | text, locale, current date | operation tree with the units of the query, and beside it the `target` (if there is one) |
+| **2. Evaluation**: how much it is | tree, table of units, rates | `value`, `unit` (powers of base units: SI, bit, USD; or a moment in UTC), `source` (the unit that the query suggests) |
+| **3. Converter**: what to show it in | result of stage 2, `target` | main answer and alternatives |
 
 ## Rules of the parser
 - Prepositions become operations by their context; the units on both sides decide.

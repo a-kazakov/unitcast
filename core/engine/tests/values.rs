@@ -9,12 +9,13 @@
 mod support;
 use jiff::{Timestamp, civil::DateTime, tz::Offset};
 use std::collections::{BTreeMap, BTreeSet};
-use support::{engine, request};
+use support::{engine, request, with_lengths};
 use unitcast::{Answer, Kind, Request};
 use unitcast_catalog::{Catalog, Language};
-use unitcast_evaluator::{Evaluation, Evaluator, Reason, factors};
+use unitcast_converter::Measured;
+use unitcast_evaluator::{Amount, Evaluation, Evaluator, Reason, factors};
 use unitcast_number::{Scalar, decimal, integer};
-use unitcast_parser::{Dimension, Node, Parser, Query, Target};
+use unitcast_parser::{Dimension, Parser, Query, Target, Tree};
 
 type Row = BTreeMap<String, String>;
 fn rows() -> impl Iterator<Item = Row> {
@@ -65,7 +66,7 @@ impl<'a> World<'a> {
         }
     }
 
-    fn parse(&self, text: &str) -> Option<Node> {
+    fn parse(&self, text: &str) -> Option<Tree> {
         let q = Query {
             cancelled: None,
             text: text.to_owned(),
@@ -74,13 +75,38 @@ impl<'a> World<'a> {
         self.parser.parse(&q).ok().map(|p| p.tree)
     }
 
-    fn value(&self, tree: &Node) -> Value {
-        match self.eval.evaluate(tree) {
-            Err(e) => Value::Error(e.reason),
-            Ok(Evaluation::Date(d)) => Value::Date(d),
-            Ok(Evaluation::Time(t)) => Value::Time(t),
-            Ok(Evaluation::Amount(a)) => Value::Quantity(a.value, a.dimension),
-            Ok(Evaluation::PointInTime(p)) => Value::Moment(p.at.timestamp(), p.at.offset()),
+    fn measured<'b>(&'b self, a: &'b Amount) -> Measured<'b> {
+        Measured {
+            conversion: &self.eval.conversion,
+            value: &a.value,
+            dimension: &a.dimension,
+            unit: a.unit(),
+        }
+    }
+
+    fn value(&self, tree: &Tree) -> Value {
+        match (self.eval.evaluate(&tree.value), &tree.target) {
+            (Err(e), _) => Value::Error(e.reason),
+            (Ok(Evaluation::Date(d)), _) => Value::Date(d),
+            (Ok(Evaluation::Time(t)), _) => Value::Time(t),
+            (Ok(Evaluation::Amount(a)), None | Some(Target::Percent)) => {
+                Value::Quantity(a.value, a.dimension)
+            }
+            (Ok(Evaluation::Amount(a)), Some(target)) => {
+                let measured = self.measured(&a);
+                match (measured.number_for(target), target.units()) {
+                    (Err(e), _) => Value::Error(e.into()),
+                    (Ok(number), []) => Value::Quantity(number, Dimension::default()),
+                    (Ok(_), [unit, ..]) => {
+                        let unit = factors(unit);
+                        let dimension = self.eval.catalog.dimension(&unit).unwrap();
+                        Value::Quantity(measured.value_for(&unit).unwrap(), dimension)
+                    }
+                }
+            }
+            (Ok(Evaluation::PointInTime(p)), Some(Target::Date)) => Value::Date(p.at.date()),
+            (Ok(Evaluation::PointInTime(p)), Some(Target::Time)) => Value::Time(p.at.time()),
+            (Ok(Evaluation::PointInTime(p)), _) => Value::Moment(p.at.timestamp(), p.at.offset()),
         }
     }
 
@@ -184,7 +210,7 @@ fn values_and_printed_lines_preserve_dimensions_instants_and_errors() {
         }
         let Some(tree) = tree else { continue };
         let line = world.parser.print(
-            &world.eval.with_lengths(&tree),
+            &with_lengths(&world.eval, &tree),
             &request.locale,
             &world.words,
         );
@@ -195,23 +221,20 @@ fn values_and_printed_lines_preserve_dimensions_instants_and_errors() {
                 line.text
             ));
         }
-        if let Ok(Evaluation::Amount(a)) = world.eval.evaluate(&tree)
-            && a.value.real().is_some()
-            && let Some(Target::Unit(target)) = &a.target
+        if let Ok(Evaluation::Amount(a)) = world.eval.evaluate(&tree.value)
+            && let Some(Target::Unit(target)) = &tree.target
+            && let Ok(n) = world.measured(&a).number_in(&factors(target))
+            && n.real().is_some()
             && id != "82-25"
         {
             asked += 1;
-            let n = world.eval.number_of(&a.value, &factors(target));
-            if !n.is_some_and(|got| {
-                row.get("value")
-                    .and_then(|s| decimal(s).ok())
-                    .is_some_and(|wanted| close(&wanted.into(), &got))
-            }) {
+            let wanted = row.get("value").and_then(|s| decimal(s).ok());
+            if !wanted.is_some_and(|wanted| close(&wanted.into(), &n)) {
                 problems.push(format!("{id} {query}: wrong value in requested unit"));
             }
         }
     }
-    assert_eq!(count, 3914);
+    assert_eq!(count, 3907);
     assert!(
         problems.is_empty(),
         "{} failed: {:#?}",
@@ -309,17 +332,13 @@ fn functions_count_angles_or_retain_their_units_as_requested() {
     let rounded = engine.answer("round(atan(1))", &request);
     assert_eq!(rounded.answers[0].text, "1 rad");
     assert_eq!(rounded.menus[0].options.len(), 6);
-    let numeric = engine.answer("(asin(0.5) in rad) * 180 / pi", &request);
+    let numeric = engine.answer("asin(0.5) rad * 180 / pi", &request);
     assert_eq!(numeric.answers[0].text, "30");
     let sum = engine.answer("round(atan(1) + 45 deg)", &request);
     assert_eq!(sum.answers[0].text, "90°");
     assert_eq!(
         sum.parsed.unwrap().text,
-        "round((atan(1) → degrees) + 45 degrees)"
-    );
-    assert_eq!(
-        engine.answer("(45 deg to deg+m+s) + 1", &request).answers[0].text,
-        "46"
+        "round(atan(1) degrees + 45 degrees)"
     );
 }
 
@@ -330,8 +349,8 @@ fn angle_counts_and_ratios_convert_like_numbers() {
     for (query, expected) in [
         ("1 m in %", "100,000,000%"),
         ("180 degrees in %", "314.1592654%"),
-        ("(45 degrees to degrees) in %", "4,500%"),
-        ("acos(-1)/degree / (45 deg to deg+m+s) + 1", "5"),
+        ("asin(1) degrees in %", "157.0796327%"),
+        ("sin(asin(1) degrees) in hex", "1"),
     ] {
         let answer = engine.answer(query, &request);
         assert_eq!(answer.answers[0].text, expected, "{query}");
@@ -343,6 +362,35 @@ fn angle_counts_and_ratios_convert_like_numbers() {
         );
     }
     assert!(engine.answer("1 meter in %", &request).error.is_some());
+}
+
+/// A target chooses the form of an answer and does not change the calculation.
+#[test]
+fn a_value_is_the_same_with_any_target() {
+    let catalog = Catalog::load().unwrap();
+    let request = request("en");
+    let world = World::new(&catalog, &request);
+    let Value::Quantity(_, angle) = world.value(&world.parse("1 rad").unwrap()) else {
+        panic!("an angle has a dimension");
+    };
+    for (query, targets) in [
+        ("20 km / 2 h", ["in mph", "mph", "in h/km"]),
+        ("asin(0.5)", ["in deg", "in %", "in hex"]),
+        ("3 pm tomorrow in Tokyo", ["to time", "to date", "in unix"]),
+    ] {
+        let alone = world.parse(query).unwrap();
+        for target in targets {
+            let tree = world.parse(&format!("{query} {target}")).unwrap();
+            assert!(tree.target.is_some(), "{query} {target}");
+            // A radian is a name for the number one.
+            let quantity = |tree: &Tree| match world.value(tree) {
+                Value::Quantity(n, d) if d == angle => Value::Quantity(n, Dimension::default()),
+                value => value,
+            };
+            let value = quantity(&tree.value.into());
+            assert_eq!(value, quantity(&alone), "{query} {target}");
+        }
+    }
 }
 
 #[test]
@@ -386,17 +434,17 @@ fn a_composite_divisor_keeps_its_stated_length_when_retyped() {
     let c = Catalog::load().unwrap();
     let r = request("en");
     let w = World::new(&c, &r);
-    let print = |n: &Node| w.parser.print(n, &r.locale, &w.words).text;
+    let print = |n: &Tree| w.parser.print(n, &r.locale, &w.words).text;
     for q in [
         "1 mSv per 1 year / uSv/h",
         "20 EUR / (365 days/mile)",
         "1 m / (30 days/km)",
     ] {
         let original = w.parse(q).unwrap();
-        let stated = w.eval.with_lengths(&original);
+        let stated = with_lengths(&w.eval, &original);
         let shown = print(&stated);
         let again = w.parse(&shown).unwrap_or_else(|| panic!("{shown}"));
-        let repeated = w.eval.with_lengths(&again);
+        let repeated = with_lengths(&w.eval, &again);
         assert_eq!(w.value(&original), w.value(&again), "{q}: {shown}");
         assert!(
             stated.same_meaning(&repeated),
@@ -459,7 +507,7 @@ fn a_ratio_of_two_stated_lengths_keeps_its_grouping() {
         ),
     ] {
         let tree = w.parse(source).unwrap();
-        let stated = w.eval.with_lengths(&tree);
+        let stated = with_lengths(&w.eval, &tree);
         let printed = w.parser.print(&stated, &r.locale, &w.words);
         assert_eq!(printed.text, expected, "{source}");
         let again = w.parse(&printed.text).unwrap();

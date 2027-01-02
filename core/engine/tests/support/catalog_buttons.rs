@@ -200,7 +200,9 @@ fn all_catalog_and_compound_buttons() {
             let q = e.settings(&amount, &r).0;
             let parsed = e.parser.parse(&q).unwrap();
             let unit = e.catalog.expression(key).unwrap();
-            if let Some(word) = e.after_amount(key, &unit, &parsed.tree, &amount, &mut q.clone()) {
+            if let Some(word) =
+                e.after_amount(key, &unit, &parsed.tree.value, &amount, &mut q.clone())
+            {
                 converted = converted.saturating_add(1);
                 let text = format!("{amount} {}", word.text);
                 let response = e.answer(&text, &r);
@@ -221,7 +223,7 @@ fn all_catalog_and_compound_buttons() {
     let parsed = e.parser.parse(&q).unwrap();
     let unit = e.catalog.expression("inch").unwrap();
     assert_eq!(
-        e.after_amount("inch", &unit, &parsed.tree, "5 ft", &mut q.clone())
+        e.after_amount("inch", &unit, &parsed.tree.value, "5 ft", &mut q.clone())
             .unwrap()
             .text,
         "in"

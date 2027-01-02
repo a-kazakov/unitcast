@@ -29,7 +29,7 @@ asin(1/2) + 1 | 1 + π/6
 1/300 in % | 1/3%
 30 deg + 15 deg in rad | π/4 rad
 sin(1 deg * 60) | √3/2
-cos(1/12 turn in rad) | √3/2
+cos(1/12 turn) | √3/2
 1 ft in yd | 1/3 yd
 5 ft in yd | 5/3 yd
 1/3 + 2/9 | 5/9

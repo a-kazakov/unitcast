@@ -84,7 +84,6 @@
 20 msをHzに | 20 milliseconds → hertz
 時給1000円で5時間をドルに | 1000 JPY/hour × 5 hours → ドル (USD)
 (日給5000円で3日) / 2 | 5000 JPY/day × 3 days ÷ 2
-(時速60キロを秒速に) / 2 | (60 kilometers/hour → meters/second) ÷ 2 (m/s)
 日給5000円で3日 | 5000 JPY/day × 3 days
 時速60キロで3時間 | 60 kilometers/hour × 3 hours
 (時給1000円で5時間) / 2 | 1000 JPY/hour × 5 hours ÷ 2

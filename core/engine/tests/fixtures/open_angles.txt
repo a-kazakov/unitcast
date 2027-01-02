@@ -1,11 +1,11 @@
 atan(10) | atan(10) = 1.471127674 rad | atan(10) = 84.29°
 sin(30) | sin(30 radians) = −0.9880316241 | sin(30 degrees) = 0.5
 sin 30 | sin(30 radians) = −0.9880316241 | sin(30 degrees) = 0.5
-asin(0.5) + 1 | (asin(0.5) → radians) + 1 = 1.523598776 | (asin(0.5) → degrees) + 1 = 31
+asin(0.5) + 1 | asin(0.5) radians + 1 = 1.523598776 | asin(0.5) degrees + 1 = 31
 sin(pi/2) | sin((pi ÷ 2) radians) = 1
 sin(2pi/4) | sin((2 × pi ÷ 4) radians) = 1
 sin(tau/4) | sin((tau ÷ 4) radians) = 1
-asin(0.5) * 180 / pi | (asin(0.5) → radians) × 180 ÷ pi = 30
+asin(0.5) * 180 / pi | asin(0.5) radians × 180 ÷ pi = 30
 tau to deg | tau radians → degrees = 360°
 pi to rad | pi radians → radians = 3.141592654 rad
 25 to deg | 25 radians → degrees = 1,432.39°
