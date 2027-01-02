@@ -18,7 +18,7 @@ quintal|one=quintal métrico;quintais métricos||
 >kilobit/second|=kbps
 >megabit/second|=Mbps
 >gigabit/second|=Gbps
-&week:sem,day:d,hour:h,minute:min,second:s|joined
++day|-d
 gallon|one=galón estadounidense;galóns estadounidenses|gal EUA|gal EUA
 pint|one=pinta;pintas|pt EUA|pt EUA
 fluid-ounce|one=onza líquida;onzas líquidas|fl oz EUA|fl oz EUA

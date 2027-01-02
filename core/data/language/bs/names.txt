@@ -45,7 +45,7 @@ square-decameter|one=ar;few=ara;ari||arima
 >gigabit/second|=Gbps
 >kilometer/hour|kmh,kilometara u satu
 >mile/hour|=mph,milja na sat,milje na sat,milja u satu
-&week:sedm.,day:d,hour:h,minute:min,second:s
++day|-d
 decade|one=decenija;few=decenije;alone=decenije;decenija||deceniju,decenijama
 hour|one=sat;few=sata;alone=sati;each=sat;sati||satima,sahat,sahata,sahati,satu,сату
 tonne|one=tona;few=tone;alone=tone;tona|t|+tonu,+tonama,metrička tona,metričke tone,metričkih tona

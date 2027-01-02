@@ -2,7 +2,11 @@
 # The usual meaning of words that are also the names of rarer units.
 *tonne|டன்,டன்கள்
 *pound|பவுண்டு,பவுண்டுகள்,பவுண்ட்,பவுண்ட,பவுண்டுகள,பவுண்ட்ட
-&week:வா,day:நா,hour:ம,minute:நி,second:வி
++week|-வா
++day|-நா
++hour|-ம
++minute|-நி
++second|-வி
 yard|கெஜம்||கெஜ.,யார்டு,யார்டுகள்,கஜம்
 furlong|பர்லாங்கு||பர்லாங்கு
 fathom|ஃபேதம்||ஃபேதம்

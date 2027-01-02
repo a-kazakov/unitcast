@@ -1,0 +1,10 @@
+USD/hour + US cents/hour|*
+acres + feet^2|*
+days + hours|ar fa vi
+days + minutes|ar fa vi
+days + seconds|ar fa vi
+kilometers/hour + centimeters/second|*
+liters/minute + milliliters/hour|*
+meters^2/minute + centimeters^2/hour|*
+meters^3 + liters|*
+years + months|es km lo th

@@ -320,7 +320,7 @@ class UnitcastViewModelTest {
         val data = userData()
         val model = sampleModel(data)
         model.onTextChange("800 s")
-        model.onCopy(model.answers().single { it.text == "13m20s" })
+        model.onCopy(model.answers().single { it.text == "13 min 20 s" })
         model.onStop()
         val set = "week+day+hour+minute+second"
         assertEquals(setOf("minute", "second", set), data.favourites.first().keys)

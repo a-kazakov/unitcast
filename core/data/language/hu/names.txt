@@ -50,7 +50,7 @@ quintal|mázsa||
 >/liter|<literenként
 >/person|<fejenként,<személyenként
 >/piece|<darabonként
-&week:hét,day:n,hour:ó,minute:p,second:mp
++day|-n
 tonne|tonna|t|metrikus tonna
 cup|amerikai csésze|cup|csésze,bögre,cup,cups
 fortnight|kéthetes időszak||

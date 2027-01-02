@@ -37,7 +37,7 @@ square-decameter|one=ar;ari||de ari
 >gigabit/second|=Gbps
 >mile/hour|=mph
 >kilometer/hour|kmh,km pe oră,km la oră,kilometri la oră,de kilometri la oră,km/oră
-&week:săpt.,day:z,hour:h,minute:min,second:s
++day|-z
 nautical-mile|one=milă marină;few=mile marine;alone=mile marine;de mile marine|NM|milă nautică,mile nautice,de mile nautice,!NM
 tonne|one=tonă;few=tone;alone=tone;de tone|t|tonă metrică,tone metrice,de tone metrice,tona
 cup|one=cană americană;few=căni americane;alone=căni americane;de căni americane|cup|cană,căni,de căni,ceașcă,cești,de cești,cup,cups

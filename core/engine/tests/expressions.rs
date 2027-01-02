@@ -515,7 +515,7 @@ fn a_rate_marker_can_also_mean_multiplication() {
 #[test]
 fn conversions_keep_units_whose_names_also_call_functions() {
     answers(&[
-        ("en", "10000 s in h+min+sec", "2h46m40s"),
+        ("en", "10000 s in h+min+sec", "2 h 46 min 40 s"),
         ("en", "75 kg to st+lb+oz", "11 st 11 lb 5.55 oz"),
     ]);
     // A conversion word in one language can be a number in another.
@@ -603,7 +603,7 @@ fn combined_duration_uses_the_local_week_symbol_in_labels_and_copies() {
     let mut input = request("kk");
     input.count = 24;
     let result = engine(&["kk"], "kk").answer("37620 сағат үш жарым", &input);
-    let expected = "223 апта 6 күн 12 сағ 3 мин 30 с";
+    let expected = "223 ап. 6 күн 12 сағ 3 мин 30 с";
     assert!(result.answers.iter().any(|a| a.number == expected
         && a.label == expected
         && a.copies.iter().any(|c| c.text == expected)));
@@ -718,7 +718,7 @@ fn a_price_denominator_cannot_supply_a_second_amount() {
 fn a_quotient_of_two_lengths_can_supply_a_number_of_radians() {
     // A unit attached to a group measures that group in the written unit.
     answers(&[
-        ("en", "(1 m / 2 m) degrees", "30 arcmin"),
+        ("en", "(1 m / 2 m) degrees", "30′"),
         ("en", "1 cm/m degrees", "0.57°"),
         ("en", "1 cm/m + 10% degrees", "0.63°"),
         ("en", "1 cm/m + 10% in degrees", "0.63°"),

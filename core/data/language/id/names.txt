@@ -8,7 +8,6 @@ square-decameter|are||
 >centimeter^3|cm kubik
 >decimeter^3|desimeter kubik,dm kubik
 >meter^2|m persegi
-&week:mgg,day:hr,hour:j,minute:mnt,second:dtk
 tonne|ton|t|ton metrik,metrik ton
 gallon|galon|gal AS|gal AS
 pint|pint|pt AS|pt AS

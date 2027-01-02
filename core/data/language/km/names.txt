@@ -7,7 +7,6 @@
 *EUR|អឺរ៉ូ
 imperial-pint|អ៊ីមភៀរៀលភីន||
 hectogram|ខាំ||ខីត
-&week:សប្ដាហ៍,day:ថ្ងៃ,hour:ម៉ោង,minute:នាទី,second:វិ
 ton-of-refrigeration|តោនត្រជាក់|TR|
 light-speed|ល្បឿនពន្លឺ|c|
 tonne|តោន|t|តោនម៉ែត្រ

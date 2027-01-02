@@ -11,7 +11,7 @@ use unitcast_number::{Fraction, One, decimal};
 use unitcast_parser::{UnitReading, UnitSpelling};
 
 fn placed(mark: &str) -> &str {
-    mark.trim_start_matches(['&', '!', '~', '%', '+', '='])
+    mark.trim_start_matches(['&', '!', '~', '%', '+', '=', '-'])
 }
 pub(crate) fn form_text(mark: &str) -> &str {
     let text = placed(mark);
@@ -96,28 +96,10 @@ impl Language {
                 }
             }
         }
-        for (_, style) in &names.sets {
-            for (id, symbol) in &style.symbols {
-                let known = names.unit(id).is_some_and(|line| {
-                    line.forms.iter().any(|(mark, _)| form_text(mark) == symbol)
-                }) || names
-                    .aliases
-                    .iter()
-                    .filter(|(key, _)| key == id)
-                    .flat_map(|(_, forms)| list(forms))
-                    .any(|m| form_text(m) == symbol);
-                if !known {
-                    builder.add(
-                        symbol.clone(),
-                        id,
-                        Flags {
-                            case: true,
-                            rare: true,
-                            name: false,
-                        },
-                        false,
-                    );
-                }
+        // Single letters that people write in a sum such as `1w2d`.
+        for (id, forms) in &names.aliases {
+            for mark in list(forms).filter(|mark| mark.starts_with('-')) {
+                builder.form(mark, &reading(id), true);
             }
         }
         for id in &catalog.currencies {
@@ -141,7 +123,7 @@ impl Language {
             }
         }
         for (id, forms) in &names.aliases {
-            for mark in list(forms) {
+            for mark in list(forms).filter(|mark| !mark.starts_with('-')) {
                 builder.form(mark, &reading(id), true);
             }
         }
@@ -308,11 +290,13 @@ impl Builder<'_> {
                 self.reserve(&text);
             }
             let mut item = self.spelling(text, reading.clone());
-            item.case_sensitive = mark.trim_start_matches('&').starts_with(['!', '~', '%']);
+            item.case_sensitive = mark
+                .trim_start_matches('&')
+                .starts_with(['!', '~', '%', '-']);
             item.written_before = placed(mark).starts_with(['$', '<']);
             item.written_after = after;
-            item.unlikely = mark.starts_with("!!");
-            item.exact_alternative = item.unlikely;
+            item.exact_alternative = mark.starts_with("!!");
+            item.unlikely = item.exact_alternative || mark.starts_with('-');
             item.part = mark.starts_with('&');
             if let Some((_, region)) = mark.split_once('@') {
                 item.regions.push(region.into());

@@ -57,7 +57,6 @@ square-decameter|one=aar;aari||aarides
 >hour/week|tundi nädalas,h nädalas
 >minute/day|minutit päevas,min päevas
 >kilometer/liter|km liitri kohta,kilomeetrit liitri kohta
-&week:näd,day:p,hour:h,minute:min,second:s
 hour|one=tund;alone=tunnid;tundi|h|t,h
 day|one=päev;alone=päevad;päeva|one=päev;päeva|ööpäev,ööpäeva,ööpäevad,p
 year|one=aasta;alone=aastad;aastat||

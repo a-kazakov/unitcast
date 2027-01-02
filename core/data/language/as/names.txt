@@ -2,7 +2,6 @@
 # The usual meaning of words that are also the names of rarer units.
 *tonne|টন
 *INR|টকা
-&week:সপ্তাহ,day:দিন,hour:ঘণ্টা,minute:মিনিট,second:ছেকেণ্ড
 meter|মিটাৰ|মিটাৰ|~মিঃ,মি.
 stone|ষ্ট’ন|st|st
 tonne|মেট্ৰিক টন|টন|ট
