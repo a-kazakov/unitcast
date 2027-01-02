@@ -1,0 +1,9 @@
+am | 15:00 + 2 h ስንት ሰዓት | 5:00 pm
+ar | 48 h كم يوم | 2 days
+de | 2027-01-05 wie viele Tag | -
+hr | 2027-01-05 koliko je dan | -
+ja | 30日後は 何日 | Thursday, January 28, 2027
+mn | одоо + 2 цаг хэдэн цаг | 11:36 pm
+tr | 2027-01-05 kaç saat | -
+vi | 3 pm mấy giờ | 3:00 pm
+zh | 1月5日+30天几日 | Thursday, February 4, 2027

@@ -1,5 +1,5 @@
 # The Italian words. The header of ../common/words.txt explains the lines.
-silent: quanto fa, quanto fanno, quanto è, quanto e, quanti sono, quante sono, quanto costa, quanto vale, quanto valgono, quanto, quanta, quanti, quante, a quanto, a quanti, a quante, converti, convertire, conversione, trasforma, calcola, per favore, il, lo, la, i, gli, le, sono, è, fanno, fa, tasso di cambio, cambio, quotazione, tasso di cambio oggi, cambio oggi, cambio del, quotazione del, giorno della settimana, che giorno della settimana è, che giorno della settimana, che giorno è, che giorno è il, che giorno era il, che giorno cade il, che giorno cade
+silent: quanto fa, quanto fanno, quanto è, quanto e, quanti sono, quante sono, quanto costa, quanto vale, quanto valgono, quanto, quanta, quanti, quante, a quanto, a quanti, a quante, converti, convertire, conversione, trasforma, calcola, per favore, il, lo, la, i, gli, le, l', sono, è, fanno, fa, tasso di cambio, cambio, quotazione, tasso di cambio oggi, cambio oggi, cambio del, quotazione del, giorno della settimana, che giorno della settimana è, che giorno della settimana, che giorno è, che giorno è il, che giorno era il, che giorno cade il, che giorno cade
 # --- words of rules
 per: per, all', al, alla, allo, il, lo, la, l', per ogni
 per-after: -
@@ -68,7 +68,7 @@ before-noon: di mattina, del mattino, della mattina
 after-noon: del pomeriggio, di pomeriggio, di sera, della sera
 night: di notte, della notte
 oclock: h, ore, ora, in punto
-oclock-before: alle, all', alle ore, le ore, ore
+oclock-before: alle, all', alle ore, le ore, ore, le, l'
 and-half: e mezza, e mezzo, e mezzo di, e mezza di
 past-oclock: min, minuti
 at-zone: nel fuso orario

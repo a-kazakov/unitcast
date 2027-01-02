@@ -69,7 +69,7 @@ before-noon: da la damaun, la damaun, damaun, avantmezdi, da l'avantmezdi, da l'
 after-noon: da la saira, la saira, suentermezdi, da la suentermezdi, dal suentermezdi, la suentermezdi, il suentermezdi, saira
 night: da notg, la notg, da la notg
 oclock: uras, ura
-oclock-before: las, a las, uras, ura
+oclock-before: las, a las, uras, ura, la
 and-half: e mesa, e mez
 past-oclock: minutas, min
 weekday 1: glindesdis
