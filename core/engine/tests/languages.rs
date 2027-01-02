@@ -1138,7 +1138,7 @@ fn learned_spellings_keep_compatible_conversions_and_their_whole_targets() {
         ("60 m h", "1 h"),
         ("60m s", "3,600 s"),
         ("1.8m ft in", "5 ft 10.87 in"),
-        ("90m h min", "1h30m"),
+        ("90m h min", "1 h 30 min"),
         ("1h30m in minutes", "90 min"),
     ] {
         for (millions, meters) in [(1, 0), (1, 1), (1, 100), (100, 1), (100, 100)] {
