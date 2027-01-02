@@ -66,7 +66,7 @@ fn tags_aliases_and_fallback() {
     for codes in [vec![], vec!["tlh".into(), "en".into()]] {
         let engine = Engine::new(codes, "tlh").unwrap();
         assert_eq!(engine.typed().code, "en");
-        assert!(std::ptr::eq(engine.typed(), &engine.shown));
+        assert!(std::ptr::eq(engine.typed(), &*engine.shown));
         assert_eq!(engine.shown.code, "en");
     }
     let engine = Engine::new(vec!["de".into()], "es").unwrap();

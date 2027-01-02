@@ -126,14 +126,17 @@ impl Extended {
         {
             return self.limit(f, *negative);
         }
+        let second = args.get(1);
+        let is = |holds: fn(&Fraction) -> bool| second.and_then(Value::real).is_some_and(holds);
         let complex = args.iter().any(Value::is_complex)
-            || first.negative() && matches!(f, SquareRoot | NaturalLogarithm | Logarithm)
-            || f == Power
-                && first.negative()
-                && args
-                    .get(1)
-                    .and_then(Value::real)
-                    .is_some_and(|v| !v.is_integer());
+            || first.negative()
+                && match f {
+                    SquareRoot | NaturalLogarithm | Logarithm => true,
+                    Power => is(|n| !n.is_integer()),
+                    AnyRoot => !is(|n| n.is_integer() && n.numer().is_odd()),
+                    _ => false,
+                }
+            || f == Logarithm && second.is_some_and(Value::negative);
         if complex && !matches!(f, Argument | Absolute) {
             return self.complex(f, args);
         }

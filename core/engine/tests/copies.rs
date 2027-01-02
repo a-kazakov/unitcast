@@ -5,10 +5,12 @@
     clippy::indexing_slicing,
     clippy::arithmetic_side_effects
 )]
+#[path = "support/batches.rs"]
+mod batches;
 mod support;
 use std::collections::BTreeSet;
 use unitcast::{Answer, Engine, Kind, Request, Way, Way::*};
-use unitcast_number::{Signed, decimal, integer};
+use unitcast_number::{Fraction, Signed, decimal, integer};
 
 struct Reader {
     engine: Engine,
@@ -180,11 +182,23 @@ fn parsed_names_follow_the_quantity() {
 fn localized_numeric_copies() {
     for language in ["en", "de", "ko"] {
         let reader = Reader::new(language);
-        for q in ["e^(i*pi/2) * 2000", "1/0", "(3 + 4i) km"] {
-            let a = reader.main(q);
+        let comma = reader.request.locale.group_separator.unwrap();
+        for (q, expected) in [
+            (
+                "e^(i*pi/2) * 2000",
+                vec![
+                    (Number, "2000i".to_owned()),
+                    (Formatted, format!("2{comma}000i")),
+                ],
+            ),
+            ("1/0", vec![(Formatted, "∞".to_owned())]),
+            ("(3 + 4i) km", vec![(WithUnits, "(3 + 4i) km".to_owned())]),
+            ("(3 - 4i)", vec![(Number, "3 - 4i".to_owned())]),
+        ] {
+            let list = expected.iter().map(|(way, text)| (*way, text.as_str()));
             assert_eq!(
-                copies(&a),
-                [(Formatted, a.text.as_str())],
+                copies(&reader.main(q)),
+                list.collect::<Vec<_>>(),
                 "{language}: {q}"
             );
         }
@@ -286,7 +300,7 @@ fn moment_date_and_duration_have_different_copy_formats() {
     }
     let date = reader.rows("jan 5");
     let row = |kind| copies(date.iter().find(|a| a.kind == kind).unwrap());
-    assert_eq!(row(Kind::FromNow), [(Formatted, "in 7 days")]);
+    assert_eq!(row(Kind::FromNow), [(WithUnits, "in 7 days")]);
     assert_eq!(
         row(Kind::LocalTime),
         [
@@ -399,14 +413,7 @@ fn the_menu_offers_only_meaningful_digits() {
     ] {
         assert!(reader.main(q).precise().is_empty(), "{q}");
     }
-    for q in [
-        "3 pm Seattle in London",
-        "e^(i)",
-        "1/0",
-        "255/7 in hex",
-        "now in unix",
-        "176 cm in ft+in",
-    ] {
+    for q in ["3 pm Seattle in London", "1/0", "now in unix"] {
         let a = reader.main(q);
         assert!(!a.may_be_precise, "{q}");
         assert!(a.precise().is_empty(), "{q}");
@@ -493,4 +500,248 @@ fn the_screen_and_the_precise_copy_round_the_same_value() {
         let detailed = decimal(&answer.precise().last().unwrap().text).unwrap();
         assert!((detailed - decimal(text).unwrap()).abs() <= ulp, "{q}");
     }
+}
+
+#[test]
+fn every_rounded_number_of_an_answer_has_more_digits() {
+    let reader = Reader::new("en");
+    for (query, row, decimals, precise) in [
+        ("sqrt(85)", 0, "9.2195444573", "9.219544457292887…"),
+        (
+            "9 + 2i",
+            1,
+            "9.2195444573 ∠ 12.5288077092°",
+            "9.219544457292887… ∠ 12.52880770915151…°",
+        ),
+        ("e^(i*pi/3)", 0, "", "0.5 + 0.866025403784438…i"),
+        (
+            "(sqrt(2) + 2i) m",
+            0,
+            "(1.4142135624 + 2i) m",
+            "(1.414213562373095… + 2i) m",
+        ),
+        ("-i * sqrt(2)", 0, "-1.4142135624i", "-1.414213562373095…i"),
+        (
+            "-176 cm in ft+in",
+            0,
+            "-5 ft 9.2913385827 in",
+            "-5 ft 9.291338582677165… in",
+        ),
+        (
+            "1 day + 3599.99999999 s in d+h+min",
+            0,
+            "1 day 59.9999999998 min",
+            "1 day 59.99999999983333… min",
+        ),
+        (
+            "1 day + 7199.99999999 s in d+h+min",
+            0,
+            "1 day 1 h 59.9999999998 min",
+            "1 day 1 h 59.99999999983333… min",
+        ),
+        (
+            "5 rad in deg+arcmin",
+            0,
+            "286° 28.7338539247′",
+            "286° 28.73385392469626…′",
+        ),
+        (
+            "jan 5 2035 3 pm",
+            2,
+            "in 8.0239041096 yr",
+            "in 8.023904109589041… yr",
+        ),
+        ("255/7 in hex", 0, "", "24.6db6db6db6db6d…"),
+    ] {
+        let answer = reader.rows(query).swap_remove(row);
+        let list = answer.precise();
+        let shown = |way| {
+            list.iter()
+                .find(|c| c.way == way)
+                .map_or("", |c| c.shown.as_str())
+        };
+        assert_eq!(
+            (shown(Decimals), shown(Precise)),
+            (decimals, precise),
+            "{query}"
+        );
+        assert!(
+            list.iter().all(|c| c.way != Precise || c.digits > 20),
+            "{query}"
+        );
+        assert_eq!(answer.has_copy_ways(), !list.is_empty(), "{query}");
+    }
+    for (query, row) in [
+        ("e^(i*pi/3)", 1),
+        ("3 + 4i", 0),
+        ("5.25 ft in ft+in", 0),
+        ("in 7 days", 0),
+    ] {
+        assert!(reader.rows(query)[row].precise().is_empty(), "{query}");
+    }
+    let exact = |query: &str| {
+        let forms = reader.rows(query).into_iter().map(|a| {
+            let copy = a.copies.into_iter().find(|c| c.way == Exact)?;
+            assert_eq!(copy.text, a.exact?.number.replace('−', "-"));
+            Some(format!("{} {}", copy.text, a.unit))
+        });
+        forms.flatten().collect::<Vec<_>>()
+    };
+    assert_eq!(exact("45 deg"), ["π/4 rad"]);
+}
+
+/// The numbers in a text that a user can copy.
+fn numbers(text: &str) -> Vec<Fraction> {
+    let mut list = vec![];
+    let mut rest = text;
+    while let Some(start) = rest.find(|c: char| c.is_ascii_digit()) {
+        let negative = rest[..start].ends_with('-');
+        let tail = &rest[start..];
+        let is_part = |c: char| c.is_ascii_digit() || c == '.';
+        let mut end = tail.find(|c| !is_part(c)).unwrap_or(tail.len());
+        if let Some(power) = tail[end..].strip_prefix('e') {
+            let digits = power.strip_prefix('-').unwrap_or(power);
+            let size = digits
+                .find(|c: char| !c.is_ascii_digit())
+                .unwrap_or(digits.len());
+            if size > 0 {
+                end = tail.len() - digits.len() + size;
+            }
+        }
+        let size = decimal(&tail[..end]).unwrap();
+        list.push(if negative { -size } else { size });
+        rest = &tail[end..];
+    }
+    list
+}
+
+fn near(a: &[Fraction], b: &[Fraction], digits: u32) -> bool {
+    let scale = integer(10).pow(digits as i32);
+    a.len() == b.len()
+        && a.iter()
+            .zip(b)
+            .all(|(a, b)| (a - b).abs() * &scale <= b.abs().max(integer(1)))
+}
+
+/// What is wrong with the longer copies of a rounded `answer`. Each one shows the numbers of the
+/// screen with more digits, and typed again it is the same amount.
+fn problem(reader: &Reader, query: &str, answer: &Answer) -> Option<String> {
+    let copies = answer.precise();
+    let Some(longest) = copies.last() else {
+        return Some("no precise copy".to_owned());
+    };
+    if matches!(answer.kind, Kind::Digits) {
+        return None;
+    }
+    let known = numbers(&longest.text);
+    for copy in std::iter::once(&answer.copies[0]).chain(&copies) {
+        let digits = if copy.way == Decimals {
+            9
+        } else if copy.way == Precise {
+            90
+        } else {
+            2
+        };
+        if numbers(&copy.text).len() == known.len() && !near(&numbers(&copy.text), &known, digits) {
+            return Some(format!("{} is not {}", copy.text, longest.text));
+        }
+        // No query has the polar form, and a number without its unit says nothing new.
+        if copy.text.contains('∠') || copy.way == Number || decimal(&copy.text).is_ok() {
+            continue;
+        }
+        let typed = reader.engine.answer(&copy.text, &reader.request);
+        let Some(first) = typed.answers.first() else {
+            return Some(format!("{}: {:?}", copy.text, typed.error));
+        };
+        let same = match answer.kind {
+            Kind::FromNow => true,
+            Kind::Combined => {
+                // The same unit among the answers to the query, or for a target to the longest copy.
+                let others = [query, longest.text.as_str()].map(|q| reader.rows(q));
+                let row = others.iter().flatten().find(|a| a.key == first.key);
+                near(
+                    &numbers(&digits_of(first)),
+                    &numbers(&digits_of(row.unwrap())),
+                    digits,
+                )
+            }
+            _ => near(&numbers(&digits_of(first)), &known, digits),
+        };
+        if !same {
+            return Some(format!("{} is read as {}", copy.text, first.text));
+        }
+    }
+    None
+}
+
+fn digits_of(answer: &Answer) -> String {
+    let precise = answer.precise();
+    precise.last().unwrap_or(&answer.copies[0]).text.clone()
+}
+
+#[test]
+fn longer_copies_of_all_recorded_answers_are_read_as_the_same_value() {
+    let queries = include_str!("../../data/corpus/corpus.jsonl")
+        .lines()
+        .map(|line| {
+            serde_json::from_str::<serde_json::Value>(line).unwrap()["query"]
+                .as_str()
+                .unwrap()
+                .to_owned()
+        })
+        .collect::<BTreeSet<_>>()
+        .into_iter()
+        .collect::<Vec<_>>();
+    let results = batches::run(&queries, 24, |batch| {
+        let reader = Reader::new("en");
+        let mut checked = 0;
+        let mut problems = vec![];
+        for query in batch {
+            let answers = reader.engine.answer(query, &reader.request).answers;
+            for answer in answers.iter().filter(|a| a.rounded_at.is_some()) {
+                checked += 1;
+                if let Some(problem) = problem(&reader, query, answer) {
+                    problems.push(format!("{query} | {} | {problem}", answer.text));
+                }
+            }
+        }
+        (checked, problems)
+    });
+    let problems = results.iter().flat_map(|(_, p)| p).collect::<Vec<_>>();
+    assert!(problems.is_empty(), "{}: {problems:#?}", problems.len());
+    assert!(results.iter().map(|(n, _)| n).sum::<usize>() > 4000);
+}
+
+#[test]
+fn longer_copies_can_be_typed_in_every_language() {
+    let codes = unitcast::language_codes().collect::<Vec<_>>();
+    let problems = batches::run(&codes, 24, |batch| {
+        let mut problems = vec![];
+        for code in batch {
+            let mut request = support::request(code);
+            request.locale.decimal_separator = '.';
+            request.locale.group_separator = None;
+            let typed = Reader {
+                engine: support::engine(&["en", code], code),
+                request,
+            };
+            for query in [
+                "176 cm in ft+in",
+                "100000 s / 7 in d+h+min",
+                "(1 + 2i) km / 3",
+            ] {
+                let answer = typed.main(query);
+                for copy in answer.precise() {
+                    let result = typed.engine.answer(&copy.text, &typed.request);
+                    if result.answers.is_empty() {
+                        problems.push(format!("{code} {}: {:?}", copy.text, result.error));
+                    }
+                }
+                assert!(!answer.precise().is_empty(), "{code} {query}");
+            }
+        }
+        problems
+    });
+    let problems = problems.concat();
+    assert!(problems.is_empty(), "{}: {problems:#?}", problems.len());
 }

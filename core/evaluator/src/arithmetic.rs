@@ -121,6 +121,27 @@ impl Evaluator<'_> {
         self.number_of(&value, u)
     }
 
+    /// What the larger parts of a sum leave for its last unit. The value is that of a target
+    /// of several units, so it counts turns as the first of them does.
+    pub fn rest(
+        &self,
+        amount: &Amount,
+        parts: &[(&[Factor], &Fraction)],
+        last: &[Factor],
+    ) -> Option<Scalar> {
+        let size = self.size(last).ok()?;
+        let count = |value: &Scalar, from: &[Factor]| {
+            let value = self.translated(value, &amount.dimension, from, last).ok()?;
+            value.div(&size).ok()
+        };
+        let mut rest = count(&amount.value, &amount.unit())?;
+        for (unit, number) in parts {
+            let part = self.size(unit).ok()?.mul(&(*number).clone().into()).ok()?;
+            rest = rest.sub(&count(&part, unit)?).ok()?;
+        }
+        Some(rest)
+    }
+
     pub(super) fn quantity(&self, magnitude: Scalar, units: &[UnitFactor]) -> Calc<Measure> {
         let u = factors(units);
         let dimension = self.catalog.dimension(&u).ok_or(OutOfDomain)?;

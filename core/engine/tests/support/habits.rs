@@ -93,7 +93,7 @@ fn habits_can_override_case_and_region_but_not_the_context() {
             let query = e.settings(q, &r).0;
             let tree = e.parser.parse(&query).unwrap().tree;
             assert_eq!(
-                e.parser.print(&tree, &r.locale, &e.shown).text,
+                e.parser.print(&tree, &r.locale, &*e.shown).text,
                 expected,
                 "{q}"
             );
@@ -200,7 +200,7 @@ fn check_meanings(batch: &[String]) -> (usize, usize, usize, Vec<String>) {
             );
             if let Ok(tree) = e.parser.parse(&used) {
                 let shown = eval.with_lengths(&tree.tree);
-                used.text = e.parser.print(&shown, &r.locale, &e.shown).text;
+                used.text = e.parser.print(&shown, &r.locale, &*e.shown).text;
                 if !e
                     .parser
                     .parse(&used)

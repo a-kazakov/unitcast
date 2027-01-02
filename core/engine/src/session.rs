@@ -226,7 +226,7 @@ impl Session<'_> {
         for word in &names {
             line = self.rename(&line, word);
         }
-        let mut answers = if many {
+        let answers = if many {
             self.alternatives(&targets, &inputs, prefs)
         } else {
             Render::new(self.engine, self.request, tree, &inputs)
@@ -239,10 +239,6 @@ impl Session<'_> {
                 menus: self.menus(None, &[]),
                 ..Response::failure(Reason::OutOfDomain, tree.span)
             };
-        }
-        for answer in answers.iter_mut().skip(1) {
-            answer.exact = None;
-            answer.copies.retain(|c| c.way != Way::Exact);
         }
         Response {
             menus: self.menus(Some(&line), &names),

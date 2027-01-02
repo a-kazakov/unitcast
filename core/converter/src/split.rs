@@ -51,6 +51,7 @@ pub fn split(
     sizes.sort_by(|a, b| b.1.cmp(&a.1));
     let magnitude = value.abs();
     let mut parts = divide(&magnitude, &sizes)?;
+    let unrounded = parts.clone();
     let mut rounded = false;
     if let Some(((unit, small), larger)) = sizes.split_last()
         && let Some((_, previous)) = larger.last()
@@ -80,5 +81,6 @@ pub fn split(
         parts,
         negative: value.is_negative(),
         rounded,
+        unrounded,
     })
 }

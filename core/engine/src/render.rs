@@ -2,10 +2,12 @@ use super::*;
 use std::collections::BTreeSet;
 use std::ops::Neg;
 use std::sync::{Arc, OnceLock};
-use unitcast_catalog::{Factor, key, single_id};
+use unitcast_catalog::{Catalog, Factor, key, single_id};
 use unitcast_converter::{Expression, Part, Row};
+use unitcast_evaluator::{Amount, Evaluator};
 use unitcast_number::{
-    Fraction, NumberText, Precision, Scalar, ToPrimitive, WrittenNumber, integer,
+    Fraction, NumberText, PreciseCopy, Precision, Scalar, Signed, ToPrimitive, WrittenNumber, Zero,
+    integer,
 };
 use unitcast_parser::{Constant, Expr, Function, Node, Operator, PrintedWords, Query, UnitPlace};
 
@@ -21,18 +23,30 @@ pub(crate) fn amount(number: &str, symbol: &str) -> String {
     }
 }
 
-/// Clones of one answer share its numeric expression and any verified digits.
-#[derive(Debug)]
+/// Puts the numbers of an answer, as they are written and with their sizes, into its text. The
+/// screen and every copy have the same layout.
+pub(crate) trait Layout: Fn(&[(&str, &Fraction)]) -> String + Send + Sync + 'static {}
+impl<T: Fn(&[(&str, &Fraction)]) -> String + Send + Sync + 'static> Layout for T {}
+
+type Numbers = [(Scalar, Fraction)];
+type Copies = dyn Fn(&Numbers) -> Vec<AnswerCopy> + Send + Sync;
+
+/// The numbers of an answer with their digits on the screen, and the way to write them longer.
+/// Clones of one answer share any verified digits.
 pub(crate) struct CopyMenu {
-    numbers: NumberText,
-    source: Scalar,
-    shown: Fraction,
+    numbers: Vec<(Scalar, Fraction)>,
+    write: Box<Copies>,
     copies: OnceLock<Vec<AnswerCopy>>,
 }
 
+impl std::fmt::Debug for CopyMenu {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        self.numbers.fmt(f)
+    }
+}
 impl PartialEq for CopyMenu {
     fn eq(&self, other: &Self) -> bool {
-        self.numbers == other.numbers && self.source == other.source && self.shown == other.shown
+        self.numbers == other.numbers
     }
 }
 impl Eq for CopyMenu {}
@@ -96,14 +110,45 @@ impl Answer {
         self.key = keys;
     }
 
-    fn precision(&mut self, numbers: &NumberText, source: &Scalar, shown: &Fraction) {
+    pub(crate) fn precision(
+        &mut self,
+        numbers: Vec<(Scalar, Fraction)>,
+        write: impl Fn(&Numbers) -> Vec<AnswerCopy> + Send + Sync + 'static,
+    ) {
         self.may_be_precise = true;
         self.precision = Some(Arc::new(CopyMenu {
-            numbers: *numbers,
-            source: source.clone(),
-            shown: shown.clone(),
+            numbers,
+            write: Box::new(write),
             copies: OnceLock::new(),
         }));
+    }
+
+    /// Offer the whole answer with more digits in each of its rounded numbers.
+    pub(crate) fn longer(
+        &mut self,
+        style: NumberText,
+        numbers: Vec<(Scalar, Fraction)>,
+        layout: impl Layout,
+    ) {
+        self.precision(numbers, move |numbers| {
+            let lists = style.precise(numbers);
+            let copies = lists.iter().map(|list| {
+                let text = |part: fn(&PreciseCopy) -> &str| {
+                    layout(&list.iter().map(|n| (part(n), &n.value)).collect::<Vec<_>>())
+                };
+                AnswerCopy {
+                    way: if list.iter().any(|n| n.decimals) {
+                        Way::Decimals
+                    } else {
+                        Way::Precise
+                    },
+                    text: text(|n| &n.text),
+                    shown: text(|n| &n.shown),
+                    digits: list.iter().map(|n| n.digits).max().unwrap_or_default(),
+                }
+            });
+            copies.collect()
+        });
     }
 
     #[cfg(test)]
@@ -120,22 +165,7 @@ impl Answer {
             return vec![];
         };
         menu.copies
-            .get_or_init(|| {
-                menu.numbers
-                    .precise(&menu.source, &menu.shown)
-                    .into_iter()
-                    .map(|c| AnswerCopy {
-                        way: if c.decimals {
-                            Way::Decimals
-                        } else {
-                            Way::Precise
-                        },
-                        text: c.text,
-                        shown: c.shown,
-                        digits: c.digits,
-                    })
-                    .collect()
-            })
+            .get_or_init(|| (menu.write)(&menu.numbers))
             .clone()
     }
 
@@ -246,6 +276,73 @@ pub(crate) fn printed_factors(expr: &[Factor]) -> Vec<unitcast_parser::UnitFacto
         .collect()
 }
 
+fn unit_text(
+    catalog: &Catalog,
+    language: &Language,
+    expr: &[Factor],
+    place: UnitPlace<'_>,
+    symbol: bool,
+) -> String {
+    if symbol && let Some(name) = language.shown_as(&preferences::usual(catalog, expr)) {
+        return name.to_owned();
+    }
+    composed_text(language, expr, place, symbol)
+}
+
+/// The name of a unit from those of its factors.
+fn composed_text(
+    language: &Language,
+    expr: &[Factor],
+    place: UnitPlace<'_>,
+    symbol: bool,
+) -> String {
+    let render = |id: &str, n: i32, position: UnitPlace<'_>| {
+        let single = single_id(id).unwrap_or(id);
+        let mut s = if symbol {
+            language.symbol_of(single, position)
+        } else {
+            language.name_of(single, position)
+        };
+        if let Some((count, _)) = id.split_once(' ') {
+            s = format!("{count} {s}");
+        }
+        if n != 1 {
+            s.push_str(&superscript(n));
+        }
+        s
+    };
+    let mut numerators = expr.iter().filter(|(_, n)| *n > 0).peekable();
+    let mut result = String::new();
+    while let Some((id, n)) = numerators.next() {
+        if !result.is_empty() {
+            result.push('·');
+        }
+        result.push_str(&render(
+            id,
+            *n,
+            if numerators.peek().is_none() {
+                place
+            } else {
+                UnitPlace::Each
+            },
+        ));
+    }
+    let inverse = result.is_empty();
+    for (id, n) in expr.iter().filter(|(_, n)| *n < 0) {
+        if !inverse {
+            result.push('/');
+        } else if !result.is_empty() {
+            result.push('·');
+        }
+        result.push_str(&render(
+            id,
+            if inverse { *n } else { n.saturating_neg() },
+            UnitPlace::Each,
+        ));
+    }
+    result
+}
+
 impl Engine {
     pub(crate) fn unit_text(
         &self,
@@ -254,64 +351,7 @@ impl Engine {
         place: UnitPlace<'_>,
         symbol: bool,
     ) -> String {
-        if symbol && let Some(name) = language.shown_as(&preferences::usual(&self.catalog, expr)) {
-            return name.to_owned();
-        }
-        self.composed_text(language, expr, place, symbol)
-    }
-
-    fn composed_text(
-        &self,
-        language: &Language,
-        expr: &[Factor],
-        place: UnitPlace<'_>,
-        symbol: bool,
-    ) -> String {
-        let render = |id: &str, n: i32, position: UnitPlace<'_>| {
-            let single = single_id(id).unwrap_or(id);
-            let mut s = if symbol {
-                language.symbol_of(single, position)
-            } else {
-                language.name_of(single, position)
-            };
-            if let Some((count, _)) = id.split_once(' ') {
-                s = format!("{count} {s}");
-            }
-            if n != 1 {
-                s.push_str(&superscript(n));
-            }
-            s
-        };
-        let mut numerators = expr.iter().filter(|(_, n)| *n > 0).peekable();
-        let mut result = String::new();
-        while let Some((id, n)) = numerators.next() {
-            if !result.is_empty() {
-                result.push('·');
-            }
-            result.push_str(&render(
-                id,
-                *n,
-                if numerators.peek().is_none() {
-                    place
-                } else {
-                    UnitPlace::Each
-                },
-            ));
-        }
-        let inverse = result.is_empty();
-        for (id, n) in expr.iter().filter(|(_, n)| *n < 0) {
-            if !inverse {
-                result.push('/');
-            } else if !result.is_empty() {
-                result.push('·');
-            }
-            result.push_str(&render(
-                id,
-                if inverse { *n } else { n.saturating_neg() },
-                UnitPlace::Each,
-            ));
-        }
-        result
+        unit_text(&self.catalog, language, expr, place, symbol)
     }
 
     pub(crate) fn unit_keys(&self, units: &[Expression]) -> Vec<String> {
@@ -425,9 +465,8 @@ impl<'a> Render<'a> {
         value: &Scalar,
         unit: &[Factor],
         step: Option<&Fraction>,
-        main: bool,
     ) -> Option<Answer> {
-        self.rounded_to(kind, value, value.real()?, unit, step, main)
+        self.rounded_to(kind, value, value.real()?, unit, step)
     }
 
     /// The value shown can be rounded already, as in what is left of a sum.
@@ -438,7 +477,6 @@ impl<'a> Render<'a> {
         shown: &Fraction,
         unit: &[Factor],
         step: Option<&Fraction>,
-        main: bool,
     ) -> Option<Answer> {
         let (n, symbol) = if kind == Kind::Quantity {
             self.written(shown, unit, step)
@@ -451,44 +489,89 @@ impl<'a> Render<'a> {
         a.unit(symbol.clone(), (!unit.is_empty()).then(|| key(unit)));
         a.rounded_at = value.rounded(&n.value).then_some(0);
         a.copy(Way::Number, n.plain.clone());
-        if main {
-            a.exact(value, self.tree, unit, &symbol);
-        }
+        a.exact(value, self.tree, unit, &symbol);
         a.copy(Way::WithUnits, amount(&n.plain, &symbol));
         a.formatted();
-        a.precision(&self.numbers, value, &n.value);
+        a.longer(self.numbers, vec![(value.clone(), n.value)], |n| {
+            n.iter().map(|(text, _)| *text).collect()
+        });
         self.lengths(&mut a, &[unit.to_vec()]);
         Some(a)
     }
 
-    pub fn unusual(&self, value: &Scalar, unit: &[Factor]) -> Answer {
-        let has_unit = !unit.is_empty();
-        let mut a = Answer::new(
-            if has_unit {
-                Kind::Quantity
-            } else {
-                Kind::Number
-            },
-            self.numbers.scalar(value, has_unit),
-        );
-        if has_unit {
-            a.unit(
-                self.engine
-                    .unit_text(&self.engine.shown, unit, UnitPlace::After(None), true),
-                Some(key(unit)),
-            );
-        }
-        a.rounded_at = self.numbers.complex_rounded(value).then_some(0);
+    /// An answer that is more than one number with its unit.
+    pub fn composed(
+        &self,
+        kind: Kind,
+        way: Way,
+        values: Vec<Scalar>,
+        precision: Precision,
+        layout: impl Layout,
+    ) -> Option<Answer> {
+        let written = values
+            .iter()
+            .map(|v| Some(self.numbers.write(v.real()?, precision, None)))
+            .collect::<Option<Vec<_>>>()?;
+        let text = |part: fn(&WrittenNumber) -> &str| {
+            layout(
+                &written
+                    .iter()
+                    .map(|n| (part(n), &n.value))
+                    .collect::<Vec<_>>(),
+            )
+        };
+        let mut a = Answer::new(kind, text(|n| &n.text));
+        let mut pairs = values.iter().zip(&written);
+        let rounded = pairs.any(|(v, n)| v.rounded(&n.value));
+        a.rounded_at = rounded.then_some(0);
+        a.copy(way, text(|n| &n.plain));
         a.formatted();
-        a
+        let shown = written.into_iter().map(|n| n.value);
+        a.longer(
+            self.numbers,
+            values.into_iter().zip(shown).collect(),
+            layout,
+        );
+        Some(a)
+    }
+
+    pub fn unusual(&self, value: &Scalar, unit: &[Factor]) -> Option<Answer> {
+        let has_unit = !unit.is_empty();
+        let place = UnitPlace::After(None);
+        let symbol = self.engine.unit_text(&self.engine.shown, unit, place, true);
+        let (kind, way) = if has_unit {
+            (Kind::Quantity, Way::WithUnits)
+        } else {
+            (Kind::Number, Way::Number)
+        };
+        let suffix = amount("", &symbol);
+        let mut a = if value.is_infinite() {
+            let sign = if value.is_negative() { "−" } else { "" };
+            let mut a = Answer::new(kind, format!("{sign}∞{suffix}"));
+            a.formatted();
+            a
+        } else {
+            let part = |f: Function| f.apply(std::slice::from_ref(value)).ok();
+            let parts = vec![part(Function::Re)?, part(Function::Im)?];
+            let end = suffix.clone();
+            self.composed(kind, way, parts, Precision::Plain, move |n| {
+                complex(n, has_unit) + &end
+            })?
+        };
+        if has_unit {
+            a.number = a.text.strip_suffix(&suffix)?.to_owned();
+            a.unit(symbol, Some(key(unit)));
+        }
+        Some(a)
     }
 
     /// If a sum would be read as something else, symbols give way to the next
     /// longer name: first those that mean another unit when they are alone,
     /// then the first one that helps, then all of them.
-    fn distinguish(&self, units: &[Expression], parts: &mut [(WrittenNumber, String)]) {
+    fn distinguish(&self, units: &[Expression], parts: &[(WrittenNumber, String)]) -> Vec<Name> {
+        let shown = vec![Name::Shown; parts.len()];
         let Some(parser) = self.engine.shown_parser() else {
-            return;
+            return shown;
         };
         // No answer for a text that the shown language does not read.
         let means = |text: String, units: &[Expression]| {
@@ -503,100 +586,212 @@ impl<'a> Render<'a> {
                 .map(|unit| usual(&unitcast_evaluator::factors(unit)));
             Some(found.eq(units.iter().map(|unit| usual(unit))))
         };
-        let sum = |parts: &[(WrittenNumber, String)]| {
-            let texts = parts.iter().map(|(n, symbol)| amount(&n.text, symbol));
+        let name_of = |name: Name, unit: &Expression, n: &WrittenNumber| {
+            name.text(&self.engine.catalog, &self.engine.shown, unit, &n.value)
+        };
+        let sum = |names: &[Name]| {
+            let parts = units.iter().zip(parts).zip(names);
+            let texts =
+                parts.map(|((unit, (n, _)), name)| amount(&n.text, &name_of(*name, unit, n)));
             means(texts.collect::<Vec<_>>().join(" "), units)
         };
-        if sum(parts) != Some(false) {
-            return;
+        if sum(&shown) != Some(false) {
+            return shown;
         }
-        let names = units
+        let longer = units
             .iter()
-            .zip(parts.iter())
+            .zip(parts)
             .map(|(unit, (n, symbol))| {
                 let alone = |name: &str| means(amount(&n.text, name), std::slice::from_ref(unit));
-                let place = UnitPlace::After(Some(&n.value));
-                let longer = [true, false]
-                    .map(|short| {
-                        self.engine
-                            .composed_text(&self.engine.shown, unit, place, short)
-                    })
-                    .into_iter()
-                    .find(|name| name != symbol && alone(name) == Some(true));
-                (alone(symbol) == Some(false), longer)
+                let mut clear = [Name::Symbols, Name::Words].into_iter().filter(|name| {
+                    let name = name_of(*name, unit, n);
+                    name != *symbol && alone(&name) == Some(true)
+                });
+                (
+                    alone(symbol) == Some(false),
+                    clear.next().unwrap_or_default(),
+                )
             })
             .collect::<Vec<_>>();
         let replaced = |chosen: &dyn Fn(usize, bool) -> bool| {
-            let mut result = parts.to_vec();
-            for (i, ((_, symbol), (ambiguous, longer))) in result.iter_mut().zip(&names).enumerate()
-            {
-                if chosen(i, *ambiguous)
-                    && let Some(name) = longer
-                {
-                    symbol.clone_from(name);
+            let names = longer.iter().enumerate().map(|(i, (ambiguous, name))| {
+                if chosen(i, *ambiguous) {
+                    *name
+                } else {
+                    Name::Shown
                 }
-            }
-            (sum(&result) == Some(true)).then_some(result)
+            });
+            let names = names.collect::<Vec<_>>();
+            (sum(&names) == Some(true)).then_some(names)
         };
-        let found = replaced(&|_, ambiguous| ambiguous)
+        replaced(&|_, ambiguous| ambiguous)
             .or_else(|| (0..units.len()).find_map(|one| replaced(&|i, _| i == one)))
-            .or_else(|| replaced(&|_, _| true));
-        if let Some(found) = found {
-            parts.clone_from_slice(&found);
-        }
+            .or_else(|| replaced(&|_, _| true))
+            .unwrap_or(shown)
     }
 
     /// A sum is written as its parts are alone, with a space between
     /// them. A single part that is left is an ordinary quantity.
-    pub fn combined(&self, row: &Row, only: Option<&Scalar>, main: bool) -> Option<Answer> {
+    pub fn combined(&self, amount: &Amount, eval: &Evaluator<'_>, row: &Row) -> Option<Answer> {
         let units = row.parts.iter().map(|p| p.unit.clone()).collect::<Vec<_>>();
-        let signed = |i: usize, part: &Part| {
-            if i == 0 && row.negative {
-                part.value.clone().neg()
-            } else {
-                part.value.clone()
-            }
-        };
-        if let ([part], Some(value)) = (row.parts.as_slice(), only) {
-            let shown = signed(0, part);
-            let mut a = self.rounded_to(Kind::Quantity, value, &shown, &part.unit, None, main)?;
+        let parts = signed(&row.parts, row.negative);
+        let mut a = if let [part] = parts.as_slice() {
+            let value = eval.converted(amount, &part.unit)?;
+            let mut a = self.rounded_to(Kind::Quantity, &value, &part.value, &part.unit, None)?;
             a.kind = Kind::Combined;
             a.key = None;
-            a.units = self.engine.unit_keys(&units);
-            return Some(a);
-        }
-        let mut rounded = row.rounded;
-        let mut parts = vec![];
-        for (i, part) in row.parts.iter().enumerate() {
-            let value = signed(i, part);
-            let (n, symbol) = self.written(&value, &part.unit, None);
-            rounded |= n.value != part.value;
-            parts.push((n, symbol));
-        }
-        self.distinguish(&units, &mut parts);
-        let mut printed = String::new();
-        let mut plain = String::new();
-        let mut numbers = vec![];
-        for (i, (n, symbol)) in parts.iter().enumerate() {
-            if i != 0 {
-                printed.push(' ');
-                plain.push(' ');
-            }
-            let start = printed.encode_utf16().count();
-            numbers.push(Span {
-                start,
-                end: start.saturating_add(n.text.encode_utf16().count()),
-            });
-            printed.push_str(&amount(&n.text, symbol));
-            plain.push_str(&amount(&n.plain, symbol));
-        }
-        let mut a = Answer::new(Kind::Combined, printed);
-        a.numbers = numbers;
+            a
+        } else {
+            self.sum(amount, eval, row, &parts)?
+        };
         a.units = self.engine.unit_keys(&units);
-        a.rounded_at = rounded.then_some(0);
-        a.copy(Way::WithUnits, plain);
-        a.formatted();
         self.lengths(&mut a, &units);
         Some(a)
+    }
+
+    fn sum(
+        &self,
+        amount: &Amount,
+        eval: &Evaluator<'_>,
+        row: &Row,
+        parts: &[Part],
+    ) -> Option<Answer> {
+        let (catalog, shown) = (self.engine.catalog.clone(), self.engine.shown.clone());
+        let units = parts.iter().map(|p| p.unit.clone()).collect::<Vec<_>>();
+        let mut written = parts
+            .iter()
+            .map(|p| self.written(&p.value, &p.unit, None))
+            .collect::<Vec<_>>();
+        let names = self.distinguish(&units, &written);
+        for (((n, symbol), name), unit) in written.iter_mut().zip(&names).zip(&units) {
+            *symbol = name.text(&catalog, &shown, unit, &n.value);
+        }
+        let names = units.into_iter().zip(names).collect::<Vec<_>>();
+        let rounded = written
+            .iter()
+            .zip(parts)
+            .any(|((n, _), p)| n.value != p.value.abs());
+        let text = |number: fn(&WrittenNumber) -> &str| {
+            let parts = written
+                .iter()
+                .map(|(n, symbol)| (number(n), symbol.as_str()));
+            joined(parts)
+        };
+        let (printed, numbers) = text(|n| &n.text);
+        let mut a = Answer::new(Kind::Combined, printed);
+        a.numbers = numbers;
+        a.rounded_at = (row.rounded || rounded).then_some(0);
+        a.copy(Way::WithUnits, text(|n| &n.plain).0);
+        a.formatted();
+
+        // More digits can undo a carry, so they begin with the parts before it.
+        let parts = signed(&row.unrounded, row.negative);
+        let (last, whole) = parts.split_last()?;
+        let larger = whole
+            .iter()
+            .map(|p| (p.unit.as_slice(), &p.value))
+            .collect::<Vec<_>>();
+        let Some(rest) = eval.rest(amount, &larger, &last.unit) else {
+            return Some(a);
+        };
+        let numbers = whole
+            .iter()
+            .map(|p| (p.value.clone().into(), p.value.abs()))
+            .chain([(
+                rest.magnitude(),
+                self.written(&last.value, &last.unit, None).0.value,
+            )])
+            .collect();
+        let name_of = |unit: &Expression| {
+            let name = names.iter().find(|(other, _)| other == unit);
+            name.map(|(_, name)| *name).unwrap_or_default()
+        };
+        let units = parts.into_iter().map(|p| (name_of(&p.unit), p.unit));
+        let units = units.collect::<Vec<_>>();
+        a.longer(self.numbers, numbers, move |numbers| {
+            let parts = numbers
+                .iter()
+                .zip(&units)
+                .filter(|((_, n), _)| !n.is_zero());
+            let written = parts
+                .map(|((text, n), (name, unit))| (*text, name.text(&catalog, &shown, unit, n)))
+                .collect::<Vec<_>>();
+            joined(
+                written
+                    .iter()
+                    .map(|(text, symbol)| (*text, symbol.as_str())),
+            )
+            .0
+        });
+        Some(a)
+    }
+}
+
+/// How a part of a sum writes its unit.
+#[derive(Clone, Copy, Default)]
+enum Name {
+    /// As the unit is written alone.
+    #[default]
+    Shown,
+    /// By the symbols of its factors, without a shorter sign that stands for all of them.
+    Symbols,
+    Words,
+}
+impl Name {
+    fn text(self, catalog: &Catalog, language: &Language, unit: &[Factor], n: &Fraction) -> String {
+        let place = UnitPlace::After(Some(n));
+        match self {
+            Self::Shown => unit_text(catalog, language, unit, place, true),
+            Self::Symbols => composed_text(language, unit, place, true),
+            Self::Words => composed_text(language, unit, place, false),
+        }
+    }
+}
+
+/// The sign of a sum belongs to its first part.
+fn signed(parts: &[Part], negative: bool) -> Vec<Part> {
+    let mut parts = parts.to_vec();
+    if negative && let Some(first) = parts.iter_mut().find(|p| !p.value.is_zero()) {
+        first.value = first.value.clone().neg();
+    }
+    parts
+}
+
+/// Amounts with a space between them, and where their numbers are.
+fn joined<'a>(parts: impl Iterator<Item = (&'a str, &'a str)>) -> (String, Vec<Span>) {
+    let mut text = String::new();
+    let mut numbers = vec![];
+    for (number, symbol) in parts {
+        if !text.is_empty() {
+            text.push(' ');
+        }
+        let start = text.encode_utf16().count();
+        text.push_str(number);
+        numbers.push(Span {
+            start,
+            end: text.encode_utf16().count(),
+        });
+        text.push_str(&amount("", symbol));
+    }
+    (text, numbers)
+}
+
+/// `a + bi`, without a part that is zero.
+fn complex(parts: &[(&str, &Fraction)], in_brackets: bool) -> String {
+    let [(real, a), (imaginary, _)] = parts else {
+        return String::new();
+    };
+    let size = imaginary.trim_start_matches(['−', '-']);
+    let minus = imaginary.strip_suffix(size).unwrap_or_default();
+    let size = if size == "1" { "" } else { size };
+    if a.is_zero() {
+        return format!("{minus}{size}i");
+    }
+    let sign = if minus.is_empty() { "+" } else { minus };
+    let text = format!("{real} {sign} {size}i");
+    if in_brackets {
+        format!("({text})")
+    } else {
+        text
     }
 }

@@ -15,6 +15,7 @@ The line numbers refer to methods in the Kotlin tests at d8b130a0. The Rust name
 | LongNumbersTest 69, 205, 216 | extra_digits_and_the_menu_preview and number/tests/text.rs signs_separators_and_copy_lengths |
 | LongNumbersTest 88, 102, 108, 199 | the_menu_offers_only_meaningful_digits |
 | LongNumbersTest 128, 156 | jumps_need_a_known_side_of_the_boundary |
+| No former suite | every_rounded_number_of_an_answer_has_more_digits, longer_copies_of_all_recorded_answers_are_read_as_the_same_value and longer_copies_can_be_typed_in_every_language |
 | LongNumbersTest 224 | the_screen_and_the_precise_copy_round_the_same_value |
 | NumberTextTest 14, 22, 28, 36 | number/tests/text.rs precision_follows_what_the_number_counts |
 | NumberTextTest 43, 53 | number/tests/text.rs bases_and_places |

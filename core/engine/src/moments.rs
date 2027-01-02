@@ -23,7 +23,7 @@ impl Render<'_> {
         let printed = self.engine.parser.print(
             &Node::new(kind, Span::default()),
             &self.request.locale,
-            &self.engine.shown,
+            &*self.engine.shown,
         );
         let text = if day {
             self.engine
@@ -54,25 +54,42 @@ impl Render<'_> {
         answer
     }
 
-    fn distance(&self, number: &Fraction, unit: &str) -> Answer {
-        let n = self.numbers.write(&number.abs(), Precision::Quantity, None);
-        let place = UnitPlace::After(Some(&n.value));
-        let words = &self.engine.shown;
-        let text = if number.is_zero() {
-            words.today().to_owned()
-        } else if number.is_positive() {
-            words.ahead(unit, &n.text, place)
+    fn distance(&self, number: &Fraction, unit: &str) -> Option<Answer> {
+        let words = self.engine.shown.clone();
+        let ahead = number.is_positive();
+        let (size, name) = (number.abs(), unit.to_owned());
+        let mut answer = if size.is_zero() {
+            let mut today = Answer::new(Kind::FromNow, words.today().to_owned());
+            today.formatted();
+            today
         } else {
-            words.passed(unit, &n.text, place)
+            let layout = move |n: &[(&str, &Fraction)]| {
+                let Some((text, size)) = n.first() else {
+                    return String::new();
+                };
+                let place = UnitPlace::After(Some(size));
+                if ahead {
+                    words.ahead(&name, text, place)
+                } else {
+                    words.passed(&name, text, place)
+                }
+            };
+            let n = self.numbers.write(&size, Precision::Quantity, None).text;
+            let kind = (Kind::FromNow, Way::WithUnits);
+            let mut answer = self.composed(
+                kind.0,
+                kind.1,
+                vec![size.into()],
+                Precision::Quantity,
+                layout,
+            )?;
+            let before = answer.text.split_once(&n).map_or("", |(text, _)| text);
+            let start = before.encode_utf16().count();
+            answer.rounded_at = answer.rounded_at.map(|_| start);
+            answer
         };
-        let start = text
-            .split_once(&n.text)
-            .map_or(0, |(before, _)| before.encode_utf16().count());
-        let mut answer = Answer::new(Kind::FromNow, text);
-        answer.rounded_at = (number.abs() != n.value).then_some(start);
         self.lengths(&mut answer, &[vec![(unit.to_owned(), 1)]]);
-        answer.formatted();
-        answer
+        Some(answer)
     }
 
     pub fn moments(&self, point: Moment<'_>) -> Option<Vec<Answer>> {
@@ -108,7 +125,7 @@ impl Render<'_> {
             // A date is not an instant: it has no other zones and no Unix time.
             rows.push(self.local_time(at, point.zone, true));
             if bare {
-                rows.push(self.distance(&days, &catalog.day));
+                rows.push(self.distance(&days, &catalog.day)?);
             }
         } else {
             let mut offsets = Vec::new();
@@ -150,7 +167,7 @@ impl Render<'_> {
                 .find(|u| seconds.abs() >= u.scale.factor)
                 .unwrap_or(first);
             if !bare || unit.id != catalog.day {
-                rows.push(self.distance(&seconds.checked_div(&unit.scale.factor)?, &unit.id));
+                rows.push(self.distance(&seconds.checked_div(&unit.scale.factor)?, &unit.id)?);
             }
         }
         if !point.day && !matches!(point.written, Some(Target::Timestamp)) {

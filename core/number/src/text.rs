@@ -220,7 +220,8 @@ impl NumberText {
         )
     }
 
-    pub fn digits(&self, value: &Fraction, radix: u32) -> Result<String, Error> {
+    /// With `places` digits after the separator, or as many as it takes to reach one that is not zero.
+    pub fn digits(&self, value: &Fraction, radix: u32, places: usize) -> Result<String, Error> {
         if !(2..=36).contains(&radix) {
             return Err(Error::OutOfDomain);
         }
@@ -236,58 +237,18 @@ impl NumberText {
         }
         text.push(self.decimal);
         let mut started = !whole.is_zero();
-        for place in 0..40_000 {
+        let mut left = places;
+        for _ in 0..40_000 {
             let (digit, rem) = rest.mul(radix).div_rem(value.denom());
             started |= !digit.is_zero();
             text.push_str(&digit.to_str_radix(radix));
-            if rem.is_zero() || (started && place >= 11) {
+            left = left.saturating_sub(1);
+            if rem.is_zero() || (started && left == 0) {
                 return Ok(text);
             }
             rest = rem;
         }
         Err(Error::TooLarge)
-    }
-
-    /// A component obtained entirely by rational operations can be
-    /// compared exactly even when its last digit is far below the display
-    /// precision. Only approximate calculations need a noise tolerance.
-    pub fn complex_rounded(&self, value: &Scalar) -> bool {
-        value.parts().is_some_and(|(real, imaginary)| {
-            [real, imaginary].into_iter().any(|part| {
-                let shown = self.write(part, Precision::Plain, None).value;
-                let size = part.abs();
-                if value.trace.is_none() {
-                    size != shown
-                } else {
-                    std::ops::Sub::sub(&size, shown).abs().mul(ten(12)) > size
-                }
-            })
-        })
-    }
-
-    pub fn scalar(&self, value: &Scalar, before_unit: bool) -> String {
-        let cleaned = value.value.cleaned();
-        let Some((a, b)) = cleaned.parts() else {
-            return if value.is_negative() { "−∞" } else { "∞" }.to_owned();
-        };
-        let part = |x: &Fraction| self.write(x, Precision::Plain, None).text;
-        if b.is_zero() {
-            return part(a);
-        }
-        let im = match part(&b.abs()).as_str() {
-            "1" => "i".to_owned(),
-            v => format!("{v}i"),
-        };
-        let sign = if b.is_negative() { "−" } else { "+" };
-        if a.is_zero() {
-            return format!("{}{im}", if b.is_negative() { sign } else { "" });
-        }
-        let text = format!("{} {sign} {im}", part(a));
-        if before_unit {
-            format!("({text})")
-        } else {
-            text
-        }
     }
 }
 
@@ -329,11 +290,39 @@ pub struct PreciseCopy {
     pub text: String,
     pub shown: String,
     pub digits: usize,
+    /// The magnitude of the written digits, used to select the unit form.
+    pub value: Fraction,
     /// True for the optional ten-decimal-places copy.
     pub decimals: bool,
 }
 
 impl NumberText {
+    /// The beginning of a long number, for a menu.
+    fn preview(&self, text: &str) -> String {
+        if text.chars().count() <= 17 {
+            return text.to_owned();
+        }
+        let prefix = text.chars().take(17).collect::<String>();
+        format!("{}…", prefix.trim_end_matches(self.decimal))
+    }
+
+    /// The digits in another base that a hundred verified decimal digits determine.
+    pub fn precise_digits(&self, number: &Scalar, radix: u32) -> Option<PreciseCopy> {
+        let (value, _) = number.verified()?;
+        let limit = ten(100);
+        let powers = std::iter::successors(Some(BigInt::from(radix)), |n| Some(n.mul(radix)));
+        let places = powers.take_while(|n| *n <= limit).count();
+        let text = self.digits(&value, radix, places).ok()?.replace('−', "-");
+        let digits = text.trim_start_matches(['-', '0', self.decimal]);
+        Some(PreciseCopy {
+            shown: self.preview(&text),
+            digits: digits.chars().filter(|c| *c != self.decimal).count(),
+            value: value.abs(),
+            decimals: false,
+            text,
+        })
+    }
+
     fn copy(&self, digits: &Digits, negative: bool, decimals: bool) -> PreciseCopy {
         let sign = if negative { "-" } else { "" };
         let exp = if digits.scientific() {
@@ -347,51 +336,80 @@ impl NumberText {
             format!("e{exp}")
         };
         let text = digits.render(self.decimal, None, exp);
-        let preview = if text.chars().count() > 17 {
-            let prefix = text.chars().take(17).collect::<String>();
-            format!("{}…", prefix.trim_end_matches(self.decimal))
-        } else {
-            text.clone()
-        };
+        let preview = self.preview(&text);
         PreciseCopy {
             text: format!("{sign}{text}{suffix}"),
             shown: format!("{sign}{preview}{suffix}"),
             digits: digits.coefficient.len(),
+            value: digits.value(),
             decimals,
         }
     }
 
-    pub fn precise(&self, number: &Scalar, shown: &Fraction) -> Vec<PreciseCopy> {
-        let Some((x, exact)) = number.verified() else {
+    /// The numbers of one answer with more digits than on the screen: with ten decimals, and
+    /// with all digits or a hundred. Each list has every number, and one that the screen shows
+    /// exactly stays as it is. There is no list that repeats the screen or the other list, and
+    /// none at all if the digits of a number are uncertain.
+    pub fn precise(&self, numbers: &[(Scalar, Fraction)]) -> Vec<Vec<PreciseCopy>> {
+        let longer = |(number, shown): &(Scalar, Fraction)| Longer::new(number, shown);
+        let Some(numbers) = numbers.iter().map(longer).collect::<Option<Vec<_>>>() else {
             return vec![];
         };
-        let digits = if let Some(d) = exact
+        let values = |digits: fn(&Longer) -> &Digits| {
+            let all = numbers.iter().map(|n| digits(n).value());
+            all.collect::<Vec<_>>()
+        };
+        let list = |digits: fn(&Longer) -> &Digits, decimals| {
+            let all = numbers
+                .iter()
+                .map(|n| self.copy(digits(n), n.negative, decimals));
+            all.collect::<Vec<_>>()
+        };
+        let shown = values(|n| &n.shown);
+        let short = values(|n| &n.short);
+        let long = values(|n| &n.long);
+        let mut lists = vec![];
+        if short != shown && short != long {
+            lists.push(list(|n| &n.short, true));
+        }
+        if long != shown {
+            lists.push(list(|n| &n.long, false));
+        }
+        lists
+    }
+}
+
+/// A number on the screen and its longer forms.
+struct Longer {
+    negative: bool,
+    shown: Digits,
+    short: Digits,
+    long: Digits,
+}
+
+impl Longer {
+    fn new(number: &Scalar, shown: &Fraction) -> Option<Self> {
+        let (x, exact) = number.verified()?;
+        let all = exact
             .then(|| terminating(&x))
             .flatten()
-            .filter(|v| v.coefficient.len() <= 10_000)
-        {
-            d
-        } else {
+            .filter(|v| v.coefficient.len() <= 10_000);
+        let long = all.unwrap_or_else(|| {
             let mut d = Digits::significant(&x, 100);
             let missing = 100usize.saturating_sub(d.coefficient.len());
-            if missing < 20 {
+            if missing < 20 && d.value() != *shown {
                 d.coefficient.extend(std::iter::repeat_n('0', missing));
                 d.places = d.places.saturating_add(count(missing));
             }
             d
-        };
-        let magnitude = digits.value();
-        if magnitude == *shown {
-            return vec![];
-        }
-        let mut copies = vec![];
-        if digits.places > 10 && terminating(shown).is_some_and(|v| v.places <= 10) {
-            let short = Digits::new(&magnitude, 10).trim();
-            if short.value() != *shown {
-                copies.push(self.copy(&short, x.is_negative(), true));
-            }
-        }
-        copies.push(self.copy(&digits, x.is_negative(), false));
-        copies
+        });
+        let shown = terminating(shown)?;
+        let short = Digits::new(&long.value(), long.places.min(shown.places.max(10))).trim();
+        Some(Self {
+            negative: x.is_negative(),
+            shown,
+            short,
+            long,
+        })
     }
 }
