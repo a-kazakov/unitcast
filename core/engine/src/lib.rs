@@ -111,6 +111,14 @@ mod targets;
 #[path = "../tests/support/batches.rs"]
 mod batches;
 
+/// The tests here use the same support as those outside, where the engine has this name.
+#[cfg(test)]
+extern crate self as unitcast;
+
+#[cfg(test)]
+#[path = "../tests/support/engines.rs"]
+mod engines;
+
 #[cfg(test)]
 #[path = "../tests/support/habits.rs"]
 mod habits;

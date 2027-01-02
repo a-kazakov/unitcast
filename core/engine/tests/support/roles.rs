@@ -4,7 +4,10 @@
 //! Compare natural-language calculations to their symbolic forms, with
 //! special attention to words that can either divide units or convert.
 
-use crate::{Engine, Rates, Request, language_codes, locale_of, render::Render, session::written};
+use crate::{
+    Engine, Rates, Request, engines::engine, language_codes, locale_of, render::Render,
+    session::written,
+};
 use std::collections::BTreeSet;
 use std::sync::Arc;
 #[path = "cover.rs"]
@@ -494,7 +497,7 @@ const SHARE: usize = 15;
 // place. Keep a symbolic calculation and all of its wordings together. A language
 // with many phrases can use the whole pool.
 fn batches(code: &str) -> impl Iterator<Item = (Arc<Engine>, Request, Vec<Pair>)> + use<> {
-    let engine = Arc::new(Engine::new(vec![code.into()], code).unwrap());
+    let engine = engine(&[code], code);
     let r = request(code);
     let all = examples(&engine).into_iter().collect::<Vec<_>>();
     let turn = language_codes().position(|c| c == code).unwrap();
@@ -553,11 +556,7 @@ fn constant_or_length() {
         .lines()
         .map(|s| Pair::new(s.replace('π', "pi"), s.into()))
         .collect::<Vec<_>>();
-    let errors = compare(
-        &Engine::new(vec!["fr".into()], "fr").unwrap(),
-        &request("fr"),
-        &pairs,
-    );
+    let errors = compare(&engine(&["fr"], "fr"), &request("fr"), &pairs);
     assert!(errors.is_empty(), "{}", errors.join("\n"));
 }
 
@@ -565,7 +564,7 @@ fn constant_or_length() {
 fn an_amount_for_each_person_is_a_total_or_an_error() {
     let totals = pool::map(language_codes(), 24, |code| {
         let mut answered = 0usize;
-        let e = Engine::new(vec![code.into()], code).unwrap();
+        let e = engine(&[code], code);
         let request = request(code);
         let roles = &e.parser.data.languages[0].roles;
         let person = e.shown.name_of("person", UnitPlace::Each);
@@ -610,7 +609,7 @@ fn an_amount_for_each_person_is_a_total_or_an_error() {
 #[test]
 fn percentage_questions() {
     let results = pool::map(language_codes(), 6, |code| {
-        let e = Engine::new(vec![code.into()], code).unwrap();
+        let e = engine(&[code], code);
         let r = request(code);
         let roles = &e.parser.data.languages[0].roles;
         let answer = |text: &str| {
@@ -673,7 +672,7 @@ fn percentage_questions() {
 #[test]
 fn shared_side_connectors_admit_both_product_targets() {
     let counts = pool::map(language_codes(), 4, |code| {
-        let e = Engine::new(vec![code.into()], "en").unwrap();
+        let e = engine(&[code], "en");
         let r = request("en");
         let language = &e.parser.data.languages[0];
         let mut operators = phrases(&language.roles, &["per"]);
@@ -714,7 +713,7 @@ fn shared_side_connectors_admit_both_product_targets() {
 #[test]
 fn words_for_sides_and_division_follow_the_square_of_the_unit() {
     let counts = pool::map(language_codes(), 4, |code| {
-        let e = Engine::new(vec![code.into()], "en").unwrap();
+        let e = engine(&[code], "en");
         let r = request("en");
         let roles = &e.parser.data.languages[0].roles;
         let division = phrases(roles, &["per"]);
@@ -748,7 +747,7 @@ fn words_for_sides_and_division_follow_the_square_of_the_unit() {
 #[test]
 fn a_share_before_a_shared_word_ignores_the_unit() {
     let counts = pool::map(language_codes(), 4, |code| {
-        let e = Engine::new(vec![code.into()], "en").unwrap();
+        let e = engine(&[code], "en");
         let r = request("en");
         let roles = &e.parser.data.languages[0].roles;
         let words = phrases(roles, &["by"]);
@@ -785,7 +784,7 @@ fn a_share_before_a_shared_word_ignores_the_unit() {
 #[test]
 fn a_fraction_with_an_article_ignores_the_unit_of_its_partner() {
     let counts = pool::map(language_codes(), 4, |code| {
-        let e = Engine::new(vec![code.into()], "en").unwrap();
+        let e = engine(&[code], "en");
         let r = request("en");
         let roles = &e.parser.data.languages[0].roles;
         let mut articles = phrases(roles, &["article"]);
@@ -817,7 +816,7 @@ fn a_fraction_with_an_article_ignores_the_unit_of_its_partner() {
 #[test]
 fn a_measured_fraction_divides_a_price() {
     let counts = pool::map(language_codes(), 4, |code| {
-        let e = Engine::new(vec![code.into()], "en").unwrap();
+        let e = engine(&[code], "en");
         let r = request("en");
         let roles = &e.parser.data.languages[0].roles;
         let articles = phrases(roles, &["article"]);
@@ -842,7 +841,7 @@ fn a_measured_fraction_divides_a_price() {
 #[test]
 fn article_readings_use_the_complete_product_in_either_order() {
     let counts = pool::map(language_codes(), 4, |code| {
-        let e = Engine::new(vec![code.into()], "en").unwrap();
+        let e = engine(&[code], "en");
         let r = request("en");
         let articles = phrases(&e.parser.data.languages[0].roles, &["article"]);
         for (i, word) in articles.iter().enumerate() {
@@ -876,7 +875,7 @@ fn article_readings_use_the_complete_product_in_either_order() {
 #[test]
 fn a_symbol_spelled_like_an_article_measures_every_numeral() {
     let counts = pool::map(language_codes(), 4, |code| {
-        let e = Engine::new(vec![code.into()], "en").unwrap();
+        let e = engine(&[code], "en");
         let r = request("en");
         let parsed = |text: &str| e.answer(text, &r).parsed.unwrap_or_default().text;
         let mut count = 0;
@@ -911,7 +910,7 @@ fn a_symbol_spelled_like_an_article_measures_every_numeral() {
 #[test]
 fn a_distributive_word_prefers_a_measure_to_a_multiple() {
     let counts = pool::map(language_codes(), 4, |code| {
-        let e = Engine::new(vec![code.into()], "en").unwrap();
+        let e = engine(&[code], "en");
         let r = request("en");
         let data = &e.parser.data;
         let language = &data.languages[0];
@@ -965,7 +964,7 @@ fn a_distributive_word_prefers_a_measure_to_a_multiple() {
 #[test]
 fn an_article_can_stand_between_a_fraction_and_a_percentage() {
     let counts = pool::map(language_codes(), 4, |code| {
-        let e = Engine::new(vec![code.into()], "en").unwrap();
+        let e = engine(&[code], "en");
         let r = request("en");
         let roles = &e.parser.data.languages[0].roles;
         // A word that also asks for a form asks for a percentage here.
@@ -995,7 +994,7 @@ fn an_article_can_stand_between_a_fraction_and_a_percentage() {
 #[test]
 fn a_word_for_multiplication_follows_a_division_like_the_sign() {
     let counts = pool::map(language_codes(), 4, |code| {
-        let e = Engine::new(vec![code.into()], "en").unwrap();
+        let e = engine(&[code], "en");
         let r = request("en");
         let operators = e.parser.data.languages[0].operators.iter();
         let times = operators.filter(|w| w.operator == unitcast_parser::Operator::Multiply);
