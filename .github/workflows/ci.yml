@@ -205,11 +205,12 @@ jobs:
         with:
           persist-credentials: false
 
-      # It starts while everything else is restored and compiled, so nothing waits for it.
+      # It starts while everything else is restored and compiled, so nothing waits for it. The image without the
+      # services of Google is half as large, and nothing of them runs beside the build and the tests.
       - name: Install Android packages and start the emulator
         run: |
           android/tools/sdk-packages.sh "platforms;android-37.2" "build-tools;36.0.0" "ndk;29.0.14206865"
-          android/tools/start-emulator.sh 'system-images;android-26;google_apis;x86_64' '' -memory 3072 -cores 4 \
+          android/tools/start-emulator.sh 'system-images;android-26;default;x86_64' '' -memory 3072 -cores 4 \
             > emulator-start.log 2>&1 &
 
       - name: Restore the compiled dependencies
@@ -256,7 +257,7 @@ jobs:
           tools/test-all.sh device
 
       - name: Show the start of the emulator
-        if: failure()
+        if: ${{ !cancelled() }}
         run: cat emulator-start.log emulator.log || true
 
       - name: Keep only the dependencies

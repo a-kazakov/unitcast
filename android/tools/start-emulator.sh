@@ -10,6 +10,7 @@ shift 2
 sudo chgrp "$(id -gn)" /dev/kvm
 tools="$ANDROID_HOME/cmdline-tools/latest/bin"
 "$(dirname "$0")/sdk-packages.sh" platform-tools emulator "$image"
+echo "The packages were there after ${SECONDS}s"
 export PATH="$ANDROID_HOME/platform-tools:$PATH"
 export ANDROID_USER_HOME="$HOME/.android"
 export ANDROID_AVD_HOME="$ANDROID_USER_HOME/avd"
@@ -22,3 +23,4 @@ adb start-server
     -gpu swiftshader_indirect "$@" > emulator.log 2>&1 &
 timeout 180 adb wait-for-device
 timeout 240 bash -c 'until adb shell getprop sys.boot_completed | grep -q 1; do sleep 2; done'
+echo "The device was ready after ${SECONDS}s"
