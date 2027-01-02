@@ -1,10 +1,11 @@
 # Engine regression tests
 
-Run `cargo test --locked --workspace` here. The largest sweeps then check a sample:
-`quotients_and_conversions_agree_with_signs` and `english_keeps_its_answers_beside_every_language`
-take every eighth case of a language, and start at a different one in each language.
-The tests in `guard.rs` take every eighth language.
-`UNITCAST_FULL_SWEEPS=1` checks every case in every language.
+Run `cargo test --locked --workspace` here. There is one set of tests, without a longer variant.
+Do not test every combination of all languages, words, units and numbers. A fault comes from one of
+them or from two that meet, so each of them and each such pair has to occur once:
+`engine/tests/support/cover.rs` picks queries by the pairs in them, `meets.rs` thins out a product of
+three lists, and `vocabulary.rs` tells which phrases of a language a query has. A row about an
+earlier fault is always asked.
 
 These lists map the Kotlin suites to their current checks. The grammar tests use an invented
 catalog. Integration tests under `engine/tests` use the same text tables as the application. Their

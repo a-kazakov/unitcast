@@ -1,7 +1,7 @@
 #![forbid(unsafe_code)]
 #![allow(clippy::unwrap_used, clippy::panic, clippy::arithmetic_side_effects)]
 //! The form of the list of allowed differences, and proof that the comparison finds each kind of violation.
-use super::guard::differences::{Case, Languages, rows};
+use super::guard::differences::{Case, rows};
 use std::collections::BTreeMap;
 
 /// How many names the lines of each finding have, if it will be removed or is still to be decided. The numbers only get
@@ -105,7 +105,7 @@ fn cases() -> Vec<Case> {
 }
 
 fn problems<'a>(cases: &[Case], rows: impl Iterator<Item = &'a str>) -> Vec<String> {
-    super::guard::differences::problems("line", cases, rows, Languages::All)
+    super::guard::differences::problems("line", cases, rows)
 }
 
 #[test]

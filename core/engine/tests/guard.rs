@@ -9,13 +9,13 @@
 //! `core/data/test/differences.txt` has the exceptions and their reasons.
 #[path = "support/differences.rs"]
 pub mod differences;
+#[path = "support/meets.rs"]
+mod meets;
 #[path = "support/pool.rs"]
 mod pool;
-#[path = "support/sample.rs"]
-mod sample;
 mod support;
 
-use differences::{Case, Languages, problems, rows};
+use differences::{Case, is_named, problems, rows};
 use std::collections::{BTreeMap, BTreeSet};
 use support::*;
 use unitcast::{Engine, Kind, Request, Response, language_codes};
@@ -250,18 +250,11 @@ fn buttons(r: &Response) -> Option<&'static str> {
     }
 }
 
-/// Every eighth language, or all of them in the full sweeps.
-fn languages() -> Vec<&'static str> {
-    language_codes()
-        .enumerate()
-        .filter(|(i, _)| sample::takes(*i, 0))
-        .map(|(_, code)| code)
-        .collect()
-}
-
 fn in_languages(check: impl Fn(&Reader) -> Vec<(&'static str, Case)> + Sync) -> Cases {
     let catalog = Catalog::load().unwrap();
-    let found = pool::map(languages(), 8, |code| check(&Reader::new(&catalog, code)));
+    let found = pool::map(language_codes(), 8, |code| {
+        check(&Reader::new(&catalog, code))
+    });
     let mut cases = Cases::new();
     for (name, case) in found.into_iter().flatten() {
         cases.entry(name).or_default().push(case);
@@ -271,20 +264,11 @@ fn in_languages(check: impl Fn(&Reader) -> Vec<(&'static str, Case)> + Sync) -> 
 
 type Cases = BTreeMap<&'static str, Vec<Case>>;
 
-/// Whether the cases come from all languages.
-fn scope() -> Languages {
-    if languages().len() < language_codes().count() {
-        Languages::Sample
-    } else {
-        Languages::All
-    }
-}
-
 /// The shape of the majority is the rule.
 fn compare(cases: &Cases) {
     let found = cases
         .iter()
-        .flat_map(|(check, cases)| problems(check, cases, rows(), scope()))
+        .flat_map(|(check, cases)| problems(check, cases, rows()))
         .collect::<Vec<_>>();
     report(&found);
 }
@@ -298,6 +282,9 @@ fn report(found: &[String]) {
     );
 }
 
+/// The list names kinds, patterns and languages. Whatever it names is always included, and as much
+/// of the rest as it takes
+/// to have every pair of them and to find a rule. The rule of a pattern with a word is that of one language.
 #[test]
 fn every_kind_of_quantity_in_every_pattern() {
     let catalog = Catalog::load().unwrap();
@@ -306,7 +293,8 @@ fn every_kind_of_quantity_in_every_pattern() {
     let cases = in_languages(|reader| {
         let mut cases = vec![];
         let person = reader.name("person");
-        for thing in &things {
+        let language = language_codes().position(|c| c == reader.code).unwrap();
+        for (number, thing) in things.iter().enumerate() {
             let own = reader.forms(&thing.a);
             let other = thing.b.as_ref().map(|b| reader.forms(b));
             let other = other.unwrap_or_default();
@@ -319,7 +307,12 @@ fn every_kind_of_quantity_in_every_pattern() {
                 names.insert("b", reader.spelling(b));
             }
             for (i, pattern) in SIGNS.iter().chain(WORDS).enumerate() {
-                if pattern.contains("{b}") && thing.b.is_none() {
+                if pattern.contains("{b}") && thing.b.is_none()
+                    || !meets::meets(if i < SIGNS.len() { 7 } else { 3 }, [language, number, i])
+                        && !["line", "buttons", "digits", "copies"]
+                            .iter()
+                            .any(|check| is_named(check, pattern, &thing.a, reader.code))
+                {
                     continue;
                 }
                 let Some(text) = reader.query(pattern, &names) else {
@@ -575,8 +568,8 @@ fn all_fitting(catalog: &Catalog, reader: &Reader, things: &[Thing]) -> Vec<Vec<
 }
 
 /// An amount converts to a target of another kind if a unit with that name fits, whatever word comes before
-/// it. Without one it is an error, or the same as with a division sign if the word also divides. Related pairs are
-/// checked in all languages, all pairs in one, and every pair in at least one.
+/// it. Without one it is an error, or the same as with a division sign if the word also divides. Every pair is checked in
+/// at least one language, related ones in every third, and those of the list in the languages that it names.
 #[test]
 fn targets_of_another_kind() {
     let catalog = Catalog::load().unwrap();
@@ -590,14 +583,22 @@ fn targets_of_another_kind() {
         let mut shapes = BTreeMap::<_, BTreeSet<_>>::new();
         for (i, a) in things.iter().enumerate() {
             for (j, b) in things.iter().enumerate() {
-                let is_mine = index == 0 || (i + j) % things.len() == index % things.len();
+                let is_mine = (i + j) % things.len() == index % things.len();
                 let source = unit(&a.a);
                 let fitting = &all_fitting[i][j];
                 let target = unit(&b.a);
                 let is_related = !fitting.is_empty()
                     || !all_fitting[j][i].is_empty()
                     || source.dimension == target.dimension;
-                if quantity(source) == quantity(target) || !is_mine && !is_related {
+                let pair = format!("{} → {}", a.a, b.a);
+                let is_chosen = || {
+                    let mut patterns = targets.iter().map(|(pattern, _)| *pattern);
+                    meets::meets(3, [i, j, index])
+                        || is_named("targets", "7 {a} → {b}", &pair, reader.code)
+                        || patterns.any(|p| is_named("targets", p, &pair, reader.code))
+                };
+                if quantity(source) == quantity(target) || !is_mine && !(is_related && is_chosen())
+                {
                     continue;
                 }
                 let answer = |sign: &str| {
@@ -629,7 +630,7 @@ fn targets_of_another_kind() {
                     let thing = if *pattern == PHRASE_IN_PER && !is_related {
                         "unrelated units".into()
                     } else {
-                        format!("{} → {}", a.a, b.a)
+                        pair.clone()
                     };
                     let key = (*pattern, rule, thing);
                     shapes.entry(key).or_default().insert(shape);
@@ -656,13 +657,7 @@ fn targets_of_another_kind() {
     let rules = ["error", "a fitting unit", "the quotient"];
     let rules = rules.map(|rule| (rule, rule)).into();
     let cases = &cases["targets"];
-    report(&differences::differences(
-        "targets",
-        cases,
-        &rules,
-        rows(),
-        scope(),
-    ));
+    report(&differences::differences("targets", cases, &rules, rows()));
 }
 
 /// Words that every language has do the same in each of them.
@@ -814,7 +809,6 @@ fn versions_of_a_unit() {
         &cases["versions"],
         &rules,
         rows(),
-        scope(),
     ));
 }
 
@@ -831,7 +825,16 @@ fn neighbouring_numbers() {
         let own = reader.forms("kilometer");
         let point = reader.request.locale.decimal_separator.to_string();
         let mut cases = vec![];
+        let language = language_codes().position(|c| c == reader.code).unwrap();
+        let mut number = 0;
         let mut ask = |pattern: &str, n: String, day: &str| {
+            // Each language has every pattern and every third number, rotating through them.
+            number += 1;
+            if !meets::meets(3, [language, number, number / 4])
+                && !is_named("numbers", pattern, &n, reader.code)
+            {
+                return;
+            }
             let written = n.replace('.', &point);
             let names = BTreeMap::from([("n", written), ("day", day.into())]);
             let Some(text) = reader.query(pattern, &names) else {

@@ -23,8 +23,7 @@
 #
 # The shape of a line: `A` and `B` are the units of the query, `U` is any other unit and `n` a number.
 #
-# A job of ci asks a sample of the languages, and another one asks all of them. Only the second one knows that no
-# language needs a line any more: UNITCAST_FULL_SWEEPS=1 cargo test -p unitcast --test all guard
+# The tests check whatever a line names, and a sample of the rest: cargo test -p unitcast --test all guard
 # --- line: the parsed line of one pattern for one unit of each dimension
 line | 1 / (7 {a}); 2 * 7 {a}; 7 {a} * 2; 7 {a} * 1.5; 7 {a} / 3; 7 {a} / (30 h); 10 {by} 5 {a}; 20% {off} 7 {a}; 7 {a} {for} 5 {person} | error | celsius | * -is | its scale has a zero of its own, so an amount has no multiples
 line | 1 / (7 {a}); 2 * 7 {a}; 7 {a} * 2; 7 {a} * 1.5; 7 {a} / 3; 7 {a} / (30 h); 10 {by} 5 {a}; 20% {off} 7 {a}; 7 {a} {for} 5 {person}; 7 {a} {per} 3 h; 5 {person} {for} 7 {a}; 12 kg {each} 3 {a} | n × n A/A; n U/A × n; n U/A ÷ n; n A/A ÷ n U; n ÷ n U/A; n U ÷ n A/A; n A/A × n A/A; n U/A − n% × n U/A; n U/A ÷ n U | celsius | is | its name has the word for a rate, and its scale has no multiples

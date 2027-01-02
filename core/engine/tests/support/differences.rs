@@ -16,14 +16,6 @@ pub struct Case {
     pub shape: String,
 }
 
-/// The languages that the cases come from. What is missing in a sample can be in the other languages, so the sample
-/// does not show that a pool has no majority, or that nothing needs a name in the list.
-#[derive(Clone, Copy, PartialEq)]
-pub enum Languages {
-    All,
-    Sample,
-}
-
 type NameOf = fn(&Case) -> &str;
 
 struct Line<'a> {
@@ -99,20 +91,41 @@ pub fn rows() -> impl Iterator<Item = &'static str> {
         .filter(|row| !row.is_empty() && !row.starts_with('#'))
 }
 
+/// Whether a row names this item and this language, either as differing or as not differing.
+pub fn is_named(check: &str, pattern: &str, thing: &str, language: &str) -> bool {
+    let names =
+        |list: &str, name: &str| list.split("; ").chain(list.split(" -")).any(|n| n == name);
+    rows().filter_map(|row| Line::of(check, row)).any(|line| {
+        let is_about =
+            names(line.languages, language) || line.shape.contains("; ") && line.languages == "*";
+        has(line.pattern, pattern) && names(line.things, thing) && is_about
+    })
+}
+
 /// The differences that are not in the `rows`, as lines for the list, and the rows without a difference. The most
 /// frequent shape of a pool is its rule.
 pub fn problems<'a>(
     check: &str,
     cases: &[Case],
     rows: impl Iterator<Item = &'a str>,
-    languages: Languages,
 ) -> Vec<String> {
     let mut problems = vec![];
-    let mut pools = BTreeMap::<&str, BTreeMap<&str, usize>>::new();
+    let rows = rows.collect::<Vec<_>>();
+    let lines = rows
+        .iter()
+        .filter_map(|row| Line::of(check, row))
+        .collect::<Vec<_>>();
+    // What a line allows is ignored unless there is nothing else.
+    let mut pools = BTreeMap::<&str, [BTreeMap<&str, usize>; 2]>::new();
     for case in cases {
-        let counts = pools.entry(&case.pool).or_default();
+        let is_listed = lines.iter().any(|line| line.covers(case));
+        let counts = &mut pools.entry(&case.pool).or_default()[usize::from(is_listed)];
         *counts.entry(&case.shape).or_default() += 1;
     }
+    let pools = pools.into_iter().map(|(pool, [free, listed])| {
+        let counts = if free.is_empty() { listed } else { free };
+        (pool, counts)
+    });
     let mut rules = BTreeMap::new();
     for (pool, counts) in pools {
         let all = counts.values().sum::<usize>();
@@ -120,11 +133,10 @@ pub fn problems<'a>(
             Some((rule, _)) => {
                 rules.insert(pool, *rule);
             }
-            None if languages == Languages::Sample => {}
             None => problems.push(format!("{check}, {pool}: no majority among {counts:?}")),
         }
     }
-    problems.extend(differences(check, cases, &rules, rows, languages));
+    problems.extend(differences(check, cases, &rules, rows.into_iter()));
     problems
 }
 
@@ -134,16 +146,12 @@ pub fn differences<'a>(
     cases: &[Case],
     rules: &BTreeMap<&str, &str>,
     rows: impl Iterator<Item = &'a str>,
-    languages: Languages,
 ) -> Vec<String> {
     let mut problems = vec![];
     let lines = rows
         .filter_map(|row| Line::of(check, row))
         .collect::<Vec<_>>();
     for line in &lines {
-        if languages == Languages::Sample {
-            break;
-        }
         for unused in line.unused(cases) {
             problems.push(format!(
                 "{check}: remove `{unused}`, no case needs it: {}",

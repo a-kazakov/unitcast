@@ -16,15 +16,21 @@ val signingPassword: Provider<String> = providers.environmentVariable("SIGNING_K
 val ndkRevision = "29.0.14206865"
 val sdk = androidComponents.sdkComponents.sdkDirectory
 val core = rootProject.layout.projectDirectory.dir("../core")
+
+// A pull request only needs the ABI of its emulator: `-Pabis=x86_64`. A release has all of them.
+val abis =
+    providers.gradleProperty("abis").orElse("arm64-v8a,armeabi-v7a,x86_64,x86").get().split(",")
 val nativeLibraries =
     tasks.register<Exec>("nativeLibraries") {
         val script = rootProject.layout.projectDirectory.file("tools/native-libraries.sh")
         val output = layout.buildDirectory.dir("generated/core/jniLibs")
         inputs.file(script)
         inputs.property("ndk", ndkRevision)
+        inputs.property("abis", abis)
         inputs.files(core.asFileTree.matching { exclude("target/**", "**/tests/**") })
         outputs.dir(output)
         commandLine(script.asFile, output.get().asFile, sdk.get().dir("ndk/$ndkRevision").asFile)
+        args(abis)
     }
 
 abstract class VariantLibraries : Sync() {
@@ -50,6 +56,7 @@ android {
         // Its application has a model that the tests control.
         testInstrumentationRunner = "net.akazakov.unitcast.ModelRunner"
         ndk.abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64", "x86")
+        ndk.abiFilters.retainAll(abis.toSet())
         versionName = releaseVersion.getProperty("versionName")
         versionCode = releaseVersion.getProperty("versionCode").toInt()
     }
