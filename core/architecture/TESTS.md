@@ -4,6 +4,8 @@ The Rust tests in `tests/boundaries.rs` cover the original checks below. Cargo m
 
 Android keeps `ModuleGraphTest` in `:architecture-tests`. It checks the real Gradle graph and allowed edges, plus deliberate violations for a missing or unregistered module, a reversed dependency, a dependency on the app in either production or tests, and an Android dependency in the bindings. The catalog also supplies the vocabulary for `android_literals_use_no_unit_or_currency_names`, which scans Kotlin production files and the generated bindings in the Rust test run.
 
+`SourcesTest` in the same module looks for special cases in the app: a class that implements an interface of the platform or holds one of its services, code, composables and texts for a single kind of answer, and a language without one of the files that the others have. Each one needs a line in [the list of allowed differences](../data/test/differences.txt). Every check has a deliberate violation.
+
 | Kotlin test | Current check |
 | --- | --- |
 | ClassRulesTest · production classes of both parser modules are really imported | `no_rule_knowledge_or_environment_reads` |

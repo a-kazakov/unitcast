@@ -2,6 +2,8 @@
 // Every file keeps its own helpers, as if it were a binary of its own.
 #![allow(clippy::duplicate_mod, clippy::unwrap_used)]
 
+#[path = "allowed_differences.rs"]
+mod allowed_differences;
 #[path = "android.rs"]
 mod android;
 #[path = "buttons.rs"]
@@ -34,10 +36,14 @@ mod expressions;
 mod fuzz;
 #[path = "grouped.rs"]
 mod grouped;
+#[path = "guard.rs"]
+mod guard;
 #[path = "languages.rs"]
 mod languages;
 #[path = "local_names.rs"]
 mod local_names;
+#[path = "marks.rs"]
+mod marks;
 #[path = "names.rs"]
 mod names;
 #[path = "operator_names.rs"]
