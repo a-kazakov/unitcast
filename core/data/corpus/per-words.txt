@@ -1,0 +1,66 @@
+# Language | query | parsed line in English or error code
+ru | 20 EUR / 50 GB в USD/кг | incompatible_units
+uk | 20 EUR / 50 GB в USD/кг | incompatible_units
+bg | 20 EUR / 50 GB в USD/кг | incompatible_units
+pl | 20 EUR / 50 GB na USD/kg | incompatible_units
+en | 20 EUR / 50 GB in USD/kg | incompatible_units
+de | 20 EUR / 50 GB in USD/kg | incompatible_units
+es | 20 EUR / 50 GB en USD/kg | incompatible_units
+fr | 20 EUR / 50 GB en USD/kg | incompatible_units
+ru | 5 км в кг | 5 kilometers/kilogram
+ru | 5 км в килограммы | 5 kilometers/kilogram
+ru | 20 EUR / 50 GB в кг | 20 EUR ÷ 50 gigabytes/kilogram
+ru | 45 градусов в граммы | 45 degrees/gram
+ru | 5 км в минутах | 5 kilometers/minute
+ru | 5 км в минуты | 5 kilometers/minute
+ru | 5 км в минутах/кг | incompatible_units
+ru | 5 км в USD | 5 kilometers/USD
+ru | 5 км в час/кг | incompatible_units
+ru | 5 км в час | 5 kilometers/hour
+ru | 100 руб в день | 100 RUB/day
+ru | 10 литров в минуту | 10 liters/minute
+ru | 50 г в литре | 50 grams/liter
+ru | 100 бит в дюйме | 100 bits/inch
+ru | 5 км за кг | 5 kilometers/kilogram
+uk | 5 км в кг | 5 kilometers/kilogram
+uk | 5 км у хвилинах | 5 kilometers/minute
+uk | 5 км за годину | 5 kilometers/hour
+bg | 5 км в кг | 5 kilometers/kilogram
+pl | 5 km na kg | 5 kilometers/kilogram
+pl | 5 km w minutach | 5 kilometers/minute
+pl | 5 km na godzinę | 5 kilometers/hour
+en | 5 km per kg | 5 kilometers/kilogram
+de | 5 km pro kg | 5 kilometers/kilogram
+ru | 5 км/кг | 5 kilometers/kilogram
+ru | 10 мг/кг в сутки | incompatible_units
+ru | 5 мл/кг в час | incompatible_units
+ru | 3 руб/кг в день | incompatible_units
+ru | 60 км/ч в м/с | 60 kilometers/hour → meters/second
+ru | 100 руб в день в руб/мес | 100 RUB/day → RUB/30 days
+en | 10 mg/kg per day | 10 milligrams/kilogram/day
+de | 10 mg/kg pro Tag | 10 milligrams/kilogram/day
+ru | 10 мг/кг за день | 10 milligrams/kilogram ÷ 1 day
+ru | 10 метров на секунду в квадрате/с в м/с³ | 10 meters/second^2/second → meters/second^3
+ru | 10 м на секунду в квадрате/с в м/с³ | 10 meters/second^2/second → meters/second^3
+ru | 10 мг/(кг) в сутки | incompatible_units
+he | 100 מגהביט לשנייה/משתמש | incompatible_units
+he | 100 Mb לשנייה/משתמש | incompatible_units
+ar | 60 كيلو في الساعة * 2 ساعة | 60 kilometers/hour × 2 hours
+ar | 60 كيلو بالساعة * 2 ساعة | 60 kilometers/hour × 2 hours
+pl | 60 obrotów na minutę | 60 revolutions/minute
+is | 8571 kg á 10 evrur og 50 sent | 8571 kilograms × ((10 EUR + 50 euro cents)/kilogram)
+ru | 100 м в 10 с | 100 meters ÷ 10 seconds
+pl | 100 m w 10 s | 100 meters ÷ 10 seconds
+ru | 100 м / (10 с в мин) | 100 meters ÷ (10 seconds → minutes)
+ru | 1 км / 5 м в секунду в минутах | 1 kilometer ÷ 5 meters/second → minutes
+pl | 10 metrów na sekundę do kwadratu/s w m/s³ | incompatible_units
+pl | 10 m na sekundę do kwadratu/s w m/s³ | incompatible_units
+pl | 10 m na sekundę²/s w m/s³ | incompatible_units
+ru | (500 мс в секундах) + 500 мс в секундах | (500 milliseconds → seconds) + 500 milliseconds → seconds
+pl | (1 MW w kW) + 500 kW w W | (1 megawatt → kilowatts) + 500 kilowatts → watts
+ru | переведи 5 м в секунду пожалуйста | 5 meters/second
+ru | пожалуйста переведи 5 м в секунду | 5 meters/second
+sl | 10 metrov na kvadratno sekundo/s v m/s³ | incompatible_units
+sl | 10 m na kvadratno sekundo/s v m/s³ | incompatible_units
+cs | 10 liber na čtvereční palec/s v Pa/s | incompatible_units
+cs | 10 lbf na čtvereční palec/s v Pa/s | incompatible_units

@@ -1494,3 +1494,26 @@ fn armenian_share_questions_accept_the_sign_with_its_definite_suffix() {
     }
     assert!(problems.is_empty(), "{}", problems.join("\n"));
 }
+
+#[test]
+fn a_unit_cannot_mix_a_slash_and_a_shared_conversion_word() {
+    let mut errors = Vec::new();
+    for line in include_str!("../../data/corpus/per-words.txt")
+        .lines()
+        .filter(|s| !s.starts_with('#'))
+    {
+        let mut fields = line.split(" | ");
+        let code = fields.next().unwrap();
+        let text = fields.next().unwrap();
+        let expected = fields.next().unwrap();
+        let result = engine(&[code], "en").answer(text, &request(code));
+        let actual = result
+            .parsed
+            .map(|p| p.text)
+            .unwrap_or_else(|| result.error.unwrap().reason.code().to_string());
+        if actual != expected {
+            errors.push(format!("{line} got {actual}"));
+        }
+    }
+    assert!(errors.is_empty(), "{}", errors.join("\n"));
+}
