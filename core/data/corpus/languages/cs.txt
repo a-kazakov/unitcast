@@ -203,6 +203,8 @@ kurz dolaru | 1 USD
 kolik dní má rok 2028 | January 1, 2029 − January 1, 2028 → days
 5 éček v Kč | 5 EUR → CZK
 1 kW ve wattech | 1 kilowatt → watts
+2m + 10 | 2 000 000 + 10
+10 + 2M | 10 + 2 000 000
 5 mil. Kč | 5 000 000 CZK
 3 m na 4 m | 3 meters × 4 meters
 4 hodiny za 100 Kč za hodinu | 4 hours × 100 CZK/hour

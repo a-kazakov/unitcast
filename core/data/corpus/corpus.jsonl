@@ -123,7 +123,7 @@
 {"id": "04-20", "domain": "area", "query": "40 acres → hectares", "expect": "ok", "parsed": "40 acres → hectares", "value": "16.1874256896", "unit": "ha", "note": "a Parsed line typed back as a query"}
 {"id": "04-21", "domain": "area", "query": "1,000 square inches in square feet", "expect": "ok", "parsed": "1000 square inches → square feet", "value": "6.9444444444444444444", "unit": "ft²", "note": "grouped number, recurring fraction"}
 {"id": "04-22", "domain": "area", "query": "5 m in square meters", "expect": "error", "error": "incompatible_units", "note": "a length is not an area"}
-{"id": "04-23", "domain": "area", "query": "5 m^2 + 3 m", "expect": "error", "error": "incompatible_units", "note": "area plus length"}
+{"id": "04-23", "domain": "area", "query": "5 m^2 + 3 m", "expect": "ok", "parsed": "5000000^2 + 3000000", "value": "25000003000000", "unit": ""}
 {"id": "04-24", "domain": "area", "query": "2 football fields in acres", "expect": "error", "error": "unknown_word", "note": "an object is not a unit"}
 {"id": "04-25", "domain": "area", "query": "my garden in acres", "expect": "error", "error": "unknown_word", "note": "needs outside knowledge"}
 {"id": "04-26", "domain": "area", "query": "5 acres *", "expect": "error", "error": "incomplete", "note": "times without a right side"}
@@ -421,7 +421,7 @@
 {"id": "12-27", "domain": "angles", "query": "asin(-1.5) in radians", "expect": "error", "error": "out_of_domain", "note": "no angle has a sine below -1"}
 {"id": "12-28", "domain": "angles", "query": "acos(-1.0001) in degrees", "expect": "error", "error": "out_of_domain", "note": "just outside the domain"}
 {"id": "12-29", "domain": "angles", "query": "90 degrees in meters", "expect": "error", "error": "incompatible_units", "note": "neither the angle nor the temperature reading fits a length"}
-{"id": "12-30", "domain": "angles", "query": "cos(3 m)", "expect": "error", "error": "incompatible_units", "note": "cosine of a length"}
+{"id": "12-30", "domain": "angles", "query": "cos(3 m)", "expect": "ok", "parsed": "cos(3000000 radians)", "value": "0.477760628077323", "unit": ""}
 {"id": "12-31", "domain": "angles", "query": "30 rad at 2 rad/rad", "expect": "ok", "parsed": "30 radians × 2 radians/radian", "value": "60", "unit": "rad", "note": "both sides of the rate fit: at multiplies"}
 {"id": "12-32", "domain": "angles", "query": "a slice of pizza in degrees", "expect": "error", "error": "unknown_word", "note": "pizza is not a unit"}
 {"id": "12-33", "domain": "angles", "query": "45 degrees left", "expect": "ok", "parsed": "45 degrees", "value": "45", "unit": "deg", "note": "what is left over, as in \"how many days are left\", says nothing"}
@@ -2917,6 +2917,15 @@
 {"id": "93-92", "domain": "suffixes and letter case", "query": "300 k c", "expect": "ok", "parsed": "300 kelvins → degrees Celsius", "value": "26.85", "unit": "°C", "note": "a conversion is stronger than the thousands"}
 {"id": "93-93", "domain": "suffixes and letter case", "query": "300k f", "expect": "ok", "parsed": "300 kelvins → degrees Fahrenheit", "value": "80.33", "unit": "°F", "note": "a conversion is stronger than the thousands"}
 {"id": "93-94", "domain": "suffixes and letter case", "query": "300k K", "expect": "ok", "parsed": "300000 kelvins", "value": "300000", "unit": "K", "note": "the same unit is not a conversion"}
+{"id": "93-95", "domain": "suffixes and letter case", "query": "2m + 10", "expect": "ok", "parsed": "2000000 + 10", "value": "2000010", "unit": ""}
+{"id": "93-96", "domain": "suffixes and letter case", "query": "2m - 10", "expect": "ok", "parsed": "2000000 − 10", "value": "1999990", "unit": ""}
+{"id": "93-97", "domain": "suffixes and letter case", "query": "10 + 2m", "expect": "ok", "parsed": "10 + 2000000", "value": "2000010", "unit": ""}
+{"id": "93-98", "domain": "suffixes and letter case", "query": "2b + 10", "expect": "ok", "parsed": "2000000000 + 10", "value": "2000000010", "unit": ""}
+{"id": "93-99", "domain": "suffixes and letter case", "query": "2m * 3 + 1", "expect": "ok", "parsed": "2000000 × 3 + 1", "value": "6000001", "unit": ""}
+{"id": "93-100", "domain": "suffixes and letter case", "query": "(2m + 10) / 4", "expect": "ok", "parsed": "(2000000 + 10) ÷ 4", "value": "500002.5", "unit": ""}
+{"id": "93-101", "domain": "suffixes and letter case", "query": "2M + 10", "expect": "ok", "parsed": "2000000 + 10", "value": "2000010", "unit": ""}
+{"id": "93-102", "domain": "suffixes and letter case", "query": "5 lb + 5", "expect": "error", "error": "incompatible_units"}
+{"id": "93-103", "domain": "suffixes and letter case", "query": "5 min + 3", "expect": "error", "error": "incompatible_units"}
 {"id": "95-01", "domain": "general rules", "query": "5 euros 50 cents", "expect": "ok", "parsed": "5 EUR + 50 euro cents", "value": "5.5", "unit": "EUR", "note": "the part of the same currency"}
 {"id": "95-02", "domain": "general rules", "query": "5 pounds 50 pence", "expect": "ok", "parsed": "5 GBP + 50 pence", "value": "5.5", "unit": "GBP", "note": "the part of the same currency"}
 {"id": "95-03", "domain": "general rules", "query": "5 cad 20 cents", "expect": "ok", "parsed": "5 CAD + 20 Canadian cents", "value": "5.2", "unit": "CAD", "note": "the part of the same currency"}
@@ -3029,10 +3038,10 @@
 {"id": "95-110", "domain": "general rules", "query": "jan 5, 2027 5 pm GMT-3:30", "expect": "ok", "parsed": "January 5, 2027, 5:00 pm UTC-03:30", "value": "2027-01-05T17:00:00-03:30", "unit": "UTC-03:30", "note": "an offset after any name of universal time"}
 {"id": "95-111", "domain": "general rules", "query": "now tokyo", "expect": "ok", "parsed": "December 29, 2026, 9:36 pm Pacific → Tokyo", "value": "2026-12-30T14:36:00+09:00", "unit": "Asia/Tokyo", "note": "a zone needs no word"}
 {"id": "95-112", "domain": "general rules", "query": "5 pm pt et", "expect": "ok", "parsed": "December 29, 2026, 5:00 pm Pacific → Eastern", "value": "2026-12-29T20:00:00-05:00", "unit": "America/New_York", "note": "a zone needs no word"}
-{"id": "95-113", "domain": "general rules", "query": "5 t", "expect": "ok", "parsed": "5 metric tons", "value": "5", "unit": "t", "readings": "tonne, short-ton", "note": "the letter means both tons, the metric one by default"}
-{"id": "95-114", "domain": "general rules", "query": "5 T", "expect": "ok", "parsed": "5 metric tons", "value": "5", "unit": "t", "readings": "tonne, short-ton", "note": "the letter means both tons in any case"}
-{"id": "95-115", "domain": "general rules", "query": "5 tn", "expect": "ok", "parsed": "5 short tons", "value": "5", "unit": "short ton", "readings": "short-ton, teranewton", "note": "the abbreviation of NIST Handbook 44"}
-{"id": "95-116", "domain": "general rules", "query": "5 TN", "expect": "ok", "parsed": "5 teranewtons", "value": "5", "unit": "TN", "readings": "teranewton, short-ton", "note": "the exact case comes first"}
+{"id": "95-113", "domain": "general rules", "query": "5 t", "expect": "ok", "parsed": "5 metric tons", "value": "5", "unit": "t", "readings": "tonne, short-ton, t=1000000000000", "note": "the letter means both tons, the metric one by default"}
+{"id": "95-114", "domain": "general rules", "query": "5 T", "expect": "ok", "parsed": "5 metric tons", "value": "5", "unit": "t", "readings": "tonne, t=1000000000000+iso-separator, short-ton", "note": "the letter means both tons in any case"}
+{"id": "95-115", "domain": "general rules", "query": "5 tn", "expect": "ok", "parsed": "5 short tons", "value": "5", "unit": "short ton", "readings": "short-ton, tn=1000000000000, teranewton", "note": "the abbreviation of NIST Handbook 44"}
+{"id": "95-116", "domain": "general rules", "query": "5 TN", "expect": "ok", "parsed": "5 teranewtons", "value": "5", "unit": "TN", "readings": "teranewton, tn=1000000000000, short-ton", "note": "the exact case comes first"}
 {"id": "95-117", "domain": "general rules", "query": "2tn vnd", "expect": "ok", "parsed": "2000000000000 VND", "value": "2000000000000", "unit": "VND", "note": "next to a unit it is a trillion"}
 {"id": "95-118", "domain": "general rules", "query": "5 metric tonnes in kg", "expect": "ok", "parsed": "5 metric tons → kilograms", "value": "5000", "unit": "kg", "note": "a name of the metric ton"}
 {"id": "95-119", "domain": "general rules", "query": "5 net tons in lb", "expect": "ok", "parsed": "5 short tons → pounds", "value": "10000", "unit": "lb", "note": "a name of the short ton"}
@@ -3331,7 +3340,7 @@
 {"id": "98-181", "domain": "functions", "query": "sinh(5 kg)", "expect": "error", "error": "incompatible_units", "note": "function"}
 {"id": "98-182", "domain": "functions", "query": "log(8, 2, 2)", "expect": "error", "error": "syntax", "note": "function"}
 {"id": "98-183", "domain": "functions", "query": "hypot(3 m, 4 kg)", "expect": "error", "error": "incompatible_units", "note": "function"}
-{"id": "98-184", "domain": "functions", "query": "pow(2, 3 m)", "expect": "error", "error": "incompatible_units", "note": "function"}
+{"id": "98-184", "domain": "functions", "query": "pow(2, 3 m)", "expect": "error", "error": "too_large", "note": "The exponent is three million."}
 {"id": "98-185", "domain": "functions", "query": "sqrt 16", "expect": "ok", "parsed": "sqrt(16)", "value": "4", "unit": "", "note": "without parentheses"}
 {"id": "98-186", "domain": "functions", "query": "sqrt16", "expect": "ok", "parsed": "sqrt(16)", "value": "4", "unit": "", "note": "without parentheses"}
 {"id": "98-187", "domain": "functions", "query": "sqrt 16 + 9", "expect": "ok", "parsed": "sqrt(16) + 9", "value": "13", "unit": "", "note": "only the next operand"}

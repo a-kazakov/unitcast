@@ -65,3 +65,5 @@ yiluphi usuku Julayi 4, 2027 | July 4, 2027
 namuhla yiluphi usuku | December 30, 2026
 izinga lokushintshana dollar | 1 USD
 2026 izinombolo zamaRoma | 2026 → Roman numerals
+2m + 10 | 2,000,000 + 10
+10 + 2M | 10 + 2,000,000

@@ -85,6 +85,16 @@ pub struct Parsed {
     pub tree: Node,
     pub ambiguous_words: Vec<AmbiguousWord>,
     pub languages: BTreeSet<String>,
+    pub(crate) alternatives: std::collections::BTreeMap<(Span, Reading), std::sync::Arc<Node>>,
+}
+
+impl Parsed {
+    /// Best complete expression already found for this menu choice.
+    pub fn alternative(&self, span: Span, reading: &Reading) -> Option<&Node> {
+        self.alternatives
+            .get(&(span, reading.clone()))
+            .map(AsRef::as_ref)
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct ParseError {

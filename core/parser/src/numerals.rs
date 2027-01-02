@@ -399,15 +399,7 @@ impl Reader<'_> {
                 self.from(span),
             )
         }
-        if let Some(suffix) = self.word().and_then(|w| {
-            w.alt.uses.iter().find_map(|s| {
-                if let Sense::Scale(n) = s {
-                    Some(n)
-                } else {
-                    None
-                }
-            })
-        }) {
+        if let Some(suffix) = self.word().and_then(|w| w.alt.scale()) {
             let next = self
                 .get(1)
                 .filter(|n| {
@@ -482,24 +474,32 @@ impl Reader<'_> {
                                 })
                         })
                 });
-            if (alone || next || prefix) && !conversion {
-                if !prefix
-                    && self
-                        .parser
-                        .entries(&folded_key(&suffix.text))
-                        .any(|(_, entry)| {
-                            entry.language.as_ref().is_none_or(|l| language == Some(l))
-                        })
-                    && (!alone || next && self.word().is_some_and(|w| w.space))
-                {
-                    self.penalty = self.penalty.saturating_add(weights::SCALE_COLLISION)
-                }
-                self.step();
-                value = Value::number(
-                    value.node.folded().unwrap_or_default().mul(&suffix.factor),
-                    self.from(span),
-                );
+            // Keep the existing distinction between conventional and
+            // alternative spellings, but always read the suffix. Only
+            // complete readings can decide which spelling to use.
+            if conversion || !(alone || next || prefix) {
+                self.alternate_suffixes = self.alternate_suffixes.saturating_add(1);
+            } else if !prefix
+                && self
+                    .parser
+                    .entries(&folded_key(&suffix.text))
+                    .any(|(_, entry)| entry.language.as_ref().is_none_or(|l| language == Some(l)))
+                && (!alone || next && self.word().is_some_and(|w| w.space))
+            {
+                self.penalty = self.penalty.saturating_add(weights::SCALE_COLLISION)
             }
+            self.step();
+            // A number outside the folding limit still has its full value
+            // in the expression. Leave its multiplication to evaluation.
+            value = if let Some(n) = value.node.folded() {
+                Value::number(n.mul(&suffix.factor), self.from(span))
+            } else {
+                self.binary(
+                    Operator::Multiply,
+                    value,
+                    Value::number(suffix.factor.clone(), self.previous()),
+                )?
+            };
         }
         Ok(Some(value))
     }

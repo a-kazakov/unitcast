@@ -28,6 +28,7 @@ pub(crate) struct Reader<'a> {
     pub words: Vec<WordAt<'a>>,
     pub at: usize,
     pub penalty: i32,
+    pub alternate_suffixes: usize,
     pub literal_units: std::collections::BTreeSet<Span>,
     pub depth: u8,
     pub grouped: usize,
@@ -48,6 +49,7 @@ impl<'a> Reader<'a> {
             words,
             at: 0,
             penalty: 0,
+            alternate_suffixes: 0,
             literal_units: Default::default(),
             depth: 0,
             grouped: 0,
@@ -59,6 +61,18 @@ impl<'a> Reader<'a> {
             group_target: None,
             list_argument: false,
         }
+    }
+    pub(super) fn retry(&self) -> Result<Self> {
+        self.query.check_cancelled()?;
+        Ok(Self::new(self.parser, self.query, self.words.clone()))
+    }
+    // A probe reads only part of the sentence. Keep the spelling
+    // priorities from both parts when accepting its continuation.
+    pub(super) fn accept_probe(&mut self, probe: &Self) {
+        self.at = probe.at;
+        self.alternate_suffixes = self
+            .alternate_suffixes
+            .saturating_add(probe.alternate_suffixes);
     }
     pub fn get(&self, n: usize) -> Option<WordAt<'a>> {
         self.words.get(self.at.saturating_add(n)).copied()
@@ -145,10 +159,11 @@ impl<'a> Reader<'a> {
                         .any(|p| matches!(p, (ClockPrefix | ClockSuffix, Some(1..12))))
             })
         {
-            let mut other = Self::new(self.parser, self.query, self.words.clone());
+            let mut other = self.retry()?;
             other.elapsed = true;
             if let Ok(result) = other.read_sentence() {
                 self.literal_units = other.literal_units;
+                self.alternate_suffixes = other.alternate_suffixes;
                 return Ok(result);
             }
         }
@@ -166,10 +181,11 @@ impl<'a> Reader<'a> {
             })
             .take(4)
         {
-            let mut other = Self::new(self.parser, self.query, self.words.clone());
+            let mut other = self.retry()?;
             other.alternate_scope = Some(index);
             if let Ok(result) = other.read_sentence() {
                 self.literal_units = other.literal_units;
+                self.alternate_suffixes = other.alternate_suffixes;
                 return Ok(result);
             }
         }
@@ -185,7 +201,7 @@ impl<'a> Reader<'a> {
                         }))))
             })
         {
-            let mut other = Self::new(self.parser, self.query, self.words.clone());
+            let mut other = self.retry()?;
             other.group_target = Some(end.saturating_add(1));
             if let Ok(result) = other.read_sentence()
                 && matches!(
@@ -194,6 +210,7 @@ impl<'a> Reader<'a> {
                 )
             {
                 self.literal_units = other.literal_units;
+                self.alternate_suffixes = other.alternate_suffixes;
                 return Ok(result);
             }
         }
@@ -425,6 +442,7 @@ impl<'a> Reader<'a> {
                 .is_some_and(|word| word.alt.has(|p| matches!(p, UnitFirst)));
         let first = self.at;
         while let Some(w) = self.word() {
+            self.query.check_cancelled()?;
             // A further product or quotient applies to the completed rate.
             // Leave adjacent digits together in a written fraction.
             if divisor
@@ -1451,7 +1469,7 @@ impl<'a> Reader<'a> {
                 return None;
             }
         }
-        let mut probe = Self::new(self.parser, self.query, self.words.clone());
+        let mut probe = self.retry().ok()?;
         probe.at = self.at;
         probe.depth = self.depth.saturating_add(1);
         probe.elapsed = self.elapsed;
@@ -1466,7 +1484,7 @@ impl<'a> Reader<'a> {
         // Parentheses around the numerator do not detach a following
         // unit. Keep it even if that makes the rate incompatible.
         if leading && term.grouped && divisor && self.unit_after(1).is_some() {
-            self.at = probe.at;
+            self.accept_probe(&probe);
             return Some(rate);
         }
         if total && !rate.shape.rate() {
@@ -1491,7 +1509,7 @@ impl<'a> Reader<'a> {
                 return None;
             }
         }
-        self.at = probe.at;
+        self.accept_probe(&probe);
         Some(rate)
     }
     fn operator(&self) -> Option<Operator> {

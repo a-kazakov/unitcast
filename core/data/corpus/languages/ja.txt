@@ -70,6 +70,8 @@
 3瓩は何グラム | 3 kilograms → grams
 2斤は何グラム | 2 kin → grams
 8帖は何平米 | 8 tatami → meters^2
+2m + 10 | 2,000,000 + 10
+10 + 2M | 10 + 2,000,000
 10 円 | 10 JPY
 10平方メートルは何ft² | 10 meters^2 → feet^2
 8畳は何平米 | 8 tatami → meters^2

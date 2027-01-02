@@ -9,7 +9,8 @@
 # function name: more names of the function with this international name. function-after name: those that come after the
 # argument.
 # number n: a word for the number. dozen: twelve of what follows. part n: one of n parts.
-# letters n: letters after digits that multiply them by ten to the power of n next to a unit; letters-alone n: anywhere.
+# letters n and letters-alone n multiply the preceding number by ten to the power of n.
+# letters-alone favours the scale when the same letters also spell a unit.
 # myriad n: a power of ten thousand, which multiplies everything before it.
 # `!x`, for a role: only if it is written exactly so, with the same accents.
 # `_x` in a phrase: an ending that is written together with another word; `x_`: a beginning.

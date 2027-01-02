@@ -137,6 +137,22 @@ fn thresholds_of_all_ambiguous_spellings() {
             .map(|(start, hints)| start * hints)
             .fold(0., f64::max);
         for reading in &word.options {
+            if let Reading::Word(_) = reading {
+                // The spelling table below describes units. Check suffixes
+                // against their own vocabulary and select each in turn.
+                let scales = &e.parser.data.languages[0].number_suffixes;
+                assert!(scales.iter().any(|n| plain(&n.text) == plain(text)));
+                q.choices = vec![unitcast_parser::ReadingChoice {
+                    reading: reading.clone(),
+                    span: word.span,
+                }];
+                assert_eq!(
+                    e.parser.parse(&q).unwrap().ambiguous_words[0].selected,
+                    *reading
+                );
+                q.choices.clear();
+                continue;
+            }
             let Some((start, hints)) = table.get(reading) else {
                 errors.push(format!("{text}: unexpected {reading:?}"));
                 continue;
@@ -146,7 +162,17 @@ fn thresholds_of_all_ambiguous_spellings() {
                 q.preferred = BTreeMap::from([(reading.clone(), n)]);
                 let parsed = e.parser.parse(&q).unwrap();
                 assert_eq!(parsed.ambiguous_words.len(), 1, "{text} {n}");
-                parsed.ambiguous_words[0].selected == *reading
+                let current = &parsed.ambiguous_words[0];
+                if matches!(word.selected, Reading::Word(_)) {
+                    // Measure the order among units even when a scale ranks first.
+                    current
+                        .options
+                        .iter()
+                        .find(|r| matches!(r, Reading::Unit(_)))
+                        == Some(reading)
+                } else {
+                    current.selected == *reading
+                }
             });
             if (actual - expected).abs() >= 0.001 {
                 errors.push(format!(

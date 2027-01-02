@@ -77,6 +77,8 @@ wie viele Tage hat 2028 | January 1, 2029 − January 1, 2028 → days
 3 Kilogram in Gramm | 3 kilograms → grams
 4 Ar in Quadratmeter | 4 square decameters → meters^2
 2 Zentner in kg | 100 kilograms → kilograms
+2m + 10 | 2.000.000 + 10
+10 + 2M | 10 + 2.000.000
 10 US$ | 10 USD
 10 Quadratmeter in ft² | 10 meters^2 → feet^2
 1 Hektar in Ar | 1 hectare → square decameters

@@ -157,17 +157,23 @@ fn check_meanings(batch: &[String]) -> (usize, usize, usize, Vec<String>) {
                 return false;
             };
             let mut typed = e.settings(text, r).0;
-            let Ok(before) = e.parser.parse(&typed) else {
-                return false;
-            };
-            typed.text = line.text;
-            typed.choices.clear();
             let eval = Evaluator::new(
                 &e.catalog,
                 &r.rates.values,
                 e.parser.data.zones.name_of(&r.zone),
                 r.zones.as_ref(),
             );
+            // A successful answer may use the next reading when the first
+            // tree is grammatically sound but cannot be evaluated.
+            let Ok(before) = e
+                .parser
+                .analyze(&typed)
+                .and_then(|a| a.read_matching(|tree| eval.evaluate(tree).is_ok()))
+            else {
+                return false;
+            };
+            typed.text = line.text;
+            typed.choices.clear();
             e.parser.parse(&typed).is_ok_and(|again| {
                 eval.with_lengths(&before.tree)
                     .same_meaning(&eval.with_lengths(&again.tree))
@@ -414,5 +420,109 @@ fn named_quotients_do_not_invert_the_unit_on_retyping() {
         assert_eq!(line.text, text);
         let converted = e.answer(&format!("{text} in hours"), &r);
         assert_eq!(converted.answers[0].unit, "h");
+    }
+}
+
+struct StopAfter {
+    polls: std::sync::atomic::AtomicUsize,
+    limit: usize,
+}
+
+impl StopAfter {
+    fn new(limit: usize) -> std::sync::Arc<Self> {
+        std::sync::Arc::new(Self {
+            polls: Default::default(),
+            limit,
+        })
+    }
+
+    fn polls(&self) -> usize {
+        self.polls.load(std::sync::atomic::Ordering::Relaxed)
+    }
+}
+
+impl unitcast_parser::Cancellation for StopAfter {
+    fn cancelled(&self) -> bool {
+        self.polls
+            .fetch_add(1, std::sync::atomic::Ordering::Relaxed)
+            >= self.limit
+    }
+}
+
+#[test]
+fn ambiguous_chains_poll_for_cancellation_during_search_and_display() {
+    let (_, mut r) = fixture();
+    r.count = 1;
+    let e = Engine::new(
+        ["en", "de", "es", "ar", "ko", "ja"]
+            .map(String::from)
+            .into(),
+        "en",
+    )
+    .unwrap();
+    for n in [8, 32, 96] {
+        for (part, join) in [
+            ("2m", "+"),
+            ("2T", "/"),
+            ("(2m/3b)", "/"),
+            ("1w2d", "+"),
+            ("(2m + 1)", "+"),
+        ] {
+            let text = std::iter::repeat_n(part, n).collect::<Vec<_>>().join(join);
+            let counter = StopAfter::new(usize::MAX);
+            r.cancelled = Some(counter.clone());
+            let response = e.answer(&text, &r);
+            let polls = counter.polls();
+            assert!(polls >= n);
+            // Stop after at least one pass has begun. A partial answer must
+            // never escape, even if the first reading already succeeded.
+            let stop = StopAfter::new(polls / 2);
+            r.cancelled = Some(stop);
+            let cancelled = e.answer(&text, &r);
+            assert_eq!(cancelled.error.unwrap().reason, Reason::TooComplex);
+            assert!(cancelled.answers.is_empty());
+            assert_ne!(
+                response.error.as_ref().map(|e| e.reason),
+                Some(Reason::Internal)
+            );
+            if part == "2m" {
+                assert!(!response.answers.is_empty(), "{n} {part}");
+            }
+        }
+    }
+}
+
+#[test]
+fn cancellation_discards_answers_menus_and_buttons_at_every_poll() {
+    let (e, mut r) = fixture();
+    for text in ["2m", "sqrt(4m)", "2m in ft", "2m + 10", "5 lb + 5"] {
+        r.cancelled = None;
+        let expected = e.answer(text, &r);
+        let counter = StopAfter::new(usize::MAX);
+        r.cancelled = Some(counter.clone());
+        e.answer(text, &r);
+        for limit in 0..counter.polls() {
+            let stop = StopAfter::new(limit);
+            r.cancelled = Some(stop.clone());
+            let response = e.answer(text, &r);
+            assert_eq!(
+                response.error.map(|e| e.reason),
+                Some(Reason::TooComplex),
+                "{text} {limit}"
+            );
+            assert!(response.parsed.is_none() && response.answers.is_empty());
+            assert!(response.menus.is_empty() && response.buttons.is_none());
+            assert!(
+                stop.polls() <= limit + 32,
+                "{text} {limit}: {}",
+                stop.polls()
+            );
+        }
+        r.cancelled = None;
+        let fresh = e.answer(text, &r);
+        assert_eq!(
+            fresh.answers.first().map(|a| &a.text),
+            expected.answers.first().map(|a| &a.text)
+        );
     }
 }

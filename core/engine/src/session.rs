@@ -16,6 +16,7 @@ impl From<Failure> for Reason {
             Failure::OutOfDomain => Self::OutOfDomain,
             Failure::TooLarge => Self::TooLarge,
             Failure::MissingRate => Self::MissingRate,
+            Failure::TooComplex => Self::TooComplex,
         }
     }
 }
@@ -88,11 +89,8 @@ impl Engine {
     }
 
     fn run(&self, text: &str, r: &Request) -> Response {
-        let stopped = || {
-            r.cancelled
-                .as_ref()
-                .is_some_and(|cancelled| cancelled.load(std::sync::atomic::Ordering::Relaxed))
-        };
+        let (q, mut prefs) = self.settings(text, r);
+        let stopped = || q.is_cancelled();
         let interrupted = || {
             Response::failure(
                 Reason::TooComplex,
@@ -105,26 +103,31 @@ impl Engine {
         if stopped() {
             return interrupted();
         }
-        let (q, mut prefs) = self.settings(text, r);
+
+        let here = self.parser.data.zones.name_of(&r.zone);
+        let eval = Evaluator::new(&self.catalog, &r.rates.values, here, r.zones.as_ref())
+            .with_cancellation(q.cancelled.as_deref());
         let parsed = self.parser.analyze(&q).and_then(|analysis| {
-            let parsed = analysis.read()?;
+            let parsed = analysis.read_matching(|tree| eval.evaluate(tree).is_ok())?;
             Ok((analysis, parsed))
         });
         if stopped() {
             return interrupted();
         }
         self.versions(&q, &mut prefs);
+        if stopped() {
+            return interrupted();
+        }
         let (analysis, parsed) = match parsed {
             Ok(p) => p,
             Err(e) => {
                 let mut response = Response::failure(e.reason.into(), e.span);
                 response.buttons = self.buttons(&q, &prefs, None, None, &response);
-                return response;
+                return if stopped() { interrupted() } else { response };
             }
         };
-        let here = self.parser.data.zones.name_of(&r.zone);
-        let eval = Evaluator::new(&self.catalog, &r.rates.values, here, r.zones.as_ref());
         let mut parsed = parsed;
+        let result = eval.evaluate(&parsed.tree);
         // When a unit is written twice around its number, the explicit
         // spelling can already have resolved its generic suffix.
         let used_spans = written(&parsed.tree)
@@ -149,7 +152,7 @@ impl Engine {
             source,
             target,
         };
-        let result = session.eval.evaluate(&parsed.tree);
+
         if stopped() {
             return interrupted();
         }
@@ -171,7 +174,7 @@ impl Engine {
             result.as_ref().ok(),
             &response,
         );
-        response
+        if stopped() { interrupted() } else { response }
     }
 }
 

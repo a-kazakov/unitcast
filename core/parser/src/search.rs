@@ -6,7 +6,7 @@ use crate::{
     *,
 };
 use std::collections::{BTreeMap, BTreeSet};
-use std::rc::Rc;
+use std::sync::Arc;
 
 pub(crate) type Result<T> = std::result::Result<T, ParseError>;
 
@@ -60,15 +60,28 @@ fn pending_group(tokens: &[Token], error: &ParseError) -> Option<Span> {
 
 impl Analysis<'_> {
     pub fn read(&self) -> Result<Parsed> {
-        self.read_query(self.query)
+        self.read_query(self.query, &|_| true)
     }
     pub fn with_choices(&self, choices: Vec<ReadingChoice>) -> Result<Parsed> {
+        self.with_matching_choices(choices, |_| true)
+    }
+    pub fn with_matching_choices(
+        &self,
+        choices: Vec<ReadingChoice>,
+        accept: impl Fn(&Node) -> bool,
+    ) -> Result<Parsed> {
         let mut q = self.query.clone();
         q.choices = choices;
-        self.read_query(&q)
+        self.read_query(&q, &accept)
     }
-    fn read_query(&self, q: &Query) -> Result<Parsed> {
-        let parsed = self.resolve(q)?;
+    /// Rank complete readings by viability, then by the normal grammar and
+    /// vocabulary scores. Keep the best failure for its diagnostic.
+    pub fn read_matching(&self, accept: impl Fn(&Node) -> bool) -> Result<Parsed> {
+        self.read_query(self.query, &accept)
+    }
+    fn read_query(&self, q: &Query, accept: &dyn Fn(&Node) -> bool) -> Result<Parsed> {
+        let parsed = self.resolve(q, accept)?;
+        q.check_cancelled()?;
         // Scaling a complete group must not rescue an invalid product
         // by reinterpreting an affine point or a moment as another quantity.
         // Check the operand once, without descending into nested groups.
@@ -83,7 +96,7 @@ impl Analysis<'_> {
             && let Some(inner) = rest.get(..end)
         {
             let sentence = self.parser.prepare(q, inner, false)?;
-            let original = self.resolve_phrases(q, inner, &sentence)?;
+            let original = self.resolve_phrases(q, inner, &sentence, accept)?;
             if !left.same_meaning(&original.tree) {
                 return Err(ParseError {
                     span: open.span.union(close.span),
@@ -93,15 +106,22 @@ impl Analysis<'_> {
         }
         Ok(parsed)
     }
-    fn resolve_phrases(&self, q: &Query, split: &[Token], sentence: &Sentence) -> Result<Parsed> {
+    fn resolve_phrases(
+        &self,
+        q: &Query,
+        split: &[Token],
+        sentence: &Sentence,
+        accept: &dyn Fn(&Node) -> bool,
+    ) -> Result<Parsed> {
         let parser = self.parser;
         let large = self.large;
-        let first = parser.search(q, sentence, large);
+        let first = parser.search(q, sentence, large, accept);
         if first.is_err()
+            && !q.is_cancelled()
             && (sentence.terms.len() < split.len() || sentence.compound)
             && !sentence.has_complete_time_phrase()
             && let Ok(short) = parser.prepare(q, split, true)
-            && let Ok(mut parsed) = parser.search(q, &short, large)
+            && let Ok(mut parsed) = parser.search(q, &short, large, accept)
         {
             // A complete conversion phrase still needs a destination.
             // Its last word alone might also name a divisor.
@@ -131,14 +151,15 @@ impl Analysis<'_> {
             }
             return Ok(parsed);
         }
+        q.check_cancelled()?;
         first
     }
 
-    fn resolve(&self, q: &Query) -> Result<Parsed> {
+    fn resolve(&self, q: &Query, accept: &dyn Fn(&Node) -> bool) -> Result<Parsed> {
         let tokens = &self.tokens;
         let sentence = &self.sentence;
         let large = self.large;
-        let first = self.resolve_phrases(q, &self.split, sentence);
+        let first = self.resolve_phrases(q, &self.split, sentence, accept);
         first.map_err(|mut e| {
             if e.reason == Reason::TooComplex {
                 return large;
@@ -225,12 +246,6 @@ impl Parser {
         self.analyze(q)?.read()
     }
     pub fn analyze<'a>(&'a self, q: &'a Query) -> Result<Analysis<'a>> {
-        // Report an earlier unknown word without scanning the prefix again.
-        let tokens = self.scan(q, |prefix| {
-            self.prepare(q, prefix, false)
-                .err()
-                .filter(|e| e.reason == Reason::UnknownWord)
-        })?;
         let large = ParseError {
             span: Span {
                 start: 0,
@@ -238,6 +253,13 @@ impl Parser {
             },
             reason: Reason::TooComplex,
         };
+        q.check_cancelled()?;
+        // Report an earlier unknown word without scanning the prefix again.
+        let tokens = self.scan(q, |prefix| {
+            self.prepare(q, prefix, false)
+                .err()
+                .filter(|e| e.reason == Reason::UnknownWord)
+        })?;
         let mut depth = 0usize;
         for token in &tokens {
             match token.text.as_str() {
@@ -322,12 +344,22 @@ impl Parser {
         }
     }
 
-    fn search(&self, q: &Query, s: &Sentence, large: ParseError) -> Result<Parsed> {
-        let plan = Plan::new(self, s, q);
-        let mut best: Option<((usize, i32), Parsed)> = None;
+    fn search(
+        &self,
+        q: &Query,
+        s: &Sentence,
+        large: ParseError,
+        accept: &dyn Fn(&Node) -> bool,
+    ) -> Result<Parsed> {
+        q.check_cancelled()?;
+        let plan = Plan::new(self, s, q)?;
+        // A conventional spelling keeps its original priority only among
+        // readings that work. Menu choices follow the same order.
+        type Rank = (bool, usize, usize, i32);
+        let mut best: Option<(Rank, Parsed)> = None;
         let mut menus = BTreeMap::<Span, BTreeSet<Reading>>::new();
         let mut simple = BTreeMap::<Span, BTreeSet<Reading>>::new();
-        let mut meanings = BTreeMap::<(Span, Reading), (i32, Rc<Node>)>::new();
+        let mut meanings = BTreeMap::<(Span, Reading), (Rank, Arc<Node>)>::new();
         let mut failure = None;
         let mut selected = vec![0usize; plan.radices.len()];
         for _ in 0..plan.limit {
@@ -342,6 +374,7 @@ impl Parser {
             let mut question = None;
             let mut missing_part = None;
             for (position, (term, slot)) in s.terms.iter().zip(&plan.slots).enumerate() {
+                q.check_cancelled()?;
                 let group = slot
                     .groups
                     .get(selected.get(slot.digit).copied().unwrap_or_default())
@@ -425,16 +458,32 @@ impl Parser {
             });
             match result {
                 Ok((tree, penalty, known_dimension)) => {
+                    let failed = !accept(&tree);
+                    q.check_cancelled()?;
                     cost = cost.saturating_add(penalty);
                     if !reader.literal_units.is_empty() {
                         choices.retain(|(term, _, _)| {
                             !reader.literal_units.contains(&term.token.span)
                         });
                     }
+                    let rank = (failed, reader.alternate_suffixes, split_powers, cost);
                     // All contested words on this path share a single tree.
                     let mut meaning = None;
                     for (term, reading, group) in &choices {
+                        q.check_cancelled()?;
+                        // Only the first spelling in a grammatical group was
+                        // evaluated. The remaining choices are checked when
+                        // building their own answers.
+                        let readings = group
+                            .iter()
+                            .skip(usize::from(failed))
+                            .filter_map(|&i| term.options.get(i)?.reading.clone());
+                        menus.entry(term.token.span).or_default().extend(readings);
+                        if failed {
+                            continue;
+                        }
                         if matches!(reading, Reading::Word(_))
+                            || term.options.iter().any(|o| o.scale().is_some())
                             || term.languages.len() > 1
                                 && term
                                     .options
@@ -442,9 +491,9 @@ impl Parser {
                                     .any(|a| matches!(a.reading, Some(Reading::Word(_))))
                         {
                             let key = (term.token.span, (*reading).clone());
-                            if meanings.get(&key).is_none_or(|(prior, _)| *prior > cost) {
-                                let shared = meaning.get_or_insert_with(|| Rc::new(tree.clone()));
-                                meanings.insert(key, (cost, Rc::clone(shared)));
+                            if meanings.get(&key).is_none_or(|(prior, _)| *prior > rank) {
+                                let shared = meaning.get_or_insert_with(|| Arc::new(tree.clone()));
+                                meanings.insert(key, (rank, Arc::clone(shared)));
                             }
                         }
                         // An alternative that reads the connector as
@@ -461,12 +510,7 @@ impl Parser {
                                     .filter_map(|&i| term.options.get(i)?.reading.clone()),
                             );
                         }
-                        let readings = group
-                            .iter()
-                            .filter_map(|&i| term.options.get(i)?.reading.clone());
-                        menus.entry(term.token.span).or_default().extend(readings);
                     }
-                    let rank = (split_powers, cost);
                     if forced && best.as_ref().is_none_or(|(prior, _)| rank < *prior) {
                         let mut ambiguous_words = Vec::new();
                         for (term, reading, _) in choices {
@@ -502,6 +546,7 @@ impl Parser {
                             Parsed {
                                 tree,
                                 ambiguous_words,
+                                alternatives: BTreeMap::new(),
                                 languages,
                             },
                         ))
@@ -536,12 +581,13 @@ impl Parser {
                     }
                     meanings
                         .get(&(word.span, r.clone()))
-                        .map(|(_, tree)| Rc::as_ptr(tree))
+                        .map(|(_, tree)| Arc::as_ptr(tree))
                 })
             })
             .collect();
         let mut comparisons = BTreeMap::new();
         for word in &mut parsed.ambiguous_words {
+            q.check_cancelled()?;
             if let Some(alive) = menus.get(&word.span) {
                 self.resolve_readings(&q.text, &parsed.tree, word, alive);
             }
@@ -556,6 +602,27 @@ impl Parser {
                     .retain(|r| !matches!(r, Reading::Unit(_)) || known.contains(r));
             }
             let term = s.terms.iter().find(|t| t.token.span == word.span);
+            // A numeric selection must not change the case alternatives
+            // of a compatible unit.
+            if let Some(term) = term {
+                let spelling = |r: &Reading| {
+                    term.options.iter().find_map(|a| {
+                        (a.reading.as_ref() == Some(r)).then_some(())?;
+                        self.data.spellings.get(a.unit?)
+                    })
+                };
+                if word
+                    .options
+                    .iter()
+                    .any(|r| spelling(r).is_some_and(|u| u.text == term.token.text))
+                {
+                    word.options.retain(|r| {
+                        r == &word.selected
+                            || !spelling(r)
+                                .is_some_and(|u| u.exact_alternative && u.text != term.token.text)
+                    });
+                }
+            }
             let primary_unit = term
                 .and_then(|t| t.options.first())
                 .is_some_and(|a| a.reading.as_ref() == Some(&word.selected) && a.unit.is_some());
@@ -567,15 +634,28 @@ impl Parser {
                         .get(&(word.span, r.clone()))
                         .is_none_or(|(_, tree)| {
                             !(matches!(r, Reading::Word(_))
-                                && connectors.contains(&Rc::as_ptr(tree))
+                                && connectors.contains(&Arc::as_ptr(tree))
                                 && !primary_unit)
                                 && !*comparisons
-                                    .entry(Rc::as_ptr(tree))
+                                    .entry(Arc::as_ptr(tree))
                                     .or_insert_with(|| tree.same_meaning(&parsed.tree))
                         })
             });
         }
         parsed.ambiguous_words.retain(|w| w.options.len() > 1);
+        // A long expression can give many words the same alternative
+        // tree. Reuse that work for menus when no explicit picks constrain it.
+        if q.choices.is_empty() {
+            for word in &parsed.ambiguous_words {
+                q.check_cancelled()?;
+                for reading in word.options.iter().filter(|r| **r != word.selected) {
+                    let key = (word.span, reading.clone());
+                    if let Some((_, tree)) = meanings.remove(&key) {
+                        parsed.alternatives.insert(key, tree);
+                    }
+                }
+            }
+        }
         self.add_angle_menus(q, &mut parsed);
         parsed.ambiguous_words.sort_by_key(|word| word.span);
         Ok(parsed)
@@ -666,7 +746,7 @@ struct Plan {
 impl Plan {
     // Each grammatical choice occupies a digit of a mixed-radix number.
     // Equivalent spellings share a digit, but remain distinct menu entries.
-    fn new(parser: &Parser, s: &Sentence, q: &Query) -> Self {
+    fn new(parser: &Parser, s: &Sentence, q: &Query) -> Result<Self> {
         let mut radices = Vec::new();
         let mut slots = Vec::new();
         let limit = 20_000usize
@@ -678,6 +758,7 @@ impl Plan {
         // word belongs to. Such a standard must get its own attempt.
         let mut required = BTreeSet::new();
         for term in &s.terms {
+            q.check_cancelled()?;
             let mut standards = term.options.iter().filter_map(|option| {
                 let row = parser.data.spellings.get(option.unit?)?;
                 let [(id, _)] = row.reading.factors.as_slice() else {
@@ -692,6 +773,7 @@ impl Plan {
             }
         }
         for term in &s.terms {
+            q.check_cancelled()?;
             let pick = term.picked(q);
             let mut groups = Vec::<Vec<usize>>::new();
             for (index, option) in term.options.iter().enumerate() {
@@ -783,6 +865,7 @@ impl Plan {
                     })
                 });
                 for (position, (term, slot)) in &mut order {
+                    q.check_cancelled()?;
                     // With many homonyms, try grammatical joins and targets before
                     // less likely readings, even if the spelling also names a unit.
                     if slot.pick.is_some() {
@@ -858,6 +941,7 @@ impl Plan {
                 });
             }
             for (position, (term, slot)) in order {
+                q.check_cancelled()?;
                 if slot.groups.len() == 1 {
                     continue;
                 }
@@ -884,11 +968,11 @@ impl Plan {
                     });
             }
         }
-        Self {
+        Ok(Self {
             slots,
             radices,
             limit,
-        }
+        })
     }
 
     fn advance(&self, selected: &mut [usize]) -> bool {
@@ -1017,20 +1101,6 @@ impl Term {
         for option in &self.options {
             let Some(r) = &option.reading else { continue };
             if selected != r {
-                if let Some(spelling) = option.unit.and_then(|i| parser.data.spellings.get(i))
-                    && spelling.exact_alternative
-                    && spelling.text != self.token.text
-                    && self
-                        .options
-                        .iter()
-                        .filter_map(|o| parser.data.spellings.get(o.unit?))
-                        .any(|u| {
-                            u.text == self.token.text
-                                && &Reading::Unit(u.reading.clone()) == selected
-                        })
-                {
-                    continue;
-                }
                 match (selected, r) {
                     (Reading::Word(_), Reading::Word(_))
                         if converting
@@ -1043,7 +1113,9 @@ impl Term {
                         continue;
                     }
                     (Reading::Word(_), Reading::Unit(_))
-                        if !option.list_member && option.languages.is_subset(&word_languages)
+                        if converting
+                            && !option.list_member
+                            && option.languages.is_subset(&word_languages)
                             || option
                                 .unit
                                 .and_then(|i| parser.data.spellings.get(i))
@@ -1052,18 +1124,6 @@ impl Term {
                                     o.reading.as_ref() == Some(selected)
                                         && o.has(|role| matches!(role, Production::Target))
                                 }) =>
-                    {
-                        continue;
-                    }
-                    (Reading::Unit(_), Reading::Word(_))
-                        if !self.token.space
-                            && option.scale_language.is_some()
-                            && self.options.iter().any(|a| {
-                                a.reading.as_ref() == Some(selected)
-                                    && a.unit
-                                        .and_then(|i| parser.data.spellings.get(i))
-                                        .is_some_and(|u| u.exact_alternative)
-                            }) =>
                     {
                         continue;
                     }

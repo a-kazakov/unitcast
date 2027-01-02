@@ -12,8 +12,8 @@ pub struct Request {
     pub zone: String,
     pub zones: Arc<dyn ZoneResolver>,
     pub rates: Arc<Rates>,
-    /// A platform can stop a superseded request without affecting the reader.
-    pub cancelled: Option<Arc<std::sync::atomic::AtomicBool>>,
+    /// A platform can stop an expired or superseded request without affecting the reader.
+    pub cancelled: Option<Arc<dyn unitcast_parser::Cancellation>>,
     pub locale: LocaleData,
     pub count: usize,
     pub picks: Vec<Pick>,

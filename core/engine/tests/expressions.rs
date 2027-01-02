@@ -292,13 +292,19 @@ fn a_partial_target_retains_only_an_uncancelled_divisor() {
     for query in [
         "1 h/h in seconds",
         "1h30m an hour in seconds",
-        "25 mm / 200 mm in in",
-        "25 mm / 200 mm in inches",
+        "25 millimeters / 200 millimeters in in",
+        "25 millimeters / 200 millimeters in inches",
     ] {
         assert_eq!(
             app.answer(query, &context).error.map(|e| e.reason),
             Some(unitcast::Reason::IncompatibleUnits),
             "{query}"
+        );
+    }
+    for query in ["25 mm / 200 mm in in", "25 mm / 200 mm in inches"] {
+        assert_eq!(
+            app.answer(query, &context).parsed.unwrap().text,
+            "25 millimeters ÷ 200,000,000 → inches"
         );
     }
     let answer = app.answer("1 h 30 min/day in seconds", &context);

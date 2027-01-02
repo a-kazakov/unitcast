@@ -177,7 +177,7 @@ fn chosen_reading_teaches_the_language_and_the_meaning() {
     );
 }
 #[test]
-fn multiplier_requires_money() {
+fn scale_preferences_choose_between_competing_multipliers() {
     let e = engine(&["en", "id"], "en");
     let r = answer(&e, "5m IDR", &[], &[], vec![]);
     let picked = answer(&e, "5m IDR", &[], &[], pick(&r, 1));
@@ -267,9 +267,9 @@ fn case_in_a_prefixed_target_does_not_introduce_a_second_answer() {
 #[test]
 fn menus_keep_only_meanings_used_by_the_calculation() {
     for (active, text) in [
-        (vec!["en"], "12 m² * 3"),
-        (vec!["en"], "250 g * 18 chf/kg"),
+        (vec!["en"], "12 meters² * 3"),
         (vec!["es"], "3 m en cm"),
+        (vec!["en"], "250 g * 18 chf/kg"),
         (vec!["ko"], "섭씨 180도를 화씨로"),
         (vec!["ko"], "화씨 100도는 섭씨 몇 도"),
         (vec!["ja"], "摂氏180度を華氏に"),
@@ -540,7 +540,12 @@ fn history_keeps_the_denomination_but_ignores_unrelated_leading_targets() {
         assert!(e.answer("in a week", &r).menus.is_empty());
     }
     let e = engine(&["en", "af"], "en");
-    assert!(e.answer("5k in miles", &r).menus.is_empty());
+    assert!(
+        e.answer("5k in miles", &r).menus[0]
+            .options
+            .iter()
+            .any(|o| o.name == "5000")
+    );
 }
 
 #[test]
@@ -693,8 +698,14 @@ fn a_shared_suffix_selects_the_contextual_reading_and_keeps_the_other_unit() {
         let e = engine(&codes, "en");
         for q in ["$30/h for 30m in USD", "30m at 7 knots in km"] {
             let a = e.answer(q, &request("en"));
-            let m = a.menus.last().unwrap();
-            assert_eq!(m.options.len(), 2);
+            let m = a
+                .menus
+                .iter()
+                .find(|m| m.span.start == q.find('m').unwrap())
+                .unwrap();
+            let scaled = q.starts_with('$');
+            assert_eq!(m.options.len(), if scaled { 3 } else { 2 });
+            assert_eq!(m.options.iter().any(|o| o.name == "30,000,000"), scaled);
             assert!(
                 m.options
                     .iter()
@@ -771,6 +782,8 @@ fn borrowed_symbols_do_not_displace_a_local_spelling() {
 #[test]
 fn written_signs_and_target_positions_resolve_competing_prepositions() {
     let r = request("en");
+    let a = engine(&["en", "sl"], "en").answer("5 km in mi+km", &r);
+    assert_eq!(a.answers[0].text, "3 mi 0.171968 km");
     for (code, text, expected) in [
         (
             "fr",
@@ -861,11 +874,9 @@ fn a_preposition_cannot_change_a_symbol_or_rewrite_a_price() {
     }
     for code in ["da", "is", "lt", "nb", "sv"] {
         let e = engine(&[code, "en"], "en");
-        assert_eq!(
-            e.answer("5i%", &r).error.map(|e| e.reason),
-            Some(Reason::OutOfDomain),
-            "{code}"
-        );
+        // The connector offers a valid conversion when the other
+        // reading cannot be evaluated as a percentage.
+        assert_eq!(e.answer("5i%", &r).answers[0].text, "500%", "{code}");
     }
 }
 
@@ -1016,5 +1027,223 @@ fn a_conversion_after_a_quotient_or_interval_keeps_its_target() {
             let a = e.answer(text, &r);
             assert!(a.error.is_some(), "{pair:?} {text}");
         }
+    }
+}
+
+#[test]
+fn suffixes_compete_with_units_in_every_case_and_history() {
+    let e = engine(&["en"], "en");
+    for text in ["2m", "2M", "2m * 3", "2m / 4", "2m in ft", "12 m² * 3"] {
+        let a = answer(&e, text, &[], &[], vec![]);
+        let menu = &a.menus[0];
+        assert_eq!(menu.selected, "1*meter^1", "{text}");
+        let scale = menu
+            .options
+            .iter()
+            .position(|o| o.reading == "~m=1000000")
+            .unwrap();
+        let picked = answer(&e, text, &[], &[], pick(&a, scale));
+        assert!(picked.error.is_none(), "{text}");
+        assert!(picked.menus[0].options.iter().any(|o| o.name == "meters"));
+    }
+    assert_eq!(
+        answer(&e, "5k in miles", &[], &[], vec![]).answers[0].text,
+        "3.11 mi"
+    );
+    assert_eq!(
+        answer(&e, "5k in 20 minutes", &[], &[], vec![]).answers[0].text,
+        "15 km/h"
+    );
+    let large = answer(&e, "1e1300 mln", &[], &[], vec![]);
+    let product = answer(&e, "1e1300 * 1000000", &[], &[], vec![]);
+    assert_eq!(large.answers[0].text, product.answers[0].text);
+    let scaled = [("~m=1000000", 8)];
+    assert_eq!(
+        answer(&e, "2m + 1 cm", &scaled, &[], vec![])
+            .parsed
+            .unwrap()
+            .text,
+        "2 meters + 1 centimeter"
+    );
+    for (text, expected) in [
+        ("2m + 10", "2,000,010"),
+        ("sqrt(2m)", "1,414.213562"),
+        ("5 mil", "5,000,000"),
+    ] {
+        let r = answer(&e, text, &[("meter", 100)], &[], vec![]);
+        assert_eq!(r.answers[0].text, expected, "{text}");
+        assert!(r.menus.is_empty());
+    }
+}
+
+#[test]
+fn case_hints_keep_numeric_readings_and_consistent_conversion_targets() {
+    let e = engine(&["es"], "en");
+    for (text, selected) in [("5 m", "1*meter^1"), ("5 M", "1*nautical-mile^1")] {
+        let r = e.answer(text, &request("en"));
+        let menu = &r.menus[0];
+        assert_eq!(menu.selected, selected, "{text}");
+        assert!(menu.options.iter().any(|o| o.reading == "~m=1000000"));
+    }
+    let a = e.answer("3 m", &request("en"));
+    let index = a.menus[0]
+        .options
+        .iter()
+        .position(|o| o.reading == "~m=1000000")
+        .unwrap();
+    let picked = answer(&e, "3 m", &[], &[], pick(&a, index));
+    assert_eq!(a.menus[0].options, picked.menus[0].options);
+    let source = e.answer("3 m en cm", &request("en"));
+    assert_eq!(source.answers[0].text, "300 cm");
+    assert!(source.menus.is_empty());
+    let target = e.answer("3 cm en m", &request("en"));
+    assert_eq!(target.answers.len(), 1);
+    assert_eq!(target.answers[0].text, "0.03 m");
+    for (language, implicit, explicit, expected) in [
+        ("en", "1 Mm km", "1 Mm in km", "1,000 km"),
+        ("es", "1 M km", "1 M en km", "1.852 km"),
+    ] {
+        let e = engine(&[language], "en");
+        for text in [implicit, explicit] {
+            assert_eq!(e.answer(text, &request("en")).answers[0].text, expected);
+        }
+    }
+}
+
+#[test]
+fn menu_readings_and_the_first_answer_use_the_same_viability_order() {
+    let e = engine(&["en"], "en");
+    let text = "sqrt(4m * 9m)";
+    let a = answer(&e, text, &[], &[], vec![]);
+    assert_eq!(a.answers[0].text, "6 m");
+    assert_eq!(a.menus.len(), 2);
+    for menu in &a.menus {
+        let option = menu
+            .options
+            .iter()
+            .find(|o| o.reading == "~m=1000000")
+            .unwrap();
+        let chosen = Pick {
+            start: menu.span.start,
+            end: menu.span.end,
+            reading: option.reading.clone(),
+            default: false,
+        };
+        let picked = answer(&e, text, &[], &[], vec![chosen]);
+        assert_eq!(picked.answers[0].text, "6,000,000");
+    }
+}
+
+#[test]
+fn a_learned_scale_preserves_written_parts_targets_and_language_evidence() {
+    let e = engine(&["en"], "en");
+    for (query, key, expected) in [
+        ("300k f", "~k=1000", "80.33 °F"),
+        ("60 m h", "~m=1000000", "1 h"),
+        ("40° + 21m in degrees", "~m=1000000", "40.35°"),
+        ("40°21m", "~m=1000000", "40.35°"),
+        ("1h30m in minutes", "~m=1000000", "90 min"),
+        ("1h30m at $20/h", "~m=1000000", "30.00 USD"),
+        ("5K in miles", "~k=1000", "3.11 mi"),
+    ] {
+        for uses in [1, 8, 100] {
+            let a = answer(&e, query, &[(key, uses)], &[], vec![]);
+            assert_eq!(a.answers[0].text, expected, "{query} {uses}");
+        }
+    }
+    let bilingual = engine(&["en", "id"], "en");
+    let query = "2m dollars in euros";
+    let a = answer(
+        &bilingual,
+        query,
+        &[("~m=1000000000", 1)],
+        &[("id", 1)],
+        vec![],
+    );
+    assert_eq!(a.parsed.unwrap().text, "2,000,000 USD → EUR");
+}
+
+#[test]
+fn learned_spellings_keep_compatible_conversions_and_their_whole_targets() {
+    let e = engine(&["en"], "en");
+    for (text, expected) in [
+        ("60 m h", "1 h"),
+        ("60m s", "3,600 s"),
+        ("1.8m ft in", "5 ft 10.87 in"),
+        ("90m h min", "1h30m"),
+        ("1h30m in minutes", "90 min"),
+    ] {
+        for (millions, meters) in [(1, 0), (1, 1), (1, 100), (100, 1), (100, 100)] {
+            let history = [("~m=1000000", millions), ("meter", meters)];
+            let a = answer(&e, text, &history, &[], vec![]);
+            assert_eq!(a.answers[0].text, expected, "{text} {history:?}");
+        }
+    }
+}
+
+#[test]
+fn reopening_a_saved_rate_keeps_its_units_across_changes_in_history() {
+    let e = engine(&["en"], "en");
+    let text = "100m in 10s";
+    let saved = answer(&e, text, &[], &[], vec![]);
+    assert_eq!(saved.answers[0].text, "10 m/s");
+    assert!(
+        saved
+            .readings
+            .iter()
+            .any(|p| p.default && p.reading == "1*meter^1")
+    );
+    for uses in [1, 8, 100] {
+        let history = [("~m=1000000", 1), ("minute", uses)];
+        let reopened = answer(&e, text, &history, &[], saved.readings.clone());
+        assert_eq!(reopened.answers[0].text, "10 m/s");
+        assert_eq!(reopened.parsed, saved.parsed);
+        let edited = answer(&e, "100m + 10", &history, &[], saved.readings.clone());
+        assert_eq!(edited.answers[0].text, "100,000,010");
+    }
+}
+
+#[test]
+fn a_written_code_clarifies_its_symbol() {
+    let e = engine(&["en"], "en");
+    let mut r = request("en");
+    r.locale.region = "US".into();
+    for (query, expected) in [
+        ("$100 USD", "100 USD"),
+        ("-$100 USD", "−100 USD"),
+        ("100$ USD", "100 USD → USD"),
+        ("£50 GBP", "50 GBP"),
+        ("¥500 JPY", "500 JPY"),
+    ] {
+        assert_eq!(
+            e.answer(query, &r).parsed.unwrap().text,
+            expected,
+            "{query}"
+        );
+    }
+}
+
+#[test]
+fn a_grouped_operand_keeps_the_successful_reading() {
+    let e = engine(&["en"], "en");
+    for text in ["(sqrt(4m)) * 2", "sqrt(4m) * 2"] {
+        let a = e.answer(text, &request("en"));
+        assert_eq!(a.answers[0].text, "4,000");
+    }
+}
+
+#[test]
+fn nested_rates_keep_each_suffix_preference() {
+    let e = engine(&["en"], "en");
+    for (query, expected) in [
+        ("1h at $30/1h30m", "20.00 USD"),
+        ("10 km at 5 km/1h30m", "3 h"),
+        ("km/h in 90km/1h30m", "60 km/h"),
+        ("how many km per hour 90km/1h30m", "60 km/h"),
+        ("90km/1h30m in km/h", "60 km/h"),
+        ("1h30m / 1 mil in seconds", "0.0054 s"),
+    ] {
+        let result = answer(&e, query, &[], &[], vec![]);
+        assert_eq!(result.answers[0].text, expected, "{query}");
     }
 }

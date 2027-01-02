@@ -80,5 +80,7 @@ tipus de canvi del dòlar | 1 USD
 quants dies té 2028 | January 1, 2029 − January 1, 2028 → days
 4 àrees en metres quadrats | 4 square decameters → meters^2
 3 kilograms en grams | 3 kilograms → grams
+2m + 10 | 2.000.000 + 10
+10 + 2M | 10 + 2.000.000
 (10 grams per cent grams) / 2 | 10 grams ÷ 100 grams ÷ 2
 (15 euros l'hora per 8 hores) / 2 | 15 EUR/hour × 8 hours ÷ 2

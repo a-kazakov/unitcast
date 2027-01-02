@@ -82,3 +82,5 @@ cotización do dólar | 1 USD
 cantos días ten 2028 | January 1, 2029 − January 1, 2028 → days
 6 áreas en metros cadrados | 6 square decameters → meters^2
 2 kilogramos en gramos | 2 kilograms → grams
+2m + 10 | 2.000.000 + 10
+10 + 2M | 10 + 2.000.000

@@ -224,6 +224,18 @@ pub enum DateOrder {
     YearFirst,
 }
 
+/// The caller signals a deadline or a superseding edit. Once set,
+/// cancellation applies to the entire query, including cloned inputs.
+pub trait Cancellation: Send + Sync {
+    fn cancelled(&self) -> bool;
+}
+
+impl Cancellation for AtomicBool {
+    fn cancelled(&self) -> bool {
+        self.load(Ordering::Relaxed)
+    }
+}
+
 #[derive(Clone)]
 pub struct Query {
     pub text: String,
@@ -236,16 +248,15 @@ pub struct Query {
     pub seen: Vec<ReadingChoice>,
     pub languages: BTreeMap<String, f64>,
     pub local: BTreeSet<Reading>,
-    /// Set by the caller when a newer request supersedes this query.
-    pub cancelled: Option<Arc<AtomicBool>>,
+    pub cancelled: Option<Arc<dyn Cancellation>>,
 }
 impl Query {
+    pub fn is_cancelled(&self) -> bool {
+        self.cancelled.as_ref().is_some_and(|flag| flag.cancelled())
+    }
+
     pub(crate) fn check_cancelled(&self) -> Result<(), crate::ParseError> {
-        if self
-            .cancelled
-            .as_ref()
-            .is_some_and(|flag| flag.load(Ordering::Relaxed))
-        {
+        if self.is_cancelled() {
             return Err(crate::ParseError {
                 reason: crate::Reason::TooComplex,
                 span: Span {

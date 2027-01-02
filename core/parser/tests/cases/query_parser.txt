@@ -30,7 +30,9 @@
 5 LOTS blips	5,000,000 blips
 5M¤	5,000,000 blips
 BLP 5M	5,000,000 blips
-5M zorks	Syntax: zorks
+5M zorks	5,000,000 zorks
+5M + 1	5,000,000 + 1
+5 lots + 1	5,000,000 + 1
 5M blips + 5z blips	5,000,000 blips + 5000 blips
 5M / 2 blips	5 zorks ÷ 2 blips
 5M -> zorks	5 zorks → zorks

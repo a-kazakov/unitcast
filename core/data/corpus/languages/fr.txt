@@ -73,6 +73,8 @@ combien de jours en 2028 | January 1, 2029 − January 1, 2028 → days
 3 kilogrames en grammes | 3 kilograms → grams
 8 ares en mètres carrés | 8 square decameters → meters^2
 5 kilos à 3 euros le kilo | 5 kilograms × 3 EUR/kilogram
+2m + 10 | 2 000 000 + 10
+10 + 2M | 10 + 2 000 000
 10 CA$ | 10 CAD
 10 mètres carrés en ft² | 10 meters^2 → feet^2
 1 hectare en ares | 1 hectare → square decameters

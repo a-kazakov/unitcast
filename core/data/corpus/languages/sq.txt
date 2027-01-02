@@ -144,3 +144,5 @@ sa përqind e 80 është 20 | 20 ÷ 80 → %
 kursi i dollarit | 1 USD
 2026 në numra romakë | 2026 → Roman numerals
 sa ditë ka 2028 | January 1, 2029 − January 1, 2028 → days
+2m + 10 | 2 000 000 + 10
+10 + 2M | 10 + 2 000 000
