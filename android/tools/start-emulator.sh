@@ -9,8 +9,7 @@ model=${2?Supply the model of the device}
 shift 2
 sudo chgrp "$(id -gn)" /dev/kvm
 tools="$ANDROID_HOME/cmdline-tools/latest/bin"
-yes | "$tools/sdkmanager" --licenses > /dev/null || true
-"$tools/sdkmanager" --install platform-tools emulator "$image" > /dev/null
+"$(dirname "$0")/sdk-packages.sh" platform-tools emulator "$image"
 export PATH="$ANDROID_HOME/platform-tools:$PATH"
 export ANDROID_USER_HOME="$HOME/.android"
 export ANDROID_AVD_HOME="$ANDROID_USER_HOME/avd"

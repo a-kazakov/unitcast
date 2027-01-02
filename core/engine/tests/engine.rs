@@ -11,7 +11,7 @@ use unitcast_number::decimal;
 /// A deliberately small rate table distinguishes an unsupported rate from
 /// an unknown currency, and keeps every test independent of the feed.
 struct Reader {
-    engine: Engine,
+    engine: std::sync::Arc<Engine>,
     r: Request,
 }
 impl Reader {

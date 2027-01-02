@@ -1,5 +1,9 @@
 name: ci
 
+# The checks of a pull request are divided over three machines that start at the same time. `plan` decides from the
+# changed files which of them are needed, in .github/ci/plan.mjs and nowhere else. The ruleset asks for the last job,
+# `ci`: it is red if a job failed, was cancelled, or was left out without that decision.
+
 on:
   pull_request:
   push:
@@ -12,14 +16,65 @@ concurrency:
   group: ci-${{ github.event.pull_request.number || github.sha }}
   cancel-in-progress: true
 
+env:
+  # Gradle reads this as the property `abis`. The emulator needs no other ABI, and a release builds all of them.
+  ORG_GRADLE_PROJECT_abis: x86_64
+
 jobs:
-  ci:
-    name: ci
+  plan:
+    name: Decide what to check
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
-    env:
-      # Gradle reads this as the property `abis`. The emulator needs no other ABI, and a release builds all of them.
-      ORG_GRADLE_PROJECT_abis: x86_64
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      tree: ${{ steps.plan.outputs.tree }}
+      core: ${{ steps.plan.outputs.core }}
+      app: ${{ steps.plan.outputs.app }}
+      device: ${{ steps.plan.outputs.device }}
+      advisories: ${{ steps.plan.outputs.advisories }}
+      core-cache: ${{ steps.keys.outputs.core }}
+      app-cache: ${{ steps.keys.outputs.app }}
+      device-cache: ${{ steps.keys.outputs.device }}
+      device-cargo-cache: ${{ steps.keys.outputs.device-cargo }}
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The merge result and the branch that it goes to.
+          fetch-depth: 2
+          persist-credentials: false
+
+      # The workflow `device` takes the last cache whose name begins with `gradle-`.
+      - name: Name the caches
+        id: keys
+        env:
+          CARGO: ${{ hashFiles('core/Cargo.lock', 'core/Cargo.toml', 'core/*/Cargo.toml') }}
+          GRADLE: ${{ hashFiles('android/**/*.gradle.kts', 'android/gradle/**', 'android/gradle.properties') }}
+          LIBRARY: ${{ hashFiles('android/tools/native-libraries.sh') }}
+        run: |
+          rust=$(rustc --version | cut -d ' ' -f 2)
+          {
+            echo "core=core-1-$rust-$CARGO"
+            echo "app=gradle-app-1-$GRADLE"
+            echo "device=gradle-device-1-$GRADLE"
+            echo "device-cargo=device-cargo-1-$rust-$CARGO-$LIBRARY"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Decide
+        id: plan
+        env:
+          CACHES: ${{ toJSON(steps.keys.outputs) }}
+          GH_TOKEN: ${{ github.token }}
+        run: node .github/ci/plan.mjs
+
+  core:
+    name: Engine
+    needs: plan
+    if: needs.plan.outputs.core == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
     outputs:
       slow: ${{ steps.tests.outputs.slow }}
     steps:
@@ -28,20 +83,16 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Identify the Rust toolchain
-        id: rust
-        run: echo "version=$(rustc --version | cut -d ' ' -f 2)" >> "$GITHUB_OUTPUT"
-
-      - name: Restore the compiled Rust dependencies
-        id: cargo
+      - name: Restore the compiled dependencies
+        id: cache
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: &cargo-paths |
             ~/.cargo/registry
             core/target
-          key: cargo-${{ steps.rust.outputs.version }}-${{ hashFiles('core/Cargo.lock', 'core/Cargo.toml') }}
+          key: ${{ needs.plan.outputs.core-cache }}
 
-      - name: Check Rust and non-Android targets
+      - name: Check the code and the other targets
         working-directory: core
         run: |
           rustup component add clippy rustfmt
@@ -51,100 +102,231 @@ jobs:
           cargo check --locked -p unitcast-bindings --target aarch64-apple-ios
           cargo build --locked -p unitcast --target wasm32-unknown-unknown
 
-      - name: Check dependency sources, licenses and advisories
-        uses: EmbarkStudios/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa # v2.1.5
+      - name: Test
+        id: tests
+        run: tools/test-all.sh core
+
+      # Checkout gives our own crates new times, so Cargo compiles them again in any case.
+      - name: Keep only the dependencies
+        if: github.ref == 'refs/heads/main' && steps.cache.outputs.cache-hit != 'true'
+        run: &keep-dependencies find core/target -type d -path '*/build/unitcast*' -prune -exec rm -r {} +
+
+      - name: Save the compiled dependencies
+        if: github.ref == 'refs/heads/main' && steps.cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          manifest-path: core/Cargo.toml
-          arguments: --locked --config core/deny.toml
-          command: check
+          path: *cargo-paths
+          key: ${{ needs.plan.outputs.core-cache }}
+
+  app:
+    name: App
+    needs: plan
+    if: needs.plan.outputs.app == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      slow: ${{ steps.tests.outputs.slow }}
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Set up JDK
-        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-        with:
+        uses: &setup-java actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with: &java
           distribution: temurin
           java-version: "21"
 
-      # After a change of the build files, the last cache still has most of the downloads.
+      # After a change of the build files, the last cache still has most of the downloads. On main the cache starts
+      # empty then, or it would keep everything that was ever used.
       - name: Restore the files of Gradle
-        id: gradle
+        id: cache
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: &gradle-paths |
             ~/.gradle/caches
             ~/.gradle/wrapper
-          key: gradle-${{ hashFiles('android/**/*.gradle.kts', 'android/gradle/**', 'android/gradle.properties') }}
-          restore-keys: gradle-
+          key: ${{ needs.plan.outputs.app-cache }}
+          restore-keys: ${{ github.event_name == 'pull_request' && 'gradle-app-1-' || '' }}
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
         with:
           cache-disabled: true
 
-      - name: Install Android SDK packages
-        run: |
-          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
-          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "platforms;android-37.2" "build-tools;36.0.0" "ndk;29.0.14206865"
-          rustup target add x86_64-linux-android
+      - name: Install the Android platform
+        run: android/tools/sdk-packages.sh "platforms;android-37.2" "build-tools;36.0.0"
 
-      - name: Verify generated Kotlin bindings
-        run: |
-          android/tools/generate-bindings.sh
-          git diff --exit-code -- android/bindings/generated
-
-      - name: Build and analyse Android
+      # Downloads depend on other servers, so they do not count towards the limit of the tests.
+      - name: Fetch the plugins that no cache had
+        if: steps.cache.outputs.cache-hit != 'true'
         working-directory: android
-        run: >-
-          ./gradlew --continue detekt lint :app:assembleDebug
-          :device-tests:assembleDebugAndroidTest
+        run: ./gradlew --quiet --dry-run detekt lint :app:verifyRoborazziDebug :architecture-tests:test
 
-      - name: Run all tests including the packaged Android library
+      - name: Analyse and test
         id: tests
-        run: android/tools/ci-device.sh
+        run: tools/test-all.sh app
 
-      # Checkout gives our own crates new times, so Cargo compiles them again in any case.
+      - name: Save the files of Gradle
+        if: github.ref == 'refs/heads/main' && steps.cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: *gradle-paths
+          key: ${{ needs.plan.outputs.app-cache }}
+
+      - name: Upload reports
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: reports of the app
+          path: &reports |
+            **/build/reports/**
+            **/build/outputs/roborazzi/**
+          retention-days: 7
+
+  device:
+    name: Library and emulator
+    needs: plan
+    if: needs.plan.outputs.device == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      slow: ${{ steps.tests.outputs.slow }}
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # It starts while everything else is restored and compiled, so nothing waits for it.
+      - name: Install Android packages and start the emulator
+        run: |
+          android/tools/sdk-packages.sh "platforms;android-37.2" "build-tools;36.0.0" "ndk;29.0.14206865"
+          android/tools/start-emulator.sh 'system-images;android-26;google_apis;x86_64' '' -memory 3072 -cores 4 \
+            > emulator-start.log 2>&1 &
+
+      - name: Restore the compiled dependencies
+        id: cargo
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: *cargo-paths
+          key: ${{ needs.plan.outputs.device-cargo-cache }}
+
+      # This takes longer than anything else here, so it begins before Gradle is there. Gradle finds it compiled.
+      - name: Begin to compile the library
+        run: |
+          rustup target add x86_64-linux-android
+          android/tools/native-libraries.sh "$RUNNER_TEMP/library" "$ANDROID_HOME/ndk/29.0.14206865" x86_64 \
+            > /dev/null 2>&1 &
+
+      - name: Set up JDK
+        uses: *setup-java
+        with: *java
+
+      - name: Restore the files of Gradle
+        id: gradle
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: *gradle-paths
+          key: ${{ needs.plan.outputs.device-cache }}
+          restore-keys: ${{ github.event_name == 'pull_request' && 'gradle-device-1-' || '' }}
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+        with:
+          cache-disabled: true
+
+      - name: Fetch the plugins that no cache had
+        if: steps.gradle.outputs.cache-hit != 'true'
+        working-directory: android
+        run: ./gradlew --quiet --dry-run :bindings:test :rates:test :app:connectedDebugAndroidTest
+
+      - name: Test
+        id: tests
+        run: |
+          export PATH="$ANDROID_HOME/platform-tools:$PATH"
+          tools/test-all.sh device
+
+      - name: Show the start of the emulator
+        if: failure()
+        run: cat emulator-start.log emulator.log || true
+
       - name: Keep only the dependencies
         if: github.ref == 'refs/heads/main' && steps.cargo.outputs.cache-hit != 'true'
-        run: find core/target -type d -path '*/build/unitcast*' -prune -exec rm -r {} +
+        run: *keep-dependencies
 
-      - name: Save the compiled Rust dependencies
+      - name: Save the compiled dependencies
         if: github.ref == 'refs/heads/main' && steps.cargo.outputs.cache-hit != 'true'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: *cargo-paths
-          key: ${{ steps.cargo.outputs.cache-primary-key }}
+          key: ${{ needs.plan.outputs.device-cargo-cache }}
 
       - name: Save the files of Gradle
         if: github.ref == 'refs/heads/main' && steps.gradle.outputs.cache-hit != 'true'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: *gradle-paths
-          key: ${{ steps.gradle.outputs.cache-primary-key }}
-
-      - name: Upload the debug APK
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: unitcast-debug-apk
-          path: android/app/build/outputs/apk/debug/*.apk
-          if-no-files-found: error
-          retention-days: 14
+          key: ${{ needs.plan.outputs.device-cache }}
 
       - name: Upload reports
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: reports
-          path: |
-            **/build/reports/**
-            **/build/outputs/roborazzi/**
+          name: reports of the device
+          path: *reports
           retention-days: 7
+
+  advisories:
+    name: Dependencies
+    needs: plan
+    if: needs.plan.outputs.advisories == 'true'
+    uses: ./.github/workflows/advisories.yml
+
+  # The required check. It runs in any case, or a failure before it would leave it out, which counts as green.
+  ci:
+    name: ci
+    needs: [plan, core, app, device, advisories]
+    if: ${{ always() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check that everything needed is green
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: node .github/ci/gate.mjs
+
+      # After the merge, main has the same files as this merge result if nothing else came in between. The plan finds
+      # them by this name and does not test them again.
+      - name: Note that these files are tested
+        if: github.event_name == 'pull_request'
+        env:
+          TREE: ${{ needs.plan.outputs.tree }}
+        run: echo "$TREE" > tested
+
+      - name: Keep the note
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: tested-${{ needs.plan.outputs.tree }}
+          path: tested
+          overwrite: true
+          retention-days: 14
 
   # `gh pr checks` shows the description of a status, but no annotations. This one is always green.
   test-time:
     name: Say that the tests are slow
-    needs: ci
+    needs: [core, app, device]
     # The token of a pull request from a fork or from Dependabot may not write a status.
     if: >-
-      ${{ !cancelled() && needs.ci.outputs.slow != '' && github.actor != 'dependabot[bot]'
+      ${{ !cancelled() && (needs.core.outputs.slow || needs.app.outputs.slow || needs.device.outputs.slow)
+      && github.actor != 'dependabot[bot]'
       && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -155,7 +337,7 @@ jobs:
         env:
           COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
           GH_TOKEN: ${{ github.token }}
-          SLOW: ${{ needs.ci.outputs.slow }}
+          SLOW: ${{ needs.core.outputs.slow || needs.app.outputs.slow || needs.device.outputs.slow }}
           URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: >
           gh api "repos/$GITHUB_REPOSITORY/statuses/$COMMIT" --silent

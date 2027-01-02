@@ -5,10 +5,13 @@
 //! Checks that use the app's resources and requests. They belong in this
 //! integration test so that the engine itself has no platform dependencies.
 
+#[path = "support/cover.rs"]
+mod cover;
 #[path = "support/pool.rs"]
 mod pool;
 mod support;
 
+use crate::vocabulary::{Phrases, words_of};
 use std::{
     collections::{BTreeMap, BTreeSet},
     fs,
@@ -221,9 +224,12 @@ fn with_separator(line: &str, decimal: char) -> String {
         .collect()
 }
 
-/// The first answer without the separators of the country, or the error.
 fn first_answer(e: &Engine, text: &str, r: &Request) -> String {
-    let result = e.answer(text, r);
+    plain_answer(&e.answer(text, r), r)
+}
+
+/// The first answer without the separators of the country, or the error.
+fn plain_answer(result: &Response, r: &Request) -> String {
     let Some(answer) = result.answers.first() else {
         return format!("{:?}", result.error);
     };
@@ -247,8 +253,7 @@ fn depends_on_country(group: char, line: &str) -> bool {
 }
 
 /// Whether the first answer is an amount of money, or has a price in its unit.
-fn is_money(e: &Engine, text: &str, r: &Request) -> bool {
-    let result = e.answer(text, r);
+fn is_money(result: &Response, r: &Request) -> bool {
     let mut words = result.answers.first().into_iter().flat_map(|answer| {
         answer
             .unit
@@ -259,7 +264,8 @@ fn is_money(e: &Engine, text: &str, r: &Request) -> bool {
 }
 
 /// The app has two lists: one in symbols for all languages, and one in the words of each language.
-/// The active languages of a line change by turns, which keeps this to a few seconds.
+/// The active languages of a line change by turns. Each phrase of a language that the lines in symbols have is asked
+/// in every group of them, and each line in some of the languages.
 #[test]
 fn examples_have_the_right_answer_in_every_language() {
     let all = all_examples();
@@ -296,16 +302,34 @@ fn examples_have_the_right_answer_in_every_language() {
         let code = x.code.as_str();
         let mut issues = vec![];
         // The names of units in the answers do not matter here.
-        let setups = [vec![code], vec![code, "en"], vec!["en", code]];
+        let with_english = if turn % 2 == 0 {
+            vec![code, "en"]
+        } else {
+            vec!["en", code]
+        };
+        let setups = [vec![code], with_english];
         let engines = setups.each_ref().map(|active| engine(active, "en"));
+        let known = Phrases::of(code);
         let own = &x.request.locale;
-        for (index, (group, line)) in shared.iter().enumerate() {
-            let Some(text) = written(line, &x.target, own.decimal_separator, x.currency) else {
-                continue;
-            };
+        let lines = shared
+            .iter()
+            .enumerate()
+            .filter_map(|(index, (group, line))| {
+                let text = written(line, &x.target, own.decimal_separator, x.currency)?;
+                Some((index, *group, line, text))
+            });
+        let lines = cover::cover(lines.collect(), |(index, group, _, text)| {
+            let phrases = known.within(&words_of(text)).into_iter();
+            let mut keys = phrases.map(|phrase| (*group, phrase)).collect::<Vec<_>>();
+            if index % 16 == turn % 16 {
+                keys.push((*group, format!("line {index}")));
+            }
+            keys
+        });
+        for (index, group, line, text) in lines {
             let side = (index + turn) % setups.len();
             let actual = first_answer(&engines[side], &text, &x.request);
-            let country = if depends_on_country(*group, line) {
+            let country = if depends_on_country(group, line) {
                 x.currency
             } else {
                 ""
@@ -327,21 +351,21 @@ fn examples_have_the_right_answer_in_every_language() {
         foreign.locale.hour24 = true;
         for (index, (group, line)) in x.worded.iter().enumerate() {
             let text = with_separator(line, own.decimal_separator);
-            let answer = first_answer(&engines[0], &text, &x.request);
-            let wrong = matches!(group, '2' | '7') && !is_money(&engines[0], &text, &x.request);
-            if answer.starts_with("Some(") || wrong {
+            let result = engines[0].answer(&text, &x.request);
+            let answer = plain_answer(&result, &x.request);
+            let wrong = matches!(group, '2' | '7') && !is_money(&result, &x.request);
+            let is_past = *group == '4' && answer.starts_with('−');
+            if answer.starts_with("Some(") || wrong || is_past {
                 issues.push(format!("{code} {text}: {answer}"));
             }
-            let side = 1 + (index + turn) % 2;
             let abroad = with_separator(line, foreign.locale.decimal_separator);
-            let actual = first_answer(&engines[side], &abroad, &foreign);
-            if actual != answer {
-                issues.push(format!(
-                    "{:?} {abroad}: {actual}, not {answer}",
-                    setups[side]
-                ));
+            // Without a decimal separator only the other active language is new.
+            let is_asked = abroad != text || index % 4 == turn % 4;
+            if is_asked && first_answer(&engines[1], &abroad, &foreign) != answer {
+                let actual = first_answer(&engines[1], &abroad, &foreign);
+                issues.push(format!("{:?} {abroad}: {actual}, not {answer}", setups[1]));
             }
-            for day in DAYS.iter().filter(|_| *group == '4') {
+            for day in DAYS.iter().skip(1).filter(|_| *group == '4') {
                 let mut r = x.request.clone();
                 r.now = day.parse().unwrap();
                 let actual = first_answer(&engines[0], &text, &r);

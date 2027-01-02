@@ -202,6 +202,8 @@ class ScreenActionsTest {
         val complex = result("(3 + 4i) * (1 - 2i)")
         screen.show(complex, 310, actions = actions)
         screen.longPress(rule.onNodeWithTag(Tags.ANSWER))
+        // Another thread finds out first that there are no more digits to offer.
+        rule.waitUntil(5_000) { events.isNotEmpty() }
         rule.onNodeWithTag(Tags.COPY).assertDoesNotExist()
         assertEquals("11 - 2i", copied())
         assertEquals(1, events.size)

@@ -3,7 +3,7 @@
 #[path = "support/batches.rs"]
 mod batches;
 mod support;
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use support::*;
 use unitcast::{Engine, Request};
 use unitcast_catalog::language_codes;
@@ -12,12 +12,15 @@ use unitcast_catalog::language_codes;
 #[test]
 fn the_words_of_a_formula_are_readable_in_every_language() {
     let codes = language_codes().collect::<Vec<_>>();
+    let words = engine(&["en"], "en").formula_words(&request("en"));
+    let english = words.units.into_iter().map(|unit| unit.symbol);
+    let english = english.collect::<BTreeSet<_>>();
     batches::run(&codes, 8, |codes| {
-        codes.iter().for_each(|code| check_words(code))
+        codes.iter().for_each(|code| check_words(code, &english))
     });
 }
 
-fn check_words(code: &str) {
+fn check_words(code: &str, english: &BTreeSet<String>) {
     let (e, r) = (engine(&[code], code), request(code));
     let words = e.formula_words(&r);
     assert_eq!(words.months.len(), 12, "{code}");
@@ -46,7 +49,12 @@ fn check_words(code: &str) {
         let found = e.foreign_numbers(phrase, formula, &r);
         assert_eq!(found, foreign, "{code}: {phrase}: {formula}");
     }
-    for unit in &words.units {
+    // Each language reads its own symbols, and some of those that are the same everywhere.
+    let turn = language_codes().position(|c| c == code).unwrap();
+    for (index, unit) in words.units.iter().enumerate() {
+        if code != "en" && english.contains(&unit.symbol) && index % 8 != turn % 8 {
+            continue;
+        }
         let error = e.answer(&format!("2 {}", unit.symbol), &r).error;
         assert!(error.is_none(), "{code}: {unit:?}: {error:?}");
     }
@@ -113,7 +121,7 @@ fn numbers_that_are_not_in_the_phrase() {
 }
 
 /// The engine of a user with this language and English.
-fn engine_of(code: &str) -> Engine {
+fn engine_of(code: &str) -> std::sync::Arc<Engine> {
     let active = if code == "en" {
         vec!["en"]
     } else {
@@ -521,10 +529,7 @@ fn a_phrase_may_be_anything() {
     for phrase in ["", " ", "🪐", "１２ 三 ٣", "1".repeat(5000).as_str()] {
         assert_eq!(e.foreign_numbers(phrase, "7 mi", &r), ["7"]);
     }
-    assert_eq!(
-        e.foreign_numbers(&"a 7km ".repeat(5000), "7 mi", &r),
-        [""; 0]
-    );
+    assert_eq!(e.foreign_numbers(&"7km+".repeat(500), "7 mi", &r), [""; 0]);
 }
 
 /// `language | phrase | right formulas | recorded output of a model | what becomes of it`

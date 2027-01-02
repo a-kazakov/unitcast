@@ -8,13 +8,11 @@ mod cover;
 #[path = "support/pool.rs"]
 mod pool;
 mod support;
-#[path = "support/vocabulary.rs"]
-mod vocabulary;
+use crate::vocabulary::{Phrases, words_of};
 use serde_json::Value;
 use std::collections::BTreeSet;
 use support::*;
 use unitcast_catalog::language_codes;
-use vocabulary::{Phrases, words_of};
 
 fn rows() -> impl Iterator<Item = Value> {
     include_str!("../../data/corpus/corpus.jsonl")
@@ -96,38 +94,52 @@ fn every_row_and_every_dispute() {
 #[test]
 fn parsed_lines_keep_their_meaning_with_either_clock() {
     let rows = rows().collect::<Vec<_>>();
-    for hour24 in [false, true] {
-        let checked = batches::run(&rows, 24, |batch| lines_keep_their_meaning(batch, hour24));
-        assert_eq!(checked.iter().sum::<usize>(), 3264);
-    }
+    let checked = batches::run(&rows, 24, lines_keep_their_meaning);
+    assert_eq!(checked.iter().map(|c| c.0).sum::<usize>(), 3264);
+    assert!(checked.iter().map(|c| c.1).sum::<usize>() > 200);
 }
 
-fn lines_keep_their_meaning(rows: &[Value], hour24: bool) -> usize {
+/// How many lines there are, and how many of them have a time, which the other clock writes in another way.
+fn lines_keep_their_meaning(rows: &[Value]) -> (usize, usize) {
     let e = engine(&["en"], "en");
     let mut r = request("en");
     r.count = 1;
-    r.locale.hour24 = hour24;
-    let mut checked = 0;
+    let (mut lines, mut times) = (0, 0);
+    // Many queries have the same line, or are their own line already.
+    let mut typed = BTreeSet::new();
     for row in rows {
         let q = row["query"].as_str().unwrap();
+        r.locale.hour24 = false;
         let original = e.answer(q, &r);
-        let Some(line) = original.parsed else {
+        let Some(line) = &original.parsed else {
             continue;
         };
-        let again = e.answer(&line.text, &r);
-        assert_eq!(
-            again.parsed.as_ref().map(|p| &p.text),
-            Some(&line.text),
-            "{q}"
-        );
-        assert_eq!(
-            again.error.as_ref().map(|e| e.reason),
-            original.error.as_ref().map(|e| e.reason),
-            "{q}"
-        );
-        checked += 1;
+        lines += 1;
+        let reason = original.error.as_ref().map(|e| e.reason.code());
+        if line.text != q && typed.insert((line.text.clone(), reason)) {
+            check_line(&e, &r, q, &original);
+        }
+        let has_time = [&line.text, q].iter().any(|text| {
+            text.contains(':') || words_of(text).iter().any(|w| ["am", "pm"].contains(&&**w))
+        });
+        if has_time {
+            times += 1;
+            r.locale.hour24 = true;
+            check_line(&e, &r, q, &e.answer(q, &r));
+        }
     }
-    checked
+    (lines, times)
+}
+
+fn check_line(e: &unitcast::Engine, r: &unitcast::Request, q: &str, original: &unitcast::Response) {
+    let line = original.parsed.as_ref().map(|p| &p.text);
+    let again = e.answer(line.unwrap(), r);
+    assert_eq!(again.parsed.as_ref().map(|p| &p.text), line, "{q}");
+    assert_eq!(
+        again.error.as_ref().map(|e| e.reason),
+        original.error.as_ref().map(|e| e.reason),
+        "{q}"
+    );
 }
 
 fn language_rows(code: &str) -> Vec<(String, String)> {
