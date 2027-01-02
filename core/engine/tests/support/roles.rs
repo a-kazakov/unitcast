@@ -7,10 +7,10 @@
 use crate::{Engine, Rates, Request, language_codes, locale_of, render::Render, session::written};
 use std::collections::BTreeSet;
 use std::sync::Arc;
+#[path = "cover.rs"]
+pub mod cover;
 #[path = "pool.rs"]
 pub mod pool;
-#[path = "sample.rs"]
-mod sample;
 use unitcast_catalog::Language;
 use unitcast_evaluator::{Evaluator, factors};
 use unitcast_number::integer;
@@ -31,27 +31,69 @@ const RATES: &[(&[&str], &[&str])] = &[
     (MONEY, ENERGY),
 ];
 
-#[derive(Clone, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone)]
 struct Pair {
     // Keep all spellings of one expression together.
     signs: String,
     words: String,
+    /// What it consists of: each word and unit with its place.
+    parts: Vec<String>,
 }
 impl Pair {
     fn new(words: String, signs: String) -> Self {
-        Self { words, signs }
+        let parts = vec![];
+        Self {
+            words,
+            signs,
+            parts,
+        }
+    }
+    fn of<const N: usize>(mut self, parts: [(&str, &str); N]) -> Self {
+        let parts = parts.map(|(place, part)| format!("{place} {part}"));
+        self.parts.extend(parts);
+        self
+    }
+    fn with_parts(mut self, other: &Self) -> Self {
+        self.parts.extend_from_slice(&other.parts);
+        self
     }
     fn then(&self, rhs: &Self) -> Self {
-        Self::new(
-            format!("{} {}", self.words, rhs.words),
-            format!("{} {}", self.signs, rhs.signs),
-        )
+        let words = format!("{} {}", self.words, rhs.words);
+        let signs = format!("{} {}", self.signs, rhs.signs);
+        Self::new(words, signs).with_parts(self).with_parts(rhs)
+    }
+    /// A rate with a conversion right after it.
+    fn converted(&self, target: &Self) -> Self {
+        let mut pair = self.then(target);
+        let rates = self.parts.iter().filter(|part| part.starts_with(RATE));
+        pair.parts
+            .extend(rates.map(|rate| format!("{rate} converted")));
+        pair
     }
     fn product(&self, left: &str, word: &str) -> Self {
-        Self::new(
-            format!("{left} {}", join(word, &self.words)).trim().into(),
-            format!("{left} * {}", self.signs).trim().into(),
-        )
+        let words = format!("{left} {}", join(word, &self.words));
+        let signs = format!("{left} * {}", self.signs);
+        Self::new(words.trim().into(), signs.trim().into()).with_parts(self)
+    }
+    fn texts(&self) -> (&str, &str) {
+        (&self.signs, &self.words)
+    }
+}
+// The same texts are the same query, whatever they were made of.
+impl PartialEq for Pair {
+    fn eq(&self, other: &Self) -> bool {
+        self.texts() == other.texts()
+    }
+}
+impl Eq for Pair {}
+impl PartialOrd for Pair {
+    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
+        Some(self.cmp(other))
+    }
+}
+impl Ord for Pair {
+    fn cmp(&self, other: &Self) -> std::cmp::Ordering {
+        self.texts().cmp(&other.texts())
     }
 }
 
@@ -101,16 +143,23 @@ impl Templates<'_> {
             format!("{quantity} {}", join(self.per, &below)),
             format!("{quantity}/{below}"),
         )
+        .of([("per", self.per), ("above", a), ("below", b)])
+        .of([(RATE, &format!("{} {a} {b}", self.per))])
     }
     fn conversion(&self, id: &str, below: Option<&str>) -> Pair {
         let name = self.alone(id);
-        let mut pair = Pair::new(join(self.into, &name), format!("→ {name}"));
+        let mut pair = Pair::new(join(self.into, &name), format!("→ {name}")).of([
+            ("per", self.per),
+            ("into", self.into),
+            ("to", id),
+        ]);
         if let Some(b) = below {
             let below = self.each(b);
             pair.words.push(' ');
             pair.words.push_str(&join(self.per, &below));
             pair.signs.push('/');
             pair.signs.push_str(&below);
+            return pair.of([("to below", b)]);
         }
         pair
     }
@@ -138,8 +187,14 @@ impl Templates<'_> {
         let amount = self.amount(5, unit);
         self.over
             .iter()
-            .map(|word| rate.then(&Pair::new(join(word, &amount), format!("* {amount}"))))
-            .chain(self.at.iter().map(|word| rate.product(&amount, word)))
+            .map(|word| {
+                let factor = Pair::new(join(word, &amount), format!("* {amount}"));
+                rate.then(&factor.of([("over", word), ("times", unit)]))
+            })
+            .chain(self.at.iter().map(|word| {
+                let product = rate.product(&amount, word);
+                product.of([("at", word), ("times", unit)])
+            }))
             .collect()
     }
     fn rates(&self, above: &[&str], below: &[&str], out: &mut BTreeSet<Pair>) {
@@ -167,7 +222,7 @@ impl Templates<'_> {
             for &b in below {
                 let rate = self.rate(a, b);
                 out.insert(rate.clone());
-                out.extend(targets.iter().map(|t| rate.then(t)));
+                out.extend(targets.iter().map(|t| rate.converted(t)));
                 for m in below {
                     for product in self.products(&rate, m) {
                         out.extend(
@@ -182,6 +237,7 @@ impl Templates<'_> {
                 }
                 for word in &self.lasting {
                     let wage = rate.product(&self.amount(5, b), word);
+                    let wage = wage.of([("lasting", word)]);
                     if TIME.contains(&b) || MONEY.contains(&a) {
                         out.extend(
                             others
@@ -197,7 +253,13 @@ impl Templates<'_> {
                     let quotient = Pair::new(
                         format!("{count} {}", join(word, &size)),
                         format!("{count} / ({size})"),
-                    );
+                    )
+                    .of([
+                        ("per", self.per),
+                        ("of", a),
+                        ("quotient", word),
+                        ("size", b),
+                    ]);
                     out.extend(
                         terms
                             .iter()
@@ -216,7 +278,7 @@ impl Templates<'_> {
                     continue;
                 }
                 let rate = self.rate(a, b);
-                out.extend(self.targets(TIME, TIME).iter().map(|t| rate.then(t)));
+                out.extend(self.targets(TIME, TIME).iter().map(|t| rate.converted(t)));
                 for product in self.products(&rate, b) {
                     out.extend(
                         TIME.iter()
@@ -229,7 +291,8 @@ impl Templates<'_> {
                     out.extend(
                         MONEY
                             .iter()
-                            .map(|id| rate.then(&self.rate(id, a).product("", word))),
+                            .map(|id| rate.then(&self.rate(id, a).product("", word)))
+                            .map(|p| p.of([("price at", word)])),
                     );
                 }
             }
@@ -237,7 +300,8 @@ impl Templates<'_> {
         for unit in ["second", "millisecond"] {
             for (from, to) in [(unit, "hertz"), ("hertz", unit)] {
                 let amount = self.amount(12, from);
-                out.insert(Pair::new(amount.clone(), amount).then(&self.conversion(to, None)));
+                let amount = Pair::new(amount.clone(), amount).of([("inverse", from)]);
+                out.insert(amount.then(&self.conversion(to, None)));
             }
         }
     }
@@ -381,20 +445,55 @@ fn compare(e: &Engine, r: &Request, batch: &[Pair]) -> Vec<String> {
     failures
 }
 
-// Keep a symbolic calculation and all its wordings together. A language
-// with many thousands of phrases can use the whole pool.
-fn batches(
-    (language, code): (usize, &str),
-) -> impl Iterator<Item = (Arc<Engine>, Request, Vec<Pair>)> + use<> {
+/// Every two parts of one item, and each part with itself. A part names its place: the same unit in another place is
+/// another part.
+fn pairs<P: Ord + Clone>(parts: &[P]) -> Vec<(P, P)> {
+    let mut parts = parts.to_vec();
+    parts.sort();
+    parts.dedup();
+    let with = |(i, a): (usize, &P)| {
+        let rest = parts.iter().skip(i);
+        rest.map(|b| (a.clone(), b.clone())).collect::<Vec<_>>()
+    };
+    parts.iter().enumerate().flat_map(with).collect()
+}
+
+/// The names of the places of words. All others are places of units.
+const WORDS: &[&str] = &[
+    "per", "into", "over", "at", "lasting", "quotient", "price at",
+];
+
+/// The pairs of parts that matter in this language: a word with another word and with a unit. Two units do not depend
+/// on the language, so they only have to meet in some of them.
+fn meetings(parts: &[String], turn: usize) -> Vec<(String, String)> {
+    let is_word = |part: &str| {
+        part.rsplit_once(' ')
+            .is_some_and(|(place, _)| WORDS.contains(&place))
+    };
+    let mut pairs = pairs(parts);
+    pairs.retain(|(a, b)| {
+        let is_rate = a.starts_with(RATE) || b.starts_with(RATE);
+        let letters = a.bytes().chain(b.bytes()).map(usize::from);
+        let is_turn = letters.sum::<usize>() % SHARE == turn % SHARE;
+        a == b || !is_rate && (is_word(a) || is_word(b) || is_turn)
+    });
+    pairs
+}
+
+/// A word between two units is read by what they measure, so the three count as one part. It stands alone and before a
+/// conversion.
+const RATE: &str = "rate";
+const SHARE: usize = 15;
+
+// Every word and unit meets every other one that it can stand with, in its
+// place. Keep a symbolic calculation and all its wordings together. A language
+// with many phrases can use the whole pool.
+fn batches(code: &str) -> impl Iterator<Item = (Arc<Engine>, Request, Vec<Pair>)> + use<> {
     let engine = Arc::new(Engine::new(vec![code.into()], code).unwrap());
     let r = request(code);
     let all = examples(&engine).into_iter().collect::<Vec<_>>();
-    let mut pairs = all
-        .chunk_by(|a, b| a.signs == b.signs)
-        .enumerate()
-        .filter(|(i, _)| sample::takes(language, *i))
-        .flat_map(|(_, group)| group.to_vec())
-        .collect::<Vec<_>>()
+    let turn = language_codes().position(|c| c == code).unwrap();
+    let mut pairs = cover::cover(all, |p| meetings(&p.parts, turn))
         .into_iter()
         .peekable();
     std::iter::from_fn(move || {
@@ -412,7 +511,7 @@ fn batches(
 
 #[test]
 fn quotients_and_conversions_agree_with_signs() {
-    let batches = language_codes().enumerate().flat_map(batches);
+    let batches = language_codes().flat_map(batches);
     let results = pool::map(batches, 24, |(e, r, pairs)| {
         let problems = compare(&e, &r, &pairs);
         (e.shown.code, pairs.len(), problems)

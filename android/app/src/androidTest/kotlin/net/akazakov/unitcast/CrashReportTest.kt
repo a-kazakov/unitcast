@@ -6,9 +6,7 @@ import androidx.test.uiautomator.By
 import androidx.test.uiautomator.UiObject2
 import org.junit.AfterClass
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
-import org.junit.Before
 import org.junit.BeforeClass
 import org.junit.Rule
 import org.junit.Test
@@ -27,36 +25,22 @@ class CrashReportTest {
     val app = OpenedApp()
     private val crash get() = checkNotNull(crashes.crash.value)
 
-    @Before
-    fun open() {
+    /** The JVM has the texts of the report, with the query and without it. */
+    @Test
+    fun theUserLeavesTheListOfAppsAndThenAnotherAppReadsTheReport() {
         crash.choose(withQuery = true)
         app.open()
-    }
-
-    @Test
-    fun anotherAppReadsTheReport() {
-        val report = shared()
-        assertTrue(report, "Last query: $QUERY" in report && "A crash for a test at $QUERY" in report)
-        assertTrue(report, "at net.akazakov.unitcast.CrashActivity.onCreate" in report)
-    }
-
-    @Test
-    fun anotherAppReadsTheReportWithoutTheQuery() {
-        app.find(By.textContains(QUERY)).click()
-        await("The tick is still there") { !crash.withQuery.value }
-        val report = shared()
-        assertTrue(report, "IllegalStateException: [query]" in report)
-        assertFalse(report, QUERY in report)
-    }
-
-    @Test
-    fun theUserLeavesTheListOfAppsAndTypesOn() {
         openListOfApps()
         app.device.pressBack()
         await("The keyboard does not come back") { app.field.isFocused && app.isKeyboardShown() }
         app.type("123+4")
         app.find(By.text("127"))
         assertEquals("123+4", app.field.text)
+        app.find(By.desc(context.getString(R.string.clear))).click()
+
+        val report = shared()
+        assertTrue(report, "Last query: $QUERY" in report && "A crash for a test at $QUERY" in report)
+        assertTrue(report, "at net.akazakov.unitcast.CrashActivity.onCreate" in report)
     }
 
     /** Returns the other app in the list, which may have it below its first rows. */

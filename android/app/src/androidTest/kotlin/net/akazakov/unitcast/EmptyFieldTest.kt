@@ -21,7 +21,7 @@ import org.junit.Test
 private const val QUERY = "5 km in miles"
 private const val MOST_EXAMPLES = 20
 
-/** The examples under a real finger and the whole screen with a real keyboard, in the usual and in a low window. */
+/** The whole screen with a real keyboard, in the usual and in a low window. */
 class EmptyFieldTest {
     @get:Rule
     val app = OpenedApp()
@@ -45,68 +45,21 @@ class EmptyFieldTest {
         device.unfreezeRotation()
     }
 
+    /** Taps on the examples and between them are in `ExamplesTest` on the JVM. */
     @Test
-    fun aTapOnAnExampleOrNextToIt() {
-        val chips = settledChips()
-        val (left, right) = chips.zipWithNext().first { (one, next) -> one.place.top == next.place.top }
-        val (upper, lower) = chips.firstNotNullOf { one ->
-            val under = chips.filter { it.place.top > one.place.bottom }.minByOrNull { it.place.top }
-            under?.takeIf { it.place.left < one.place.right && one.place.left < it.place.right }?.let { one to it }
-        }
-        val column = (maxOf(upper.place.left, lower.place.left) + minOf(upper.place.right, lower.place.right)) / 2
-        val near = (2 * instrumentation.targetContext.resources.displayMetrics.density).toInt()
-        listOf(
-            Triple(left, left.place.centerX(), left.place.centerY()),
-            Triple(left, left.place.right + near, left.place.centerY()),
-            Triple(right, right.place.left - near, right.place.centerY()),
-            Triple(upper, column, upper.place.bottom + near),
-            Triple(lower, column, lower.place.top - near),
-        ).forEach { (chip, x, y) ->
-            device.click(x, y)
-            await("$chip is not in the field after a tap at $x, $y") { app.field.text.plain() == chip.text }
-            await("There is no answer to $chip") { parts().any { it.isLive } }
-            assertTrue("The keyboard has gone", app.isKeyboardShown())
-            // It arrives only in a field with the focus, and stands where the cursor is.
-            app.type("1")
-            await("The cursor is not at the end") { app.field.text.plain() == chip.text + "1" }
-            clear()
-            await("Other examples than before") { chips() == chips }
-        }
-    }
-
-    @Test
-    fun theKeyboardClosesAndOpensBelowTheExamples() {
+    fun theKeyboardAndTheWindowMoveWithTheExamples() {
         val few = settledChips()
         device.pressBack()
         val closing = samples { chips() }
         awaitKeyboard(false)
         val many = settledChips()
         assertTrue("The field has lost the focus", app.field.isFocused)
-
         app.field.click()
         val opening = samples { chips() }
         awaitKeyboard(true)
         assertEquals(few, settledChips())
         (closing + opening).flatten().forEach { assertTrue("$it moves", it in few || it in many) }
-    }
 
-    @Test
-    fun theKeyboardClosesAndOpensBelowAnAnswer() {
-        enter()
-        device.pressBack()
-        val closing = samples { queryParts() }
-        awaitKeyboard(false)
-        checkQuery()
-        app.field.click()
-        val opening = samples { queryParts() }
-        awaitKeyboard(true)
-        checkQuery()
-        (closing + opening).forEach { assertEquals("$it", 3, it.size) }
-    }
-
-    @Test
-    fun theWindowTurnsWithTheExamples() {
-        val upright = settledChips()
         device.setOrientationLandscape()
         awaitKeyboard(true)
         settledChips()
@@ -117,13 +70,23 @@ class EmptyFieldTest {
         settledChips()
         device.setOrientationNatural()
         awaitKeyboard(true)
-        assertEquals(upright, settledChips())
+        assertEquals(few, settledChips())
         assertTrue("The field has lost the focus", app.field.isFocused)
     }
 
     @Test
-    fun theWindowTurnsWithAnAnswer() {
+    fun theKeyboardAndTheWindowMoveWithAnAnswer() {
         enter()
+        device.pressBack()
+        val closing = samples { queryParts() }
+        awaitKeyboard(false)
+        checkQuery()
+        app.field.click()
+        val opening = samples { queryParts() }
+        awaitKeyboard(true)
+        checkQuery()
+        (closing + opening).forEach { assertEquals("$it", 3, it.size) }
+
         device.setOrientationLandscape()
         awaitKeyboard(true)
         checkQuery()
@@ -148,11 +111,6 @@ class EmptyFieldTest {
     private fun enter() {
         app.field.text = QUERY
         checkQuery()
-    }
-
-    private fun clear() {
-        settled { parts() }
-        app.find(By.desc(instrumentation.targetContext.getString(R.string.clear))).click()
     }
 
     /** The query, the parsed line and the main answer are whole and above the keyboard. */

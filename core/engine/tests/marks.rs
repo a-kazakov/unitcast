@@ -2,7 +2,7 @@
 #![allow(clippy::unwrap_used, clippy::panic, clippy::arithmetic_side_effects)]
 //! A mark in the data that only a few units or languages need is a special case, and needs a line in the list of
 //! allowed differences.
-use super::guard::differences::{Case, Languages, differences, rows};
+use super::guard::differences::{Case, differences, rows};
 use std::collections::{BTreeMap, BTreeSet};
 use unitcast_catalog::language_files;
 
@@ -91,7 +91,7 @@ fn count<'a>(marks: impl IntoIterator<Item = &'a str>) -> BTreeMap<&'a str, usiz
 
 fn problems<'a>(cases: &[Case], rows: impl Iterator<Item = &'a str>) -> Vec<String> {
     let rules = BTreeMap::from([("", "common")]);
-    differences("marks", cases, &rules, rows, Languages::All)
+    differences("marks", cases, &rules, rows)
 }
 
 #[test]

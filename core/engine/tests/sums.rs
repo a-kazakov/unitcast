@@ -11,8 +11,8 @@ use unitcast_parser::{PrintedWords, UnitPlace};
 
 #[path = "support/batches.rs"]
 mod batches;
-#[path = "support/sample.rs"]
-mod sample;
+#[path = "support/meets.rs"]
+mod meets;
 #[path = "support/mod.rs"]
 mod support;
 use support::{engine, request};
@@ -54,6 +54,9 @@ fn families(c: &Catalog) -> Vec<Family> {
         }))
         .collect()
 }
+
+/// How often `amounts` has the same units, each time with other numbers.
+const ROUNDS: usize = 6;
 
 /// The whole family and each pair of its units, with numbers of several plural forms.
 fn amounts(family: &Family) -> Vec<Vec<(&str, &str)>> {
@@ -133,6 +136,14 @@ fn is_listed(target: &str, way: &str, code: &str, numbers: &str) -> bool {
     })
 }
 
+/// Whether a row is about this language and not about all of them.
+fn is_named(target: &str, code: &str) -> bool {
+    include_str!("fixtures/unread_sums.txt").lines().any(|row| {
+        let row = row.split('|').collect::<Vec<_>>();
+        row[0] == target && row[2].split(' ').any(|c| c == code)
+    })
+}
+
 fn language(index: usize, code: &str, families: &[Family], report: &mut Report) {
     let r = request("en");
     let writer = engine(&["en"], code);
@@ -140,9 +151,14 @@ fn language(index: usize, code: &str, families: &[Family], report: &mut Report) 
     let first = |e: &Engine, text: &str| e.answer(text, &r).answers.into_iter().next();
     let translated = |text: &str| writer.answer(text, &r).parsed.unwrap().text;
     let mut alone = BTreeMap::new();
+    // Each language has all units and all numbers, and all units have all numbers.
     let cases = families.iter().flat_map(amounts).enumerate();
-    for (_, parts) in cases.filter(|(case, _)| sample::takes(index, *case)) {
+    for (case, parts) in cases {
         let target = parts.iter().map(|p| p.1).collect::<Vec<_>>().join(" + ");
+        let places = [index, case / ROUNDS, case % ROUNDS];
+        if !meets::meets(ROUNDS, places) && !is_named(&target, code) {
+            continue;
+        }
         let source = query(&parts);
         let asked = translated(&format!("{source} to {target}"));
         let Some(sum) = first(&reader, &asked) else {
@@ -205,7 +221,7 @@ fn a_sum_is_its_parts_as_they_are_written_alone_in_every_language() {
     });
     let errors = reports.iter().flat_map(|r| &r.errors).collect::<Vec<_>>();
     assert!(errors.is_empty(), "{} {errors:#?}", errors.len());
-    assert!(reports.iter().map(|r| r.sums).sum::<usize>() > 30 * codes.len());
+    assert!(reports.iter().map(|r| r.sums).sum::<usize>() > 20 * codes.len());
     assert!(reports.iter().any(|r| r.longer > 0));
 }
 

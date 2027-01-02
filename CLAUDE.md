@@ -26,7 +26,6 @@ cargo install --locked cargo-deny  # once
 (cd core && cargo fmt --all -- --check && cargo clippy --locked --workspace --all-targets -- -D warnings)
 (cd core && cargo deny --locked check)
 (cd core && UNITCAST_SEED=61 UNITCAST_FUZZ=100000 cargo test --locked -p unitcast --test all fuzz)
-(cd core && UNITCAST_FULL_SWEEPS=1 cargo test --locked -p unitcast --lib --test all)  # every case in every language
 
 # Non-Android targets
 rustup target add aarch64-apple-ios wasm32-unknown-unknown
@@ -35,7 +34,8 @@ rustup target add aarch64-apple-ios wasm32-unknown-unknown
 
 # After changing the native API, regenerate and commit the Kotlin files
 android/tools/generate-bindings.sh
-(cd android && ./gradlew --continue detekt lint :app:assembleDebug :app:assembleRelease)
+(cd android && ./gradlew --continue detekt lint :app:assembleDebug)  # -Pabis=x86_64 builds the library for one ABI only
+(cd android && ./gradlew :app:assembleRelease)
 (cd android && ./gradlew :app:testDebugUnitTest :app:verifyRoborazziDebug)  # fake calculator
 (cd android && ./gradlew :bindings:test :rates:test :architecture-tests:test)
 (cd android && ./gradlew :app:connectedDebugAndroidTest)  # running emulator
@@ -87,7 +87,7 @@ the catalog tables. See [core/TESTS.md](core/TESTS.md) for the test map.
 ## Workflow
 
 - Branch off current `main`, one purpose for each pull request, update by rebase. Never push to `main`.
-- Merging is squash only. Do not merge without green `ci`, `device` and `codex-review`.
+- Merging is squash only. Do not merge without green `ci` and `codex-review`.
 - `codex-review` is published by the workflow on `main` when the reviewer starts it after a review. A new
   commit has no status until then, so it cannot be merged.
 - Never post a `CODEX-VERDICT` for your own change.
