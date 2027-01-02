@@ -283,7 +283,13 @@ impl Dimension {
     pub fn product(&self, other: &Self) -> Self {
         let mut result = self.0.clone();
         for (id, power) in &other.0 {
-            let value = result.get(id).cloned().unwrap_or_default().add(power);
+            let value = match result.get(id) {
+                None => power.clone(),
+                Some(previous) if previous.is_integer() && power.is_integer() => {
+                    Fraction::from_integer(previous.numer().add(power.numer()))
+                }
+                Some(previous) => previous.add(power),
+            };
             if value.is_zero() {
                 result.remove(id);
             } else {
@@ -299,6 +305,12 @@ impl Dimension {
         if by.is_zero() {
             return Self::default();
         }
+        if by.is_one() {
+            return self.clone();
+        }
+        if by.is_integer() && by.numer().magnitude().is_one() {
+            return self.inverse();
+        }
         Self(
             self.0
                 .iter()
@@ -307,7 +319,12 @@ impl Dimension {
         )
     }
     pub fn inverse(&self) -> Self {
-        self.power(&Fraction::one().neg())
+        Self(
+            self.0
+                .iter()
+                .map(|(id, power)| (id.clone(), power.neg()))
+                .collect(),
+        )
     }
     pub fn is_none(&self) -> bool {
         self.0.is_empty()

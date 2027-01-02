@@ -260,14 +260,14 @@ impl Evaluator<'_> {
 
     pub(super) fn product(&self, a: Measure, b: Measure, divide: bool) -> Calc<Measure> {
         let calendar = if b.is_plain() {
-            let factor = b.value.real().and_then(|n| {
+            a.calendar.as_ref().and_then(|span| {
+                let n = b.value.real()?;
                 if divide {
-                    Fraction::one().checked_div(n)
+                    Some(span.scale(&Fraction::one().checked_div(n)?))
                 } else {
-                    Some(n.clone())
+                    Some(span.scale(n))
                 }
-            });
-            a.calendar.as_ref().zip(factor).map(|(c, n)| c.scale(&n))
+            })
         } else if !divide && a.is_plain() {
             b.calendar
                 .as_ref()

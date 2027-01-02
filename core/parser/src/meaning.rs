@@ -1,11 +1,14 @@
 //! Canonical forms for checking that the printed line is still the same expression.
 use crate::*;
-use std::{
-    collections::BTreeMap,
-    ops::{Mul, Neg},
-};
-use unitcast_number::{BigInt, CheckedDiv, One, Zero};
+use std::{collections::BTreeMap, ops::Neg};
+use unitcast_number::{BigInt, One, Zero};
 
+#[derive(Default)]
+struct Folds {
+    failed: std::collections::BTreeSet<*const Node>,
+    #[cfg(test)]
+    visits: usize,
+}
 type Powers = BTreeMap<(String, BigInt), i32>;
 #[derive(PartialEq)]
 enum Meaning {
@@ -46,9 +49,28 @@ fn powers(list: &[UnitFactor]) -> Powers {
 }
 impl Node {
     pub fn same_meaning(&self, other: &Self) -> bool {
-        self.meaning() == other.meaning()
+        self.meaning(&mut Folds::default()) == other.meaning(&mut Folds::default())
     }
-    fn measured(&self) -> Option<Meaning> {
+    // Canonicalization descends through every sum and product that cannot
+    // fold to a number. Remember failed prefixes so the next level does
+    // not walk to the first non-numeric operand again.
+    fn number_in(&self, folds: &mut Folds) -> Option<Fraction> {
+        let key = std::ptr::from_ref(self);
+        if folds.failed.contains(&key) {
+            return None;
+        }
+        #[cfg(test)]
+        {
+            folds.visits = folds.visits.saturating_add(1);
+        }
+        let result = self.fold_with(|child| child.number_in(folds));
+        if result.is_none() {
+            folds.failed.insert(key);
+        }
+        result
+    }
+
+    fn measured(&self, folds: &mut Folds) -> Option<Meaning> {
         let mut node = self;
         let mut units = Powers::new();
         loop {
@@ -63,13 +85,13 @@ impl Node {
             }
             if matches!(node.kind, Expr::Quantity(..)) {
                 units.retain(|_, n| *n != 0);
-                return Some(Meaning::Amount(Box::new(child.meaning()), units));
+                return Some(Meaning::Amount(Box::new(child.meaning(folds)), units));
             }
             node = child;
         }
     }
-    fn meaning(&self) -> Meaning {
-        if let Some(n) = self.folded() {
+    fn meaning(&self, folds: &mut Folds) -> Meaning {
+        if let Some(n) = self.number_in(folds) {
             return Meaning::Number(n);
         }
         let head = match &self.kind {
@@ -102,16 +124,22 @@ impl Node {
                 _,
             ) => Head::Operator(*operator),
             Expr::Quantity(..) | Expr::PerUnit(..) | Expr::Negate(_) | Expr::Binary(..) => {
-                if let Some(amount) = self.measured() {
+                if let Some(amount) = self.measured(folds) {
                     return amount;
                 }
                 let mut value = Fraction::one();
                 let mut parts = Vec::new();
-                self.collect_product(false, &mut value, &mut parts);
+                self.collect_product(false, &mut value, &mut parts, folds);
                 return Meaning::Product(value, parts);
             }
         };
-        Meaning::Compound(head, self.parts().into_iter().map(Node::meaning).collect())
+        Meaning::Compound(
+            head,
+            self.parts()
+                .into_iter()
+                .map(|part| part.meaning(folds))
+                .collect(),
+        )
     }
 
     fn collect_product(
@@ -119,12 +147,13 @@ impl Node {
         inverse: bool,
         value: &mut Fraction,
         parts: &mut Vec<(bool, Meaning)>,
+        folds: &mut Folds,
     ) {
-        if let Some(n) = self.folded().filter(|n| !inverse || !n.is_zero()) {
+        if let Some(n) = self.number_in(folds).filter(|n| !inverse || !n.is_zero()) {
             let result = if inverse {
-                value.checked_div(&n)
+                unitcast_number::quotient(value, &n)
             } else {
-                Some((&*value).mul(&n))
+                Some(unitcast_number::product(value, &n))
             };
             if let Some(result) =
                 result.filter(|v| v.numer().bits() <= 32768 && v.denom().bits() <= 32768)
@@ -137,19 +166,24 @@ impl Node {
         }
         match &self.kind {
             Expr::Binary(operator @ (Operator::Multiply | Operator::Divide), a, b) => {
-                a.collect_product(inverse, value, parts);
-                b.collect_product(inverse != (*operator == Operator::Divide), value, parts);
+                a.collect_product(inverse, value, parts, folds);
+                b.collect_product(
+                    inverse != (*operator == Operator::Divide),
+                    value,
+                    parts,
+                    folds,
+                );
             }
             Expr::Negate(a) => {
                 *value = (&*value).neg();
-                a.collect_product(inverse, value, parts);
+                a.collect_product(inverse, value, parts, folds);
             }
             Expr::PerUnit(n, u) | Expr::Quantity(n, u) => {
-                if let Some(amount) = self.measured() {
+                if let Some(amount) = self.measured(folds) {
                     parts.push((inverse, amount));
                     return;
                 }
-                n.collect_product(inverse, value, parts);
+                n.collect_product(inverse, value, parts, folds);
                 let mut units = powers(u);
                 for power in units.values_mut() {
                     *power = power.saturating_neg()
@@ -159,7 +193,24 @@ impl Node {
                     Meaning::Amount(Box::new(Meaning::Number(Fraction::one())), units),
                 ));
             }
-            _ => parts.push((inverse, self.meaning())),
+            _ => parts.push((inverse, self.meaning(folds))),
+        }
+    }
+}
+
+#[test]
+fn comparing_a_chain_visits_each_prefix_once() {
+    let span = Span::default();
+    let term = || Box::new(Node::new(Expr::Constant(Constant::Pi), span));
+    for operator in [Operator::Add, Operator::Multiply, Operator::Divide] {
+        for length in [12usize, 24, 48, 96] {
+            let mut tree = term();
+            for _ in 1..length {
+                tree = Box::new(Node::new(Expr::Binary(operator, tree, term()), span));
+            }
+            let mut folds = Folds::default();
+            tree.meaning(&mut folds);
+            assert_eq!(folds.visits, length.saturating_mul(2).saturating_sub(1));
         }
     }
 }

@@ -102,6 +102,43 @@ pub fn integer(value: i64) -> Fraction {
     Fraction::from_integer(value.into())
 }
 
+/// Multiply reduced fractions. After cross-cancellation no factor can
+/// divide both products, so a further reduction of the result is redundant.
+pub fn product(a: &Fraction, b: &Fraction) -> Fraction {
+    use num_integer::Integer;
+    use std::ops::{Div, Rem};
+
+    fn cancel(x: &BigInt, y: &BigInt) -> (BigInt, BigInt) {
+        if x.is_one() || y.is_one() {
+            return (x.clone(), y.clone());
+        }
+        // A long product often meets a small factor. Start the gcd on
+        // the remainder to keep its operands comparable in size.
+        let common = if x.bits() > y.bits() {
+            x.rem(y).gcd(y)
+        } else {
+            y.rem(x).gcd(x)
+        };
+        if common.is_one() {
+            (x.clone(), y.clone())
+        } else {
+            (x.div(&common), y.div(&common))
+        }
+    }
+
+    if a.is_zero() || b.is_zero() {
+        return Fraction::zero();
+    }
+    let (an, bd) = cancel(a.numer(), b.denom());
+    let (bn, ad) = cancel(b.numer(), a.denom());
+    Fraction::new_raw(an.mul(bn), ad.mul(bd))
+}
+
+/// Divide reduced fractions, preserving the sign in the numerator.
+pub fn quotient(a: &Fraction, b: &Fraction) -> Option<Fraction> {
+    (!b.is_zero()).then(|| product(a, &b.recip()))
+}
+
 fn ten(power: u32) -> BigInt {
     BigInt::from(10u8).pow(power)
 }
