@@ -1054,26 +1054,6 @@ impl Parser {
                     }
                 }
             }
-            // A numeric suffix with no independent use needs an
-            // amount prefixed or followed by a unit.
-            if before
-                && !options.is_empty()
-                && options.iter().all(|a| {
-                    a.unit.is_none()
-                        && a.zone.is_none()
-                        && !a.uses.is_empty()
-                        && a.uses
-                            .iter()
-                            .all(|u| matches!(u, Sense::Scale(s) if !s.stands_alone))
-                })
-                && !next.is_some_and(|p| self.entries(&folded_key(&p.token.text)).next().is_some())
-                && !matches!(terms.as_slice(), [.., prefix, _] if prefix.options.iter().any(|o| o.unit.and_then(|id|self.data.spellings.get(id)).is_some_and(|u|u.written_before)))
-            {
-                return Err(ParseError {
-                    reason: Reason::UnknownWord,
-                    span: phrase.token.span,
-                });
-            }
             if options.is_empty() && phrase.token.kind == TokenKind::Word {
                 let remainder = key(tokens
                     .iter()
@@ -2026,11 +2006,13 @@ impl Parser {
                 alt.reading = None;
             }
         }
-        // A unit and an operator of one language are two grammatical uses,
-        // not two entries in the user's reading menu.
+        // A number scale changes the value even in a single language.
+        // Other grammatical roles alone do not create a menu.
         if choose_words.len() == 1 && (p.languages.len() < 2 || unit_count == 0) {
             for (_, alt) in out.iter_mut().skip(unit_count) {
-                alt.reading = None;
+                if unit_count == 0 || alt.scale().is_none() {
+                    alt.reading = None;
+                }
             }
         }
         // In a run of adjacent quantities a word of a later language
@@ -2237,6 +2219,12 @@ impl Alternative {
     }
     pub fn has(&self, accept: impl Fn(Production) -> bool) -> bool {
         self.roles().any(|(part, _)| accept(part))
+    }
+    pub fn scale(&self) -> Option<&NumberSuffix> {
+        self.uses.iter().find_map(|s| match s {
+            Sense::Scale(n) => Some(n),
+            _ => None,
+        })
     }
     pub fn number_word(&self) -> Option<&NumberWord> {
         self.uses.iter().find_map(|s| {

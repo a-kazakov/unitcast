@@ -152,3 +152,5 @@ sin(30 гр) | sin(30 degrees)
 20° в рад | 20 degrees → radians
 3,5 ч в ч+м+с | 3,5 hours → hours + minutes + seconds
 100 гр в минуту за час | 100 grams/minute × 1 hour
+2м + 10 | 2 000 000 + 10
+10 + 2М | 10 + 2 000 000

@@ -172,14 +172,14 @@ impl Reader<'_> {
                     })
             })
         {
-            let mut probe = Self::new(self.parser, self.query, self.words.clone());
+            let mut probe = self.retry()?;
             probe.depth = self.depth;
             probe.step();
             if let Ok(target) = probe.read_units(true, false)
                 && let Ok(value) = probe.expression(SUM)
                 && value.shape.dim == self.parser.shape(&target.list).dim
             {
-                self.at = probe.at;
+                self.accept_probe(&probe);
                 self.penalty = self.penalty.saturating_add(probe.penalty);
                 return self
                     .convert(value, crate::Target::Unit(target.list), self.from(start))
@@ -243,7 +243,7 @@ impl Reader<'_> {
             // A leading compound unit can name the target of the
             // following amount. Try the complete sum before one factor.
             for minimum in [SUM, PHRASE] {
-                let mut source = Self::new(self.parser, self.query, self.words.clone());
+                let mut source = self.retry()?;
                 source.depth = self.depth;
                 let Ok(entry) = source.read_units(true, false) else {
                     continue;
@@ -255,7 +255,7 @@ impl Reader<'_> {
                 if value.shape.dim != self.parser.shape(&entry.list).dim {
                     continue;
                 }
-                self.at = source.at;
+                self.accept_probe(&source);
                 self.penalty = self.penalty.saturating_add(source.penalty);
                 return self
                     .convert(value, crate::Target::Unit(entry.list), self.from(start))

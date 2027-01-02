@@ -117,3 +117,5 @@ welke dag is het vandaag | December 30, 2026
 koers dollar | 1 USD
 2026 in Romeinse cijfers | 2026 → Roman numerals
 hoeveel dagen heeft 2028 | January 1, 2029 − January 1, 2028 → days
+2m + 10 | 2.000.000 + 10
+10 + 2M | 10 + 2.000.000

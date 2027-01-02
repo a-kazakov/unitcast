@@ -873,14 +873,24 @@ fn a_fraction_of_a_duration_and_a_period_in_the_denominator() {
 }
 
 #[test]
-fn an_explicit_case_restriction_applies_to_short_aliases() {
+fn case_ranks_short_aliases_beside_scales() {
     let e = Reader::new();
-    for q in ["10 K", "300k K", "6.5 K/km * 2 km in K"] {
+    for (q, amount) in [("10 K", "10,000"), ("300k K", "300,000")] {
+        let menu = e.menu(q);
+        assert!(menu.options.iter().any(|o| o.name == amount));
+        assert!(menu.options.iter().any(|o| o.name == "kelvins"));
+    }
+    for q in ["6.5 K/km * 2 km in K", "1 mm in miles"] {
         let a = e.answer(q);
         assert!(a.error.is_none());
-        assert!(a.menus.is_empty());
-        assert!(a.readings.is_empty());
+        assert!(
+            a.menus
+                .iter()
+                .flat_map(|m| &m.options)
+                .all(|o| !matches!(o.reading.as_str(), "1*kilometer^1" | "1*megameter^1"))
+        );
     }
+    assert_eq!(e.main("1 mm in miles").text, "0.000000621 mi");
     assert_eq!(e.line("5k in miles"), "5 kilometers → miles");
 }
 
@@ -912,8 +922,7 @@ fn unfinished_divisors_and_context_only_words_are_distinct_errors() {
     for (text, reason, word) in [
         ("S/", Reason::Incomplete, "/"),
         ("kg/", Reason::Incomplete, "/"),
-        ("5 mil", Reason::UnknownWord, "mil"),
-        ("2 mil e quinhentos", Reason::UnknownWord, "mil"),
+        ("2 mil e quinhentos", Reason::UnknownWord, "quinhentos"),
         ("Gb", Reason::Syntax, "Gb"),
         ("gb", Reason::Syntax, "gb"),
         ("London", Reason::UnknownWord, "London"),

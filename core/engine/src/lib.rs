@@ -11,7 +11,7 @@ use unitcast_catalog::{Catalog, Language};
 use unitcast_converter::Families;
 pub use unitcast_history::{Entry, History, Pick, Scores};
 use unitcast_parser::Parser;
-pub use unitcast_parser::{DateOrder, LocaleData, Span, ZoneResolver};
+pub use unitcast_parser::{Cancellation, DateOrder, LocaleData, Span, ZoneResolver};
 
 pub struct Engine {
     catalog: Catalog,

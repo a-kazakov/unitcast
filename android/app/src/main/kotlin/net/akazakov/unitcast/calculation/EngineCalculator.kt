@@ -6,7 +6,6 @@ import android.icu.text.DecimalFormatSymbols
 import android.icu.text.NumberFormat
 import android.icu.util.ULocale
 import android.util.Log
-import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
@@ -15,10 +14,12 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import net.akazakov.unitcast.bindings.Cancellation
 import net.akazakov.unitcast.bindings.Context
 import net.akazakov.unitcast.bindings.Order
 import net.akazakov.unitcast.bindings.Reader
+import net.akazakov.unitcast.bindings.Span
 import net.akazakov.unitcast.bindings.reader
 import net.akazakov.unitcast.rates.ExchangeRates
 import java.time.Instant
@@ -27,6 +28,22 @@ import java.util.Locale
 
 /** More answers than fit on a tablet, so that a change of the window needs no new calculation. */
 private const val MOST_ANSWERS = 24
+private const val QUERY_LIMIT_MS = 3_000L
+
+/** Only the query deadline returns null. Cancellation by a newer edit propagates to the caller. */
+internal suspend fun <T : Any> Deferred<T>.awaitQuery(stop: () -> Unit): T? {
+    var delivered = false
+    try {
+        val result = withTimeoutOrNull(QUERY_LIMIT_MS) { await() }
+        delivered = result != null
+        return result
+    } finally {
+        if (!delivered) {
+            stop()
+            cancel()
+        }
+    }
+}
 
 /**
  * The real engine. It is built in the background as soon as the [activeLanguages] are known, and again after a change
@@ -54,47 +71,51 @@ class EngineCalculator(
 
     override suspend fun calculate(text: String, picks: List<PickedReading>): Calculation =
         withContext(Dispatchers.Default) {
-            val engine = currentReader().await()
-            val current = rates()
-            val locale = localeDataOf(Locale.getDefault(Locale.Category.FORMAT), is24Hour())
-            val now = Instant.now()
-            val zone = ZoneId.systemDefault()
             val stop = Cancellation()
-            val context = Context(
-                now.toEpochMilli(),
-                zone.id,
-                locale.region,
-                locale.decimalSeparator.toString(),
-                locale.groupSeparator.toString(),
-                locale.dateOrder,
-                locale.is24Hour,
-                locale.hasPairs,
-                checkNotNull(current.snapshot),
-                picks.map(PickedReading::encoded),
-                favourites().encoded(now),
-                languageScores().encoded(now),
-                localUnits(home(), current).toList(),
-                MOST_ANSWERS,
-                stop,
-            )
-            // transformLatest can move to the next input immediately. Native search
-            // observes the flag between attempts. The worker owns the handle until it exits.
-            val pending = scope.async(Dispatchers.Default) { engine.answer(text, context) }
-            val output = try {
-                pending.await()
-            } catch (cancelled: CancellationException) {
-                stop.cancel()
-                pending.cancel()
-                throw cancelled
+            val pending = scope.async(Dispatchers.Default) { answer(text, picks, stop) }
+            try {
+                pending.awaitQuery(stop::cancel) ?: Calculation(
+                    Response.Failure("too_complex", Span(0, text.length)),
+                    rates().date,
+                    Instant.now().atZone(ZoneId.systemDefault()).toLocalDate(),
+                    null,
+                )
             } finally {
+                // Native code may still be unwinding when the caller moves on.
                 pending.invokeOnCompletion { stop.close() }
             }
-            val reason = output.error?.reason
-            if (reason == "internal" || reason == "invalid_context") {
-                Log.e("Unitcast", "Calculation failed ($reason)")
-            }
-            Calculation(output.response(), current.date, now.atZone(zone).toLocalDate(), output.buttons)
         }
+
+    private suspend fun answer(text: String, picks: List<PickedReading>, stop: Cancellation): Calculation {
+        val engine = currentReader().await()
+        val current = rates()
+        val locale = localeDataOf(Locale.getDefault(Locale.Category.FORMAT), is24Hour())
+        val now = Instant.now()
+        val zone = ZoneId.systemDefault()
+        val context = Context(
+            now.toEpochMilli(),
+            zone.id,
+            locale.region,
+            locale.decimalSeparator.toString(),
+            locale.groupSeparator.toString(),
+            locale.dateOrder,
+            locale.is24Hour,
+            locale.hasPairs,
+            checkNotNull(current.snapshot),
+            picks.map(PickedReading::encoded),
+            favourites().encoded(now),
+            languageScores().encoded(now),
+            localUnits(home(), current).toList(),
+            MOST_ANSWERS,
+            stop,
+        )
+        val output = engine.answer(text, context)
+        val reason = output.error?.reason
+        if (reason == "internal" || reason == "invalid_context") {
+            Log.e("Unitcast", "Calculation failed ($reason)")
+        }
+        return Calculation(output.response(), current.date, now.atZone(zone).toLocalDate(), output.buttons)
+    }
 
     private suspend fun currentReader() = readerFor(activeLanguages.first(), shownLanguage())
 

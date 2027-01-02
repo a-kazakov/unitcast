@@ -58,7 +58,10 @@ test loads the one packaged in the APK.
   target become answers in order.
 - `Analysis` shares tokens, phrases and alternatives across changes of reading. Search groups
   equivalent choices while retaining distinct menu entries and limits attempts according to the
-  number of terms. Never build the whole product of ambiguous readings in memory.
+  number of terms. The platform owns the three-second deadline and signals the shared
+  cancellation flag. Poll it during parsing, evaluation, menus and button edits. A timeout
+  discards the whole result and reports `TooComplex`. A newer edit supersedes the old query
+  silently. Never build the whole product of ambiguous readings in memory.
 - Every node keeps its source span. A failure carries a typed reason and a span. Positions in
   input and output are UTF-16 offsets. Unknown words are errors. A number before `(` is an error
   (`6/2(1+2)`, `2(3+4)`). A number before a constant or function multiplies (`2pi`, `2sqrt(3)`).

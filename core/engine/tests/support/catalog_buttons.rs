@@ -41,7 +41,8 @@ fn cancelling_an_isolated_word_does_not_change_the_next_edit() {
     for during_versions in [true, false] {
         let e = engine();
         let (mut q, mut prefs) = e.settings("", &r);
-        let cancelled = Some(Arc::new(AtomicBool::new(true)));
+        let cancelled: Option<Arc<dyn unitcast_parser::Cancellation>> =
+            Some(Arc::new(AtomicBool::new(true)));
         if during_versions {
             q.cancelled = cancelled;
             e.versions(&q, &mut prefs);
@@ -134,7 +135,7 @@ fn all_catalog_and_compound_buttons() {
             .into_iter()
             .chain(response.answers.into_iter().filter_map(|a| a.key))
         {
-            if !key.is_empty() && !sets.contains(key.as_str()) {
+            if !key.is_empty() && !key.starts_with(['~', '@']) && !sets.contains(key.as_str()) {
                 let key = e.usual_key(&key);
                 if seen.insert(key.clone()) {
                     units.push(key);

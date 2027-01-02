@@ -118,3 +118,5 @@
 колко дни има в 2028 | January 1, 2029 − January 1, 2028 → days
 32,12345 градуса в градуси+м+с | 32,12345 degrees → degrees + arcminutes + arcseconds
 32,12345 градуса в градуси+мин+с | 32,12345 degrees → degrees + arcminutes + arcseconds
+2м + 10 | 2 000 000 + 10
+10 + 2М | 10 + 2 000 000

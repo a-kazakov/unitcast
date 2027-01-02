@@ -80,7 +80,9 @@ impl Context {
             &self.zone,
             self.rates.0.clone(),
         );
-        req.cancelled = self.cancellation.map(|c| c.0.clone());
+        req.cancelled = self
+            .cancellation
+            .map(|c| c.0.clone() as Arc<dyn unitcast::Cancellation>);
         if let Some(platform) = platform {
             req.zones = Arc::new(Zones {
                 platform,
