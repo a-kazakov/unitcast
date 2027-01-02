@@ -12,7 +12,6 @@ target: {a} i {b}
 1 3 dl i ml
 1 65 kvm i kvadratfot
 1 2 kubikmeter i liter
-1 225 °C i °F
 1 hur många gram går det på ett pund
 1 hur många cm är en tum
 2 20% rabatt på 800 kr

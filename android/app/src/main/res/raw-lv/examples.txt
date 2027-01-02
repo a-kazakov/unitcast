@@ -1,7 +1,7 @@
 target: {a} cik {b}
 1 60 km stundā m/s
 1 6 pēdas 2 collas cm
-1 37 °C Fārenheita grādos
+1 37 grādi fārenheitos
 1 100 Fārenheita grādi Celsija grādos
 1 5 jūdzes kilometros
 1 180 mārciņas kilogramos
@@ -10,7 +10,7 @@ target: {a} cik {b}
 1 80 kvadrātmetri kvadrātpēdās
 1 2 ha kvadrātmetros
 1 5 kubikmetri litros
-1 180 °C °F
+1 100 fārenheiti celsijos
 1 100 zs kW
 1 5 GB MB
 1 2 kWh džoulos

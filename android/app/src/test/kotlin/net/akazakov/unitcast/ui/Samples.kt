@@ -31,6 +31,11 @@ private val gson = com.google.gson.GsonBuilder()
     )
     .create()
 
+private val symbols = gson.fromJson(
+    checkNotNull(object {}.javaClass.getResource("/symbols.json")).readText(),
+    com.google.gson.JsonObject::class.java,
+)
+
 /** The history of a user who uses these [units], the first one most. */
 internal fun usesOf(vararg units: String): Map<String, Double> =
     units.withIndex().associate { (index, unit) -> unit to (units.size - index).toDouble() }
@@ -107,7 +112,14 @@ internal val rootForm = result("cos(30 deg)")
 /** What an empty field offers at the start with this [number], in the language of the app and in the United States. */
 internal fun examples(number: Int = 1): List<Example> {
     val context = RuntimeEnvironment.getApplication()
-    return runBlocking { ExampleFiles(context) { "USD" }.draw(context.getString(R.string.language), number) }
+    val files = ExampleFiles(context, { (language), queries -> queries.map { inOwnSymbols(language, it) } }) { "USD" }
+    return runBlocking { files.draw(listOf(context.getString(R.string.language)), number) }
+}
+
+/** As the engine writes the [query], see `screen-symbols.jsonl` of the bindings. */
+private fun inOwnSymbols(language: String, query: String): String {
+    val sample = symbols["$language|$query"]
+    return checkNotNull(sample) { "Missing symbols $language|$query" }.asString
 }
 
 /** More answers than one query has, to fill large windows. */

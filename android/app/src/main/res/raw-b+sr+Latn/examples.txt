@@ -3,7 +3,7 @@ target: {a} u {b}
 1 350 farenhajta u celzijuse
 1 5 milja u km
 1 180 funti u kg
-1 180 °C u farenhajte
+1 180 stepeni celzijusa u farenhajte
 1 20 deka u gramima
 1 80 kvadrata u kvadratnim stopama
 1 5 ari u m2

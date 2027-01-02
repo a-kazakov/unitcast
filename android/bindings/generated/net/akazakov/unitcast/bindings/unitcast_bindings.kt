@@ -783,6 +783,8 @@ internal object IntegrityCheckingUniffiLib {
     ): Int
     external fun uniffi_unitcast_bindings_checksum_method_reader_answer(
     ): Int
+    external fun uniffi_unitcast_bindings_checksum_method_reader_in_own_symbols(
+    ): Int
     external fun uniffi_unitcast_bindings_checksum_method_reader_foreign_numbers(
     ): Int
     external fun uniffi_unitcast_bindings_checksum_method_reader_formula_words(
@@ -832,6 +834,8 @@ internal object UniffiLib {
     external fun uniffi_unitcast_bindings_fn_free_reader(`handle`: Long,uniffi_out_err: Pointer, 
     ): Unit
     external fun uniffi_unitcast_bindings_fn_method_reader_answer(`ptr`: Long,`text`: RustBuffer.ByValue,`context`: RustBuffer.ByValue,uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_unitcast_bindings_fn_method_reader_in_own_symbols(`ptr`: Long,`queries`: RustBuffer.ByValue,`context`: RustBuffer.ByValue,uniffi_out_err: Pointer, 
     ): RustBuffer.ByValue
     external fun uniffi_unitcast_bindings_fn_method_reader_foreign_numbers(`ptr`: Long,`phrase`: RustBuffer.ByValue,`formula`: RustBuffer.ByValue,`context`: RustBuffer.ByValue,uniffi_out_err: Pointer, 
     ): RustBuffer.ByValue
@@ -1034,6 +1038,9 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_unitcast_bindings_checksum_method_reader_answer() and 0xFFFF) != 19633) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_unitcast_bindings_checksum_method_reader_in_own_symbols() and 0xFFFF) != 29115) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_unitcast_bindings_checksum_method_reader_foreign_numbers() and 0xFFFF) != 43458) {
@@ -2268,6 +2275,12 @@ public interface ReaderInterface {
     fun `answer`(`text`: kotlin.String, `context`: Context): Output
     
     /**
+     * Queries with international unit symbols, in the symbols that the
+     * buttons have. One without such symbols stays as it is.
+     */
+    fun `inOwnSymbols`(`queries`: List<kotlin.String>, `context`: Context): List<kotlin.String>
+    
+    /**
      * The numbers of the formula that its phrase does not have, or nothing if they could not be compared.
      */
     fun `foreignNumbers`(`phrase`: kotlin.String, `formula`: kotlin.String, `context`: Context): List<kotlin.String>?
@@ -2399,6 +2412,25 @@ open class Reader: Disposable, AutoCloseable, ReaderInterface
         it,
         
         FfiConverterString.lower(`text`),
+        FfiConverterTypeContext.lower(`context`),_status)
+}
+    }
+    )
+    }
+    
+
+    
+    /**
+     * Queries with international unit symbols, in the symbols that the
+     * buttons have. One without such symbols stays as it is.
+     */override fun `inOwnSymbols`(`queries`: List<kotlin.String>, `context`: Context): List<kotlin.String> {
+            return FfiConverterSequenceString.lift(
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_unitcast_bindings_fn_method_reader_in_own_symbols(
+        it,
+        
+        FfiConverterSequenceString.lower(`queries`),
         FfiConverterTypeContext.lower(`context`),_status)
 }
     }

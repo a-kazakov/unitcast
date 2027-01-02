@@ -74,8 +74,6 @@ class Services(
 
     val languages = Languages(userData, languageOf, shownLanguage, { keyboardTags(application) }, ::systemTags)
 
-    val examples: ExampleSource = examples ?: ExampleFiles(application)
-
     private val engine by lazy {
         EngineCalculator(
             scope,
@@ -89,11 +87,15 @@ class Services(
         )
     }
 
-    private val queries: Calculator = calculatorFor?.invoke(languages, userData) ?: engine
+    private val answers: Calculator = calculatorFor?.invoke(languages, userData) ?: engine
+
+    /** They wait for the engine, as the unit buttons do. */
+    val examples: ExampleSource =
+        examples ?: ExampleFiles(application, { active, queries -> engine.inOwnSymbols(active, queries) })
 
     val calculator: Calculator = Calculator { text, picks ->
         crashes.remember(text)
-        queries.calculate(text, picks)
+        answers.calculate(text, picks)
     }
 
     private val instruction by lazy {

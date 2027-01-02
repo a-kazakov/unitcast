@@ -33,7 +33,7 @@ tasks.test {
     dependsOn(hostLibrary)
     val samples = rootProject.layout.projectDirectory.file("app/src/test/resources/answers.json")
     val update = providers.gradleProperty("updateSamples").orNull?.let { it.isEmpty() || it.toBoolean() } == true
-    inputs.files(samples)
+    inputs.files(samples, samples.asFile.resolveSibling("symbols.json"))
     inputs.file(core.file("target/debug/${System.mapLibraryName("unitcast_bindings")}"))
     systemProperty("unitcast.samples", samples.asFile.absolutePath)
     systemProperty("unitcast.updateSamples", update)

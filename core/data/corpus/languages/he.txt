@@ -37,6 +37,7 @@
 50 שקל לשעה כפול 8 שעות | 50 ILS/hour × 8 hours
 50 שקל לשעה במשך 90 דקות | 50 ILS/hour × 90 minutes
 7 ליטר ל-100 ק״מ | 7 liters/100 kilometers
+7 ל'/100 ק"מ | 7 liters/100 kilometers
 100 כוחות סוס בקילוואט | 100 metric horsepower → kilowatts
 15:00 שעון טוקיו | December 31, 2026, 15:00 Tokyo
 5 אחר הצהריים שעון ניו יורק | December 30, 2026, 17:00 New York

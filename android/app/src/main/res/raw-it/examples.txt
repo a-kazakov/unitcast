@@ -46,7 +46,7 @@ target: {a} in {b}
 4 18:00 Riyad
 4 8:30 Helsinki
 4 20:00 Dublino
-4 12:00 L’Avana
+4 12:00 L'Avana
 4 7:30 Montréal
 5 100 giorni in settimane e giorni
 6 240 km a 80 km/h

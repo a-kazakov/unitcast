@@ -1,7 +1,7 @@
 target: {a} sa {b}
 1 5 feet 6 inches sa cm
 1 37 celsius sa fahrenheit
-1 98.6°F sa celsius
+1 98.6 fahrenheit sa celsius
 1 5 milya sa km
 1 150 pounds sa kilo
 1 isa't kalahating litro sa ml

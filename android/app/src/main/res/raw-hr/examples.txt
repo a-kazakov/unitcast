@@ -5,7 +5,6 @@ target: {a} u {b}
 1 350 fahrenheita u celzijuse
 1 5 milja u km
 1 180 funti u kg
-1 180 °C u fahrenheite
 1 20 deka u gramima
 1 80 m2 u kvadratnim stopama
 1 2 hektara u četvornim metrima

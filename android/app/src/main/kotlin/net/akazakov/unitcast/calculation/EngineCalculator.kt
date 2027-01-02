@@ -119,6 +119,16 @@ class EngineCalculator(
         return Calculation(output.response(), current.date, now.atZone(zone).toLocalDate(), output.buttons)
     }
 
+    /**
+     * The [queries] with the symbols of the units that the buttons have for a user with these active [languages]. What
+     * the engine would read in another way then stays as it is.
+     */
+    suspend fun inOwnSymbols(languages: List<String>, queries: List<String>): List<String> =
+        withContext(Dispatchers.Default) {
+            val engine = readerFor(languages, shownLanguage()).await()
+            engine.inOwnSymbols(queries, contextOf(rates(), Instant.now(), ZoneId.systemDefault()))
+        }
+
     private suspend fun contextOf(
         rates: ExchangeRates,
         now: Instant,

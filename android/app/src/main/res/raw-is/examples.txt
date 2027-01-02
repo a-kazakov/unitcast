@@ -1,6 +1,6 @@
 target: {a} í {b}
 1 120 km/klst í mílur á klukkustund
-1 36.6 °C í °F
+1 37 gráður á celsíus í fahrenheit
 1 100 gráður á Fahrenheit í Celsíus
 1 5 mílur í km
 1 55 tommur í sentimetrum
