@@ -31,11 +31,11 @@
 8 л/100 км | 8 liters/100 kilometers
 120 ат күчү канча кВт | 120 metric horsepower → kilowatts
 Токио убактысы боюнча 15:00 | December 31, 2026, 15:00 Tokyo
-Анкара убактысы менен 18:00 Бишкекте | December 30, 2026, 18:00 Ankara → Bishkek
-Бишкекте саат канча | December 30, 2026, 19:00 Luxembourg → Bishkek
-Нью-Йоркто саат канча | December 30, 2026, 19:00 Luxembourg → New York
-Лондондо азыр саат канча | December 30, 2026, 19:00 Luxembourg → London, United Kingdom
-Ошто убакыт канча | December 30, 2026, 19:00 Luxembourg → Osh
+Анкара убактысы менен 18:00 Бишкекте | December 30, 2026, 18:00 Ankara at time zone Bishkek
+Бишкекте саат канча | now at time zone Bishkek
+Нью-Йоркто саат канча | now at time zone New York
+Лондондо азыр саат канча | now at time zone London, United Kingdom
+Ошто убакыт канча | now at time zone Osh
 2026-жылдын 15-январы | January 15, 2026
 15-январь 2026 | January 15, 2026
 3 күндөн кийин | December 30, 2026 + 3 days
@@ -43,10 +43,10 @@
 2 жумадан кийин | December 30, 2026 + 2 weeks
 кийинки дүйшөмбү | January 4, 2027
 өткөн шейшембиде | December 22, 2026
-кечки саат 8 | December 30, 2026, 20:00 Luxembourg
-эртең мененки 9да | December 30, 2026, 9:00 Luxembourg
+кечки саат 8 | 20:00
+эртең мененки 9да | 9:00
 эртең саат 15:00дө | December 31, 2026, 15:00 Luxembourg
-саат үч жарым | December 30, 2026, 3:30 Luxembourg
+саат үч жарым | 3:30
 9:00дөн 18:30га чейин | 18:30 − 9:00
 1-майдан 9-майга чейин | May 9, 2027 − May 1, 2027
 бүгүн кошуу 45 күн | December 30, 2026 + 45 days

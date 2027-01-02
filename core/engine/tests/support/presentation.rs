@@ -5,14 +5,11 @@
     clippy::arithmetic_side_effects
 )]
 use super::*;
-use crate::{
-    moments::Moment,
-    render::{Render, printed_factors},
-};
+use crate::render::{Render, printed_factors};
 use unitcast_converter::Preferences;
 use unitcast_evaluator::{Amount, Evaluation, Evaluator};
 use unitcast_number::{Scalar, decimal, integer};
-use unitcast_parser::{Node, Target, UnitPlace};
+use unitcast_parser::{Expr, Node, Target, UnitPlace};
 
 fn fixture() -> (Engine, Request) {
     let reader = Engine::new(vec!["en".into()], "en").unwrap();
@@ -255,40 +252,50 @@ const TOKYO: &str = "Asia/Tokyo";
 const LONDON: &str = "Europe/London";
 const PACIFIC: &str = "America/Los_Angeles";
 
+enum Written {
+    Unix,
+    Place,
+    Date,
+}
+
 fn clock_answers(
     engine: &Engine,
     req: &Request,
     time: &str,
     id: &str,
-    written: Option<&Target>,
-    target: Option<&Target>,
+    written: Option<Written>,
+    target: Option<Written>,
 ) -> Vec<String> {
-    let tree = Node::number(integer(1), Span::default());
-    let render = Render::new(engine, req, &tree, &[]);
     let zone = engine.parser.data.zones.name_of(id);
-    let day = !time.contains('T');
-    let local = if day {
-        format!("{time}T00:00")
+    let tree = Node::number(integer(1), Span::default());
+    let rows = if let Ok(date) = time.parse::<jiff::civil::Date>()
+        && !time.contains('T')
+    {
+        let node = if written.is_some() {
+            Node::new(Expr::Date(date), Span::default())
+        } else {
+            tree
+        };
+        Render::new(engine, req, &node, &[]).dates(date).unwrap()
     } else {
-        time.to_owned()
+        let local = time.parse::<jiff::civil::DateTime>().unwrap();
+        let at = local
+            .to_zoned_datetime(req.zones.resolve(id).unwrap())
+            .unwrap();
+        let kind = match (written, target) {
+            (_, Some(Written::Unix)) => Expr::Convert(Box::new(tree), Target::Timestamp, false),
+            (_, Some(_)) => Expr::AtZone(Box::new(tree), zone.clone()),
+            (Some(Written::Unix), _) => Expr::Timestamp(Box::new(tree)),
+            (Some(_), _) => Expr::Moment(local, zone.clone()),
+            _ => tree.kind,
+        };
+        Render::new(engine, req, &Node::new(kind, Span::default()), &[])
+            .moments(&unitcast_evaluator::PointInTime { at, zone })
+            .unwrap()
     };
-    let local = local.parse::<jiff::civil::DateTime>().unwrap();
-    let at = local
-        .to_zoned_datetime(req.zones.resolve(id).unwrap())
-        .unwrap();
-    let point = Moment {
-        at: &at,
-        zone: &zone,
-        day,
-        written,
-        target,
-    };
-    render
-        .moments(point)
-        .unwrap()
-        .into_iter()
+    rows.into_iter()
         .map(|row| match row.kind {
-            Kind::LocalTime => {
+            Kind::Date | Kind::LocalTime => {
                 let iso = &row
                     .copies
                     .iter()
@@ -314,10 +321,6 @@ fn clock_answers(
 #[test]
 fn zones_timestamps_and_distances() {
     let (engine, mut req) = fixture();
-    let zones = &engine.parser.data.zones;
-    let zone = |id| Target::Zone(zones.name_of(id));
-    let home = zone(PACIFIC);
-    let abroad = zone(TOKYO);
     let local = "2026-12-30T00:36";
     let noon = "2026-12-30T12:00";
     let answers =
@@ -329,15 +332,15 @@ fn zones_timestamps_and_distances() {
         answers(local, PACIFIC, None, None),
         [pacific, utc, "in 3 h", stamp]
     );
+    assert_eq!(answers(local, PACIFIC, None, Some(Written::Unix)), [stamp]);
     assert_eq!(
-        answers(local, PACIFIC, None, Some(&Target::Timestamp)),
-        [stamp]
-    );
-    assert_eq!(
-        answers(local, PACIFIC, Some(&Target::Timestamp), None),
+        answers(local, PACIFIC, Some(Written::Unix), None),
         [pacific, utc, "in 3 h"]
     );
-    assert_eq!(answers(local, PACIFIC, Some(&home), None)[0], pacific);
+    assert_eq!(
+        answers(local, PACIFIC, Some(Written::Place), None)[0],
+        pacific
+    );
     let here = "2026-12-29T19:00:00-08:00 Pacific";
     let tokyo = "2026-12-30T12:00:00+09:00 Tokyo";
     let universal = "2026-12-30T03:00:00Z UTC";
@@ -345,9 +348,9 @@ fn zones_timestamps_and_distances() {
         answers(noon, TOKYO, None, None),
         [here, tokyo, universal, "2.6 h ago", "unix 1798599600"]
     );
-    assert_eq!(answers(noon, TOKYO, None, Some(&abroad)), [tokyo]);
+    assert_eq!(answers(noon, TOKYO, None, Some(Written::Place)), [tokyo]);
     assert_eq!(
-        answers(noon, TOKYO, Some(&abroad), None),
+        answers(noon, TOKYO, Some(Written::Place), None),
         [here, universal, "2.6 h ago", "unix 1798599600"]
     );
     assert_eq!(
@@ -375,9 +378,15 @@ fn zones_timestamps_and_distances() {
 #[test]
 fn calendar_days_and_bare_dates() {
     let (engine, req) = fixture();
-    let zone = Target::Zone(engine.parser.data.zones.name_of(PACIFIC));
     let day = |date, written: bool| {
-        clock_answers(&engine, &req, date, PACIFIC, written.then_some(&zone), None)
+        clock_answers(
+            &engine,
+            &req,
+            date,
+            PACIFIC,
+            written.then_some(Written::Date),
+            None,
+        )
     };
     let jan = "2027-01-08";
     let today = "2026-12-29";

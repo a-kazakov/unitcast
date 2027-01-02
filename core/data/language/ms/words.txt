@@ -70,6 +70,8 @@ oclock: -
 oclock-before: pukul, pkl, pkl., jam, pada pukul
 and-half: setengah
 past-oclock: minit
+at-zone: dalam zon waktu
+time-form: masa
 zone-before: waktu, masa
 zone-after: -
 this: ini, minggu ini

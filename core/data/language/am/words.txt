@@ -71,6 +71,8 @@ oclock 6: ሰዓት, ሰአት
 oclock-before: -
 and-half: ተኩል
 past-oclock: -
+at-zone: በሰዓት ሰቅ
+time-form: ሰዓት
 zone-before: በ_, የ_
 zone-after: ሰዓት, ሰዓት አቆጣጠር, ሰአት, ሰአት አቆጣጠር, አቆጣጠር
 weekday 3: ሮብ, እሮብ

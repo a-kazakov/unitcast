@@ -82,6 +82,14 @@ impl PrintedWords for World {
     fn percent(&self) -> &str {
         "%"
     }
+    fn temporal(&self) -> unitcast_parser::TemporalWords<'_> {
+        unitcast_parser::TemporalWords {
+            now: "now",
+            at_zone: "in region",
+            date: "date",
+            time: "clock",
+        }
+    }
     fn timestamp(&self) -> &str {
         "unix"
     }
@@ -144,6 +152,7 @@ pub fn data() -> ParserData {
         units: Default::default(),
         spellings: vec![],
         clock: "zork".into(),
+        day: "zorkage".into(),
         angles: vec!["whirl".into()],
         circular: "whirl".into(),
         languages: vec![],

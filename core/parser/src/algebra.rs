@@ -39,6 +39,7 @@ pub(crate) struct Value {
     pub reversed: bool,
     pub shifted_prefix: bool,
     pub whole_day: bool,
+    pub undated: bool,
     pub explicit_half: bool,
     pub year_inferred: bool,
 }
@@ -63,6 +64,7 @@ impl Value {
             reversed: false,
             shifted_prefix: false,
             whole_day: false,
+            undated: false,
             explicit_half: false,
             year_inferred: false,
         }
@@ -88,6 +90,19 @@ impl Value {
     pub fn part(&self) -> bool {
         self.kind() == Kind::Percent
             || self.plain() && self.node.folded().is_some_and(|n| n < Fraction::one())
+    }
+    pub fn join(self, operator: Operator, rhs: Self, shape: Shape) -> Result<Self> {
+        let span = self.span().union(rhs.span());
+        let mut result = Self::new(Expr::Binary(operator, self.node, rhs.node), span, shape);
+        if result.moment() {
+            result.undated = self.undated;
+            result.year_inferred = self.year_inferred;
+            result.explicit_half = self.explicit_half;
+        }
+        result.sized(
+            self.height.max(rhs.height),
+            self.weight.saturating_add(rhs.weight),
+        )
     }
     pub fn sized(mut self, height: usize, weight: usize) -> Result<Self> {
         self.height = height.saturating_add(1);
@@ -329,12 +344,7 @@ impl Reader<'_> {
         Facts {
             left_quantity: l.kind() == Kind::Quantity,
             right_price: self.price(r),
-            right_duration: self
-                .parser
-                .data
-                .units
-                .get(&self.parser.data.clock)
-                .is_some_and(|clock| clock.dimension == r.shape.dim),
+            right_duration: self.duration_dimension() == Some(&r.shape.dim),
             right_counted: self.counts(r),
             right_quantity: r.kind() == Kind::Quantity,
             left_plain: l.plain(),
@@ -396,6 +406,13 @@ impl Reader<'_> {
                 && left_unit.is_some_and(|u| u.part.is_some()),
         }
     }
+    pub fn calendar_unit(&self, id: &str) -> bool {
+        self.parser
+            .data
+            .units
+            .get(id)
+            .is_some_and(|u| u.calendar_step)
+    }
     pub fn attach(
         &mut self,
         mut value: Value,
@@ -446,21 +463,8 @@ impl Reader<'_> {
             };
             value = Value::number(n.mul(count), value.span());
         }
-        if units.len() == 1
-            && let Some(unit) = units
-                .first()
-                .and_then(|f| self.parser.data.units.get(&f.id))
-            && self
-                .parser
-                .data
-                .units
-                .get(&self.parser.data.clock)
-                .is_some_and(|base| {
-                    base.dimension == unit.dimension && unit.size_rank > base.size_rank
-                })
-        {
-            value.whole_day = value.node.folded().is_some_and(|n| n.is_integer())
-        }
+        value.whole_day = matches!(units.as_slice(), [u] if self.calendar_unit(&u.id))
+            && value.node.folded().is_some_and(|n| n.is_integer());
         value.shifted = self
             .words
             .iter()
@@ -701,10 +705,16 @@ impl Reader<'_> {
                 units.extend(positive);
             }
         }
+        let whole_day = if operator == Operator::Multiply {
+            l.whole_day && r.node.folded().is_some_and(|v| v.is_integer())
+                || r.whole_day && l.node.folded().is_some_and(|v| v.is_integer())
+        } else {
+            add && l.whole_day && r.whole_day
+        };
         let mut result = Value::new(Expr::Binary(operator, l.node, r.node), span, shape)
             .sized(l.height.max(r.height), l.weight.saturating_add(r.weight))?;
         result.units = units;
-        result.whole_day = add && l.whole_day && r.whole_day;
+        result.whole_day = whole_day;
         Ok(result)
     }
     pub fn price(&self, value: &Value) -> bool {

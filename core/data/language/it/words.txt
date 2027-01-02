@@ -71,6 +71,8 @@ oclock: h, ore, ora, in punto
 oclock-before: alle, all', alle ore, le ore, ore
 and-half: e mezza, e mezzo, e mezzo di, e mezza di
 past-oclock: min, minuti
+at-zone: nel fuso orario
+time-form: ora
 zone-before: ora di, ora del, ora della, ora, orario di, di
 zone-after: -
 this: questo, questa

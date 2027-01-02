@@ -3,7 +3,7 @@
 combien de km dans 5 miles | 5 miles → kilometers
 20 dollars en euros | 20 USD → EUR
 demain à 15h | December 31, 2026, 15:00 Luxembourg
-15h30 à Tokyo | December 30, 2026, 15:30 Luxembourg → Tokyo
+15h30 à Tokyo | December 30, 2026, 15:30 Luxembourg at time zone Tokyo
 dans 3 jours | December 30, 2026 + 3 days
 il y a 3 jours | December 30, 2026 − 3 days
 15 janvier 2026 | January 15, 2026
@@ -18,7 +18,7 @@ il y a 3 jours | December 30, 2026 − 3 days
 mille cinq cents euros en dollars | 1500 EUR → dollars (USD)
 quatre-vingt-dix km en miles | 90 kilometers → miles
 1 234,56 € en livres | 1234,56 EUR → livres (GBP)
-quelle heure est-il à Tokyo | December 30, 2026, 19:00 Luxembourg → Tokyo
+quelle heure est-il à Tokyo | now at time zone Tokyo
 100 chevaux en kW | 100 metric horsepower → kilowatts
 lundi prochain | January 4, 2027
 une tasse en ml | 1 US cup → ml (mL)
@@ -30,7 +30,7 @@ une tasse en ml | 1 US cup → ml (mL)
 180 °C en °F | 180 degrees Celsius → degrees Fahrenheit
 2,5 litres en gallons | 2,5 liters → US gallons
 le 14 juillet 2027 | July 14, 2027
-9h à New York | December 30, 2026, 9:00 Luxembourg → New York
+9h à New York | December 30, 2026, 9:00 Luxembourg at time zone New York
 50 m² en pieds carrés | 50 meters^2 → feet^2
 2pi | 2 × pi
 180/π | 180 ÷ pi
@@ -42,11 +42,11 @@ le 14 juillet 2027 | July 14, 2027
 10 cm/(pi) | 10 centimeters ÷ pi
 racine carrée de 2 | sqrt(2)
 20 centigrades en fahrenheit | 20 degrees Celsius → degrees Fahrenheit
-à 15h30 | December 30, 2026, 15:30 Luxembourg
-11 heures de la nuit | December 30, 2026, 23:00 Luxembourg
+à 15h30 | 15:30
+11 heures de la nuit | 23:00
 80 € avec 20% de remise | 80 EUR − 20% × 80 EUR
-15h à Seattle quelle heure à Londres | December 30, 2026, 15:00 Seattle → London, United Kingdom
-15h à Seattle quelle heure est-il à Londres | December 30, 2026, 15:00 Seattle → London, United Kingdom
+15h à Seattle quelle heure à Londres | December 30, 2026, 15:00 Seattle at time zone London, United Kingdom
+15h à Seattle quelle heure est-il à Londres | December 30, 2026, 15:00 Seattle at time zone London, United Kingdom
 à 60 km/h 240 km | 240 kilometers ÷ 60 kilometers/hour
 2 millions et demi d'euros | 2 500 000 EUR
 5 kilos et demi | 5 kilograms + 0,5 kilograms

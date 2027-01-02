@@ -83,6 +83,8 @@ half-past 8: fél kilenc, fél kilenckor, fél 9, fél 9-kor
 half-past 9: fél tíz, fél tízkor, fél 10, fél 10-kor
 half-past 10: fél tizenegy, fél tizenegykor, fél 11, fél 11-kor
 half-past 11: fél tizenkettő, fél tizenkettőkor, fél 12, fél 12-kor
+at-zone: időzónában
+time-form: idő
 zone-before: -
 zone-after: idő szerint, idő, időben, szerint, idő szerinti, helyi idő szerint
 this: ez a, ez, ezen a, ezen, ebben a, most

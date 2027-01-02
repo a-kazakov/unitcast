@@ -83,6 +83,8 @@ half-past 8: pusdeviņi, pusdeviņos
 half-past 9: pusdesmit, pusdesmitos
 half-past 10: pusvienpadsmit, pusvienpadsmitos
 half-past 11: pusdivpadsmit, pusdivpadsmitos
+at-zone: laika joslā
+time-form: laiks
 zone-before: pēc
 zone-after: laiks, laika, laikā
 weekday 1: pirmdien, pirmdienu, pirmdienas, pirmdienai

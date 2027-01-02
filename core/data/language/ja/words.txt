@@ -75,6 +75,8 @@ how-many-unit: 何秒, は何秒, 何分, は何分, 何時間, は何時間
 oclock-before: -
 and-half: 半
 past-oclock: 分
+at-zone: タイムゾーン
+time-form: 時刻
 zone-before: -
 zone-after: 時間, 現地時間
 this: 今週の, 今週, 今度の, この

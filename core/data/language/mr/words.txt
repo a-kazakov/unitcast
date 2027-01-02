@@ -73,6 +73,8 @@ oclock: वाजता, वाजले, वाजून, वाजेपर्
 oclock-before: -
 and-half: -
 past-oclock: मिनिटांनी, मिनिटे, मिनिट
+at-zone: वेळ क्षेत्रात
+time-form: वेळ
 zone-before: -
 zone-after: वेळ, वेळेनुसार, वेळेप्रमाणे, टाइम, टाईम
 this: या, ह्या, चालू, हा

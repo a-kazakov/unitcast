@@ -69,18 +69,17 @@ pub(crate) fn written(tree: &Node) -> Vec<&[UnitFactor]> {
 }
 
 fn in_target(tree: &Node, span: Span) -> bool {
+    if tree.destination().is_some_and(|z| z.source == Some(span)) {
+        return true;
+    }
     let Expr::Convert(source, t, _) = &tree.kind else {
         return false;
     };
     let overlaps = |a: Span, b: Span| a.start < b.end && b.start < a.end;
-    let belongs = |s: Span| !overlaps(s, source.span) && overlaps(s, span);
-    match t {
-        Target::Zone(z) => z.source.is_some_and(belongs),
-        _ => target_units(t)
-            .into_iter()
-            .flatten()
-            .any(|f| belongs(f.span)),
-    }
+    target_units(t)
+        .into_iter()
+        .flatten()
+        .any(|f| !overlaps(f.span, source.span) && overlaps(f.span, span))
 }
 
 impl Engine {

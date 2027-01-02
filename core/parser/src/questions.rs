@@ -76,23 +76,15 @@ impl Reader<'_> {
                 .checked_sub(1)
                 .and_then(|i| self.words.get(i))
                 .is_some_and(|opening| opening.token.text == "(")
-            && self
-                .get(2)
-                .is_some_and(|w| w.alt.has(|p| matches!(p, RangeStart)));
+            && self.has_at(2, |p| matches!(p, RangeStart));
         if asking && self.at != 0 && !grouped_range {
             return Err(self.failure(Reason::Syntax));
         }
-        if asking
-            && self
-                .get(1)
-                .is_some_and(|w| w.alt.has(|p| matches!(p, Production::Target)))
-        {
+        if asking && self.has_at(1, |p| matches!(p, Production::Target)) {
             self.step();
             self.step();
             if self.unit().is_some()
-                && self
-                    .get(1)
-                    .is_some_and(|w| w.alt.has(|p| matches!(p, Production::Target)))
+                && self.has_at(1, |p| matches!(p, Production::Target))
                 && self.get(2).is_some_and(|w| w.alt.unit.is_some())
             {
                 return self.implied_one().map(Some);
@@ -163,8 +155,7 @@ impl Reader<'_> {
             && separator.alt.has(|p| matches!(p, JoinUnits))
             && after.is_some_and(|w| w.alt.unit.is_some())
             && self.get(offset.saturating_add(3)).is_some_and(|w| {
-                w.token.value().is_some()
-                    || w.alt.number_word().is_some()
+                w.numeric()
                     || w.token.text == "("
                     || w.alt.uses.iter().any(|sense| {
                         matches!(sense, crate::lexicon::Sense::Function(name) if !name.after)
@@ -203,15 +194,7 @@ impl Reader<'_> {
             // ask for one of the final unit, not a list of targets.
             if !asking
                 && connector.alt.has(|r| matches!(r, TargetList))
-                && self
-                    .parser
-                    .words
-                    .get(&folded_key(&connector.token.text))
-                    .is_some_and(|words| {
-                        words
-                            .iter()
-                            .any(|w| matches!(w.sense, crate::lexicon::Sense::Role(ImpliedOne, _)))
-                    })
+                && self.has_role(connector.token, |p| matches!(p, ImpliedOne))
             {
                 return Err(self.failure(Reason::Syntax));
             }
@@ -235,9 +218,7 @@ impl Reader<'_> {
             && !asking
             && division
             && after.is_some_and(|w| w.alt.unit.is_some())
-            && self
-                .get(3)
-                .is_some_and(|w| w.alt.has(|p| matches!(p, Production::Target)))
+            && self.has_at(3, |p| matches!(p, Production::Target))
         {
             let start = self.span();
             // A leading compound unit can name the target of the
@@ -329,15 +310,7 @@ impl Reader<'_> {
                     .alt
                     .number_word()
                     .is_some_and(|n| n.value.is_one()))
-            && self
-                .parser
-                .words
-                .get(&folded_key(&separator.token.text))
-                .is_some_and(|words| {
-                    words
-                        .iter()
-                        .any(|w| matches!(w.sense, crate::lexicon::Sense::Role(UnitQuestion, _)))
-                });
+            && self.has_role(separator.token, |p| matches!(p, UnitQuestion));
         if !range && (explicit || division || asks_one) {
             self.step();
             if asking
@@ -345,16 +318,9 @@ impl Reader<'_> {
                 && self.token().is_some_and(|w| w.text != separator.token.text)
                 && !self.has(|p| matches!(p, RangeEnd))
                 && (!self.has(|p| matches!(p, ImpliedOne))
-                    || self.token().is_some_and(|t| {
-                        self.parser
-                            .words
-                            .get(&folded_key(&t.text))
-                            .is_some_and(|entries| {
-                                entries.iter().any(|w| {
-                                    matches!(w.sense, crate::lexicon::Sense::Role(Ignore, _))
-                                })
-                            })
-                    }))
+                    || self
+                        .token()
+                        .is_some_and(|t| self.has_role(t, |p| matches!(p, Ignore))))
                 && !self.word().is_some_and(|w| w.alt.number_word().is_some())
             {
                 self.step()

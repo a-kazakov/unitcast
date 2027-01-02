@@ -82,6 +82,8 @@ half-past 8: pola devet, pola 9, u pola devet, u pola 9
 half-past 9: pola deset, pola 10, u pola deset, u pola 10
 half-past 10: pola jedanaest, pola 11, u pola jedanaest, u pola 11
 half-past 11: pola dvanaest, pola 12, u pola dvanaest, u pola 12
+at-zone: u vremenskoj zoni
+time-form: vrijeme
 zone-before: po, vrijeme u
 zone-after: vremenu, vrijeme, po vremenu
 weekday 1: ponedjeljka, ponedjeljkom

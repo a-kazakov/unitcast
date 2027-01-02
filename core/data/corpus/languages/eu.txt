@@ -41,14 +41,14 @@ ordu erdi segundotan | 0,5 hours → seconds
 2 ordu eta erdi | 2 hours + 0,5 hours
 ordu bat minututan | 1 hour → minutes
 3 orduz 80 km/h | 3 hours × 80 kilometers/hour
-Tokioko ordua | December 30, 2026, 19:00 Luxembourg → Tokyo
+Tokioko ordua | now at time zone Tokyo
 Tokioko 15:00ak | December 31, 2026, 15:00 Tokyo
-zer ordu da Tokion | December 30, 2026, 19:00 Luxembourg → Tokyo
-zer ordu da New Yorken | December 30, 2026, 19:00 Luxembourg → New York
-zer ordu da Bilbon | December 30, 2026, 19:00 Luxembourg → Bilbao
+zer ordu da Tokion | now at time zone Tokyo
+zer ordu da New Yorken | now at time zone New York
+zer ordu da Bilbon | now at time zone Bilbao
 15:00etan Londresen | December 30, 2026, 15:00 London, United Kingdom
 goizeko 9ak Londresen | December 30, 2026, 9:00 London, United Kingdom
-arratsaldeko hiruretan | December 30, 2026, 15:00 Luxembourg
+arratsaldeko hiruretan | 15:00
 bihar 15:00etan | December 31, 2026, 15:00 Luxembourg
 2026ko urtarrilaren 15a | January 15, 2026
 urtarrilaren 15ean | January 15, 2027

@@ -74,6 +74,8 @@ oclock: વાગ્યે, વાગે, વાગ્યા, વાગ્યા
 oclock-before: -
 and-half: -
 past-oclock: મિનિટે, મિનિટ, મિનીટ
+at-zone: સમય ઝોનમાં
+time-form: સમય
 zone-before: -
 zone-after: સમય, સમય મુજબ, સમય પ્રમાણે, ટાઇમ, ટાઈમ
 month 8: ઓગસ્ટ, ઑગષ્ટ

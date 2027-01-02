@@ -73,6 +73,8 @@ and-half: rưỡi
 decimals-after 3: triệu, tr, củ, tỷ, tỉ
 decimals-after 1: trăm
 past-oclock: phút, ph, p
+at-zone: ở múi giờ
+time-form: giờ
 zone-before: giờ, theo giờ, giờ ở
 zone-after: -
 this: này, tuần này

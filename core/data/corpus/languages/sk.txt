@@ -52,14 +52,14 @@ zľava 20 % na 80 eur | 80 EUR − 20% × 80 EUR
 2,5 hodiny v minútach | 2,5 hours → minutes
 jeden a pol hodiny v minútach | 1,5 hours → minutes
 pol hodiny v sekundách | (1 ÷ 2) hours → seconds
-koľko je hodín v Tokiu | December 30, 2026, 19:00 Luxembourg → Tokyo
-koľko je hodín v New Yorku | December 30, 2026, 19:00 Luxembourg → New York
-koľko je hodín v Londýne | December 30, 2026, 19:00 Luxembourg → London, United Kingdom
-čas v Košiciach | December 30, 2026, 19:00 Luxembourg → Košice
+koľko je hodín v Tokiu | now at time zone Tokyo
+koľko je hodín v New Yorku | now at time zone New York
+koľko je hodín v Londýne | now at time zone London, United Kingdom
+čas v Košiciach | now at time zone Košice
 15:00 tokijského času | December 31, 2026, 15:00 Tokyo
-15:00 v Bratislave | December 30, 2026, 15:00 Luxembourg → Bratislava
-o tretej popoludní | December 30, 2026, 15:00 Luxembourg
-9 ráno v Paríži | December 30, 2026, 9:00 Luxembourg → Paris
+15:00 v Bratislave | December 30, 2026, 15:00 Luxembourg at time zone Bratislava
+o tretej popoludní | 15:00
+9 ráno v Paríži | December 30, 2026, 9:00 Luxembourg at time zone Paris
 zajtra o 15:00 | December 31, 2026, 15:00 Luxembourg
 v piatok o 20:00 | January 1, 2027, 20:00 Luxembourg
 budúci pondelok | January 4, 2027
@@ -83,11 +83,11 @@ koľko gramov má libra | 1 pound → grams
 koľko cm je palec | 1 inch → centimeters
 od 9 do 17 hodín | 17:00 − 9:00
 15 hodín | 15 hours
-o pol 8 | December 30, 2026, 7:30 Luxembourg
+o pol 8 | 7:30
 100 : 8 | 100 ÷ 8
 od 9 do 17 | 17:00 − 9:00
 od 8.15 do 16.45 | 16:45 − 8:15
-o hodinu a pol | December 30, 2026, 19:00 Luxembourg + 1,5 hours
+o hodinu a pol | now + 1,5 hours
 koľko dní zostáva do 1. mája | May 1, 2027 − December 30, 2026 → days
 štvrťkilo v gramoch | 0,25 kilograms → grams
 koľko je hodina v minútach | 1 hour → minutes

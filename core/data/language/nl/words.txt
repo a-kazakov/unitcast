@@ -82,6 +82,8 @@ half-past 8: half negen, half 9
 half-past 9: half tien, half 10
 half-past 10: half elf, half 11
 half-past 11: half twaalf, half 12
+at-zone: in tijdzone
+time-form: tijd
 zone-before: -
 zone-after: tijd, lokale tijd, plaatselijke tijd
 this: deze, dit

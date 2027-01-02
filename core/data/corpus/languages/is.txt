@@ -32,12 +32,12 @@ hundrað og fimmtíu dollarar í krónum | 150 USD → ISK
 240 km á 60 km hraða | 240 kilometers ÷ 60 kilometers/hour
 8 lítrar á 100 km | 8 liters/100 kilometers
 150 hestöfl í kW | 150 metric horsepower → kilowatts
-hvað er klukkan í New York | December 30, 2026, 19:00 Luxembourg → New York
-hvað er klukkan í Kaupmannahöfn | December 30, 2026, 19:00 Luxembourg → Copenhagen
-klukkan í Stokkhólmi | December 30, 2026, 19:00 Luxembourg → Stockholm
+hvað er klukkan í New York | now at time zone New York
+hvað er klukkan í Kaupmannahöfn | now at time zone Copenhagen
+klukkan í Stokkhólmi | now at time zone Stockholm
 15:00 að íslenskum tíma | December 30, 2026, 15:00 Reykjavik
-klukkan 7 um kvöldið | December 30, 2026, 19:00 Luxembourg
-klukkan hálf þrjú | December 30, 2026, 2:30 Luxembourg
+klukkan 7 um kvöldið | 19:00
+klukkan hálf þrjú | 2:30
 á morgun kl. 9 | December 31, 2026, 9:00 Luxembourg
 á föstudaginn kl. 18:00 | January 1, 2027, 18:00 Luxembourg
 15. janúar 2026 | January 15, 2026

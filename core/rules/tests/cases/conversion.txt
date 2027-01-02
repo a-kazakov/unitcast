@@ -15,11 +15,11 @@
 5 glim in in glim in	5 glim×blips → glim×blips
 5 blips/zork in zorks/blip	5 blips/zork → zorks/blip
 5 dollops/gribble	5 dollops ÷ 1000 FRB
-noon in far away	Dudeka 29, 2026, 12:00 late home → far away
-noon in far away in home	Dudeka 30, 2026, 12:00 late far away → home
+noon in far away	Dudeka 29, 2026, 12:00 late home in region far away
+noon in far away in home	Dudeka 30, 2026, 12:00 late far away in region home
 0.5 to %	0.5 → %
 255 in base 16	255 → base 16
-now in unix	Dudeka 29, 2026, 9:36 late home → unix
+now in unix	now → unix
 6 blips in 2 zorks	6 blips ÷ 2 zorks
 6 blips + 1 bloop in 2 zorks	(6 blips + 1 bloop) ÷ 2 zorks
 6 in in 2 zorks	6 blips ÷ 2 zorks

@@ -23,11 +23,11 @@
 60 किलोमिटर प्रति घण्टा मिटर प्रति सेकेन्डमा | 60 kilometers/hour → meters/second
 120 रुपैयाँ प्रति किलो गुणा 3 किलो | 120 NPR/kilogram × 3 kilograms
 500 रुपैयाँ प्रति घण्टा * 8 घण्टा | 500 NPR/hour × 8 hours
-टोकियोमा कति बज्यो | December 30, 2026, 19:00 Luxembourg → Tokyo
-न्युयोर्कमा अहिले कति बज्यो | December 30, 2026, 19:00 Luxembourg → New York
+टोकियोमा कति बज्यो | now at time zone Tokyo
+न्युयोर्कमा अहिले कति बज्यो | now at time zone New York
 दिउँसो 3 बजे टोकियो | December 31, 2026, 15:00 Tokyo
 भोलि बिहान 9 बजे | December 31, 2026, 9:00 Luxembourg
-काठमाडौंको समय | December 30, 2026, 19:00 Luxembourg → Kathmandu
+काठमाडौंको समय | now at time zone Kathmandu
 3 दिन पछि | December 30, 2026 + 3 days
 3 दिन पहिले | December 30, 2026 − 3 days
 २ हप्ता अघि | December 30, 2026 − 2 weeks
@@ -52,7 +52,7 @@
 10 क्विन्टल किलोमा | 10 quintals → kilograms
 २५० ग्राम तोलामा | 250 grams → tolas
 जनवरी 1 देखि मार्च 15 सम्म | March 15, 2027 − January 1, 2027
-बेलुका 5 बजेर 30 मिनेट | December 30, 2026, 17:30 Luxembourg
+बेलुका 5 बजेर 30 मिनेट | 17:30
 किलोको 120 रुपैयाँ | 120 NPR/kilogram
 sin(30 डिग्री) | sin(30 degrees)
 बिहान 9 बजेदेखि साँझ 5 बजेसम्म | 17:00 − 9:00

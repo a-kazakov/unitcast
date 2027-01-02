@@ -42,12 +42,12 @@ popust 20% na 80 evra | 80 EUR − 20% × 80 EUR
 150 ks u kW | 150 metric horsepower → kilowatts
 100 konja u kilovatima | 100 metric horsepower → kilowatts
 15:00 po tokijskom vremenu | December 31, 2026, 15:00 Tokyo
-koliko je sati u Njujorku | December 30, 2026, 19:00 Luxembourg → New York
-koliko je sati u Beogradu | December 30, 2026, 19:00 Luxembourg → Belgrade
-koliko je sati u Čikagu | December 30, 2026, 19:00 Luxembourg → Chicago
-vreme u Londonu | December 30, 2026, 19:00 Luxembourg → London, United Kingdom
-3 popodne | December 30, 2026, 15:00 Luxembourg
-u 8 uveče | December 30, 2026, 20:00 Luxembourg
+koliko je sati u Njujorku | now at time zone New York
+koliko je sati u Beogradu | now at time zone Belgrade
+koliko je sati u Čikagu | now at time zone Chicago
+vreme u Londonu | now at time zone London, United Kingdom
+3 popodne | 15:00
+u 8 uveče | 20:00
 sutra u 15:00 | December 31, 2026, 15:00 Luxembourg
 sutra u 15 časova | December 31, 2026, 15:00 Luxembourg
 15. januar 2026. | January 15, 2026
@@ -85,9 +85,9 @@ sinus 30 stepeni | sin(30 degrees)
 500 динара за килограм | 500 RSD/kilogram
 600 дин на сат * 8 сати | 600 RSD/hour × 8 hours
 15:00 по београдском времену | December 30, 2026, 15:00 Belgrade
-колико је сати у Токију | December 30, 2026, 19:00 Luxembourg → Tokyo
-колико је сати у Њујорку | December 30, 2026, 19:00 Luxembourg → New York
-време у Нишу | December 30, 2026, 19:00 Luxembourg → Niš
+колико је сати у Токију | now at time zone Tokyo
+колико је сати у Њујорку | now at time zone New York
+време у Нишу | now at time zone Niš
 15. јануар 2026. године | January 15, 2026
 за 3 дана | December 30, 2026 + 3 days
 пре 3 дана | December 30, 2026 − 3 days
@@ -104,7 +104,7 @@ koliko cm ima inč | 1 inch → centimeters
 5 стопа у сантиметре | 5 feet → centimeters
 3 kg po 250 dinara | 3 kilograms × 250 RSD/kilogram
 2 деци | 2 deciliters
-20 ч у лондону | December 30, 2026, 20:00 Luxembourg → London, United Kingdom
+20 ч у лондону | December 30, 2026, 20:00 Luxembourg at time zone London, United Kingdom
 2 na treći stepen | 2^3
 500 ккал у кј | 500 kilocalories → kilojoules
 60 мпх у км/х | 60 miles/hour → kilometers/hour
@@ -125,6 +125,6 @@ popust 20% na 80 | 80 − 20% × 80
 колико дана има 2028. | January 1, 2029 − January 1, 2028 → days
 2m + 10 | 2.000.000 + 10
 10 + 2M | 10 + 2.000.000
-колико је сати у Новом Саду | December 30, 2026, 19:00 Luxembourg → Novi Sad
+колико је сати у Новом Саду | now at time zone Novi Sad
 колико грама у карату | 1 carat → grams
 колико литара у барелу | 1 oil barrel → liters

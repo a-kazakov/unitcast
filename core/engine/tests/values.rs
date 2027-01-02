@@ -37,6 +37,8 @@ enum Value {
     Error(Reason),
     Quantity(Scalar, Dimension),
     Moment(Timestamp, Offset),
+    Date(jiff::civil::Date),
+    Time(jiff::civil::Time),
 }
 
 impl<'a> World<'a> {
@@ -75,6 +77,8 @@ impl<'a> World<'a> {
     fn value(&self, tree: &Node) -> Value {
         match self.eval.evaluate(tree) {
             Err(e) => Value::Error(e.reason),
+            Ok(Evaluation::Date(d)) => Value::Date(d),
+            Ok(Evaluation::Time(t)) => Value::Time(t),
             Ok(Evaluation::Amount(a)) => Value::Quantity(a.value, a.dimension),
             Ok(Evaluation::PointInTime(p)) => Value::Moment(p.at.timestamp(), p.at.offset()),
         }
@@ -133,6 +137,12 @@ fn close(expected: &Scalar, actual: &Scalar) -> bool {
 }
 
 fn agrees(world: &World<'_>, row: &Row, actual: &Value) -> bool {
+    if let Value::Date(d) = actual {
+        return row["unit"] == "date" && row["value"] == d.to_string();
+    }
+    if let Value::Time(t) = actual {
+        return row["value"].parse::<jiff::civil::Time>().ok() == Some(*t);
+    }
     if let Value::Moment(instant, offset) = actual {
         let text = &row["value"];
         if row["unit"] == "unix" {

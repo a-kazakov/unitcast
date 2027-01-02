@@ -291,10 +291,10 @@ fn explicit_targets_and_clocks() {
     assert_eq!(e.texts("6 pm UTC"), e.texts("18:00 UTC"));
     e.r.locale.hour24 = true;
     for (q, want) in [
-        ("6 pm UTC in Tokyo", "18:00 UTC → Tokyo"),
-        ("12:05 am", "0:05 Pacific"),
-        ("noon", "12:00 Pacific"),
-        ("11:59:30 pm", "23:59:30 Pacific"),
+        ("6 pm UTC in Tokyo", "18:00 UTC at time zone Tokyo"),
+        ("12:05 am", "0:05"),
+        ("noon", "12:00"),
+        ("11:59:30 pm", "23:59:30"),
     ] {
         let line = e.line(q);
         assert_eq!(
@@ -761,7 +761,7 @@ fn answer_kinds() {
         ("10 in binary", Kind::Digits, "1010"),
         ("now in unix", Kind::Unix, "1798608960"),
         ("now", Kind::LocalTime, "December 29, 2026, 9:36 pm Pacific"),
-        ("tomorrow", Kind::LocalTime, "Wednesday, December 30, 2026"),
+        ("tomorrow", Kind::Date, "Wednesday, December 30, 2026"),
     ] {
         let a = e.main(q);
         assert_eq!((a.kind, a.text.as_str()), (kind, want), "{q}");
@@ -804,17 +804,17 @@ fn date_and_distance() {
         ),
         (
             "jan 5 + 3 days in unix",
-            "January 5, 2027, 12:00 am Pacific + 3 days → unix",
+            "January 5, 2027 + 3 days + 12:00 am Pacific → unix",
             "1799395200",
         ),
         (
             "date in UTC to unix",
-            "December 30, 2026, 12:00 am UTC → unix",
+            "(now at time zone UTC → date) + 12:00 am → unix",
             "1798588800",
         ),
         (
             "date in Tokyo to UTC to unix",
-            "December 30, 2026, 12:00 am UTC → unix",
+            "(now at time zone Tokyo at time zone UTC → date) + 12:00 am → unix",
             "1798588800",
         ),
     ] {

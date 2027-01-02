@@ -29,10 +29,10 @@
 80 ਰੁਪਏ ਪ੍ਰਤੀ ਕਿਲੋ * 3 ਕਿਲੋ | 80 INR/kilogram × 3 kilograms
 18 ਡਾਲਰ/ਘੰਟਾ * 8 ਘੰਟੇ | 18 USD/hour × 8 hours
 ਸ਼ਾਮ 5 ਵਜੇ ਟੋਕੀਓ | December 31, 2026, 5:00 pm Tokyo
-ਟੋਰਾਂਟੋ ਵਿੱਚ ਕਿੰਨੇ ਵਜੇ ਹਨ | December 30, 2026, 7:00 pm Luxembourg → Toronto
-ਵੈਨਕੂਵਰ ਵਿੱਚ ਕੀ ਟਾਈਮ ਹੈ | December 30, 2026, 7:00 pm Luxembourg → Vancouver, British Columbia
-ਲੰਡਨ ਦਾ ਸਮਾਂ | December 30, 2026, 7:00 pm Luxembourg → London, United Kingdom
-ਬਠਿੰਡੇ ਵਿੱਚ ਕਿੰਨੇ ਵਜੇ ਹਨ | December 30, 2026, 7:00 pm Luxembourg → Bathinda
+ਟੋਰਾਂਟੋ ਵਿੱਚ ਕਿੰਨੇ ਵਜੇ ਹਨ | now at time zone Toronto
+ਵੈਨਕੂਵਰ ਵਿੱਚ ਕੀ ਟਾਈਮ ਹੈ | now at time zone Vancouver, British Columbia
+ਲੰਡਨ ਦਾ ਸਮਾਂ | now at time zone London, United Kingdom
+ਬਠਿੰਡੇ ਵਿੱਚ ਕਿੰਨੇ ਵਜੇ ਹਨ | now at time zone Bathinda
 ਕੱਲ੍ਹ ਸਵੇਰੇ 9 ਵਜੇ | December 31, 2026, 9:00 am Luxembourg
 15 ਅਗਸਤ 2027 | August 15, 2027
 3 ਦਿਨਾਂ ਬਾਅਦ | December 30, 2026 + 3 days

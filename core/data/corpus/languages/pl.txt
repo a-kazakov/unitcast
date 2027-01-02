@@ -66,17 +66,17 @@ półtorej godziny w minutach | 1,5 hours → minutes
 pół godziny w sekundach | (1 ÷ 2) hours → seconds
 kwadrans w minutach | 15 minutes → minutes
 1 godz. 30 min w minutach | 1 hour + 30 minutes → minutes
-15:00 czasu polskiego w Nowym Jorku | December 30, 2026, 15:00 Warsaw → New York
+15:00 czasu polskiego w Nowym Jorku | December 30, 2026, 15:00 Warsaw at time zone New York
 15:00 czasu tokijskiego | December 31, 2026, 15:00 Tokyo
-która godzina jest w Tokio | December 30, 2026, 19:00 Luxembourg → Tokyo
-która jest godzina w Nowym Jorku | December 30, 2026, 19:00 Luxembourg → New York
-która godzina w Londynie | December 30, 2026, 19:00 Luxembourg → London, United Kingdom
-czas w Krakowie | December 30, 2026, 19:00 Luxembourg → Krakow
-godzina w Los Angeles | December 30, 2026, 19:00 Luxembourg → Los Angeles
-9 rano w Londynie | December 30, 2026, 9:00 Luxembourg → London, United Kingdom
-o 9 rano w Paryżu | December 30, 2026, 9:00 Luxembourg → Paris
-3 po południu | December 30, 2026, 15:00 Luxembourg
-o trzeciej po południu | December 30, 2026, 15:00 Luxembourg
+która godzina jest w Tokio | now at time zone Tokyo
+która jest godzina w Nowym Jorku | now at time zone New York
+która godzina w Londynie | now at time zone London, United Kingdom
+czas w Krakowie | now at time zone Krakow
+godzina w Los Angeles | now at time zone Los Angeles
+9 rano w Londynie | December 30, 2026, 9:00 Luxembourg at time zone London, United Kingdom
+o 9 rano w Paryżu | December 30, 2026, 9:00 Luxembourg at time zone Paris
+3 po południu | 15:00
+o trzeciej po południu | 15:00
 jutro o 15:00 | December 31, 2026, 15:00 Luxembourg
 w piątek o 20:00 | January 1, 2027, 20:00 Luxembourg
 w przyszły poniedziałek | January 4, 2027
@@ -86,7 +86,7 @@ w najbliższy piątek | January 1, 2027
 15.01.2026 | January 15, 2026
 za 3 dni | December 30, 2026 + 3 days
 3 dni temu | December 30, 2026 − 3 days
-za godzinę | December 30, 2026, 19:00 Luxembourg + 1 hour
+za godzinę | now + 1 hour
 za tydzień | December 30, 2026 + 1 week
 dwa tygodnie temu | December 30, 2026 − 2 weeks
 od 9:00 do 17:30 | 17:30 − 9:00
@@ -104,21 +104,21 @@ jedna trzecia z 90 | 1 ÷ 3 × 90
 5 kg po 3 zł za kg | 5 kilograms × 3 PLN/kilogram
 100 dolarów w złotówkach | 100 USD → PLN
 100 franków w złotych | 100 CHF → PLN
-która godzina jest w Warszawie | December 30, 2026, 19:00 Luxembourg → Warsaw
-która godzina jest w Sydney | December 30, 2026, 19:00 Luxembourg → Sydney
+która godzina jest w Warszawie | now at time zone Warsaw
+która godzina jest w Sydney | now at time zone Sydney
 we wtorek o 20:00 | January 5, 2027, 20:00 Luxembourg
 100 zł za 3 godziny | 100 PLN ÷ 3 hours
 dziś o 18:00 | December 30, 2026, 18:00 Luxembourg
-wpół do trzeciej | December 30, 2026, 2:30 Luxembourg
+wpół do trzeciej | 2:30
 5 zł 50 gr | 5 PLN + 50 groszy
 jutro o 15 | December 31, 2026, 15:00 Luxembourg
 80 € z rabatem 20% | 80 EUR − 20% × 80 EUR
-15:00 w Seattle która godzina w Londynie | December 30, 2026, 15:00 Seattle → London, United Kingdom
+15:00 w Seattle która godzina w Londynie | December 30, 2026, 15:00 Seattle at time zone London, United Kingdom
 z prędkością 60 km/h 240 km | 240 kilometers ÷ 60 kilometers/hour
 2 i pół miliona złotych | ((2 + 1 ÷ 2) × 1 000 000) PLN
 100 km w 2 godziny | 100 kilometers ÷ 2 hours
 5 km w 30 minut w km/h | 5 kilometers ÷ 30 minutes → kilometers/hour
-ile godzin do północy | December 31, 2026, 0:00 Luxembourg − December 30, 2026, 19:00 Luxembourg → hours
+ile godzin do północy | December 31, 2026, 0:00 Luxembourg − now → hours
 ile gramów ma funt | 1 pound → grams
 ile cm ma cal | 1 inch → centimeters
 ile gramów w funcie | 1 pound → grams

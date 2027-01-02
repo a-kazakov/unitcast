@@ -72,6 +72,8 @@ in-unit: segundotan, minututan, ordutan
 oclock-before: arratsaldeko ordu, goizeko ordu, gaueko ordu
 and-half: eta erdi, eta erdiak, eta erdietan, eta erditan, t'erdi, t'erdiak, t'erdietan
 past-oclock: min, minutu
+at-zone: ordu-eremuan
+time-form: ordua
 zone-before: -
 zone-after: _ko, _go, _eko, _ako, _ko ordua, ordua, orduan, orduarekin, orduaren arabera, tokiko ordua
 month 1: urtarrilaren, urtarrilak, urtarrilean, urtarrileko, urtarril

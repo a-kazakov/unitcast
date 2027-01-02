@@ -30,11 +30,11 @@
 8 л/100 км | 8 liters/100 kilometers
 120 морины хүч хэдэн кВт вэ | 120 metric horsepower → kilowatts
 Токиогийн цагаар 15:00 | December 31, 2026, 15:00 Tokyo
-Улаанбаатарт цаг хэд болж байна | December 30, 2026, 19:00 Luxembourg → Ulaanbaatar
-Лондонд одоо хэдэн цаг болж байна вэ | December 30, 2026, 19:00 Luxembourg → London, United Kingdom
-Нью-Йоркт цаг хэд болж байна | December 30, 2026, 19:00 Luxembourg → New York
-Сөүлд цаг хэд болж байна вэ | December 30, 2026, 19:00 Luxembourg → Seoul
-Каракасын цагаар 18:00 Улаанбаатарт | December 30, 2026, 18:00 Caracas → Ulaanbaatar
+Улаанбаатарт цаг хэд болж байна | now at time zone Ulaanbaatar
+Лондонд одоо хэдэн цаг болж байна вэ | now at time zone London, United Kingdom
+Нью-Йоркт цаг хэд болж байна | now at time zone New York
+Сөүлд цаг хэд болж байна вэ | now at time zone Seoul
+Каракасын цагаар 18:00 Улаанбаатарт | December 30, 2026, 18:00 Caracas at time zone Ulaanbaatar
 2026 оны 1-р сарын 15 | January 15, 2026
 2026 оны 1 сарын 15-нд | January 15, 2026
 3 хоногийн дараа | December 30, 2026 + 3 days
@@ -42,8 +42,8 @@
 2 долоо хоногийн дараа | December 30, 2026 + 2 weeks
 ирэх даваа гарагт | January 4, 2027
 өнгөрсөн баасан гараг | December 25, 2026
-оройн 8 цагт | December 30, 2026, 20:00 Luxembourg
-өглөөний 9 цаг | December 30, 2026, 9:00 Luxembourg
+оройн 8 цагт | 20:00
+өглөөний 9 цаг | 9:00
 маргааш 15 цагт | December 31, 2026, 15:00 Luxembourg
 маргааш үдээс хойш 3 цагт | December 31, 2026, 15:00 Luxembourg
 9:00-аас 18:30 хүртэл | 18:30 − 9:00
@@ -68,7 +68,7 @@
 9-өөс 17 хүртэл | 17:00 − 9:00
 2 цаг хагас минутаар | 2 hours + 0.5 hours → minutes
 12 сарын 25 хүртэл хэдэн өдөр үлдсэн | December 25, 2027 − December 30, 2026 → days
-19:30 хүртэл хэдэн цаг үлдлээ | December 30, 2026, 19:30 Luxembourg − December 30, 2026, 19:00 Luxembourg → hours
+19:30 хүртэл хэдэн цаг үлдлээ | December 30, 2026, 19:30 Luxembourg − now → hours
 20 нь 80-ын хэдэн хувь вэ | 20 ÷ 80 → %
 2027 оны 7 сарын 4 ямар гараг | July 4, 2027
 өнөөдөр ямар гараг | December 30, 2026

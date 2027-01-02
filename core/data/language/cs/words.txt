@@ -82,6 +82,8 @@ half-past 8: půl deváté, v půl deváté, půl 9
 half-past 9: půl desáté, v půl desáté, půl 10
 half-past 10: půl jedenácté, v půl jedenácté, půl 11
 half-past 11: půl dvanácté, v půl dvanácté, půl 12
+at-zone: v časovém pásmu
+time-form: čas
 zone-before: -
 zone-after: času, čas, místního času
 this: tento, tato, toto, tuto, tenhle, tahle, tuhle, tohle

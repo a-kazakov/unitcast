@@ -71,6 +71,8 @@ oclock: -
 oclock-before: ساعت, در ساعت
 and-half: و نیم, ونیم, نیم
 past-oclock: دقیقه
+at-zone: در منطقه زمانی
+time-form: زمان
 zone-before: به وقت, در, به ساعت, وقت, ساعت به وقت
 zone-after: -
 weekday 1: دو شنبه

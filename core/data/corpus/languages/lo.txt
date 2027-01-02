@@ -42,14 +42,14 @@
 3 ໂມງແລງເວລາໂຕກຽວ | December 31, 2026, 15:00 Tokyo
 ບ່າຍ 3 ໂມງເວລາໂຕກຽວ | December 31, 2026, 15:00 Tokyo
 9 ໂມງເຊົ້າຢູ່ນິວຢອກ | December 30, 2026, 9:00 New York
-6 ໂມງແລງ | December 30, 2026, 18:00 Luxembourg
-8 ໂມງຄ່ຳ | December 30, 2026, 20:00 Luxembourg
-10 ໂມງກາງຄືນ | December 30, 2026, 22:00 Luxembourg
-9 ໂມງເຄິ່ງຕອນເຊົ້າ | December 30, 2026, 9:30 Luxembourg
-ຢູ່ປາຣີຈັກໂມງແລ້ວ | December 30, 2026, 19:00 Luxembourg → Paris
-ຕອນນີ້ຈັກໂມງຢູ່ໂຕກຽວ | December 30, 2026, 19:00 Luxembourg → Tokyo
-ວຽງຈັນຈັກໂມງ | December 30, 2026, 19:00 Luxembourg → Vientiane
-ເວລາລອນດອນ | December 30, 2026, 19:00 Luxembourg → London, United Kingdom
+6 ໂມງແລງ | 18:00
+8 ໂມງຄ່ຳ | 20:00
+10 ໂມງກາງຄືນ | 22:00
+9 ໂມງເຄິ່ງຕອນເຊົ້າ | 9:30
+ຢູ່ປາຣີຈັກໂມງແລ້ວ | now at time zone Paris
+ຕອນນີ້ຈັກໂມງຢູ່ໂຕກຽວ | now at time zone Tokyo
+ວຽງຈັນຈັກໂມງ | now at time zone Vientiane
+ເວລາລອນດອນ | now at time zone London, United Kingdom
 ອີກ 3 ມື້ | December 30, 2026 + 3 days
 3 ມື້ທີ່ແລ້ວ | December 30, 2026 − 3 days
 ອີກ 2 ອາທິດ | December 30, 2026 + 2 weeks
@@ -78,7 +78,7 @@
 100 ແຮງມ້າເປັນກິໂລວັດ | 100 metric horsepower → kilowatts
 ຊິນ 30 ອົງສາ | sin(30 degrees)
 1.000.000 ກີບຫານ 5 ຄົນ | 1.000.000 LAK ÷ 5 people
-2 ທຸ່ມ | December 30, 2026, 20:00 Luxembourg
+2 ທຸ່ມ | 20:00
 ຫຼຸດ 20% ຈາກ 80 | 80 − 20% × 80
 80 ຫຼຸດ 20% | 80 − 20% × 80
 20 ເປັນຈັກເປີເຊັນຂອງ 80 | 20 ÷ 80 → %

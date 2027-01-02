@@ -23,7 +23,7 @@
 80 ብር ላይ 20% ቅናሽ | 80 ETB − 20% × 80 ETB
 80 ብር በ20% ቅናሽ | 80 ETB − 20% × 80 ETB
 50 ሳንቲም በብር | 0.5 ETB → ETB
-ለንደን ውስጥ ስንት ሰዓት ነው | December 30, 2026, 7:00 pm Luxembourg → London, United Kingdom
+ለንደን ውስጥ ስንት ሰዓት ነው | now at time zone London, United Kingdom
 በ3 ቀን ውስጥ | December 30, 2026 + 3 days
 20% ቅናሽ ከ80 ብር | 80 ETB − 20% × 80 ETB
 60 ኪሎ ሜትር በሰዓት | 60 kilometers/hour
@@ -33,9 +33,9 @@
 200 ብር በሰዓት ለ8 ሰዓት | 200 ETB/hour × 8 hours
 15:00 በቶኪዮ ሰዓት | December 31, 2026, 3:00 pm Tokyo
 3 PM ቶኪዮ | December 31, 2026, 3:00 pm Tokyo
-ለንደን ስንት ሰዓት ነው | December 30, 2026, 7:00 pm Luxembourg → London, United Kingdom
-አሁን ኒው ዮርክ ስንት ሰዓት ነው | December 30, 2026, 7:00 pm Luxembourg → New York
-ስንት ሰዓት ነው በዱባይ | December 30, 2026, 7:00 pm Luxembourg → Dubai
+ለንደን ስንት ሰዓት ነው | now at time zone London, United Kingdom
+አሁን ኒው ዮርክ ስንት ሰዓት ነው | now at time zone New York
+ስንት ሰዓት ነው በዱባይ | now at time zone Dubai
 ከ3 ቀን በኋላ | December 30, 2026 + 3 days
 ከ3 ቀን በፊት | December 30, 2026 − 3 days
 ከሁለት ሳምንት በፊት | December 30, 2026 − 2 weeks
@@ -54,7 +54,7 @@
 100 ሲካፈል ለ4 | 100 ÷ 4
 15 ሲደመር 20 | 15 + 20
 100 ሲቀነስ 35 | 100 − 35
-ከጠዋቱ 3 ሰዓት | December 30, 2026, 9:00 am Luxembourg
+ከጠዋቱ 3 ሰዓት | 9:00 am
 ነገ ከቀኑ 9 ሰዓት | December 31, 2026, 3:00 pm Luxembourg
 3 ሰዓት | 3 hours
 1:30 ወደ ሰዓት | 1 hour + 30 minutes → hours

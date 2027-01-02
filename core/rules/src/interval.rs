@@ -10,6 +10,7 @@ pub(super) fn rule() -> Rule {
         .bind("from-after", RangeStartSuffix)
         .bind("until-after", RangeEndSuffix)
         .bind("until", RangeEnd)
+        .bind("range-clock", RangeMiddle)
         .bind("to", RangeMiddle)
         .bind("and", RangeMiddle)
         .bind("until", RangeMiddle)

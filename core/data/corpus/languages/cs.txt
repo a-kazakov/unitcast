@@ -88,19 +88,19 @@ tři čtvrtě hodiny v minutách | (3 ÷ 4) hours → minutes
 1 hodina 20 minut v sekundách | 1 hour + 20 minutes → seconds
 2 dny v hodinách | 2 days → hours
 15:00 tokijského času | December 31, 2026, 15:00 Tokyo
-15:00 pražského času v New Yorku | December 30, 2026, 15:00 Prague → New York
-15:00 v Tokiu | December 30, 2026, 15:00 Luxembourg → Tokyo
-kolik je hodin v Tokiu | December 30, 2026, 19:00 Luxembourg → Tokyo
-kolik je teď hodin v New Yorku | December 30, 2026, 19:00 Luxembourg → New York
-kolik je hodin v Londýně | December 30, 2026, 19:00 Luxembourg → London, United Kingdom
-čas v Nairobi | December 30, 2026, 19:00 Luxembourg → Nairobi
-aktuální čas v Pekingu | December 30, 2026, 19:00 Luxembourg → Beijing
-9 ráno v Londýně | December 30, 2026, 9:00 Luxembourg → London, United Kingdom
-9 hodin ráno v Paříži | December 30, 2026, 9:00 Luxembourg → Paris
-3 odpoledne | December 30, 2026, 15:00 Luxembourg
-ve 3 odpoledne | December 30, 2026, 15:00 Luxembourg
-ve tři odpoledne | December 30, 2026, 15:00 Luxembourg
-v 15 h v Praze | December 30, 2026, 15:00 Luxembourg → Prague
+15:00 pražského času v New Yorku | December 30, 2026, 15:00 Prague at time zone New York
+15:00 v Tokiu | December 30, 2026, 15:00 Luxembourg at time zone Tokyo
+kolik je hodin v Tokiu | now at time zone Tokyo
+kolik je teď hodin v New Yorku | now at time zone New York
+kolik je hodin v Londýně | now at time zone London, United Kingdom
+čas v Nairobi | now at time zone Nairobi
+aktuální čas v Pekingu | now at time zone Beijing
+9 ráno v Londýně | December 30, 2026, 9:00 Luxembourg at time zone London, United Kingdom
+9 hodin ráno v Paříži | December 30, 2026, 9:00 Luxembourg at time zone Paris
+3 odpoledne | 15:00
+ve 3 odpoledne | 15:00
+ve tři odpoledne | 15:00
+v 15 h v Praze | December 30, 2026, 15:00 Luxembourg at time zone Prague
 zítra v 15:00 | December 31, 2026, 15:00 Luxembourg
 v pátek ve 20:00 | January 1, 2027, 20:00 Luxembourg
 příští pondělí | January 4, 2027
@@ -111,8 +111,8 @@ za 3 dny | December 30, 2026 + 3 days
 před 3 dny | December 30, 2026 − 3 days
 za týden | December 30, 2026 + 1 week
 před dvěma týdny | December 30, 2026 − 2 weeks
-za hodinu | December 30, 2026, 19:00 Luxembourg + 1 hour
-za 2 hodiny | December 30, 2026, 19:00 Luxembourg + 2 hours
+za hodinu | now + 1 hour
+za 2 hodiny | now + 2 hours
 3 dny zpátky | December 30, 2026 − 3 days
 od 9:00 do 17:30 | 17:30 − 9:00
 od 1. ledna do 15. března | March 15, 2027 − January 1, 2027
@@ -132,24 +132,24 @@ třetina z 90 | 1 ÷ 3 × 90
 2 mil Kč v eurech | 2 000 000 CZK → EUR
 5 mil. eur v korunách | 5 000 000 EUR → CZK
 kolik eur je 1000 Kč | 1000 CZK → EUR
-kolik je hodin v Bratislavě | December 30, 2026, 19:00 Luxembourg → Bratislava
-kolik je hodin v Brně | December 30, 2026, 19:00 Luxembourg → Brno
-kolik je hodin ve Vídni | December 30, 2026, 19:00 Luxembourg → Vienna
-kolik je hodin ve Varšavě | December 30, 2026, 19:00 Luxembourg → Warsaw
-kolik je hodin v Los Angeles | December 30, 2026, 19:00 Luxembourg → Los Angeles
-kolik je hodin v Chicagu | December 30, 2026, 19:00 Luxembourg → Chicago
-kolik je hodin v Aténách | December 30, 2026, 19:00 Luxembourg → Athens, Greece
-kolik je hodin v Mnichově | December 30, 2026, 19:00 Luxembourg → Munich
-kolik je hodin v Ženevě | December 30, 2026, 19:00 Luxembourg → Geneva
-kolik je hodin v San Franciscu | December 30, 2026, 19:00 Luxembourg → San Francisco
+kolik je hodin v Bratislavě | now at time zone Bratislava
+kolik je hodin v Brně | now at time zone Brno
+kolik je hodin ve Vídni | now at time zone Vienna
+kolik je hodin ve Varšavě | now at time zone Warsaw
+kolik je hodin v Los Angeles | now at time zone Los Angeles
+kolik je hodin v Chicagu | now at time zone Chicago
+kolik je hodin v Aténách | now at time zone Athens, Greece
+kolik je hodin v Mnichově | now at time zone Munich
+kolik je hodin v Ženevě | now at time zone Geneva
+kolik je hodin v San Franciscu | now at time zone San Francisco
 18:00 pařížského času | December 30, 2026, 18:00 Paris
-v osm večer | December 30, 2026, 20:00 Luxembourg
+v osm večer | 20:00
 zitra v 8 rano | December 31, 2026, 8:00 Luxembourg
 ctvrt hodiny v minutach | (1 ÷ 4) hours → minutes
 1,5 metru ve stopách | 1,5 meters → feet
 sin(30 stupňů) | sin(30 degrees)
 500 kcal na 100 g | 500 kilocalories ÷ 100 grams
-za čtvrt hodiny | December 30, 2026, 19:00 Luxembourg + (1 ÷ 4) hours
+za čtvrt hodiny | now + (1 ÷ 4) hours
 200 Kč na osobu * 4 osoby | 200 CZK/person × 4 people
 12,5 % z 1 200 Kč | 12,5% × 1200 CZK
 kolik gramů má libra | 1 pound → grams
@@ -161,7 +161,7 @@ kolik metrů je míle | 1 mile → meters
 40 000 Kč měsíčně v eurech za rok | 40 000 CZK/30 days → EUR/365 days (EUR/yr)
 120 Kč za 6 ks | 120 CZK ÷ 6 pieces
 50 km v hodině | 50 kilometers/hour
-v 15 h v Tokiu | December 30, 2026, 15:00 Luxembourg → Tokyo
+v 15 h v Tokiu | December 30, 2026, 15:00 Luxembourg at time zone Tokyo
 8 hodin po 200 Kč za hodinu | 8 hours × 200 CZK/hour
 kolik cm má palec | 1 inch → centimeters
 kolik gramů je v libře | 1 pound → grams
@@ -169,10 +169,10 @@ od 9 do 17 hodin | 17:00 − 9:00
 17 hodin | 17 hours
 od 9:00 do 17 hodin | 17:00 − 9:00
 od 9 do 17 h | 17:00 − 9:00
-17 hodin v Tokiu | December 30, 2026, 17:00 Luxembourg → Tokyo
+17 hodin v Tokiu | December 30, 2026, 17:00 Luxembourg at time zone Tokyo
 týden v hodinách | 1 week → hours
 24. 12. | December 24, 2027
-půl 8 večer | December 30, 2026, 19:30 Luxembourg
+půl 8 večer | 19:30
 kolik dní zbývá do 1. června | June 1, 2027 − December 30, 2026 → days
 kolik hodin od 9:30 do 17:15 | 17:15 − 9:30 → hours
 mezi 1. březnem a 15. květnem | May 15, 2027 − March 1, 2027
@@ -208,7 +208,7 @@ kolik dní má rok 2028 | January 1, 2029 − January 1, 2028 → days
 5 mil. Kč | 5 000 000 CZK
 3 m na 4 m | 3 meters × 4 meters
 4 hodiny za 100 Kč za hodinu | 4 hours × 100 CZK/hour
-kolik je teď hodin v Karlových Varech | December 30, 2026, 19:00 Luxembourg → Karlovy Vary
+kolik je teď hodin v Karlových Varech | now at time zone Karlovy Vary
 kolik gramů je v karátu | 1 carat → grams
 kolik litrů je v barelu | 1 oil barrel → liters
 3 kg za den v gramech za hodinu | 3 kilograms/day → grams/hour

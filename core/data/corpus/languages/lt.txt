@@ -54,13 +54,13 @@ du milijonai eurų doleriais | 2 000 000 EUR → USD
 2,5 valandos minutėmis | 2,5 hours → minutes
 pusantros valandos minutėmis | 1,5 hours → minutes
 pusvalandis sekundėmis | 0,5 hours → seconds
-kiek dabar valandų Tokijuje | December 30, 2026, 19:00 Luxembourg → Tokyo
-kiek valandų Niujorke | December 30, 2026, 19:00 Luxembourg → New York
-kiek dabar valandų Londone | December 30, 2026, 19:00 Luxembourg → London, United Kingdom
-laikas Vilniuje | December 30, 2026, 19:00 Luxembourg → Vilnius
+kiek dabar valandų Tokijuje | now at time zone Tokyo
+kiek valandų Niujorke | now at time zone New York
+kiek dabar valandų Londone | now at time zone London, United Kingdom
+laikas Vilniuje | now at time zone Vilnius
 15:00 Tokijo laiku | December 31, 2026, 15:00 Tokyo
 9 valanda ryto Paryžiuje | December 30, 2026, 9:00 Paris
-3 valanda dienos | December 30, 2026, 15:00 Luxembourg
+3 valanda dienos | 15:00
 rytoj 15:00 | December 31, 2026, 15:00 Luxembourg
 penktadienį 20 val. | January 1, 2027, 20:00 Luxembourg
 kitą pirmadienį | January 4, 2027

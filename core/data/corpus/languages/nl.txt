@@ -51,14 +51,14 @@ tweeënhalf uur in minuten | 2,5 hours → minutes
 een half uur in seconden | (1 ÷ 2) hours → seconds
 drie kwartier in minuten | 45 minutes → minutes
 15:00 Tokio | December 31, 2026, 15:00 Tokyo
-15 uur in Tokio | December 30, 2026, 15:00 Luxembourg → Tokyo
+15 uur in Tokio | December 30, 2026, 15:00 Luxembourg at time zone Tokyo
 15:00 Tokio tijd | December 31, 2026, 15:00 Tokyo
-15:00 Nederlandse tijd in New York | December 30, 2026, 15:00 Amsterdam → New York
-hoe laat is het in Tokio | December 30, 2026, 19:00 Luxembourg → Tokyo
-hoe laat is het in New York | December 30, 2026, 19:00 Luxembourg → New York
-tijd in Londen | December 30, 2026, 19:00 Luxembourg → London, United Kingdom
-9 uur 's ochtends in Londen | December 30, 2026, 9:00 Luxembourg → London, United Kingdom
-3 uur 's middags | December 30, 2026, 15:00 Luxembourg
+15:00 Nederlandse tijd in New York | December 30, 2026, 15:00 Amsterdam at time zone New York
+hoe laat is het in Tokio | now at time zone Tokyo
+hoe laat is het in New York | now at time zone New York
+tijd in Londen | now at time zone London, United Kingdom
+9 uur 's ochtends in Londen | December 30, 2026, 9:00 Luxembourg at time zone London, United Kingdom
+3 uur 's middags | 15:00
 morgen om 15:00 | December 31, 2026, 15:00 Luxembourg
 morgen om 3 uur | December 31, 2026, 3:00 Luxembourg
 zaterdag om 20 uur | January 2, 2027, 20:00 Luxembourg
@@ -68,7 +68,7 @@ aanstaande vrijdag | January 1, 2027
 15 januari 2026 | January 15, 2026
 over 3 dagen | December 30, 2026 + 3 days
 3 dagen geleden | December 30, 2026 − 3 days
-over een uur | December 30, 2026, 19:00 Luxembourg + 1 hour
+over een uur | now + 1 hour
 twee weken geleden | December 30, 2026 − 2 weeks
 van 9:00 tot 17:30 | 17:30 − 9:00
 van 1 januari tot 15 maart | March 15, 2027 − January 1, 2027
@@ -89,19 +89,19 @@ een derde van 90 | 1 ÷ 3 × 90
 15.01.2026 | January 15, 2026
 15/01/2026 | January 15, 2026
 100 euro voor 3 uur | 100 EUR ÷ 3 hours
-half drie | December 30, 2026, 2:30 Luxembourg
+half drie | 2:30
 morgen om 15.30 | December 31, 2026, 15:30 Luxembourg
 3 x 20 euro | 3 × 20 EUR
 80 € met 20% korting | 80 EUR − 20% × 80 EUR
-15:00 in Seattle hoe laat is het in Londen | December 30, 2026, 15:00 Seattle → London, United Kingdom
-15 uur in Seattle hoe laat in Londen | December 30, 2026, 15:00 Seattle → London, United Kingdom
+15:00 in Seattle hoe laat is het in Londen | December 30, 2026, 15:00 Seattle at time zone London, United Kingdom
+15 uur in Seattle hoe laat in Londen | December 30, 2026, 15:00 Seattle at time zone London, United Kingdom
 met 60 km/u 240 km | 240 kilometers ÷ 60 kilometers/hour
 15-1-2026 | January 15, 2026
 1-5-2026 | May 1, 2026
 15-1-2026 + 30 dagen | January 15, 2026 + 30 days
 2,5 miljoen euro | 2.500.000 EUR
 twee en een half miljoen euro | ((2 + 1 ÷ 2) × 1.000.000) EUR
-morgen om 15:00 in Seattle hoe laat is het in Londen | December 31, 2026, 15:00 Seattle → London, United Kingdom
+morgen om 15:00 in Seattle hoe laat is het in Londen | December 31, 2026, 15:00 Seattle at time zone London, United Kingdom
 twee miljoen en een half euro in dollars | (2.000.000 + 1.000.000 ÷ 2) EUR → USD
 2 miljoen honderdduizend euro in dollars | 2.100.000 EUR → USD
 hoeveel gram in een pond | 1 pound → grams

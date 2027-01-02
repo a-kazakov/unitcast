@@ -41,12 +41,12 @@ halvannen million kroner i euro | 1 500 000 NOK → EUR
 45000 kr i måneden i euro | 45 000 NOK/30 days → EUR/30 days
 240 km i 80 km/t | 240 kilometers ÷ 80 kilometers/hour
 1200 kr delt på 4 personer | 1200 NOK ÷ 4 people
-kl. 15:00 i Tokyo | December 30, 2026, 15:00 Luxembourg → Tokyo
+kl. 15:00 i Tokyo | December 30, 2026, 15:00 Luxembourg at time zone Tokyo
 15:00 Tokyo tid | December 31, 2026, 15:00 Tokyo
-klokka 9:00 norsk tid i New York | December 30, 2026, 9:00 Oslo → New York
-hva er klokka i Tokyo | December 30, 2026, 19:00 Luxembourg → Tokyo
-hvor mye er klokken i New York | December 30, 2026, 19:00 Luxembourg → New York
-kva er klokka i London | December 30, 2026, 19:00 Luxembourg → London (December 30, 2026, 18:00 London, United Kingdom)
+klokka 9:00 norsk tid i New York | December 30, 2026, 9:00 Oslo at time zone New York
+hva er klokka i Tokyo | now at time zone Tokyo
+hvor mye er klokken i New York | now at time zone New York
+kva er klokka i London | now at time zone London (December 30, 2026, 18:00 London, United Kingdom)
 i morgen kl. 15:00 | December 31, 2026, 15:00 Luxembourg
 på lørdag kl. 20:00 | January 2, 2027, 20:00 Luxembourg
 15. januar 2026 | January 15, 2026
@@ -55,7 +55,7 @@ på lørdag kl. 20:00 | January 2, 2027, 20:00 Luxembourg
 om 3 dager | December 30, 2026 + 3 days
 for 3 dager siden | December 30, 2026 − 3 days
 for to veker sidan | December 30, 2026 − 2 weeks
-om en time | December 30, 2026, 19:00 Luxembourg + 1 hour
+om en time | now + 1 hour
 neste mandag | January 4, 2027
 fra 9:00 til 17:30 | 17:30 − 9:00
 tjuefem ganger fire | 25 × 4
@@ -86,11 +86,11 @@ hvor mange cm er en tomme | 1 inch → centimeters
 kr 100 i euro | 100 NOK → EUR
 kr 50 000 i dollar | 50 000 NOK → dollar (USD)
 10% på 200 kr | 10% × 200 NOK
-i kveld kl 20 | December 30, 2026, 20:00 Luxembourg
+i kveld kl 20 | 20:00
 5 mål i kvadratmeter | 5 decares → meters^2
 10 dekar i hektar | 10 decares → hectares
 tohundreogfemti kroner | 250 NOK
-hvor lenge er det til 1. juni | June 1, 2027 − December 30, 2026
+hvor lenge er det til 1. juni | June 1, 2027, 0:00 Luxembourg − now
 en time og et kvarter | 1 hour + 15 minutes
 femogtyve | 25
 hvor mange minutter er det i en time | 1 hour → minutes

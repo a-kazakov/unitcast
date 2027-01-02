@@ -84,6 +84,8 @@ half-past 8: puoli yhdeksän, puoli yhdeksältä, puoli 9
 half-past 9: puoli kymmenen, puoli kymmeneltä, puoli 10
 half-past 10: puoli yksitoista, puoli yhdeltätoista, puoli 11
 half-past 11: puoli kaksitoista, puoli kahdeltatoista, puoli 12
+at-zone: aikavyöhykkeellä
+time-form: kellonaika
 zone-before: -
 zone-after: aikaa, aika, ajassa, aikana, paikallista aikaa, paikallinen aika
 weekday 1: maanantain, maanantaista, maanantaihin

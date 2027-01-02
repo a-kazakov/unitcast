@@ -41,12 +41,12 @@ trinta e dúas millas en km | 32 miles → kilometers
 media hora en segundos | (1 ÷ 2) hours → seconds
 tres cuartos de hora en minutos | (3 ÷ 4) hours → minutes
 15:00 hora de Toquio | December 31, 2026, 15:00 Tokyo
-que hora é en Toquio | December 30, 2026, 19:00 Luxembourg → Tokyo
-que hora é en Nova York | December 30, 2026, 19:00 Luxembourg → New York
-que hora é na Habana | December 30, 2026, 19:00 Luxembourg → Havana
-que hora é en Bos Aires | December 30, 2026, 19:00 Luxembourg → Buenos Aires
-as 9 da mañá en Londres | December 30, 2026, 9:00 Luxembourg → London, United Kingdom
-ás tres da tarde | December 30, 2026, 15:00 Luxembourg
+que hora é en Toquio | now at time zone Tokyo
+que hora é en Nova York | now at time zone New York
+que hora é na Habana | now at time zone Havana
+que hora é en Bos Aires | now at time zone Buenos Aires
+as 9 da mañá en Londres | December 30, 2026, 9:00 Luxembourg at time zone London, United Kingdom
+ás tres da tarde | 15:00
 mañá ás 15:00 | December 31, 2026, 15:00 Luxembourg
 15 de xaneiro de 2026 | January 15, 2026
 15/01/2026 | January 15, 2026

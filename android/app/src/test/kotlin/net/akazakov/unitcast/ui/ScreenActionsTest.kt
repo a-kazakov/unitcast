@@ -319,10 +319,10 @@ class ScreenActionsTest {
     }
 
     @Test
-    fun `a target has no menu, and an answer for each place`() {
+    fun `a destination has no menu, and an answer for each place`() {
         screen.show(result("now in Birmingham"), 310, actions = actions)
         rule.onNodeWithTag(Tags.WORD).assertDoesNotExist()
-        rule.onNodeWithTag(Tags.PARSED).assertTextContains("→ Birmingham", substring = true)
+        rule.onNodeWithTag(Tags.PARSED).assertTextContains("now at time zone Birmingham", substring = true)
         rule.onNodeWithTag(Tags.ANSWER).assertTextContains("Birmingham, United Kingdom", substring = true)
         rule.onNodeWithTag(Tags.OPTION).assertTextContains("Birmingham, Alabama", substring = true)
     }

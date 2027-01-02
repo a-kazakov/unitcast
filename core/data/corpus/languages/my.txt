@@ -26,12 +26,12 @@
 တစ်နာရီကို ၅၀၀၀ ကျပ် * ၈ နာရီ | 5000 MMK/hour × 8 hours
 တစ်ကီလိုကို ၃၀၀၀ ကျပ် * ၅ ကီလို | 3000 MMK/kilogram × 5 kilograms
 ၆၀ ကီလိုမီတာ/နာရီကို မီတာ/စက္ကန့်ပြောင်း | 60 kilometers/hour → meters/second
-တိုကျိုမှာ ဘယ်အချိန်လဲ | December 30, 2026, 19:00 Luxembourg → Tokyo
-နယူးယောက်မှာ အခု ဘယ်နှစ်နာရီလဲ | December 30, 2026, 19:00 Luxembourg → New York
-လန်ဒန်အချိန် | December 30, 2026, 19:00 Luxembourg → London, United Kingdom
+တိုကျိုမှာ ဘယ်အချိန်လဲ | now at time zone Tokyo
+နယူးယောက်မှာ အခု ဘယ်နှစ်နာရီလဲ | now at time zone New York
+လန်ဒန်အချိန် | now at time zone London, United Kingdom
 ညနေ ၃ နာရီ တိုကျို | December 31, 2026, 15:00 Tokyo
 တိုကျို ညနေ ၃ နာရီ | December 31, 2026, 15:00 Tokyo
-ညနေ ၅ နာရီခွဲ | December 30, 2026, 17:30 Luxembourg
+ညနေ ၅ နာရီခွဲ | 17:30
 မနက်ဖြန် မနက် ၉ နာရီ | December 31, 2026, 9:00 Luxembourg
 ၃ ရက်အကြာ | December 30, 2026 + 3 days
 နောက် ၃ ရက် | December 30, 2026 + 3 days

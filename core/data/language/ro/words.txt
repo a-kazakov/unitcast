@@ -70,6 +70,8 @@ oclock: h, ore, fix
 oclock-before: la ora, ora, la orele, orele, la
 and-half: și jumătate, si jumatate, jumate, jumatate
 past-oclock: min, minute, de minute
+at-zone: în fusul orar
+time-form: ora
 zone-before: ora din, ora de la, ora, ora locală din, ora locală a, la
 zone-after: -
 this: acest, această, aceasta, acesta, asta, ăsta

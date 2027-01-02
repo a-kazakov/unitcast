@@ -4,7 +4,7 @@ wie viele Meter sind 5 Meilen | 5 miles → meters
 20 Dollar in Euro | 20 USD → EUR
 5 Fuß 3 Zoll in cm | 5 feet + 3 inches → centimeters
 morgen um 15 Uhr | December 31, 2026, 15:00 Luxembourg
-15:30 Uhr in Tokio | December 30, 2026, 15:30 Luxembourg → Tokyo
+15:30 Uhr in Tokio | December 30, 2026, 15:30 Luxembourg at time zone Tokyo
 in 3 Tagen | December 30, 2026 + 3 days
 vor 3 Tagen | December 30, 2026 − 3 days
 15. Januar 2026 | January 15, 2026
@@ -22,28 +22,28 @@ zweihundertfünfzig Gramm in Unzen | 250 grams → ounces
 36,6 Grad in Fahrenheit | 36,6 degrees Celsius → degrees Fahrenheit
 3 Tassen in ml | 3 US cups → ml (mL)
 2 Stunden mal 15 €/Stunde | 2 hours × 15 EUR/hour
-Uhrzeit in Tokio | December 30, 2026, 19:00 Luxembourg → Tokyo
+Uhrzeit in Tokio | now at time zone Tokyo
 nächsten Montag | January 4, 2027
 15 Uhr New York | December 30, 2026, 15:00 New York
 zweitausendfünfhundert Euro in Dollar | 2500 EUR → Dollar (USD)
 5 Pfund in Kilo | 5 pounds → kilograms
-wie spät ist es in Tokio | December 30, 2026, 19:00 Luxembourg → Tokyo
+wie spät ist es in Tokio | now at time zone Tokyo
 50 Euro durch 4 | 50 EUR ÷ 4
 180 °C in °F | 180 degrees Celsius → degrees Fahrenheit
-um drei Uhr | December 30, 2026, 3:00 Luxembourg
+um drei Uhr | 3:00
 2 kg * 10 m/s^2 | 2 kilograms × 10 meters/second^2
 Wurzel aus 16 | sqrt(16)
 Sinus von 30 Grad | sin(30 degrees)
 30 ct in Dollar | 30 euro cents → Dollar (USD)
 500 J in kcal | 500 joules → kilocalories
 morgen um halb neun | December 31, 2026, 8:30 Luxembourg
-15.30 Uhr in Tokio | December 30, 2026, 15:30 Luxembourg → Tokyo
+15.30 Uhr in Tokio | December 30, 2026, 15:30 Luxembourg at time zone Tokyo
 1.5 km in m | 1,5 kilometers → meters
 3 mal 200 € | 3 × 200 EUR
 80 € mit 20% Rabatt | 80 EUR − 20% × 80 EUR
 wie viele Tage bis 24. Dezember | December 24, 2027 − December 30, 2026 → days
-15 Uhr in Seattle wie spät in London | December 30, 2026, 15:00 Seattle → London (December 30, 2026, 23:00 London, United Kingdom)
-15 Uhr in Seattle ist wie viel Uhr in London | December 30, 2026, 15:00 Seattle → London (December 30, 2026, 23:00 London, United Kingdom)
+15 Uhr in Seattle wie spät in London | December 30, 2026, 15:00 Seattle at time zone London (December 30, 2026, 23:00 London, United Kingdom)
+15 Uhr in Seattle ist wie viel Uhr in London | December 30, 2026, 15:00 Seattle at time zone London (December 30, 2026, 23:00 London, United Kingdom)
 mit 60 km/h für 240 km | 240 kilometers ÷ 60 kilometers/hour
 2 einhalb Millionen Euro | 2.500.000 EUR
 zweieinhalb Millionen Euro | 2.500.000 EUR

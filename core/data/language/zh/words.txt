@@ -74,6 +74,8 @@ in-unit: 换秒, 換秒, 等于多少秒, 换分钟, 換分鐘, 等于多少分�
 oclock-before: -
 and-half: 半, 个半, 個半
 past-oclock: 分
+at-zone: 所在时区
+time-form: 时间
 zone-before: -
 zone-after: 时间, 時間
 this: 这个, 這個, 本, 这, 這

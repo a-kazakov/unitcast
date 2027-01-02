@@ -71,18 +71,18 @@ o oră și 20 de minute în secunde | 1 hour + 20 minutes → seconds
 jumătate de oră în minute | (1 ÷ 2) hours → minutes
 un sfert de oră în minute | (1 ÷ 4) hours → minutes
 15:00 ora Tokyo | December 31, 2026, 15:00 Tokyo
-ora 15:00 în Tokyo | December 30, 2026, 15:00 Luxembourg → Tokyo
-15:00 ora României în New York | December 30, 2026, 15:00 Bucharest → New York
-cât e ceasul la Tokyo | December 30, 2026, 19:00 Luxembourg → Tokyo
-cât este ceasul în New York | December 30, 2026, 19:00 Luxembourg → New York
-ce oră este la Cluj | December 30, 2026, 19:00 Luxembourg → Cluj-Napoca
-cât e ora la Londra | December 30, 2026, 19:00 Luxembourg → London, United Kingdom
-ora în Chișinău | December 30, 2026, 19:00 Luxembourg → Chisinau
-ora la Paris | December 30, 2026, 19:00 Luxembourg → Paris
+ora 15:00 în Tokyo | December 30, 2026, 15:00 Luxembourg at time zone Tokyo
+15:00 ora României în New York | December 30, 2026, 15:00 Bucharest at time zone New York
+cât e ceasul la Tokyo | now at time zone Tokyo
+cât este ceasul în New York | now at time zone New York
+ce oră este la Cluj | now at time zone Cluj-Napoca
+cât e ora la Londra | now at time zone London, United Kingdom
+ora în Chișinău | now at time zone Chisinau
+ora la Paris | now at time zone Paris
 9 dimineața la Londra | December 30, 2026, 9:00 London, United Kingdom
-ora 9 dimineața în Paris | December 30, 2026, 9:00 Luxembourg → Paris
-3 după-amiaza | December 30, 2026, 15:00 Luxembourg
-ora 3 după-amiaza | December 30, 2026, 15:00 Luxembourg
+ora 9 dimineața în Paris | December 30, 2026, 9:00 Luxembourg at time zone Paris
+3 după-amiaza | 15:00
+ora 3 după-amiaza | 15:00
 8 seara la Viena | December 30, 2026, 20:00 Vienna
 mâine la 15:00 | December 31, 2026, 15:00 Luxembourg
 vineri la ora 20:00 | January 1, 2027, 20:00 Luxembourg
@@ -95,7 +95,7 @@ acum 3 zile | December 30, 2026 − 3 days
 3 zile în urmă | December 30, 2026 − 3 days
 peste o săptămână | December 30, 2026 + 1 week
 acum două săptămâni | December 30, 2026 − 2 weeks
-peste două ore | December 30, 2026, 19:00 Luxembourg + 2 hours
+peste două ore | now + 2 hours
 de la 9:00 la 17:30 | 17:30 − 9:00
 de la 1 ianuarie până la 15 martie | March 15, 2027 − January 1, 2027
 între 1 ianuarie și 15 martie | March 15, 2027 − January 1, 2027
@@ -116,14 +116,14 @@ o treime din 90 | 1 ÷ 3 × 90
 35 lei ora * 8 ore | 35 RON/hour × 8 hours
 5 lei bucata * 12 bucăți | 5 RON/piece × 12 pieces
 100 de km în 2 ore | 100 kilometers ÷ 2 hours
-ora locală în Tokyo | December 30, 2026, 19:00 Luxembourg → Tokyo
-18:00 ora Atenei în Londra | December 30, 2026, 18:00 Athens, Greece → London, United Kingdom
-3 noaptea | December 30, 2026, 3:00 Luxembourg
+ora locală în Tokyo | now at time zone Tokyo
+18:00 ora Atenei în Londra | December 30, 2026, 18:00 Athens, Greece at time zone London, United Kingdom
+3 noaptea | 3:00
 180 cm în picioare și inci | 180 centimeters → feet + inches
 1 USD în RON | 1 USD → RON
 5 euro kilul în lei pe kg | 5 EUR/kilogram → lei/kilogram (RON/kg)
 400 lei metrul pătrat | 400 RON/meter^2
-ora 15:00 | December 30, 2026, 15:00 Luxembourg
+ora 15:00 | 15:00
 vineri ora 20:00 | January 1, 2027, 20:00 Luxembourg
 35 lei pe ora | 35 RON/hour
 câte grame are o livră | 1 pound → grams

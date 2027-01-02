@@ -51,11 +51,16 @@ fn a_shift_can_start_with_a_relative_date() {
             .parsed
             .unwrap()
             .text
-            .ends_with(" − 2 weeks + 3 hours")
+            .ends_with(" − 2 weeks + 12:00 am Pacific + 3 hours")
     );
     let am = engine(&["am"], "en");
     let d = am.answer("ከሁለት ሳምንት በፊት 3 ሰዓት", &r);
-    assert!(d.parsed.unwrap().text.ends_with(" − 2 weeks + 3 hours"));
+    assert!(
+        d.parsed
+            .unwrap()
+            .text
+            .ends_with(" − 2 weeks + 12:00 am Pacific + 3 hours")
+    );
 }
 
 #[test]
@@ -67,7 +72,7 @@ fn a_place_after_an_elapsed_clock_applies_to_the_relative_moment() {
         .parsed
         .unwrap()
         .text;
-    assert!(expected.ends_with(" + (2 days + 15 hours) → Tokyo"));
+    assert!(expected.ends_with(" + (2 days + 15 hours)) at time zone Tokyo"));
     for text in ["in 2 days 15:00 Tokyo", "in 2 days 15:00 Tokyo time"] {
         assert_eq!(e.answer(text, &r).parsed.unwrap().text, expected);
     }
@@ -85,14 +90,11 @@ fn a_place_after_an_elapsed_clock_applies_to_the_relative_moment() {
         a.parsed
             .unwrap()
             .text
-            .ends_with(" + (3 days + 15 hours) → Johannesburg")
+            .ends_with(" + (3 days + 15 hours)) at time zone Johannesburg")
     );
     assert_eq!(
-        e.answer("in 2 days 3 pm in Tokyo", &r)
-            .error
-            .unwrap()
-            .reason,
-        Reason::MissingOperator
+        e.answer("in 2 days 3 pm in Tokyo", &r).answers[0].text,
+        e.answer("in 2 days at 3 pm in Tokyo", &r).answers[0].text,
     );
 }
 
@@ -209,24 +211,32 @@ fn a_clock_question_cannot_make_an_oversized_hour_valid() {
 #[test]
 fn a_clock_or_zone_marker_can_introduce_a_calendar_destination() {
     for (code, query, target) in [
-        ("de", "vor 3 Tagen Uhrzeit in Tokio", "− 3 days → Tokyo"),
+        (
+            "de",
+            "vor 3 Tagen Uhrzeit in Tokio",
+            "− 3 days + 0:00 Pacific) at time zone Tokyo",
+        ),
         (
             "de",
             "in 3 Tagen wie spät ist es in Tokio",
-            "+ 3 days → Tokyo",
+            "+ 3 days + 0:00 Pacific) at time zone Tokyo",
         ),
         (
             "et",
             "nädala pärast kellaaeg Berliinis",
-            "+ 1 week → Berlin",
+            "+ 1 week + 0:00 Pacific) at time zone Berlin",
         ),
         (
             "fr",
             "15 janvier 2026 quelle heure est-il à Tokyo",
-            "2026 → Tokyo",
+            "2026, 0:00 Pacific at time zone Tokyo",
         ),
-        ("et", "15.01.2026 kell New Yorgis", "→ New York"),
-        ("sk", "o týždeň čas v Košiciach", "+ 1 week → Košice"),
+        ("et", "15.01.2026 kell New Yorgis", "at time zone New York"),
+        (
+            "sk",
+            "o týždeň čas v Košiciach",
+            "+ 1 week + 0:00 Pacific) at time zone Košice",
+        ),
     ] {
         let response = engine(&[code], "en").answer(query, &request(code));
         let parsed = response.parsed.unwrap().text;
@@ -324,7 +334,7 @@ fn a_connector_between_two_zones_is_not_a_weekday_abbreviation() {
     for active in [["fi", "en"], ["en", "fi"]] {
         let e = engine(&active, "en");
         let answer = e.answer(text, &request("en"));
-        assert!(answer.parsed.unwrap().text.ends_with("→ London"));
+        assert!(answer.parsed.unwrap().text.ends_with("at time zone London"));
         assert!(answer.menus.is_empty(), "{active:?} {:?}", answer.menus);
         assert_eq!(answer.readings.len(), 1, "{active:?} {:?}", answer.readings);
     }

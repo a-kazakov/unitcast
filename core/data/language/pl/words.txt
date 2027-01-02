@@ -83,6 +83,8 @@ half-past 8: wpół do dziewiątej, o wpół do dziewiątej, pół do dziewiąte
 half-past 9: wpół do dziesiątej, o wpół do dziesiątej, pół do dziesiątej
 half-past 10: wpół do jedenastej, o wpół do jedenastej, pół do jedenastej
 half-past 11: wpół do dwunastej, o wpół do dwunastej, pół do dwunastej
+at-zone: w strefie czasowej
+time-form: czas
 zone-before: czasu, czas
 zone-after: czasu
 weekday 1: poniedziałku, poniedziałkiem

@@ -34,10 +34,10 @@
 மணிக்கு 500 ரூபாய் * 90 நிமிடம் | 500 INR/hour × 90 minutes
 மாலை 3 மணி டோக்கியோ | December 31, 2026, 3:00 pm Tokyo
 டோக்கியோ நேரம் மாலை 3 மணி | December 31, 2026, 3:00 pm Tokyo
-டோக்கியோவில் இப்போது மணி என்ன | December 30, 2026, 7:00 pm Luxembourg → Tokyo
-நியூயார்க்கில் நேரம் என்ன | December 30, 2026, 7:00 pm Luxembourg → New York
-லண்டனில் மணி என்ன | December 30, 2026, 7:00 pm Luxembourg → London, United Kingdom
-சென்னை நேரம் | December 30, 2026, 7:00 pm Luxembourg → Chennai
+டோக்கியோவில் இப்போது மணி என்ன | now at time zone Tokyo
+நியூயார்க்கில் நேரம் என்ன | now at time zone New York
+லண்டனில் மணி என்ன | now at time zone London, United Kingdom
+சென்னை நேரம் | now at time zone Chennai
 நாளை காலை 9 மணிக்கு | December 31, 2026, 9:00 am Luxembourg
 15 ஜனவரி 2026 | January 15, 2026
 ஜனவரி 15, 2026 | January 15, 2026
@@ -57,13 +57,13 @@
 100 குதிரைத்திறன் கிலோவாட்டில் | 100 horsepower → kilowatts
 மணிக்கு 60 கிமீ வேகத்தில் 3 மணி நேரம் | 60 kilometers/hour × 3 hours
 ஒரு லட்சத்து இருபதாயிரம் ரூபாய் டாலரில் | 120,000 INR → USD
-மாலை 5:30 மணிக்கு | December 30, 2026, 5:30 pm Luxembourg
+மாலை 5:30 மணிக்கு | 5:30 pm
 80 ரூபாய் ஒரு கிலோ | 80 INR/kilogram
-துபாயில் நேரம் என்ன | December 30, 2026, 7:00 pm Luxembourg → Dubai
+துபாயில் நேரம் என்ன | now at time zone Dubai
 இன்று முதல் மார்ச் 1 வரை | March 1, 2027 − December 30, 2026
 மணிக்கு 500 ரூபாய் வீதம் 8 மணி நேரம் | 500 INR/hour × 8 hours
 நாளை இரவு 9 மணி | December 31, 2026, 9:00 pm Luxembourg
-சியாட்டில் மாலை 3 மணி லண்டன் மணி என்ன | December 30, 2026, 3:00 pm Seattle → London, United Kingdom
+சியாட்டில் மாலை 3 மணி லண்டன் மணி என்ன | December 30, 2026, 3:00 pm Seattle at time zone London, United Kingdom
 மணிக்கு 60 கிமீ வேகத்தில் 240 கிமீ | 240 kilometers ÷ 60 kilometers/hour
 இரண்டரை லட்சம் ரூபாய் | 250,000 INR
 காலை 9 மணி முதல் மாலை 5 மணி வரை | 5:00 pm − 9:00 am

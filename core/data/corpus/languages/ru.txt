@@ -5,7 +5,7 @@
 завтра в 15:00 по Токио | December 31, 2026, 15:00 Tokyo
 60 км в час | 60 kilometers/hour
 60 км/ч в м/с | 60 kilometers/hour → meters/second
-время в Аккре | December 30, 2026, 19:00 Luxembourg → Accra
+время в Аккре | now at time zone Accra
 5 футов 3 дюйма в см | 5 feet + 3 inches → centimeters
 20% от 500 | 20% × 500
 500 минус 20% | 500 − 20% × 500
@@ -32,8 +32,8 @@
 100 км в 2 часа | 100 kilometers ÷ 2 hours
 sin(30 градусов) | sin(30 degrees)
 через неделю | December 30, 2026 + 1 week
-через час | December 30, 2026, 19:00 Luxembourg + 1 hour
-час назад | December 30, 2026, 19:00 Luxembourg − 1 hour
+через час | now + 1 hour
+час назад | now − 1 hour
 полчаса в минутах | 0,5 hours → minutes
 двести пятьдесят грамм в унциях | 250 grams → ounces
 2 миллиона 500 тысяч рублей в долларах | 2 500 000 RUB → USD
@@ -44,9 +44,9 @@ sin(30 градусов) | sin(30 degrees)
 15 соток в кв м | 15 square decameters → meters^2
 120 мм рт ст в кПа | 120 millimeters-mercury → kilopascals
 2 года и 3 месяца в днях | 2 × 365 days + 3 × 30 days → days
-в три часа дня | December 30, 2026, 15:00 Luxembourg
-3 часа дня | December 30, 2026, 15:00 Luxembourg
-в 3 часа | December 30, 2026, 3:00 Luxembourg
+в три часа дня | 15:00
+3 часа дня | 15:00
+в 3 часа | 3:00
 100 разделить на 4 | 100 ÷ 4
 4 на 5 м | 4 meters × 5 meters
 100 рублей в час за полчаса | 100 RUB/hour × 0,5 hours
@@ -55,7 +55,7 @@ sin(30 градусов) | sin(30 degrees)
 1000 рублей на 5 человек | 1000 RUB ÷ 5 people
 350 ккал на 100 г | 350 kilocalories ÷ 100 grams
 2 кг * 10 м/с^2 | 2 kilograms × 10 meters/second^2
-время в Кении | December 30, 2026, 19:00 Luxembourg → Nairobi
+время в Кении | now at time zone Nairobi
 100 руб за 100 г в руб/кг | 100 RUB ÷ 100 grams → RUB/kilogram
 1000 рублей на 5 человек в долларах | 1000 RUB ÷ 5 people → USD/person
 100 руб в час в руб/мин | 100 RUB/hour → RUB/minute
@@ -83,23 +83,23 @@ sin(30 град) | sin(30 degrees)
 500 Р в долларах | 500 RUB → USD
 36,6 градусов в фаренгейтах | 36,6 degrees Celsius → degrees Fahrenheit
 100 по Фаренгейту в цельсиях | 100 degrees Fahrenheit → degrees Celsius
-15:00 Сиэтл в Лондоне | December 30, 2026, 15:00 Seattle → London, United Kingdom
-15:00 в Петербурге | December 30, 2026, 15:00 Luxembourg → St. Petersburg, Russia
-18:00 по Брюсселю в Сиэтле | December 30, 2026, 18:00 Brussels → Seattle
-время в Буэнос-Айресе | December 30, 2026, 19:00 Luxembourg → Buenos Aires
+15:00 Сиэтл в Лондоне | December 30, 2026, 15:00 Seattle at time zone London, United Kingdom
+15:00 в Петербурге | December 30, 2026, 15:00 Luxembourg at time zone St. Petersburg, Russia
+18:00 по Брюсселю в Сиэтле | December 30, 2026, 18:00 Brussels at time zone Seattle
+время в Буэнос-Айресе | now at time zone Buenos Aires
 корень из 16 | sqrt(16)
 кубический корень из 27 | cbrt(27)
 синус 30 градусов | sin(30 degrees)
 4 часа за 30 евро в час в долларах | 4 hours × 30 EUR/hour → USD
 5 кг за 500 долларов в кг в евро | 5 kilograms × 500 USD/kilogram → EUR
-время в Окленде | December 30, 2026, 19:00 Luxembourg → Auckland
-половина третьего | December 30, 2026, 2:30 Luxembourg
+время в Окленде | now at time zone Auckland
+половина третьего | 2:30
 завтра в 15.30 | December 31, 2026, 15:30 Luxembourg
-11 ночи | December 30, 2026, 23:00 Luxembourg
+11 ночи | 23:00
 сколько дней до 10 августа | August 10, 2027 − December 30, 2026 → days
 80 € со скидкой 20% | 80 EUR − 20% × 80 EUR
-15:00 в Сиэтле сколько в Лондоне | December 30, 2026, 15:00 Seattle → London, United Kingdom
-3 часа дня в Сиэтле это сколько в Лондоне | December 30, 2026, 15:00 Seattle → London, United Kingdom
+15:00 в Сиэтле сколько в Лондоне | December 30, 2026, 15:00 Seattle at time zone London, United Kingdom
+3 часа дня в Сиэтле это сколько в Лондоне | December 30, 2026, 15:00 Seattle at time zone London, United Kingdom
 3 pm по Токио | December 31, 2026, 15:00 Tokyo
 2 с половиной миллиона евро | ((2 + 1 ÷ 2) × 1 000 000) EUR
 полтора миллиона долларов | 1 500 000 USD

@@ -17,7 +17,7 @@ from sources import data
 # Only the small grammar used by generate.soup. A duration printed as a
 # multiple of days must retain its count, including both sides of a fraction.
 START = datetime(2026, 12, 30, 5, 36, tzinfo=timezone.utc)
-NOW = "December 29, 2026, 9:36 pm Pacific"
+NOW = "now"
 TERMS = {
     "2": "2",
     "1/3": "1 3",

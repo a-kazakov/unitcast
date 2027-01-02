@@ -37,15 +37,15 @@
 ಲೀಟರ್‌ಗೆ 102 ರೂಪಾಯಿ * 35 ಲೀಟರ್ | 102 INR/liter × 35 liters
 ಗಂಟೆಗೆ 500 ರೂಪಾಯಿ * 90 ನಿಮಿಷ | 500 INR/hour × 90 minutes
 ಸಂಜೆ 5 ಗಂಟೆ ಟೋಕಿಯೋ | December 31, 2026, 5:00 pm Tokyo
-ಟೋಕಿಯೋದಲ್ಲಿ ಈಗ ಸಮಯ ಎಷ್ಟು | December 30, 2026, 7:00 pm Luxembourg → Tokyo
-ಲಂಡನ್‌ನಲ್ಲಿ ಗಂಟೆ ಎಷ್ಟು | December 30, 2026, 7:00 pm Luxembourg → London, United Kingdom
-ನ್ಯೂಯಾರ್ಕ್ ನಲ್ಲಿ ಸಮಯ ಎಷ್ಟು | December 30, 2026, 7:00 pm Luxembourg → New York
-ಬೆಂಗಳೂರಿನಲ್ಲಿ ಸಮಯ | December 30, 2026, 7:00 pm Luxembourg → Bengaluru
+ಟೋಕಿಯೋದಲ್ಲಿ ಈಗ ಸಮಯ ಎಷ್ಟು | now at time zone Tokyo
+ಲಂಡನ್‌ನಲ್ಲಿ ಗಂಟೆ ಎಷ್ಟು | now at time zone London, United Kingdom
+ನ್ಯೂಯಾರ್ಕ್ ನಲ್ಲಿ ಸಮಯ ಎಷ್ಟು | now at time zone New York
+ಬೆಂಗಳೂರಿನಲ್ಲಿ ಸಮಯ | now at time zone Bengaluru
 ನಾಳೆ ಬೆಳಿಗ್ಗೆ 9 ಗಂಟೆಗೆ | December 31, 2026, 9:00 am Luxembourg
 15 ಆಗಸ್ಟ್ 2027 | August 15, 2027
 3 ದಿನಗಳ ನಂತರ | December 30, 2026 + 3 days
 3 ದಿನದ ಹಿಂದೆ | December 30, 2026 − 3 days
-2 ಗಂಟೆಯ ನಂತರ | December 30, 2026, 7:00 pm Luxembourg + 2 hours
+2 ಗಂಟೆಯ ನಂತರ | now + 2 hours
 ಮುಂದಿನ ಸೋಮವಾರ | January 4, 2027
 ಜನವರಿ 1ರಿಂದ ಮಾರ್ಚ್ 15ರವರೆಗೆ | March 15, 2027 − January 1, 2027
 144ರ ವರ್ಗಮೂಲ | sqrt(144)

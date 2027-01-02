@@ -70,6 +70,8 @@ oclock: часот, ч., ч, час, часа
 oclock-before: во
 and-half: и пол, и половина
 past-oclock: мин., мин, минути, минута
+at-zone: во временска зона
+time-form: време
 zone-before: по, часот во
 zone-after: време, часово време
 this: овој, оваа, ова

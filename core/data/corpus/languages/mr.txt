@@ -20,9 +20,9 @@
 60 किमी प्रति तास | 60 kilometers/hour
 100 रुपये प्रति किलो * 3 किलो | 100 INR/kilogram × 3 kilograms
 संध्याकाळी 5 वाजता टोकियो | December 31, 2026, 5:00 pm Tokyo
-न्यूयॉर्कमध्ये आता किती वाजले आहेत | December 30, 2026, 7:00 pm Luxembourg → New York
-पुण्यात किती वाजले | December 30, 2026, 7:00 pm Luxembourg → Pune
-लंडनची वेळ | December 30, 2026, 7:00 pm Luxembourg → London, United Kingdom
+न्यूयॉर्कमध्ये आता किती वाजले आहेत | now at time zone New York
+पुण्यात किती वाजले | now at time zone Pune
+लंडनची वेळ | now at time zone London, United Kingdom
 उद्या सकाळी 9 वाजता | December 31, 2026, 9:00 am Luxembourg
 15 ऑगस्ट 2027 | August 15, 2027
 3 दिवसांनंतर | December 30, 2026 + 3 days
@@ -38,9 +38,9 @@
 पाव किलो | (1 ÷ 4) kilograms
 2 तासांमध्ये किती मिनिटे | 2 hours → minutes
 3 दिवसांनी | December 30, 2026 + 3 days
-रात्री 9 वाजता | December 30, 2026, 9:00 pm Luxembourg
+रात्री 9 वाजता | 9:00 pm
 उद्या सकाळी 8 वाजता | December 31, 2026, 8:00 am Luxembourg
-सिएटल दुपारी 3 वाजता लंडन किती वाजले | December 30, 2026, 3:00 pm Seattle → London, United Kingdom
+सिएटल दुपारी 3 वाजता लंडन किती वाजले | December 30, 2026, 3:00 pm Seattle at time zone London, United Kingdom
 60 किमी/तास वेगाने 240 किमी | 240 kilometers ÷ 60 kilometers/hour
 अडीच लाख रुपये | 250,000 INR
 सकाळी 9 ते संध्याकाळी 5 | 5:00 pm − 9:00 am

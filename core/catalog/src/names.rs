@@ -456,6 +456,14 @@ impl PrintedWords for Language {
             .and_then(|e| e.phrases().next())
             .unwrap_or("")
     }
+    fn temporal(&self) -> unitcast_parser::TemporalWords<'_> {
+        unitcast_parser::TemporalWords {
+            now: self.phrase("now", ""),
+            at_zone: self.phrase("at-zone", ""),
+            date: self.phrase("today", ""),
+            time: self.phrase("time-form", ""),
+        }
+    }
     fn timestamp(&self) -> &str {
         self.phrase("unix", "")
     }

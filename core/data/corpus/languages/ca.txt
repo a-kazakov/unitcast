@@ -38,10 +38,10 @@ cent vint-i-cinc quilòmetres en milles | 125 kilometers → miles
 mitja hora en segons | (1 ÷ 2) hours → seconds
 tres quarts d'hora en minuts | (3 ÷ 4) hours → minutes
 15:00 hora de Tòquio | December 31, 2026, 15:00 Tokyo
-quina hora és a Tòquio | December 30, 2026, 19:00 Luxembourg → Tokyo
-quina hora és a Nova York | December 30, 2026, 19:00 Luxembourg → New York
-les 9 del matí a Londres | December 30, 2026, 9:00 Luxembourg → London, United Kingdom
-a les tres de la tarda | December 30, 2026, 15:00 Luxembourg
+quina hora és a Tòquio | now at time zone Tokyo
+quina hora és a Nova York | now at time zone New York
+les 9 del matí a Londres | December 30, 2026, 9:00 Luxembourg at time zone London, United Kingdom
+a les tres de la tarda | 15:00
 demà a les 15:00 | December 31, 2026, 15:00 Luxembourg
 15 de gener de 2026 | January 15, 2026
 1 d'abril de 2026 | April 1, 2026

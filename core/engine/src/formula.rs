@@ -19,8 +19,8 @@ use unitcast_catalog::{Language, language_codes};
 use unitcast_evaluator::{Evaluator, factors};
 use unitcast_number::{One, integer};
 use unitcast_parser::{
-    Expr, Fraction, NamedZone, Node, Operator, PrintedWords, Query, Span, Target, TokenKind,
-    UnitFactor, UnitPlace, is_letter,
+    Expr, Fraction, Node, Operator, PrintedWords, Query, Span, Target, TokenKind, UnitFactor,
+    UnitPlace, is_letter,
 };
 
 /// A unit that people use every day.
@@ -402,7 +402,7 @@ struct Collector<'a> {
 
 impl Collector<'_> {
     fn add(&self, nodes: [&Node; 3], is_negative: bool, stated: &mut Vec<Stated>) {
-        let [node, later, away] = nodes;
+        let [node, ..] = nodes;
         let number = self.reader.number(node, self.text);
         if let Some(number) = number.or_else(|| self.reader.number_around_unit(node, self.text)) {
             let number = if is_negative { number.neg() } else { number };
@@ -411,25 +411,30 @@ impl Collector<'_> {
         }
         match &node.kind {
             Expr::Date(date) => self.add_date(nodes, *date, &self.home(), stated),
-            Expr::Time(time, _) => {
-                stated.push(self.fact(Fact::Time(*time), node));
+            Expr::Time(time) => stated.push(self.fact(Fact::Time(*time), node)),
+            Expr::SourceZone(..) | Expr::AtZone(..) => {
+                self.add_parts(nodes, is_negative, stated);
                 self.add_offset(nodes, stated);
             }
             Expr::Moment(at, zone) => {
                 self.add_offset(nodes, stated);
-                // The present time is not something anyone has written.
-                let is_now = moment(later).is_some_and(|(later, _)| later.time() != at.time());
-                if !is_now {
+                // An enclosing expression may have supplied either field.
+                let own = self.reader.readings(self.source(node));
+                let written = own.as_ref().map(|r| {
+                    let [here, ..] = &r.trees;
+                    &here.kind
+                });
+                if !matches!(written, Some(Expr::Date(_))) {
                     stated.push(self.fact(Fact::Time(at.time()), node));
                 }
-                // The end of a range may be on the next day, and only its own words say if that is written.
-                let is_open = has_open_day([node, later, away], self.queries)
-                    || self.reader.readings(self.source(node)).is_some_and(|own| {
-                        let [here, later, away] = &own.trees;
+                let open = matches!(written, Some(Expr::Time(_)))
+                    || has_open_day(nodes, self.queries)
+                    || own.is_some_and(|r| {
+                        let [here, later, away] = &r.trees;
                         moment(here).is_some_and(|(own, _)| own.time() == at.time())
-                            && has_open_day([here, later, away], &own.queries)
+                            && has_open_day([here, later, away], &r.queries)
                     });
-                if !is_now && !is_open {
+                if !open {
                     self.add_date(nodes, at.date(), &zone.id, stated);
                 }
             }
@@ -446,11 +451,12 @@ impl Collector<'_> {
                     Target::Units(list) => list
                         .iter()
                         .for_each(|units| self.add_counts(node, units, stated)),
-                    Target::Zone(_) => self.add_offset(nodes, stated),
                     Target::NumberBase(base) => {
                         stated.push(self.fact(Fact::Number(integer(i64::from(*base))), node));
                     }
-                    Target::Percent
+                    Target::Date
+                    | Target::Time
+                    | Target::Percent
                     | Target::Rational(_)
                     | Target::Roman(_)
                     | Target::Timestamp => {}
@@ -499,7 +505,7 @@ impl Collector<'_> {
 
     /// The zone of the user is in many answers, but it is not written. It is different if the user is elsewhere.
     fn add_offset(&self, [node, _, away]: [&Node; 3], stated: &mut Vec<Stated>) {
-        if let (Some(zone), Some(away)) = (zone_of(node), zone_of(away))
+        if let (Some(zone), Some(away)) = (node.date_zone(), away.date_zone())
             && zone.id == away.id
             && let Some(offset) = self.reader.offset(&zone.id)
         {
@@ -535,15 +541,6 @@ impl Collector<'_> {
 
     fn home(&self) -> String {
         self.reader.query.zone.clone()
-    }
-}
-
-/// The zone of a time, or the one that it is converted to.
-fn zone_of(node: &Node) -> Option<&NamedZone> {
-    match &node.kind {
-        Expr::Moment(_, zone) | Expr::Time(_, Some(zone)) => Some(zone),
-        Expr::Convert(_, Target::Zone(zone), _) => Some(zone),
-        _ => None,
     }
 }
 

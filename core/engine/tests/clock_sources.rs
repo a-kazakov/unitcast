@@ -57,7 +57,8 @@ fn successive_destinations_apply_to_the_same_instant() {
     for query in ["now in London in Tokyo", "London now Tokyo now"] {
         let line = en.answer(query, &request("en")).parsed.unwrap();
         assert!(
-            line.text.ends_with(" → London, United Kingdom → Tokyo"),
+            line.text
+                .ends_with(" at time zone London, United Kingdom at time zone Tokyo"),
             "{line:?}"
         );
     }
@@ -171,11 +172,15 @@ fn two_places_can_follow_a_clock_even_with_an_explicit_zone_prefix() {
     let r = request("sw");
     let text = "10:00 kwenda saa za Tokyo sasa ni saa ngapi London";
     let parsed = e.answer(text, &r).parsed.unwrap();
-    assert!(parsed.text.ends_with("Tokyo → London"), "{}", parsed.text);
+    assert!(
+        parsed.text.ends_with("Tokyo at time zone London"),
+        "{}",
+        parsed.text
+    );
     assert_eq!(parsed.segments[0].source.text(text), Some("10:00"));
     assert_eq!(parsed.segments[1].source.text(text), Some("London"));
     let simple = e.answer("10:00 kwenda saa za Tokyo", &r);
-    assert!(simple.parsed.unwrap().text.ends_with("→ Tokyo"));
+    assert!(simple.parsed.unwrap().text.ends_with("at time zone Tokyo"));
 }
 
 #[test]

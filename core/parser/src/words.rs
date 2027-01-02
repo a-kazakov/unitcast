@@ -118,7 +118,7 @@ impl Parser {
         }
         limit
     }
-    fn has_sense(&self, name: &str, accepts: impl Fn(&Sense) -> bool) -> bool {
+    pub(super) fn has_sense(&self, name: &str, accepts: impl Fn(&Sense) -> bool) -> bool {
         self.words
             .get(name)
             .is_some_and(|words| words.iter().any(|w| accepts(&w.sense)))
@@ -944,6 +944,21 @@ impl Parser {
                         }
                         if n > 1 {
                             let next = rest.get(n);
+                            // Prefer two complete phrases to a longer first
+                            // phrase that would strand its neighbour.
+                            let boundary = n.saturating_sub(1);
+                            let tail = rest.get(boundary..).unwrap_or_default();
+                            if next.is_some_and(|t| {
+                                t.kind == TokenKind::Word && !self.known(&folded_key(&t.text))
+                            }) && group
+                                .get(..boundary)
+                                .is_some_and(|p| self.known(&folded_key(&key(p))))
+                                && (2..=self.phrase_limit(tail, false))
+                                    .filter_map(|i| tail.get(..i))
+                                    .any(|p| self.known(&folded_key(&key(p))))
+                            {
+                                continue;
+                            }
                             if self.crosses_join(group, next, &folded, &phrases)
                                 || self.separates_words(&phrases, group, next, &folded, numbered)
                             {

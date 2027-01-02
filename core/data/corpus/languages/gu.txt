@@ -20,9 +20,9 @@
 60 કિમી પ્રતિ કલાક | 60 kilometers/hour
 100 રૂપિયા પ્રતિ કિલો * 3 કિલો | 100 INR/kilogram × 3 kilograms
 સાંજે 5 વાગ્યે ટોક્યો | December 31, 2026, 5:00 pm Tokyo
-ન્યૂયોર્કમાં અત્યારે કેટલા વાગ્યા છે | December 30, 2026, 7:00 pm Luxembourg → New York
-અત્યારે લંડનમાં કેટલા વાગ્યા | December 30, 2026, 7:00 pm Luxembourg → London, United Kingdom
-દુબઈનો સમય | December 30, 2026, 7:00 pm Luxembourg → Dubai
+ન્યૂયોર્કમાં અત્યારે કેટલા વાગ્યા છે | now at time zone New York
+અત્યારે લંડનમાં કેટલા વાગ્યા | now at time zone London, United Kingdom
+દુબઈનો સમય | now at time zone Dubai
 આવતીકાલે સવારે 9 વાગ્યે | December 31, 2026, 9:00 am Luxembourg
 26 જાન્યુઆરી 2027 | January 26, 2027
 3 દિવસ પછી | December 30, 2026 + 3 days
@@ -35,8 +35,8 @@
 સાડા ત્રણ કલાક મિનિટમાં | 3.5 hours → minutes
 બે લાખ પચાસ હજાર રૂપિયા | 250,000 INR
 1 જાન્યુઆરીથી 1 માર્ચ સુધી | March 1, 2027 − January 1, 2027
-રાત્રે 11 વાગ્યે | December 30, 2026, 11:00 pm Luxembourg
-સિએટલ બપોરે 3 વાગ્યે લંડન કેટલા વાગ્યા | December 30, 2026, 3:00 pm Seattle → London, United Kingdom
+રાત્રે 11 વાગ્યે | 11:00 pm
+સિએટલ બપોરે 3 વાગ્યે લંડન કેટલા વાગ્યા | December 30, 2026, 3:00 pm Seattle at time zone London, United Kingdom
 60 કિમી/કલાકની ઝડપે 240 કિમી | 240 kilometers ÷ 60 kilometers/hour
 અઢી લાખ રૂપિયા | 250,000 INR
 સવારે 9 થી સાંજે 5 | 5:00 pm − 9:00 am

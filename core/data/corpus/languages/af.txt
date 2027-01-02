@@ -42,12 +42,12 @@ twee en 'n half uur in minute | 2,5 hours → minutes
 'n halfuur in sekondes | 0,5 hours → seconds
 1 uur 30 min in minute | 1 hour + 30 minutes → minutes
 15:00 Tokio-tyd | December 31, 2026, 15:00 Tokyo
-hoe laat is dit in Tokio | December 30, 2026, 19:00 Luxembourg → Tokyo
-hoe laat is dit in New York | December 30, 2026, 19:00 Luxembourg → New York
-tyd in Londen | December 30, 2026, 19:00 Luxembourg → London, United Kingdom
-15:00 Suid-Afrikaanse tyd in Londen | December 30, 2026, 15:00 Johannesburg → London, United Kingdom
-9 uur soggens in Londen | December 30, 2026, 9:00 Luxembourg → London, United Kingdom
-3 uur smiddags | December 30, 2026, 15:00 Luxembourg
+hoe laat is dit in Tokio | now at time zone Tokyo
+hoe laat is dit in New York | now at time zone New York
+tyd in Londen | now at time zone London, United Kingdom
+15:00 Suid-Afrikaanse tyd in Londen | December 30, 2026, 15:00 Johannesburg at time zone London, United Kingdom
+9 uur soggens in Londen | December 30, 2026, 9:00 Luxembourg at time zone London, United Kingdom
+3 uur smiddags | 15:00
 môre om 15:00 | December 31, 2026, 15:00 Luxembourg
 môre om 8 uur | December 31, 2026, 8:00 Luxembourg
 volgende Maandag | January 4, 2027

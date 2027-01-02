@@ -84,6 +84,8 @@ month 4: avrigl, d'avrigl
 month 8: avust, d'avust
 month 9: da settembre, settembre
 month 10: october, d'october
+at-zone: en il fus orar
+time-form: ura
 zone-before: ura da, uras da, temp da, ura locala da, tenor ura da, a, en, da
 zone-after: -
 this: quest, questa, quests, questas
