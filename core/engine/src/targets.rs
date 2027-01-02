@@ -102,7 +102,10 @@ impl Session<'_> {
             })
             .chain(choices.iter().cloned())
             .collect();
-        let parsed = self.analysis.with_choices(selected).ok()?;
+        let parsed = self
+            .analysis
+            .with_matching_choices(selected, |tree| self.eval.evaluate(tree).is_ok())
+            .ok()?;
         let Expr::Convert(other, _, _) = &parsed.tree.kind else {
             return None;
         };
@@ -160,6 +163,9 @@ impl Session<'_> {
         };
         let mut all = Vec::<Alternative>::new();
         for choices in combinations {
+            if self.q.is_cancelled() {
+                break;
+            }
             let Some(tree) = self.meaning(&choices) else {
                 continue;
             };

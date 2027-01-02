@@ -5,7 +5,7 @@ use crate::{
     preferences::{code, usual},
     session::Session,
 };
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 use unitcast_evaluator::units_on_calendar;
 use unitcast_number::{One, finite_decimal};
 use unitcast_parser::{AmbiguousWord, ParsedLine, PrintedWords, Reading, ReadingChoice, UnitPlace};
@@ -63,6 +63,7 @@ impl Session<'_> {
         reading: &Reading,
         displayed: Option<&ParsedLine>,
         names: &[&AmbiguousWord],
+        lines: &mut BTreeMap<*const unitcast_parser::Node, Option<ParsedLine>>,
     ) -> Option<ParsedLine> {
         if *reading == w.selected {
             return Some(
@@ -71,18 +72,33 @@ impl Session<'_> {
                     .unwrap_or_else(|| self.line(&self.parsed.tree)),
             );
         }
+        let formula = |tree: &unitcast_parser::Node| {
+            self.eval.evaluate(tree).ok()?;
+            Some(
+                names
+                    .iter()
+                    .fold(self.line(tree), |line, w| self.rename(&line, w)),
+            )
+        };
+        if let Some(tree) = self.parsed.alternative(w.span, reading) {
+            // A consistent reading of repeated words shares a single tree.
+            return lines
+                .entry(std::ptr::from_ref(tree))
+                .or_insert_with(|| formula(tree))
+                .clone();
+        }
         let mut choices = self.q.choices.clone();
         choices.retain(|c| c.span != w.span);
         choices.push(ReadingChoice {
             span: w.span,
             reading: reading.clone(),
         });
-        let tree = self.analysis.with_choices(choices).ok()?.tree;
-        self.eval.evaluate(&tree).ok()?;
-        Some(
-            names
-                .iter()
-                .fold(self.line(&tree), |line, w| self.rename(&line, w)),
+        formula(
+            &self
+                .analysis
+                .with_matching_choices(choices, |tree| self.eval.evaluate(tree).is_ok())
+                .ok()?
+                .tree,
         )
     }
 
@@ -90,12 +106,14 @@ impl Session<'_> {
         if self.source.is_empty() {
             return vec![];
         }
+        let mut lines = BTreeMap::new();
         let on_calendar = units_on_calendar(&self.parsed.tree)
             .into_iter()
             .map(|u| u.span)
             .collect::<BTreeSet<_>>();
         self.source
             .iter()
+            .take_while(|_| !self.q.is_cancelled())
             .filter_map(|word| {
                 let span = word.span;
                 let calendar = on_calendar.contains(&span);
@@ -106,6 +124,9 @@ impl Session<'_> {
                 let mut pieces = BTreeSet::new();
                 let mut clear = true;
                 for reading in &word.options {
+                    if self.q.is_cancelled() {
+                        return None;
+                    }
                     if calendar {
                         let key = self.usual(reading);
                         if (*reading != word.selected && key == self.usual(&word.selected))
@@ -116,7 +137,8 @@ impl Session<'_> {
                     }
                     let mut name = self.name(reading, calendar);
                     if formulas {
-                        let Some(line) = self.formula(word, reading, displayed, names) else {
+                        let Some(line) = self.formula(word, reading, displayed, names, &mut lines)
+                        else {
                             continue;
                         };
                         if matches!(reading, Reading::Word(_)) {

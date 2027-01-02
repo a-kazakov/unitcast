@@ -60,11 +60,7 @@ struct ZoneUse {
 impl ZoneUse {
     // A cancelled parse can leave an incomplete set of versions or buttons.
     fn reusable(&self, q: &Query) -> bool {
-        !self.read.load(Ordering::Relaxed)
-            && !q
-                .cancelled
-                .as_ref()
-                .is_some_and(|c| c.load(Ordering::Relaxed))
+        !self.read.load(Ordering::Relaxed) && !q.is_cancelled()
     }
 }
 
@@ -168,6 +164,9 @@ impl Engine {
         }
         let (mut q, zones) = without_choices(query);
         for (id, word) in &self.words.shared {
+            if q.is_cancelled() {
+                return;
+            }
             q.text = format!("1 {word}");
             let Ok(parsed) = self.parser.parse(&q) else {
                 continue;
@@ -317,6 +316,7 @@ impl Engine {
             })
         });
         keys.chain(extra)
+            .take_while(|_| !q.is_cancelled())
             .filter(|key| seen.insert(key.clone()))
             .filter_map(|key| {
                 let unit = self.catalog.expression(&key)?;
@@ -355,6 +355,7 @@ impl Engine {
         let words = self
             .starters(q, p)
             .into_iter()
+            .take_while(|_| !q.is_cancelled())
             .filter_map(|key| self.after_number(&key, &mut edited))
             .take(ROW_SIZE)
             .collect::<Vec<_>>();

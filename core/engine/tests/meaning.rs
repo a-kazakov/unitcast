@@ -184,7 +184,7 @@ fn corpus_meanings_readings_and_printed_trees() {
             assert_eq!(reason, Some("syntax"));
             continue;
         }
-        if matches!(expected, Some("undefined" | "out_of_domain")) {
+        if matches!(expected, Some("undefined" | "out_of_domain" | "too_large")) {
             deferred += 1;
         } else if expected != reason {
             failures.push(format!("{q}: {reason:?} vs {expected:?}"));
@@ -230,7 +230,7 @@ fn corpus_meanings_readings_and_printed_trees() {
         failures.iter().take(18).collect::<Vec<_>>()
     );
     assert!(stated >= 29);
-    assert_eq!((printed, deferred), (3253, 50));
+    assert_eq!((printed, deferred), (3263, 51));
 }
 
 #[path = "support/stream.rs"]

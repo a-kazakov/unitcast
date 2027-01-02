@@ -84,7 +84,7 @@ fn every_row_and_every_dispute() {
         failures.len(),
         failures.iter().take(20).collect::<Vec<_>>()
     );
-    assert_eq!((ids.len(), disputed), (3905, 1));
+    assert_eq!((ids.len(), disputed), (3914, 1));
     assert!(stated > 50);
 }
 
@@ -93,7 +93,7 @@ fn parsed_lines_keep_their_meaning_with_either_clock() {
     let rows = rows().collect::<Vec<_>>();
     for hour24 in [false, true] {
         let checked = batches::run(&rows, 24, |batch| lines_keep_their_meaning(batch, hour24));
-        assert_eq!(checked.iter().sum::<usize>(), 3253);
+        assert_eq!(checked.iter().sum::<usize>(), 3263);
     }
 }
 

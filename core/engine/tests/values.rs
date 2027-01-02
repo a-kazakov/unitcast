@@ -87,6 +87,7 @@ impl<'a> World<'a> {
 
     fn expected(&self, row: &Row) -> Value {
         match row.get("error").map(String::as_str) {
+            Some("too_large") => return Value::Error(Reason::TooLarge),
             Some("undefined") => return Value::Error(Reason::Undefined),
             Some("out_of_domain") => return Value::Error(Reason::OutOfDomain),
             Some(_) => return Value::Unknown,
@@ -200,7 +201,7 @@ fn values_and_printed_lines_preserve_dimensions_instants_and_errors() {
             }
         }
     }
-    assert_eq!(count, 3905);
+    assert_eq!(count, 3914);
     assert!(
         problems.is_empty(),
         "{} failed: {:#?}",
@@ -317,6 +318,7 @@ fn angle_counts_and_ratios_convert_like_numbers() {
     let engine = engine(&["en"], "en");
     let request = request("en");
     for (query, expected) in [
+        ("1 m in %", "100,000,000%"),
         ("180 degrees in %", "314.1592654%"),
         ("(45 degrees to degrees) in %", "4,500%"),
         ("acos(-1)/degree / (45 deg to deg+m+s) + 1", "5"),
@@ -330,7 +332,7 @@ fn angle_counts_and_ratios_convert_like_numbers() {
             "{line}"
         );
     }
-    assert!(engine.answer("1 m in %", &request).error.is_some());
+    assert!(engine.answer("1 meter in %", &request).error.is_some());
 }
 
 #[test]

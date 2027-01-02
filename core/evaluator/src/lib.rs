@@ -27,6 +27,7 @@ pub enum Reason {
     OutOfDomain,
     TooLarge,
     MissingRate,
+    TooComplex,
 }
 use Reason::*;
 impl From<unitcast_number::Error> for Reason {
@@ -91,6 +92,7 @@ pub struct Evaluator<'a> {
     pub conversion: Conversion<'a>,
     here: NamedZone,
     zones: &'a dyn ZoneResolver,
+    cancellation: Option<&'a dyn unitcast_parser::Cancellation>,
 }
 
 pub fn factors(unit: &[UnitFactor]) -> Vec<Factor> {
@@ -177,7 +179,16 @@ impl<'a> Evaluator<'a> {
             conversion: catalog.conversion(rates),
             here,
             zones,
+            cancellation: None,
         }
+    }
+
+    pub fn with_cancellation(
+        mut self,
+        flag: Option<&'a dyn unitcast_parser::Cancellation>,
+    ) -> Self {
+        self.cancellation = flag;
+        self
     }
 
     pub fn evaluate(&self, tree: &Node) -> Result<Evaluation, EvaluationError> {
@@ -224,6 +235,9 @@ impl<'a> Evaluator<'a> {
                 reason,
                 span: node.span,
             };
+            if self.cancellation.is_some_and(|flag| flag.cancelled()) {
+                return Err(error(TooComplex));
+            }
             if let Some(start) = children {
                 let args = values.drain(start..).collect();
                 values.push(self.calculate(node, args).map_err(error)?);

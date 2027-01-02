@@ -65,3 +65,5 @@ hvaða dagur er í dag | December 30, 2026
 gengi dollars | 1 USD
 2026 í rómverskum tölum | 2026 → Roman numerals
 hversu margir dagar eru í 2028 | January 1, 2029 − January 1, 2028 → days
+2m + 10 | 2.000.000 + 10
+10 + 2M | 10 + 2.000.000
