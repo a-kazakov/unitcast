@@ -18,9 +18,6 @@ internal class AppLog(automation: UiAutomation) {
     private val problems = CopyOnWriteArrayList<String>()
     private val marks = ConcurrentHashMap<String, CountDownLatch>()
     private var markCount = 0
-
-    @Volatile
-    private var hasEnded = false
     private val code: AppCode
 
     init {
@@ -41,17 +38,13 @@ internal class AppLog(automation: UiAutomation) {
         return problems.toList().also { problems.removeAll(it.toSet()) }
     }
 
-    /** Whether the process of the app has ended since the last call, up to the last check for problems. */
-    fun takeEnd(): Boolean = hasEnded.also { hasEnded = false }
-
     private fun read(line: String) {
         val (pid, level, tag, message) = LINE.matchEntire(line)?.destructured ?: return
         val entry = "$tag: $message"
         when (tag) {
             TAG -> marks.remove(message)?.countDown()
             "am_proc_start" -> message.split(',').takeIf { it[3] == APP }?.let { processes += it[1] }
-            "am_proc_died", "am_kill" -> if (",$APP," in message) hasEnded = true
-            "am_crash", "am_anr" -> if (",$APP," in message) problems += entry
+            "am_proc_died", "am_crash", "am_anr" -> if (",$APP," in message) problems += entry
             else -> if (isOfApp(pid, level, tag, message)) problems += entry
         }
     }

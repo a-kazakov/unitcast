@@ -5,101 +5,67 @@ import android.os.Build
 import android.view.accessibility.AccessibilityNodeInfo
 import android.view.accessibility.AccessibilityWindowInfo
 
-/** What a user can do with a node. */
-internal enum class Trait { Click, LongClick, Check, Edit, Scroll, Custom }
-
 /** A copy of one node of the screen. The system changes the original at any time. */
 internal data class Element(
-    val type: String,
     val text: String,
     val description: String,
-    val traits: Set<Trait>,
-    val isEnabled: Boolean,
-    val isHeading: Boolean,
+    val isControl: Boolean,
+    val isField: Boolean,
+    val hasLongPress: Boolean,
     val bounds: Rect,
     val children: List<Element>,
 ) {
     val all: Sequence<Element> get() = sequenceOf(this) + children.asSequence().flatMap { it.all }
 
-    val isControl: Boolean get() = isEnabled && (traits - Trait.Scroll).isNotEmpty()
+    /** What a user reads on it, with plain spaces. */
+    val words: List<String>
+        get() = listOf(text, description).filter { it.isNotEmpty() }.map { it.replace(Regex("\\p{Z}+"), " ") }
 
-    /** What the user reads on it. */
-    val label: String
-        get() = all.map { it.text.ifEmpty { it.description } }.filter { it.isNotEmpty() }
-            .distinctBy { it.lowercase() }.joinToString(" ")
+    val label: String get() = all.flatMap { it.words }.distinct().joinToString(" ")
 
-    /**
-     * Elements of one kind look alike, such as the rows of a list: only words from the data differ. A word of the app
-     * itself belongs to the kind, because it says what a control does.
-     */
-    val kind: String
+    /** Where a finger touches it: in the middle of the widest part that has no other control in it. */
+    val touchPoint: Pair<Int, Int>
         get() {
-            val parts = children.joinToString { it.kind }
-            val words = listOf(text, description).filter { it.isNotEmpty() }
-                .map { word -> if (word in AppWords) "$word " else "… " }
-            val shape = type.substringAfterLast('.')
-            return "$shape[${words.joinToString("")}${traits.joinToString("+")}]($parts)"
+            val y = bounds.centerY()
+            val inner = all.drop(1).filter { it.isControl && y in it.bounds.top..it.bounds.bottom }.map { it.bounds }
+                .sortedBy { it.left }.toList()
+            val starts = inner.runningFold(bounds.left) { end, next -> maxOf(end, next.right) }
+            val (left, right) = starts.zip(inner.map { it.left } + bounds.right).maxBy { (start, end) -> end - start }
+            return (left + right) / 2 to y
         }
-
-    override fun toString() = "\"$label\" (${type.substringAfterLast('.')} at ${bounds.toShortString()})"
 }
 
-/** One window. A higher [layer] covers a lower one. Only the app and the menu of the text have a [root] here. */
-internal data class Window(val layer: Int, val isOfApp: Boolean, val bounds: Rect, val root: Element?)
+/**
+ * Everything that the app and the menu of the text show at one moment. The highest window comes last. While another
+ * app closes, the app is visible before it [is in front][isInFront].
+ */
+internal data class Screen(val windows: List<Element> = emptyList(), val isInFront: Boolean = false) {
+    val elements: List<Element> get() = windows.flatMap { it.all }
 
-/** Everything that is on the screen at one moment. */
-internal data class Screen(val windows: List<Window>) {
-    val isOfApp: Boolean get() = windows.any { it.isOfApp }
+    val field: Element? get() = elements.firstOrNull { it.isField }
 
-    val isWide: Boolean get() = windows.any { it.isOfApp && it.bounds.width() > it.bounds.height() }
+    /** On the main screen, nothing else has a long press of its own. */
+    val answer: Element? get() = elements.firstOrNull { it.isControl && it.hasLongPress && !it.isField }
 
-    val elements: List<Element> get() = windows.flatMap { it.root?.all.orEmpty() }
+    fun shows(words: String): Boolean = elements.any { words in it.words }
 
-    /** What a user can use now. */
-    val controls: List<Element>
-        get() = windows.flatMap { window ->
-            window.root?.all.orEmpty().filter { it.isControl && isFree(it, window) }
-        }
+    /** The control with these [words], or none while one page replaces another one and both have it. */
+    fun control(words: String): Element? = controls.singleOrNull { control -> control.all.any { words in it.words } }
 
-    val lists: List<Element> get() = elements.filter { Trait.Scroll in it.traits }
+    /** The controls with something to read, but without the field. */
+    val controls: List<Element> get() = elements.filter { it.isControl && !it.isField && it.label.isNotEmpty() }
 
-    /** The page title. The main screen has none. */
-    val page: String get() = elements.firstOrNull { it.isHeading }?.label.orEmpty()
-
-    val field: Element? get() = elements.firstOrNull { Trait.Edit in it.traits }
-
-    /** The controls of the window above the one with the field, such as the menu of the text. */
-    fun menu(): List<Element>? {
-        val open = windows.filter { window -> window.root?.all.orEmpty().any { it.isControl } }
-        return open.maxByOrNull { it.layer }?.takeIf { open.size > 1 }?.root?.all?.filter { it.isControl }?.toList()
-    }
-
-    /** Whether no other window, such as the keyboard, covers the place that a finger would touch. */
-    private fun isFree(element: Element, window: Window): Boolean {
-        val (x, y) = element.touchPoint() ?: return false
-        return windows.none { it.layer > window.layer && it.bounds.contains(x, y) }
-    }
+    override fun toString() = (listOfNotNull(field) + controls).joinToString { "[${it.label}]" }
 }
 
-/** Where a finger touches it: in the middle of the widest part that has no other control in it. */
-internal fun Element.touchPoint(): Pair<Int, Int>? {
-    if (bounds.height() < SMALLEST) return null
-    val y = bounds.centerY()
-    val inner = all.drop(1).filter { it.isControl }.map { it.bounds }.filter { y in it.top..it.bottom }
-        .sortedBy { it.left }.toList()
-    val starts = inner.runningFold(bounds.left) { end, next -> maxOf(end, next.right) }
-    val ends = inner.map { it.left } + bounds.right
-    val (left, right) = starts.zip(ends).maxBy { (start, end) -> end - start }
-    return ((left + right) / 2 to y).takeIf { right - left >= SMALLEST }
-}
-
-/** The trees of the keyboard and the bars take a long time and are irrelevant to the app. */
-internal fun AccessibilityWindowInfo.copy(): Window {
-    val root = if (type == AccessibilityWindowInfo.TYPE_APPLICATION) nodes() else null
-    val owner = root?.packageName?.toString()
-    // Newer systems draw the menu of the text themselves.
-    val isShown = owner == APP || owner == "android"
-    return Window(layer, owner == APP, Rect().also(::getBoundsInScreen), root?.takeIf { isShown }?.copy())
+internal fun screenOf(windows: List<AccessibilityWindowInfo>): Screen {
+    // The trees of the keyboard and the bars take a long time and are irrelevant to the app.
+    val shown = windows.filter { it.type == AccessibilityWindowInfo.TYPE_APPLICATION }.sortedBy { it.layer }
+        .mapNotNull { window -> window.nodes()?.let { window to it } }
+        // Newer systems draw the menu of the text themselves.
+        .filter { (_, nodes) -> nodes.packageName?.toString() in listOf(APP, "android") }
+    val isInFront = shown.any { (window, nodes) -> window.isFocused && nodes.packageName?.toString() == APP }
+    return Screen(shown.map { (_, nodes) -> nodes.copy() }, isInFront)
 }
 
 private fun AccessibilityWindowInfo.nodes(): AccessibilityNodeInfo? =
@@ -116,42 +82,15 @@ private fun AccessibilityNodeInfo.child(index: Int): AccessibilityNodeInfo? =
         getChild(index)
     }
 
-private fun AccessibilityNodeInfo.copy(): Element {
-    val traits = buildSet {
-        if (isClickable) add(Trait.Click)
-        if (isLongClickable) add(Trait.LongClick)
-        if (isCheckable) add(Trait.Check)
-        if (isEditable) add(Trait.Edit)
-        if (isScrollable) add(Trait.Scroll)
-        // A custom action that a screen reader offers.
-        if (actionList.any { it.id > LAST_STANDARD_ACTION && it.label != null }) add(Trait.Custom)
-    }
+private fun AccessibilityNodeInfo.copy(): Element = Element(
     // An empty field has its hint as its text.
-    val isHint = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && isShowingHintText
-    val type = className?.toString().orEmpty()
-    return Element(
-        type,
-        if (isHint) "" else text?.toString().orEmpty(),
-        contentDescription?.toString().orEmpty(),
-        traits,
-        isEnabled,
-        isTitle(),
-        Rect().also(::getBoundsInScreen),
-        (0 until childCount).mapNotNull { index -> child(index)?.takeIf { it.isVisibleToUser }?.copy() },
-    )
-}
-
-private fun AccessibilityNodeInfo.isTitle(): Boolean = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-    isHeading
-} else {
-    // Before Android 9, AndroidX keeps it here.
-    extras.getInt("androidx.view.accessibility.AccessibilityNodeInfoCompat.BOOLEAN_PROPERTY_KEY") and 2 != 0
-}
+    text = if (isShowingHintText) "" else text?.toString().orEmpty(),
+    description = contentDescription?.toString().orEmpty(),
+    isControl = isEnabled && (isClickable || isLongClickable || isEditable),
+    isField = isEditable,
+    hasLongPress = isLongClickable,
+    bounds = Rect().also(::getBoundsInScreen),
+    children = (0 until childCount).mapNotNull { index -> child(index)?.takeIf { it.isVisibleToUser }?.copy() },
+)
 
 internal const val APP = "net.akazakov.unitcast"
-
-/** Less than this of a control at the edge of a list is too small for a finger. */
-private const val SMALLEST = 20
-
-/** The resources of Android begin after it, and apps number their actions above that too. */
-private const val LAST_STANDARD_ACTION = 0x01ffffff
