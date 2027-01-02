@@ -569,7 +569,7 @@ impl ExactForm {
             } else {
                 Fraction::one()
             };
-            if weight.mul(size) > integer(150) {
+            if weight.mul(size) > integer(240) {
                 return None;
             }
         }

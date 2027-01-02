@@ -127,8 +127,12 @@ fn exact_forms_are_short_proven_and_not_repetitions() {
             expected,
             "{q}"
         );
-        if a.exact.is_some() {
-            assert!(a.rounded_at.is_some(), "{q}");
+        let offered = a.copies.iter().any(|c| c.way == Way::Exact);
+        assert_eq!(offered, a.exact.is_some(), "{q}");
+        if let Some(exact) = &a.exact {
+            let decimal = a.copies.first().unwrap().text.trim_end_matches('0');
+            let shorter = exact.number.chars().count() < decimal.chars().count();
+            assert!(a.rounded_at.is_some() || shorter, "{q}");
         }
     }
 }
