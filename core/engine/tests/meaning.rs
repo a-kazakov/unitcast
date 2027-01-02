@@ -10,6 +10,8 @@ use unitcast::{Answer, Kind, Reason, Request};
 use unitcast_catalog::{Catalog, Language, key};
 use unitcast_evaluator::{Evaluation, Evaluator, factors};
 use unitcast_parser::{Expr, Node, ParseError, Parsed, Parser, Query, Reading, Target, UnitFactor};
+#[path = "support/language_rows.rs"]
+mod localized;
 mod support;
 
 struct World {
@@ -230,7 +232,7 @@ fn corpus_meanings_readings_and_printed_trees() {
         failures.iter().take(18).collect::<Vec<_>>()
     );
     assert!(stated >= 29);
-    assert_eq!((printed, deferred), (3249, 50));
+    assert_eq!((printed, deferred), (3253, 50));
 }
 
 #[path = "support/stream.rs"]

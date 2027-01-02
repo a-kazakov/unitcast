@@ -93,3 +93,4 @@ decade|one=década;décadas|one=década;décadas|
 +teaspoon|culler de té,culleres de té
 >mile/hour|=mph
 >mile/gallon|=mpg EUA,mpg
++degree|gr,gr.

@@ -14,6 +14,7 @@
 #        `+x` = also takes the prefix words; `~x` = case-sensitive symbol that takes the prefix symbols;
 #        `%x` = like `~x`, and the symbols of the decimal prefixes can also mean the binary ones;
 #        `x@GB` = comes first in region GB; `&x` = only next to a quantity of the same dimension, as in `40deg 21m`
+#        `+id|&:other` borrows every spelling of another unit for this contextual use.
 # A name or a form with a hyphen may also have a space there.
 # A form in another case still means the unit, but a form in exactly the case of the query comes first.
 #
@@ -42,6 +43,8 @@
 &degree,arcminute:′,arcsecond:″
 +foot|',′,’
 +inch|",″,”,''
++arcminute|&:minute
++arcsecond|&:second
 +degree|°
 +celsius|°
 +fahrenheit|°

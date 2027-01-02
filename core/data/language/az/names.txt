@@ -50,8 +50,8 @@ btu|Britaniya istilik vahidi|BTU|Britaniya termal vahidi
 therm|term||ABŞ termal vahidi
 metric-horsepower|at gücü|a.g.|a.g.,a.g,a.q.,a.q,at qüvvəsi
 horsepower|mexaniki at gücü|hp|
-arcminute|qövs dəqiqəsi|arcmin|&dəqiqə,&dəq
-arcsecond|qövs saniyəsi|arcsec|&saniyə,&san
+arcminute|qövs dəqiqəsi|arcmin|
+arcsecond|qövs saniyəsi|arcsec|
 degree|dərəcə|°|dər,derece
 person|nəfər|nəf.|nəf.,nəf,adam,şəxs,nefer
 user|istifadəçi||
@@ -143,3 +143,4 @@ AZN-cent|qəpik|qəp.|qepik,qəp
 +second|saniyəyə
 +minute|dəqiqəyə
 +hour|saata
++degree|dər.

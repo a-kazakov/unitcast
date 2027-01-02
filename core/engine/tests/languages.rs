@@ -53,8 +53,21 @@ fn describe(r: &Response) -> String {
 }
 #[test]
 fn language_order_and_evidence() {
+    check_readings(include_str!("fixtures/language_order.txt").lines());
+}
+
+#[test]
+fn ambiguous_short_forms_offer_the_other_readings() {
+    check_readings(
+        include_str!("../../data/corpus/short_forms.txt")
+            .lines()
+            .filter(|line| !line.starts_with('#') && line.matches(" | ").count() >= 3),
+    );
+}
+
+fn check_readings<'a>(rows: impl Iterator<Item = &'a str>) {
     let mut failures = vec![];
-    for row in include_str!("fixtures/language_order.txt").lines() {
+    for row in rows {
         let mut parts = row.splitn(3, " | ");
         let pair = parts.next().unwrap();
         let query = parts.next().unwrap();

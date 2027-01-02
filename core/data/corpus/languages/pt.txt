@@ -26,7 +26,6 @@ mil e quinhentos euros em reais | 1500 EUR → BRL
 30% a mais que 200 | 200 + 30% × 200
 60 km por hora | 60 kilometers/hour
 10 reais o quilo | 10 BRL/kilogram
-35 reais o quilo * 300 g | 35 BRL/kilogram × 300 grams
 25 reais a hora por 8 horas | 25 BRL/hour × 8 hours
 240 km a 80 km/h | 240 kilometers ÷ 80 kilometers/hour
 12 km/l em l/100 km | 12 kilometers/liter → liters/100 kilometers

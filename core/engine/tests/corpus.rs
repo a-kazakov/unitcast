@@ -84,7 +84,7 @@ fn every_row_and_every_dispute() {
         failures.len(),
         failures.iter().take(20).collect::<Vec<_>>()
     );
-    assert_eq!((ids.len(), disputed), (3901, 1));
+    assert_eq!((ids.len(), disputed), (3905, 1));
     assert!(stated > 50);
 }
 
@@ -93,7 +93,7 @@ fn parsed_lines_keep_their_meaning_with_either_clock() {
     let rows = rows().collect::<Vec<_>>();
     for hour24 in [false, true] {
         let checked = batches::run(&rows, 24, |batch| lines_keep_their_meaning(batch, hour24));
-        assert_eq!(checked.iter().sum::<usize>(), 3249);
+        assert_eq!(checked.iter().sum::<usize>(), 3253);
     }
 }
 
@@ -125,18 +125,9 @@ fn lines_keep_their_meaning(rows: &[Value], hour24: bool) -> usize {
     checked
 }
 
-fn language_rows(code: &str) -> Vec<(String, String)> {
-    let text = std::fs::read_to_string(format!("../data/corpus/languages/{code}.txt")).unwrap();
-    let rows: Vec<_> = text
-        .lines()
-        .map(str::trim)
-        .filter(|s| !s.is_empty() && !s.starts_with('#'))
-        .map(|s| s.split_once('|').unwrap())
-        .map(|(q, p)| (q.trim().to_owned(), p.trim().to_owned()))
-        .collect();
-    assert!(rows.len() >= 25, "{code}");
-    rows
-}
+#[path = "support/language_rows.rs"]
+mod localized;
+use localized::language_rows;
 
 // Keep one parser per worker and language. Report the complete set of
 // regressions, since a spelling can have an effect in several languages.

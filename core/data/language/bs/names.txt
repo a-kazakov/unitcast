@@ -336,6 +336,7 @@ kiloliter|one=kilolitar;few=kilolitra;alone=kilolitri;kilolitara|kl|kl,kilolitri
 ?|in|sekundi,minuti,satu,danu,tjednu,mjesecu,godini,metru,kilometru,centimetru,milimetru,milji,jardu,stopi,palcu,inču,gramu,kilogramu,toni,unci,funti,litri,mililitru,decilitru,galonu,hektaru,bajtu,kilobajtu,megabajtu,gigabajtu,terabajtu,kaloriji,kilokaloriji,vatu,kilovatu,dolaru,euru,franku,dinaru,forinti,rublju,jenu,juanu,kruni,kuni,sedmici,feningu,секунди,минути,сату,дану,тједну,мјесецу,години,метру,километру,центиметру,милиметру,миљи,јарду,стопи,палцу,инчу,граму,килограму,тони,унци,фунти,литри,милилитру,децилитру,галону,хектару,бајту,килобајту,мегабајту,гигабајту,терабајту,калорији,килокалорији,вату,киловату,долару,еуру,франку,динару,форинти,рубљу,јену,јуану,круни,куни,karatu,карату,pinti,пинти,kvartu,кварту,barelu,барелу,atmosferi,атмосфери,baru,бару,kvintalu,квинталу
 +USD|dolaru,долару
 +CHF|franku
++degree|st,st.
 +carat|karatu,карату
 +pint|pinti,пинти
 +quart|kvartu,кварту

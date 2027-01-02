@@ -542,6 +542,18 @@ impl Parser {
         {
             return true;
         }
+        // A longer connector can consume the first word of a target.
+        if !phrases.is_empty()
+            && group.len() == 2
+            && let Some(next) = next
+            && self.role_in(&start, |r| matches!(r, Target))
+            && self
+                .entries(&folded_key(&key(&[second.clone(), next.clone()])))
+                .next()
+                .is_some()
+        {
+            return true;
+        }
         // Keep the question separate from its unit unless a particle
         // following a clock already introduces the complete target.
         if self.role_in(&start, |r| matches!(r, UnitQuestion))
@@ -649,7 +661,9 @@ impl Parser {
         }
         let target =
             |t: &Token| self.role_in(&folded_key(&t.text), |r| matches!(r, Production::Target));
+        // Splitting off the connector must leave a readable unit before it.
         group.last().is_some_and(target)
+            && self.entries(&folded_key(&first.text)).next().is_some()
             && next.is_some_and(|t| {
                 let key = folded_key(&t.text);
                 (self.entries(&key).next().is_some() || self.beginnings.contains(&key))

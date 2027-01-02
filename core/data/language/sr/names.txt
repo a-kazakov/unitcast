@@ -54,8 +54,8 @@ EUR-cent|one=евроцент;few=евроцента;alone=евроценти;е
 penny|one=пени;few=пенија;alone=пенији;пенија||peni,penija,peniji,пенс,пенса,пенси,pens,pensa,pensi
 kopeck|few=копејке;one=копејка;alone=копејке;копејки||kopejke,kopejka,kopejki
 calorie|one=мала калорија;few=мале калорије;alone=мале калорије;малих калорија|cal|mala kalorija,male kalorije,malih kalorija
-arcminute|one=угаони минут;few=угаона минута;alone=угаони минути;угаоних минута|уг. мин|ugaoni minut,ugaona minuta,ugaoni minuti,ugaonih minuta,уг. мин,лучни минут,лучна минута,лучних минута,лучни минути,&минут,&минута,&минути,&мин,ug. min,lučni minut,lučna minuta,lučnih minuta,lučni minuti,&minut,&minuta,&minuti,&min
-arcsecond|one=угаона секунда;few=угаоне секунде;alone=угаоне секунде;угаоних секунди|уг. сек|ugaona sekunda,ugaone sekunde,ugaonih sekundi,уг. сек,лучна секунда,лучне секунде,лучних секунди,&секунда,&секунде,&секунди,&сек,ug. sek,lučna sekunda,lučne sekunde,lučnih sekundi,&sekunda,&sekunde,&sekundi,&sek
+arcminute|one=угаони минут;few=угаона минута;alone=угаони минути;угаоних минута|уг. мин|ugaoni minut,ugaona minuta,ugaoni minuti,ugaonih minuta,уг. мин,лучни минут,лучна минута,лучних минута,лучни минути,ug. min,lučni minut,lučna minuta,lučnih minuta,lučni minuti
+arcsecond|one=угаона секунда;few=угаоне секунде;alone=угаоне секунде;угаоних секунди|уг. сек|ugaona sekunda,ugaone sekunde,ugaonih sekundi,уг. сек,лучна секунда,лучне секунде,лучних секунди,ug. sek,lučna sekunda,lučne sekunde,lučnih sekundi
 watt-hour|one=ват-сат;few=ват-сата;ват-сати|Wh|vat-sat,vat-sata,vat-sati,+ват-сат,+ват-сата,+ват-сати,+ватсат,+ватсати,+vat-sat,+vat-sata,+vat-sati,+vatsat,+vatsati
 ampere-hour|one=ампер-сат;few=ампер-сата;ампер-сати|Ah|amper-sat,amper-sata,amper-sati,+ампер-сат,+ампер-сата,+ампер-сати,+amper-sat,+amper-sata,+amper-sati
 metric-horsepower|one=коњска снага;few=коњске снаге;alone=коњске снаге;коњских снага|КС|konjska snaga,konjske snage,konjskih snaga,KS,КС,ks,к.с.,коњ,коња,k.s.,konj,konja
@@ -177,6 +177,7 @@ light-speed|one=брзина светлости;few=брзине светлос�
 +tonne|toni,тони
 +calorie|kaloriji,калорији
 +CHF|franku,франку
++degree|ст,ст.,st,st.
 +carat|karatu,карату
 +pint|pinti,пинти
 +quart|kvartu,кварту

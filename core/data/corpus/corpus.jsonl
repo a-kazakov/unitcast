@@ -3899,3 +3899,7 @@
 {"id": "98-552", "domain": "search habits", "query": "120 is what% of 150", "expect": "ok", "parsed": "120 ÷ 150 → %", "value": "80", "unit": "%", "note": "no space before the sign"}
 {"id": "98-553", "domain": "search habits", "query": "% change from 50 to 75", "expect": "ok", "parsed": "(75 − 50) ÷ 50 → %", "value": "50", "unit": "%", "note": "a change with the sign"}
 {"id": "98-554", "domain": "search habits", "query": "120 is % of 150", "expect": "error", "error": "incompatible_units", "note": "not 120% of 150"}
+{"id": "angle-1", "domain": "several units", "query": "32.12345 deg to deg+m+s", "expect": "ok", "parsed": "32.12345 degrees → degrees + arcminutes + arcseconds", "value": "32.12345", "unit": "deg", "answer": "32° 7′ 24.42″"}
+{"id": "angle-2", "domain": "several units", "query": "32 deg 7 m 24 s", "expect": "ok", "parsed": "32 degrees + 7 arcminutes + 24 arcseconds", "value": "32.12333333333333", "unit": "deg"}
+{"id": "angle-3", "domain": "several units", "query": "32 deg + 7 m + 24 s", "expect": "ok", "parsed": "32 degrees + 7 arcminutes + 24 arcseconds", "value": "32.12333333333333", "unit": "deg"}
+{"id": "angle-4", "domain": "several units", "query": "20° in rad", "expect": "ok", "parsed": "20 degrees → radians", "value": "0.349065850398866", "unit": "rad"}

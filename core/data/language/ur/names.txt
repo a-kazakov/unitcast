@@ -27,8 +27,8 @@ bar|بار||
 item|one=آئٹم;آئٹمز||
 stone|اسٹون|st|st
 kilowatt-hour|کلو واٹ آور|kWh|kWh,کلو واٹ گھنٹہ,کلو واٹ گھنٹے
-arcminute|آرک منٹ||&منٹ
-arcsecond|آرک سیکنڈ||&سیکنڈ
+arcminute|آرک منٹ||
+arcsecond|آرک سیکنڈ||
 metric-horsepower|میٹرک ہارس پاور|PS|
 horsepower|ہارس پاور|hp|ہارس پاورز,ایچ پی
 watt-hour|واٹ آور|Wh|+واٹ گھنٹہ,+واٹ گھنٹے

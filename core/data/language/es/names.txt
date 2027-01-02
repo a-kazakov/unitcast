@@ -76,3 +76,4 @@ square-decameter|one=área;áreas||
 quintal|one=quintal;quintales||
 light-speed|one=velocidad de la luz;velocidades de la luz||luz
 grain|one=grano;granos|one=grano;granos|gr
++degree|gr,gr.,g

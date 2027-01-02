@@ -5,6 +5,12 @@ use unitcast_catalog::{Catalog, Conversion, Turning, key, policy};
 use unitcast_number::{CheckedDiv, One, Signed, ToPrimitive};
 use unitcast_parser::score;
 
+/// A ratio can have the same physical dimension as a named quantity.
+/// Only suggest an angular destination for a source with a turning convention.
+pub fn may_suggest(c: &Catalog, source: Option<&[Factor]>, target: &[Factor]) -> bool {
+    c.turning(target) != Some(Turning::Angle) || source.and_then(|u| c.turning(u)).is_some()
+}
+
 struct Place {
     form: Form,
     position: Option<usize>,
@@ -371,13 +377,11 @@ impl Ranking<'_> {
             };
             let mut form = open.remove(best).form;
             known = Some(form.clone());
-            if self
-                .source
-                .as_ref()
-                .and_then(|s| self.catalog.turning(s.first()))
-                .is_none()
-                && self.catalog.turning(form.first()) == Some(Turning::Angle)
-            {
+            if !may_suggest(
+                self.catalog,
+                self.source.as_ref().map(Form::first),
+                form.first(),
+            ) {
                 continue;
             }
             self.uses

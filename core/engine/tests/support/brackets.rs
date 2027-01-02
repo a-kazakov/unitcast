@@ -63,15 +63,8 @@ fn every_answer_keeps_its_reading_inside_a_quotient() {
             world.r = support::request(code);
             world.r.zone = "Europe/Luxembourg".to_owned();
             world.r.now = "2026-12-30T18:00:00Z".parse().unwrap();
-            let lines =
-                std::fs::read_to_string(format!("../data/corpus/languages/{code}.txt")).unwrap();
-            for row in lines
-                .lines()
-                .map(str::trim)
-                .filter(|r| !r.is_empty() && !r.starts_with('#'))
-            {
-                let (text, _) = row.split_once('|').unwrap();
-                count += check(&world, code, text.trim(), &mut failures);
+            for (query, _) in super::localized::language_rows(code) {
+                count += check(&world, code, &query, &mut failures);
             }
         }
         (count, failures)

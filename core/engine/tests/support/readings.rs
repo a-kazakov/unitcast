@@ -103,12 +103,8 @@ fn choices_in_corpus_and_language_rows() {
     super::batches::run(&languages, 6, |batch| {
         for &code in batch {
             let w = World::new(&[code, "en"]);
-            let text =
-                std::fs::read_to_string(format!("../data/corpus/languages/{code}.txt")).unwrap();
-            for line in text.lines().filter(|line| !line.starts_with('#')) {
-                if let Some((query, _)) = line.split_once(" | ") {
-                    all(&w, query);
-                }
+            for (query, _) in super::localized::language_rows(code) {
+                all(&w, &query);
             }
         }
     });

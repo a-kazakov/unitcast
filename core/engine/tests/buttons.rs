@@ -494,3 +494,102 @@ fn an_implicit_part_can_have_a_target_that_doubles_as_a_conversion_word() {
         );
     }
 }
+
+#[test]
+fn retained_buttons_complete_a_conversion_in_every_language() {
+    let mut failures = Vec::new();
+    for code in language_codes() {
+        let words = unitcast_catalog::language_files(code).unwrap().words;
+        let marker = words
+            .lines()
+            .find_map(|line| line.strip_prefix("in: "))
+            .unwrap()
+            .split(", ")
+            .find(|word| !word.contains('_') && !word.ends_with('-'))
+            .unwrap();
+        let e = engine(&[code], code);
+        let r = request(code);
+        let amount = e.answer("20°", &r);
+        let pending = format!("20° {marker}");
+        let row = e
+            .answer(&pending, &r)
+            .buttons
+            .or(amount.buttons)
+            .unwrap_or_default();
+        if row.is_empty() {
+            failures.push(format!("{code} {pending} has no buttons"));
+        }
+        for button in row {
+            let full = format!("{pending} {}", button.text);
+            let after = e.answer(&full, &r);
+            if after.answers.first().and_then(|a| a.key.as_ref()) != Some(&button.key)
+                || !after.units.iter().any(|id| id == "degree")
+            {
+                failures.push(format!(
+                    "{code} {full} -> {:?} {:?}",
+                    after.parsed.map(|p| p.text),
+                    after.error
+                ));
+            }
+        }
+    }
+    assert!(failures.is_empty(), "{}", failures.join("\n"));
+}
+
+#[test]
+fn rotational_frequency_buttons_keep_the_turn_convention() {
+    let e = engine(&["en"], "en");
+    let r = request("en");
+    let row = keys(&e, "1 rpm", &r);
+    assert!(row.iter().any(|key| key == "hertz"));
+    assert!(!row.iter().any(|key| key == "minute" || key == "hour"));
+}
+
+#[test]
+fn recent_angles_do_not_supply_buttons_for_an_ordinary_ratio() {
+    let e = engine(&["en"], "en");
+    let mut r = request("en");
+    let text = "30° in rad";
+    r.favourites = e.answer(text, &r).record(text, &r, None).unwrap().scores;
+    let row = keys(&e, "40 h/week", &r);
+    assert!(
+        !row.iter().any(|id| id == "degree" || id == "radian"),
+        "{row:?}"
+    );
+}
+
+#[test]
+fn recent_angles_preserve_the_meaning_of_a_copied_duration() {
+    let e = engine(&["it"], "it");
+    let mut r = request("it");
+    for text in ["30° in rad", "45° in rad"] {
+        let record = e.answer(text, &r).record(text, &r, None).unwrap();
+        r.favourites = record.scores;
+        r.languages = record.language_scores;
+    }
+    let text = "1470 min";
+    let result = e.answer(text, &r);
+    let index = result
+        .answers
+        .iter()
+        .position(|a| a.kind == Kind::Combined)
+        .unwrap();
+    let copy = &result.answers[index]
+        .copies
+        .iter()
+        .find(|c| c.way == Way::WithUnits)
+        .unwrap()
+        .text;
+    let record = result.record(text, &r, Some(index)).unwrap();
+    r.favourites = record.scores;
+    r.languages = record.language_scores;
+    let pasted = e.answer(copy, &r);
+    assert!(
+        pasted.units.iter().any(|unit| unit == "day"),
+        "{copy}: {:?}",
+        pasted.units
+    );
+    let converted = e.answer(&format!("{copy} in secondi"), &r);
+    assert_eq!(converted.answers[0].key.as_deref(), Some("second"));
+    assert_eq!(converted.answers[0].number, "88.200");
+}

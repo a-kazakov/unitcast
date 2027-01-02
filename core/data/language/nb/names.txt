@@ -122,3 +122,4 @@ diopter|one=dioptri;dioptrier|dpt|
 +DKK|danske
 +NOK|norske
 +NOK|kr
++degree|gr,gr.

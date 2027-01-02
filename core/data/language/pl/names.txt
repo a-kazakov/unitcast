@@ -130,6 +130,7 @@ pood|one=pud;few=pudy;many=pudów;alone=pudy;puda||
 +watt|wacie
 +kilowatt|kilowacie
 +PLN|złotego,złotemu
++degree|st.,stop.
 +carat|karacie
 +pint|pincie
 +quart|kwarcie

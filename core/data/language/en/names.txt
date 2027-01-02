@@ -26,8 +26,6 @@
 +kiloton-of-tnt|!kt
 +celsius|deg,degree,degrees
 +fahrenheit|deg,degree,degrees
-+arcminute|&!m,&min,&mins,&minute,&minutes
-+arcsecond|&!s,&sec,&secs,&second,&seconds
 +US-cent|penny,pennies
 # --- other forms of units with a prefix
 +kilogram|kgs

@@ -18,3 +18,7 @@ for f in sorted((data / "corpus/languages").glob("*.txt")):
         if line.strip() and not line.startswith("#")
     ]
 assert len(languages) == 75
+for line in (data / "corpus/short_forms.txt").read_text().splitlines():
+    if line and not line.startswith("#"):
+        code, query, _ = line.split(" | ", 2)
+        languages[code].append(query)

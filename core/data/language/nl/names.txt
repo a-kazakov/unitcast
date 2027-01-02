@@ -111,3 +111,4 @@ square-decameter|are||ares
 =BTC||bitcoin,bitcoins
 +liter-per-100-km|l op 100 km,liter op 100 km,l per 100 km,liter per 100 km,liters per 100 km
 quintal|kwintaal||
++degree|gr,gr.

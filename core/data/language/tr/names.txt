@@ -12,8 +12,8 @@ quart|quart|ABD qt|ABD qt
 fluid-ounce|sıvı ons|ABD sıvı ons|ABD sıvı ons
 imperial-gallon|İng. galonu|İng. gal|İng. gal
 horsepower|mekanik beygir gücü|hp|hp
-arcminute|yay dakikası|arcmin|&dakika,&dk
-arcsecond|yay saniyesi|arcsec|&saniye,&sn
+arcminute|yay dakikası|arcmin|
+arcsecond|yay saniyesi|arcsec|
 watt-hour|watt-saat|Wh|+watt-saat,+vat-saat
 ampere-hour|amper-saat|Ah|+amper-saat
 person|kişi||insan
@@ -91,3 +91,4 @@ light-speed|ışık hızı||ışık
 +second|saniyeye,kaç saniye
 +minute|dakikaya,kaç dakika
 +hour|saate,kaç saat
++degree|der,der.

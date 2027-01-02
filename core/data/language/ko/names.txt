@@ -19,8 +19,8 @@ century|세기||
 therm|섬||
 metric-horsepower|마력|PS|!PS,마력
 horsepower|영국 마력|hp|hp,마력
-arcminute|각분|′|&분,분각
-arcsecond|각초|″|&초
+arcminute|각분|′|분각
+arcsecond|각초|″|
 watt-hour|와트시|Wh|+와트시,+와트아워
 ampere-hour|암페어시|Ah|+암페어시
 newton-meter|뉴턴미터|N·m|

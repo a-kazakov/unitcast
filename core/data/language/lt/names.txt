@@ -164,6 +164,7 @@ funt|one=rusų svaras;few=rusų svarai;many=rusų svaro;alone=rusų svarai;rusų
 +kilocalorie|kilokalorijoje
 +watt|vate
 +EUR|eure
++degree|laips,laips.
 +carat|karate
 +pint|pintoje
 +quart|kvortoje

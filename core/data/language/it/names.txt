@@ -19,7 +19,7 @@ quintal|one=quintale;quintali||q.li
 >kilobit/second|=kbps
 >megabit/second|=Mbps
 >gigabit/second|=Gbps
-&week:sett,day:g,hour:h,minute:min,second:s|joined
+&week:sett,day:gg,hour:h,minute:min,second:s|joined
 ^kilo|chilo,kilo|
 light-year|one=anno luce;anni luce|ly|
 gallon|one=gallone;galloni|gal US|gal US
@@ -83,7 +83,7 @@ square-decameter|one=ara;are||
 +hour|hr,hrs
 +minute|min.,mins
 +second|sec,sec.
-+day|gg,gg.
++day|!!g,gg,gg.
 +week|sett
 +troy-ounce|oz t
 +US-cent|centesimi americani
@@ -103,3 +103,4 @@ square-decameter|one=ara;are||
 =ILS||shekel,sheqel
 =BTC||bitcoin
 +liter-per-100-km|l per 100 km,litri per 100 km,l ogni 100 km,litri ogni 100 km,l ai 100 km,litri ai 100 km,litri per 100 chilometri,L/100 km
++degree|gr,gr.,!!g,grad.

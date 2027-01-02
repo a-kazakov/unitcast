@@ -75,3 +75,4 @@ square-decameter|one=are;ares||
 +liter-per-100-km|l aux 100 km,litres aux 100 km,litres aux 100,l aux 100,litres pour 100 km,l pour 100 km
 quintal|one=quintal;quintaux||
 light-speed|one=vitesse de la lumière;vitesses de la lumière||lumière
++degree|dég,dég.,deg.

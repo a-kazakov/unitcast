@@ -136,6 +136,7 @@ funt|one=ruská libra;few=ruské libry;many=ruské libry;alone=ruské libry;rusk
 +JPY|jenu
 +UAH|hřivně
 +HUF|forintu
++degree|st,st.
 +carat|karátu
 +pint|pintě
 +quart|kvartu

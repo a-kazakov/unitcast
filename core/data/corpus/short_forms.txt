@@ -1,0 +1,230 @@
+# Language | query | parsed line | optional menu with the selected reading in brackets
+
+# The most common reading comes first. A target can select a different one.
+af | 45 gr | 45 grams | [grams] / degrees
+af | 45 gr. | 45 degrees
+af | 45 gr in rad | 45 degrees → radians
+af | 45 gr. in rad | 45 degrees → radians
+be | 45 гр | 45 grams | [grams] / degrees / grays
+be | 45 гр. | 45 grams | [grams] / degrees
+be | 45 гр у рад | 45 degrees → radians | grams / [degrees] / grays
+be | 45 гр. у рад | 45 degrees → radians | grams / [degrees]
+bg | 45 гр | 45 grams | [grams] / degrees
+bg | 45 гр. | 45 grams | [grams] / degrees
+bg | 45 гр в rad | 45 degrees → radians | grams / [degrees]
+bg | 45 гр. в rad | 45 degrees → radians | grams / [degrees]
+ca | 45 gr | 45 grams | [grams] / grains / degrees
+ca | 45 gr. | 45 degrees
+ca | 45 gr en rad | 45 degrees → radians
+ca | 45 gr. en rad | 45 degrees → radians
+da | 45 gr | 45 grams | [grams] / degrees
+da | 45 gr. | 45 degrees
+da | 45 gr i rad | 45 degrees → radians | grams / [degrees]
+da | 45 gr. i rad | 45 degrees → radians
+de | 45 Gr | 45 degrees | [degrees] / grains
+de | 45 Gr. | 45 degrees
+de | 45 Gr in rad | 45 degrees → radians
+de | 45 Gr. in rad | 45 degrees → radians
+es | 45 gr | 45 grams | [grams] / grains / degrees
+es | 45 gr. | 45 degrees
+es | 45 gr al rad | 45 degrees → radians | grams / grains / [degrees]
+es | 45 gr en rad | 45 degrees → radians
+es | 45 gr. en rad | 45 degrees → radians
+gl | 45 gr | 45 grams | [grams] / degrees
+gl | 45 gr. | 45 degrees
+gl | 45 gr en rad | 45 degrees → radians
+gl | 45 gr. en rad | 45 degrees → radians
+it | 45 gr | 45 grams | [grams] / degrees
+it | 45 gr. | 45 degrees
+it | 45 gr a rad | 45 degrees → radians | grams / [degrees]
+it | 45 gr in rad | 45 degrees → radians
+it | 45 gr. in rad | 45 degrees → radians
+lv | 45 gr | 45 grams | [grams] / degrees
+lv | 45 gr. | 45 grams | [grams] / grains / degrees
+lv | 45 gr uz rad | 45 degrees → radians | grams / [degrees]
+lv | 45 gr. uz rad | 45 degrees → radians | grams / grains / [degrees]
+nb | 45 gr | 45 grams | [grams] / degrees
+nb | 45 gr. | 45 degrees
+nb | 45 gr i rad | 45 degrees → radians | grams / [degrees]
+nb | 45 gr. i rad | 45 degrees → radians
+nl | 45 gr | 45 grams | [grams] / degrees
+nl | 45 gr. | 45 degrees
+nl | 45 gr in rad | 45 degrees → radians
+nl | 45 gr. in rad | 45 degrees → radians
+pt | 45 gr | 45 grams | [grams] / degrees
+pt | 45 gr. | 45 degrees
+pt | 45 gr a rad | 45 degrees → radians | grams / [degrees]
+pt | 45 gr em rad | 45 degrees → radians
+pt | 45 gr. em rad | 45 degrees → radians
+ro | 45 gr | 45 grams | [grams] / degrees
+ro | 45 gr. | 45 degrees
+ro | 45 gr în rad | 45 degrees → radians
+ro | 45 gr. în rad | 45 degrees → radians
+ru | 45 гр | 45 grams | [grams] / degrees / grays
+ru | 45 гр. | 45 grams | [grams] / degrees
+ru | 45 гр в рад | 45 degrees → radians | grams / [degrees] / grays
+ru | 45 гр. в рад | 45 degrees → radians | grams / [degrees]
+sv | 45 gr | 45 grams | [grams] / degrees
+sv | 45 gr. | 45 degrees
+sv | 45 gr i rad | 45 degrees → radians | grams / [degrees]
+sv | 45 gr. i rad | 45 degrees → radians
+uk | 45 гр | 45 grams | [grams] / degrees / grays
+uk | 45 гр. | 45 grams | [grams] / degrees
+uk | 45 гр в rad | 45 degrees → radians | grams / [degrees] / grays
+uk | 45 гр. в rad | 45 degrees → radians | grams / [degrees]
+
+# Mass conversions, sums, functions, explicit angles and rates
+af | 100 gr in kg | 100 grams → kilograms
+af | 5 gr + 3 g | 5 grams + 3 grams
+af | sin(30 gr) | sin(30 degrees)
+af | 20° in rad | 20 degrees → radians
+af | 100 gr per minuut vir een uur | 100 grams/minute × 1 hour
+be | 100 гр у кг | 100 grams → kilograms
+be | 5 гр + 3 г | 5 grams + 3 grams
+be | sin(30 гр) | sin(30 degrees)
+be | 20° у рад | 20 degrees → radians
+be | 100 гр у хвіліну за гадзіну | 100 grams/minute × 1 hour
+bg | 100 гр в кг | 100 grams → kilograms
+bg | 5 гр + 3 г | 5 grams + 3 grams
+bg | sin(30 гр) | sin(30 degrees)
+bg | 20° в rad | 20 degrees → radians
+bg | 100 гр на минута за час | 100 grams/minute × 1 hour
+ca | 100 gr en kg | 100 grams → kilograms
+ca | 5 gr + 3 g | 5 grams + 3 grams
+ca | sin(30 gr) | sin(30 degrees)
+ca | 20° en rad | 20 degrees → radians
+ca | 100 gr per minut durant una hora | 100 grams/minute × 1 hour
+da | 100 gr i kg | 100 grams → kilograms
+da | 5 gr + 3 g | 5 grams + 3 grams
+da | sin(30 gr) | sin(30 degrees)
+da | 20° i rad | 20 degrees → radians
+da | 100 gr i minuttet i en time | 100 grams/minute × 1 hour
+es | 100 gr en kg | 100 grams → kilograms
+es | 5 gr + 3 g | 5 grams + 3 grams
+es | sin(30 gr) | sin(30 degrees)
+es | 20° en rad | 20 degrees → radians
+es | 100 gr por minuto durante una hora | 100 grams/minute × 1 hour
+gl | 100 gr en kg | 100 grams → kilograms
+gl | 5 gr + 3 g | 5 grams + 3 grams
+gl | sin(30 gr) | sin(30 degrees)
+gl | 20° en rad | 20 degrees → radians
+gl | 100 gr por minuto durante unha hora | 100 grams/minute × 1 hour
+it | 100 gr in kg | 100 grams → kilograms
+it | 5 gr + 3 g | 5 grams + 3 grams
+it | sin(30 gr) | sin(30 degrees)
+it | 20° in rad | 20 degrees → radians
+it | 100 gr al minuto per un'ora | 100 grams/minute × 1 hour
+it | 15 euro al chilo per 300 g | 15 EUR/kilogram × 300 grams
+it | 10423 euro al chilo per 300 g | 10.423 EUR/kilogram × 300 grams
+lv | 100 gr uz kg | 100 grams → kilograms
+lv | 5 gr + 3 g | 5 grams + 3 grams
+lv | sin(30 gr) | sin(30 degrees)
+lv | 20° uz rad | 20 degrees → radians
+lv | 100 gr/min * 1 h | 100 grams/minute × 1 hour
+nb | 100 gr i kg | 100 grams → kilograms
+nb | 5 gr + 3 g | 5 grams + 3 grams
+nb | sin(30 gr) | sin(30 degrees)
+nb | 20° i rad | 20 degrees → radians
+nb | 100 gr per minutt i en time | 100 grams/minute × 1 hour
+nl | 100 gr in kg | 100 grams → kilograms
+nl | 5 gr + 3 g | 5 grams + 3 grams
+nl | sin(30 gr) | sin(30 degrees)
+nl | 20° in rad | 20 degrees → radians
+nl | 100 gr per minuut voor een uur | 100 grams/minute × 1 hour
+pt | 100 gr em kg | 100 grams → kilograms
+pt | 5 gr + 3 g | 5 grams + 3 grams
+pt | sin(30 gr) | sin(30 degrees)
+pt | 20° em rad | 20 degrees → radians
+pt | 100 gr por minuto durante uma hora | 100 grams/minute × 1 hour
+pt | 35 reais o quilo * 300 g | 35 BRL/kilogram × 300 grams
+ro | 100 gr în kg | 100 grams → kilograms
+ro | 5 gr + 3 g | 5 grams + 3 grams
+ro | sin(30 gr) | sin(30 degrees)
+ro | 20° în rad | 20 degrees → radians
+ro | 100 gr pe minut timp de o oră | 100 grams/minute × 1 hour
+ru | 100 гр в кг | 100 grams → kilograms
+ru | 5 гр + 3 г | 5 grams + 3 grams
+ru | sin(30 гр) | sin(30 degrees)
+ru | 20° в рад | 20 degrees → radians
+ru | 100 гр в минуту за час | 100 grams/minute × 1 hour
+sv | 100 gr i kg | 100 grams → kilograms
+sv | 5 gr + 3 g | 5 grams + 3 grams
+sv | sin(30 gr) | sin(30 degrees)
+sv | 20° i rad | 20 degrees → radians
+sv | 100 gr per minut i en timme | 100 grams/minute × 1 hour
+uk | 100 гр в кг | 100 grams → kilograms
+uk | 5 гр + 3 г | 5 grams + 3 grams
+uk | sin(30 гр) | sin(30 degrees)
+uk | 20° в rad | 20 degrees → radians
+uk | 100 гр за хвилину протягом години | 100 grams/minute × 1 hour
+
+# Short parts in targets, sums and durations
+ar | 32.12345 درجة إلى درجة+د+ث | 32.12345 degrees → degrees + arcminutes + arcseconds
+ar | 32.12345 درجة إلى درجة دقائق ثوان | 32.12345 degrees → degrees + arcminutes + arcseconds
+ar | 3.5 ساعة إلى س+د+ث | 3.5 hours → hours + minutes + seconds
+be | 32° 7 мінут 24 с | 32 degrees + 7 arcminutes + 24 arcseconds
+be | 32° 7 хв 24 с | 32 degrees + 7 arcminutes + 24 arcseconds
+bg | 32,12345 градуса в градуси+м+с | 32,12345 degrees → degrees + arcminutes + arcseconds
+bg | 32,12345 градуса в градуси+мин+с | 32,12345 degrees → degrees + arcminutes + arcseconds
+de | 32,12345 Grad in Grad+m+s | 32,12345 degrees → degrees + arcminutes + arcseconds
+de | 32,12345 Grad in Grad+min+s | 32,12345 degrees → degrees + arcminutes + arcseconds
+de | 3,5 h in h+m+s | 3,5 hours → hours + minutes + seconds
+el | 32,12345 μοίρες σε μοιρ.+λ+δ. | 32,12345 degrees → degrees + arcminutes + arcseconds
+es | 32,12345 grados en grados+m+s | 32,12345 degrees → degrees + arcminutes + arcseconds
+es | 32,12345 grados en grados+min+s | 32,12345 degrees → degrees + arcminutes + arcseconds
+es | 32,12345 grados en gr+m+s | 32,12345 degrees → degrees + arcminutes + arcseconds
+es | 32,12345 g en grados min s | 32,12345 degrees → degrees + arcminutes + arcseconds
+es | 32,12345 grados en gr+min+seg | 32,12345 degrees → degrees + arcminutes + arcseconds
+es | 32,12345 grados en gr. min s | 32,12345 degrees → degrees + arcminutes + arcseconds
+es | 32 grados 7 m 24 s | 32 degrees + 7 arcminutes + 24 arcseconds
+es | 32 grados + 7 m + 24 s | 32 degrees + 7 arcminutes + 24 arcseconds
+es | 3,5 h en h+m+s | 3,5 hours → hours + minutes + seconds
+fr | 32,12345 degrés en deg+m+s | 32,12345 degrees → degrees + arcminutes + arcseconds
+fr | 32,12345 degrés en degrés+min+s | 32,12345 degrees → degrees + arcminutes + arcseconds
+it | 32,12345 gradi in gradi+m+s | 32,12345 degrees → degrees + arcminutes + arcseconds
+it | 32,12345 gradi in gr+m+s | 32,12345 degrees → degrees + arcminutes + arcseconds
+it | 32,12345 gr in gr+min+s | 32,12345 degrees → degrees + arcminutes + arcseconds
+it | 32,12345 g in gr min s | 32,12345 degrees → degrees + arcminutes + arcseconds
+it | 32,12345 gradi in gr+min+sec | 32,12345 degrees → degrees + arcminutes + arcseconds
+it | 32,12345 gradi in gr. min s | 32,12345 degrees → degrees + arcminutes + arcseconds
+it | 32 gradi 7 m 24 s | 32 degrees + 7 arcminutes + 24 arcseconds
+it | 32 gradi + 7 m + 24 s | 32 degrees + 7 arcminutes + 24 arcseconds
+it | 3,5 h in h+m+s | 3,5 hours → hours + minutes + seconds
+it | 1g30min | 1 day + 30 minutes
+it | 1g30min in secondi | 1 day + 30 minutes → seconds
+ja | 32.12345 度を度+分+秒に | 32.12345 degrees → degrees + arcminutes + arcseconds
+ko | 32.12345 도를 도+분+초로 | 32.12345 degrees → degrees + arcminutes + arcseconds
+pl | 32,12345 stopnia na stopnie+m+s | 32,12345 degrees → degrees + arcminutes + arcseconds
+pl | 32,12345 stopnia na stopnie+min+s | 32,12345 degrees → degrees + arcminutes + arcseconds
+pt | 32,12345 graus em graus+m+s | 32,12345 degrees → degrees + arcminutes + arcseconds
+pt | 32,12345 graus em gr+m+s | 32,12345 degrees → degrees + arcminutes + arcseconds
+pt | 32,12345 gr em gr+min+s | 32,12345 degrees → degrees + arcminutes + arcseconds
+pt | 32,12345 g em gr min s | 32,12345 degrees → degrees + arcminutes + arcseconds
+pt | 32,12345 graus em gr+min+seg | 32,12345 degrees → degrees + arcminutes + arcseconds
+pt | 32,12345 graus em gr. min s | 32,12345 degrees → degrees + arcminutes + arcseconds
+pt | 32 graus 7 m 24 s | 32 degrees + 7 arcminutes + 24 arcseconds
+pt | 32 graus + 7 m + 24 s | 32 degrees + 7 arcminutes + 24 arcseconds
+pt | 3,5 h em h+m+s | 3,5 hours → hours + minutes + seconds
+ru | 32,12345 градуса в гр+м+с | 32,12345 degrees → degrees + arcminutes + arcseconds
+ru | 32,12345 градуса в град+м+с | 32,12345 degrees → degrees + arcminutes + arcseconds
+ru | 32,12345 градуса в гр+мин+сек | 32,12345 degrees → degrees + arcminutes + arcseconds
+ru | 32,12345 град в град+мин+с | 32,12345 degrees → degrees + arcminutes + arcseconds
+ru | 32,12345 градуса в гр. мин. сек. | 32,12345 degrees → degrees + arcminutes + arcseconds
+ru | 32 град 7 м 24 с | 32 degrees + 7 arcminutes + 24 arcseconds
+ru | 32 град + 7 м + 24 с | 32 degrees + 7 arcminutes + 24 arcseconds
+ru | 3,5 ч в ч+м+с | 3,5 hours → hours + minutes + seconds
+tr | 32,12345 derece derece+dk+sn | 32,12345 degrees → degrees + arcminutes + arcseconds
+uk | 32° 7 мінут 24 с | 32 degrees + 7 arcminutes + 24 arcseconds
+uk | 32° 7 хв 24 с | 32 degrees + 7 arcminutes + 24 arcseconds
+zh | 32.12345 度转度+分+秒 | 32.12345 degrees → degrees + arcminutes + arcseconds
+
+# Everyday names of currencies
+be | 20 баксаў у еўра | 20 USD → EUR
+cs | 20 éček v librách | 20 EUR → GBP
+de | 20 Euronen in Pfund Sterling | 20 EUR → GBP
+es | 20 pavos en libras esterlinas | 20 EUR → GBP
+fr | 20 balles en livres sterling | 20 EUR → GBP
+hu | 20 dolcsi euróban | 20 USD → EUR
+pl | 20 dolców w euro | 20 USD → EUR
+ru | 20 баксов в евро | 20 USD → EUR
+uk | 20 баксів у євро | 20 USD → EUR

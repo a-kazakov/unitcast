@@ -24,8 +24,8 @@ metric-teaspoon|小さじ|小さじ|<小さじ,ティースプーン,計量小�
 celsius|摂氏度|°C|摂氏,<摂氏,度,℃,セ氏
 fahrenheit|華氏度|°F|華氏,<華氏,度,℉,カ氏
 rankine|ランキン度|°R|
-arcminute|分角||&分
-arcsecond|秒角||&秒
+arcminute|分角||
+arcsecond|秒角||
 watt-hour|ワット時|Wh|+ワットアワー
 ampere-hour|アンペア時|Ah|+アンペアアワー
 person|人||名
