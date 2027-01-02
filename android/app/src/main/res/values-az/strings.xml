@@ -61,6 +61,13 @@
     <string name="rates_updated">Valyuta məzənnələri yeniləndi</string>
     <string name="rates_unchanged">Valyuta məzənnələri dəyişməyib</string>
     <string name="rates_not_updated">Valyuta məzənnələrini yeniləmək mümkün olmadı</string>
+    <string name="on_device_model">Cihazdakı dil modeli</string>
+    <string name="model_available">Əlçatandır</string>
+    <string name="model_unavailable">Bu cihazda əlçatan deyil</string>
+    <string name="model_not_downloaded">Endirilməyib</string>
+    <string name="model_downloading">Endirilir</string>
+    <string name="download_model">Modeli endirin</string>
+    <string name="interpreted">Cihazda şərh edilib</string>
     <string name="version">Versiya</string>
 
     <string name="about">Tətbiq haqqında</string>

@@ -111,9 +111,13 @@ letters 6: M, mln, mio
 letters 9: mld, mrd
 letters 12: bln
 number 1.5: anderhalf, anderhalve
+number 2: tweeën
 number 2.5: tweeënhalf, tweeënhalve, tweeëneenhalf, tweeëneenhalve
+number 3: drieën
 number 3.5: drieënhalf, drieënhalve, drieëneenhalf, drieëneenhalve
 number 4.5: vierenhalf, vierenhalve, viereneenhalf, viereneenhalve
+number 5: vijven
+number 6: zessen
 number 1000: duizend, dzd
 number 1000000: miljoen, miljoenen
 number 1000000000: miljard, miljarden

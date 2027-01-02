@@ -106,6 +106,10 @@ letters-alone 3: k, к
 letters 6: млн, м
 letters 9: млрд
 letters 12: трлн
+number 7: седмина
+number 8: осмина
+number 9: деветмина
+number 10: десетмина
 number 11: единадесет
 number 12: дванадесет
 number 13: тринадесет

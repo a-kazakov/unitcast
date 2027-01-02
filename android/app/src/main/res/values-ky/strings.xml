@@ -61,6 +61,13 @@
     <string name="rates_updated">Валюта курстары жаңыртылды</string>
     <string name="rates_unchanged">Валюта курстары өзгөргөн жок</string>
     <string name="rates_not_updated">Валюта курстарын жаңыртуу мүмкүн болгон жок</string>
+    <string name="on_device_model">Түзмөктөгү тил модели</string>
+    <string name="model_available">Жеткиликтүү</string>
+    <string name="model_unavailable">Бул түзмөктө жеткиликсиз</string>
+    <string name="model_not_downloaded">Жүктөлүп алынган эмес</string>
+    <string name="model_downloading">Жүктөлүп алынууда</string>
+    <string name="download_model">Моделди жүктөп алуу</string>
+    <string name="interpreted">Түзмөктө чечмеленди</string>
     <string name="version">Версия</string>
 
     <string name="about">Колдонмо жөнүндө</string>

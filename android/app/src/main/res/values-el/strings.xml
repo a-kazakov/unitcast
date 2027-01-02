@@ -61,6 +61,13 @@
     <string name="rates_updated">Οι συναλλαγματικές ισοτιμίες ενημερώθηκαν</string>
     <string name="rates_unchanged">Οι συναλλαγματικές ισοτιμίες δεν έχουν αλλάξει</string>
     <string name="rates_not_updated">Δεν ήταν δυνατή η ενημέρωση των συναλλαγματικών ισοτιμιών</string>
+    <string name="on_device_model">Γλωσσικό μοντέλο στη συσκευή</string>
+    <string name="model_available">Διαθέσιμο</string>
+    <string name="model_unavailable">Μη διαθέσιμο σε αυτή τη συσκευή</string>
+    <string name="model_not_downloaded">Δεν έχει ληφθεί</string>
+    <string name="model_downloading">Γίνεται λήψη</string>
+    <string name="download_model">Λήψη του μοντέλου</string>
+    <string name="interpreted">Ερμηνεύτηκε στη συσκευή</string>
     <string name="version">Έκδοση</string>
 
     <string name="about">Σχετικά με την εφαρμογή</string>

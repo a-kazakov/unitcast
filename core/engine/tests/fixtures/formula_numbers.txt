@@ -1,0 +1,176 @@
+= 15:00 London → Tokyo | 03:00 London → Tokyo | 03:00 London
+en | the meeting is at 15:00 in london
+es | la reunión es a las 15:00 en londres
+fr | la réunion est à 15:00 à londres
+de | das Treffen ist um 15:00 in London
+pt | a reunião é às 15:00 em londres
+it | la riunione è alle 15:00 a londra
+ru | встреча в 15:00 в лондоне
+ja | 会議はロンドンの15:00です
+zh | 会议在伦敦 15:00
+ar | الاجتماع الساعة 15:00 في لندن
+hi | बैठक लंदन में 15:00 बजे है
+tr | toplantı londra saat 15:00
+nl | de vergadering is om 15:00 in londen
+pl | spotkanie jest o 15:00 w londynie
+ko | 회의는 런던 15:00
+= today - 1990-05-12 → yr | today - 1990-06-12 → yr | 1990-06-12
+en | the house was built on may 12 1990
+es | la casa se construyó el 12 de mayo de 1990
+fr | la maison fut construite le 12 mai 1990
+de | das Haus wurde am 12. Mai 1990 gebaut
+pt | a casa foi construída em 12 de maio de 1990
+it | la casa fu costruita il 12 maggio 1990
+ru | дом построен 12 мая 1990
+ja | 家は1990年5月12日に建てられた
+zh | 房子建于1990年5月12日
+ar | بني البيت في 12 مايو 1990
+hi | घर 12 मई 1990 को बना
+tr | ev 12 mayıs 1990 yapıldı
+nl | het huis is gebouwd op 12 mei 1990
+pl | dom zbudowano 12 maja 1990
+ko | 집은 1990년 5월 12일에 지어졌다
+= 18:00 - 9:00 → h | 18:00 - 8:00 → h | 8:00
+en | the shop is open from 9:00 to 18:00
+es | la tienda abre de 9:00 a 18:00
+fr | le magasin ouvre de 9:00 à 18:00
+de | der Laden ist von 9:00 bis 18:00 offen
+pt | a loja abre das 9:00 às 18:00
+it | il negozio apre dalle 9:00 alle 18:00
+ru | магазин открыт с 9:00 до 18:00
+ja | 店は9時から18時まで
+zh | 商店9:00到18:00营业
+ar | المتجر مفتوح من 9:00 إلى 18:00
+hi | दुकान 9:00 से 18:00 तक खुली है
+tr | dükkan 9:00 ile 18:00 arası açık
+nl | de winkel is open van 9:00 tot 18:00
+pl | sklep czynny od 9:00 do 18:00
+ko | 가게는 9시부터 18시까지
+= 09:00 UTC+05:30 → London | 09:00 UTC+05:00 → London | 09:00 UTC+05:00
+en | the call is at 09:00 UTC+05:30, and in london
+es | la llamada es a las 09:00 UTC+05:30, y en londres
+fr | l'appel est à 09:00 UTC+05:30, et à londres
+de | der Anruf ist um 09:00 UTC+05:30, und in London
+pt | a chamada é às 09:00 UTC+05:30, e em londres
+it | la chiamata è alle 09:00 UTC+05:30, e a londra
+ru | звонок в 09:00 UTC+05:30, а в лондоне
+ja | 電話は09:00 UTC+05:30、ロンドンでは
+zh | 电话会议在 09:00 UTC+05:30，伦敦呢
+ar | المكالمة الساعة 09:00 UTC+05:30، وفي لندن
+hi | कॉल 09:00 UTC+05:30 पर है, और लंदन में
+tr | arama 09:00 UTC+05:30, peki londra
+nl | het gesprek is om 09:00 UTC+05:30, en in londen
+pl | rozmowa jest o 09:00 UTC+05:30, a w londynie
+ko | 통화는 09:00 UTC+05:30, 런던은
+= 150 EUR / 3 | 50 EUR | 50
+en | one hundred and fifty euros shared by three
+es | ciento cincuenta euros entre tres
+fr | cent cinquante euros entre trois
+de | einhundertfünfzig Euro geteilt durch drei
+pt | cento e cinquenta euros por três
+it | centocinquanta euro diviso tre
+ru | сто пятьдесят евро на три
+ja | 百五十ユーロを三人で
+zh | 一百五十欧元三个人分
+ar | مئة وخمسون يورو على ثلاثة
+hi | एक सौ पचास यूरो तीन लोगों में
+tr | yüz elli euro üç kişiye
+nl | honderdvijftig euro gedeeld door drie
+pl | sto pięćdziesiąt euro na trzy
+ko | 백오십 유로를 세 명이
+= 500000 EUR → USD | 1000000 EUR → USD | 1000000
+en | half a million euros in the bank
+es | medio millón de euros en el banco
+fr | un demi million d'euros à la banque
+de | eine halbe Million Euro auf der Bank
+pt | meio milhão de euros no banco
+it | mezzo milione di euro in banca
+ru | полмиллиона евро в банке
+ja | 銀行に50万ユーロ
+zh | 银行里有50万欧元
+ar | نصف مليون يورو في البنك
+hi | बैंक में आधा मिलियन यूरो
+tr | bankada yarım milyon euro
+nl | een half miljoen euro op de bank
+pl | pół miliona euro w banku
+ko | 은행에 50만 유로
+= 120000 EUR → USD | 120 EUR → USD | 120
+en | the salary is 120 thousand euros
+es | el sueldo es de 120 mil euros
+fr | le salaire est de 120 mille euros
+de | das Gehalt beträgt 120 tausend Euro
+pt | o salário é de 120 mil euros
+it | lo stipendio è di 120 mila euro
+ru | зарплата 120 тысяч евро
+ja | 給料は12万ユーロ
+zh | 工资是12万欧元
+ar | الراتب 120 ألف يورو
+hi | वेतन 120 हज़ार यूरो है
+tr | maaş 120 bin euro
+nl | het salaris is 120 duizend euro
+pl | pensja to 120 tysięcy euro
+ko | 월급은 12만 유로
+= 2.5% * 100 EUR | 2% * 100 EUR | 2
+en | the fee is two and a half percent, of 100 euros
+es | la comisión es dos y medio por ciento, de 100 euros
+fr | les frais sont de deux et demi pour cent, sur 100 euros
+de | die Gebühr ist zweieinhalb Prozent, von 100 Euro
+pt | a taxa é dois e meio por cento, de 100 euros
+it | la commissione è due e mezzo per cento, su 100 euro
+ru | комиссия два с половиной процента, от 100 евро
+ja | 手数料は2.5%、100ユーロの
+zh | 手续费百分之2.5，100欧元
+ar | الرسوم 2.5 في المئة، من 100 يورو
+hi | शुल्क ढाई प्रतिशत, 100 यूरो का
+tr | komisyon yüzde iki buçuk, 100 euro
+nl | de kosten zijn twee en een half procent, van 100 euro
+pl | opłata to dwa i pół procent, od 100 euro
+ko | 수수료는 2.5 퍼센트, 100 유로의
+= -5 °C → °F | 5 °C → °F | 5
+en | it is -5 °C outside
+es | afuera hay -5 °C
+fr | il fait -5 °C dehors
+de | draußen sind es -5 °C
+pt | lá fora faz -5 °C
+it | fuori ci sono -5 °C
+ru | на улице -5 °C
+ja | 外は-5度です
+zh | 外面温度-5度
+ar | الحرارة في الخارج -5 °C
+hi | बाहर -5 °C है
+tr | dışarısı -5 °C
+nl | het is buiten -5 °C
+pl | na dworze jest -5 °C
+ko | 밖은 -5도
+= 5 EUR/kg → EUR/100 g | 5 EUR/kg → EUR/10 g | 10
+en | it costs 5 euros a kilo, and how much are 100 grams
+es | cuesta 5 euros el kilo, y cuánto son 100 gramos
+fr | ça coûte 5 euros le kilo, et combien pour 100 grammes
+de | es kostet 5 Euro pro Kilo, und wie viel sind 100 Gramm
+pt | custa 5 euros o quilo, e quanto são 100 gramas
+it | costa 5 euro al chilo, e quanto sono 100 grammi
+ru | стоит 5 евро за кило, а сколько 100 грамм
+ja | 1キロあたり5ユーロ、100グラムはいくら
+zh | 每公斤5欧元，100克多少钱
+ar | السعر 5 يورو للكيلو، وكم سعر 100 غرام
+hi | 5 यूरो प्रति किलो, और 100 ग्राम कितने का
+tr | kilosu 5 euro, 100 gram ne kadar
+nl | het kost 5 euro per kilo, en hoeveel is 100 gram
+pl | kosztuje 5 euro za kilo, a ile 100 gramów
+ko | 킬로당 5유로, 100그램은 얼마
+= 7^3 | 21 km | 21
+en | how much is 7 to the power of 3
+es | cuánto es 7 elevado a 3
+fr | combien fait 7 puissance 3
+de | wie viel ist 7 hoch 3
+pt | quanto é 7 elevado a 3
+it | quanto fa 7 elevato a 3
+ru | сколько будет 7 в степени 3
+ja | 7の3乗はいくつ
+zh | 7的3次方是多少
+ar | كم يساوي 7 أس 3
+hi | 7 की घात 3 कितना है
+tr | 7 üzeri 3 kaç eder
+nl | hoeveel is 7 tot de macht 3
+pl | ile to jest 7 do potęgi 3
+ko | 7의 3제곱은 얼마

@@ -61,6 +61,13 @@
     <string name="rates_updated">Валюта бағамдары жаңартылды</string>
     <string name="rates_unchanged">Валюта бағамдары өзгерген жоқ</string>
     <string name="rates_not_updated">Валюта бағамдарын жаңарту мүмкін болмады</string>
+    <string name="on_device_model">Құрылғыдағы тіл моделі</string>
+    <string name="model_available">Қолжетімді</string>
+    <string name="model_unavailable">Бұл құрылғыда қолжетімді емес</string>
+    <string name="model_not_downloaded">Жүктеп алынбаған</string>
+    <string name="model_downloading">Жүктеп алынуда</string>
+    <string name="download_model">Модельді жүктеп алу</string>
+    <string name="interpreted">Құрылғыда түсіндірілді</string>
     <string name="version">Нұсқа</string>
 
     <string name="about">Қолданба туралы</string>

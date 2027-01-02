@@ -11,15 +11,20 @@ import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertIsOff
+import androidx.compose.ui.test.assertIsOn
+import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.hasAnyDescendant
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTouchInput
 import kotlinx.coroutines.CoroutineStart
@@ -28,6 +33,9 @@ import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.yield
 import net.akazakov.unitcast.R
+import net.akazakov.unitcast.model.Attempt
+import net.akazakov.unitcast.model.LocalModel.Status
+import net.akazakov.unitcast.model.Refusal
 import net.akazakov.unitcast.rates.RefreshResult
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -39,6 +47,7 @@ import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.shadows.ShadowToast
 import java.util.Locale
+import kotlin.time.Duration.Companion.milliseconds
 
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w411dp-h915dp-mdpi")
@@ -129,6 +138,61 @@ class SettingsTest {
         assertEquals(1, taps)
         screen.settings = screen.settings.copy(isUpdatingRates = true)
         rule.onNodeWithContentDescription("Update exchange rates").assertIsNotEnabled()
+    }
+
+    @Test
+    fun `one line says whether the device has a model, and switches it off`() {
+        val uses = mutableListOf<Boolean>()
+        var downloads = 0
+        val actions = ScreenActions(
+            onUseModel = {
+                uses += it
+                screen.settings = screen.settings.copy(usesModel = it)
+            },
+            onDownloadModel = { downloads++ },
+        )
+        screen.show(null, actions = actions)
+        rule.openPage(R.string.settings)
+        val row = rule.onNodeWithTag(Tags.MODEL)
+        mapOf(
+            Status.Unavailable to "Not available on this device",
+            Status.Downloading to "Downloading",
+            Status.Downloadable to "Not downloaded",
+        ).forEach { (status, text) ->
+            screen.settings = screen.settings.copy(model = status)
+            row.assertTextContains(text)
+        }
+        row.performClick()
+        assertEquals(1, downloads)
+        screen.settings = screen.settings.copy(model = Status.Available)
+        row.assertTextContains("Available").assertIsOn().performClick().assertIsOff().performClick().assertIsOn()
+        assertEquals(listOf(false, true), uses)
+    }
+
+    @Test
+    fun `a long press on the line of the model shows why it did not help`() {
+        open("en")
+        val attempts = listOf(
+            Attempt("how high is it", "REFUSE", Refusal.ByModel, "", 800.milliseconds),
+            Attempt("half past", "5:30", Refusal.ForeignNumber, "5:30", 900.milliseconds),
+            Attempt("a pound", "1 lb", null, "", 700.milliseconds),
+        )
+        Status.entries.forEach { status ->
+            screen.settings = screen.settings.copy(model = status, attempts = attempts)
+            rule.onNodeWithTag(Tags.MODEL).performTouchInput { longClick() }
+            rule.onNodeWithTag(Tags.ATTEMPTS_SCREEN).assertExists()
+            rule.onNodeWithText("model refused · 800 ms").assertExists()
+            rule.onNodeWithText("foreign number · 5:30 · 900 ms").assertExists()
+            rule.onNodeWithText("answered · 700 ms").assertExists()
+            back()
+            // TalkBack has no long press of its own.
+            val action = rule.onNodeWithTag(Tags.MODEL).fetchSemanticsNode().config[SemanticsActions.OnLongClick]
+            assertEquals("Show what became of the latest phrases", action.label)
+            rule.onNodeWithTag(Tags.MODEL).performSemanticsAction(SemanticsActions.OnLongClick)
+            rule.onNodeWithTag(Tags.ATTEMPTS_SCREEN).assertExists()
+            back()
+            rule.onNodeWithTag(Tags.SETTINGS_SCREEN).assertExists()
+        }
     }
 
     @Test

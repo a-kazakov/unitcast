@@ -103,6 +103,7 @@ letters 6: M
 letters 9: -
 letters 12: -
 number 0: ゼロ, 零
+number 2: ふたり
 number 1000: 千
 number 1000000: ミリオン
 number 1000000000: ビリオン

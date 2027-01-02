@@ -19,6 +19,8 @@ pub struct Traits {
     pub turning: Option<Turning>,
     pub days: Option<i32>,
     pub months: Option<i32>,
+    /// The number that all names of the unit write out, as in `L/100 km`.
+    pub per: Option<i64>,
     pub logarithmic: bool,
 }
 
@@ -290,6 +292,7 @@ impl Catalog {
                 match key {
                     "days" => traits.days = Some(arg.parse().map_err(|_| MalformedTable)?),
                     "months" => traits.months = Some(arg.parse().map_err(|_| MalformedTable)?),
+                    "per" => traits.per = Some(arg.parse().map_err(|_| MalformedTable)?),
                     "log" => traits.logarithmic = true,
                     "cycle" => traits.turning = Some(Turning::Cycle),
                     "angle" => {

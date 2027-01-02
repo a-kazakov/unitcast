@@ -7,6 +7,7 @@ import net.akazakov.unitcast.data.Example
 import net.akazakov.unitcast.data.FakeRates
 import net.akazakov.unitcast.data.FakeUsage
 import net.akazakov.unitcast.data.systemLocale
+import net.akazakov.unitcast.model.FakeModel
 import net.akazakov.unitcast.ui.calculated
 import net.akazakov.unitcast.ui.usesOf
 import java.io.File
@@ -23,6 +24,7 @@ class ScreenApplication : UnitcastApplication() {
         supported = ::supportedLanguages,
         usage = FakeUsage,
         examples = { _, _ -> listOf(Example(1, "2 m in ft")) },
+        model = FakeModel(),
     ) { languages, data ->
         Calculator { text, picks ->
             val shown = getString(R.string.language)

@@ -16,6 +16,7 @@ The shared engine and native library guidance was checked on 2027-01-01.
 | [Kotlin 2.5.0](https://kotlinlang.org/docs/whatsnew25.html) and [Gradle compatibility](https://kotlinlang.org/docs/gradle-configure-project.html) | read 2026-12-30 | Strict equality checks for structural classes in JVM modules |
 | [Compose](https://developer.android.com/jetpack/androidx/releases/compose) and [Material 3](https://developer.android.com/jetpack/androidx/releases/compose-material3) releases | read 2026-12-30 | Stable BOM only. Expressive APIs are stable in Material 3 1.5.0 |
 | [ApplicationExitInfo](https://developer.android.com/reference/android/app/ApplicationExitInfo) and [retrace](https://developer.android.com/topic/performance/app-optimization/troubleshoot-the-optimization) | 2026-12-17, 2026-12-01 | The reasons of Android for the end of a process, with the traces of native crashes from Android 12 on. The mapping file of every release is published |
+| [ML Kit GenAI APIs](https://developers.google.com/ml-kit/genai), [Prompt API](https://developers.google.com/ml-kit/genai/prompt/android/get-started), [terms](https://developers.google.com/ml-kit/terms) and [data disclosure](https://developers.google.com/ml-kit/android-data-disclosure) | read 2027-01-02 | Ask `checkStatus` before every use, call the model only while the app is visible, and do not repeat a request after `BUSY` or a used up quota. The metrics of the library are not sent: the manifest removes their transport |
 | Skills in `.claude/skills` | see [SOURCES.md](../.claude/skills/SOURCES.md) | All of them, with the deviations below |
 
 ## Shared engine
@@ -48,6 +49,7 @@ licences against [the policy](../core/deny.toml). Update [NOTICE](../NOTICE) wit
 | Lifecycle | 2.11.1 | Current stable |
 | DataStore Preferences | 1.3.0 | Current stable. A list of 1,000 short lines and one of 50 do not need a database |
 | WorkManager | 2.12.0 | Current stable. It starts [on demand](https://developer.android.com/develop/background-work/background-tasks/persistent/configuration/custom-configuration), not with the app |
+| ML Kit GenAI Prompt API | 1.0.0 | Current stable. The only public way to Gemini Nano, the model of Android. It needs API 26, like the app |
 | Navigation Event | 1.2.0 | Current stable |
 | Coroutines | 1.11.0 | Current stable |
 | JUnit | 6.1.3 in JVM modules, 4.13.2 in `:app` | Robolectric and the Compose test rule still use JUnit 4 |

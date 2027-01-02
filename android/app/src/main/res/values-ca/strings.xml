@@ -62,6 +62,13 @@
     <string name="rates_updated">S’han actualitzat els tipus de canvi</string>
     <string name="rates_unchanged">Els tipus de canvi no han canviat</string>
     <string name="rates_not_updated">No s’han pogut actualitzar els tipus de canvi</string>
+    <string name="on_device_model">Model de llengua al dispositiu</string>
+    <string name="model_available">Disponible</string>
+    <string name="model_unavailable">No disponible en aquest dispositiu</string>
+    <string name="model_not_downloaded">No s’ha baixat</string>
+    <string name="model_downloading">S’està baixant</string>
+    <string name="download_model">Baixa el model</string>
+    <string name="interpreted">Interpretat al dispositiu</string>
     <string name="version">Versió</string>
 
     <string name="about">Sobre l\'aplicació</string>

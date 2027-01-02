@@ -61,6 +61,13 @@
     <string name="rates_updated">ವಿನಿಮಯ ದರಗಳನ್ನು ನವೀಕರಿಸಲಾಗಿದೆ</string>
     <string name="rates_unchanged">ವಿನಿಮಯ ದರಗಳು ಬದಲಾಗಿಲ್ಲ</string>
     <string name="rates_not_updated">ವಿನಿಮಯ ದರಗಳನ್ನು ನವೀಕರಿಸಲು ಆಗಲಿಲ್ಲ</string>
+    <string name="on_device_model">ಸಾಧನದಲ್ಲಿರುವ ಭಾಷಾ ಮಾಡೆಲ್</string>
+    <string name="model_available">ಲಭ್ಯವಿದೆ</string>
+    <string name="model_unavailable">ಈ ಸಾಧನದಲ್ಲಿ ಲಭ್ಯವಿಲ್ಲ</string>
+    <string name="model_not_downloaded">ಡೌನ್‌ಲೋಡ್ ಆಗಿಲ್ಲ</string>
+    <string name="model_downloading">ಡೌನ್‌ಲೋಡ್ ಆಗುತ್ತಿದೆ</string>
+    <string name="download_model">ಮಾಡೆಲ್ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ</string>
+    <string name="interpreted">ಸಾಧನದಲ್ಲಿಯೇ ಅರ್ಥೈಸಲಾಗಿದೆ</string>
     <string name="version">ಆವೃತ್ತಿ</string>
 
     <string name="about">ಆ್ಯಪ್ ಬಗ್ಗೆ</string>

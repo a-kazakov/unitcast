@@ -125,6 +125,7 @@ letters 9: մլրդ
 letters 12: տրլն
 number 1: մի
 number 1.5: մեկուկես
+number 2: երկուսով
 number 2.5: երկուսուկես, երկուուկես
 number 3.5: երեքուկես
 number 4.5: չորսուկես

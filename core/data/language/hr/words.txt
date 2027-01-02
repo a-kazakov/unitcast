@@ -158,6 +158,15 @@ letters-alone 3: k
 letters 6: M, mil., mil, mio
 letters 9: mlrd, mlrd.
 letters 12: -
+number 2: dvoje
+number 3: troje
+number 4: četvero
+number 5: petero
+number 6: šestero
+number 7: sedmero
+number 8: osmero
+number 9: devetero
+number 10: desetero
 number 100: stotinu, stotina, stotine, i sto
 number 200: dvjesta, dvije stotine, dvjesto, i dvjesto, i dvjesta
 number 300: trista, tri stotine, i tristo, i trista

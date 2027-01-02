@@ -61,6 +61,13 @@
     <string name="rates_updated">Valuutakursid on uuendatud</string>
     <string name="rates_unchanged">Valuutakursid ei ole muutunud</string>
     <string name="rates_not_updated">Valuutakursse ei õnnestunud uuendada</string>
+    <string name="on_device_model">Seadmes olev keelemudel</string>
+    <string name="model_available">Saadaval</string>
+    <string name="model_unavailable">Pole selles seadmes saadaval</string>
+    <string name="model_not_downloaded">Alla laadimata</string>
+    <string name="model_downloading">Allalaadimisel</string>
+    <string name="download_model">Laadi mudel alla</string>
+    <string name="interpreted">Tõlgendatud seadmes</string>
     <string name="version">Versioon</string>
 
     <string name="about">Rakenduse teave</string>

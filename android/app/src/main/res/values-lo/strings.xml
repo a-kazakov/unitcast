@@ -60,6 +60,13 @@
     <string name="rates_updated">ອັບເດດອັດຕາແລກປ່ຽນແລ້ວ</string>
     <string name="rates_unchanged">ອັດຕາແລກປ່ຽນບໍ່ໄດ້ປ່ຽນແປງ</string>
     <string name="rates_not_updated">ບໍ່ສາມາດອັບເດດອັດຕາແລກປ່ຽນໄດ້</string>
+    <string name="on_device_model">ໂມເດວພາສາໃນອຸປະກອນ</string>
+    <string name="model_available">ໃຊ້ໄດ້</string>
+    <string name="model_unavailable">ບໍ່ສາມາດໃຊ້ໄດ້ໃນອຸປະກອນນີ້</string>
+    <string name="model_not_downloaded">ບໍ່ໄດ້ດາວໂຫຼດ</string>
+    <string name="model_downloading">ກຳລັງດາວໂຫຼດ</string>
+    <string name="download_model">ດາວໂຫຼດໂມເດວ</string>
+    <string name="interpreted">ຕີຄວາມໝາຍໃນອຸປະກອນ</string>
     <string name="version">ເວີຊັນ</string>
 
     <string name="about">ກ່ຽວກັບແອັບ</string>

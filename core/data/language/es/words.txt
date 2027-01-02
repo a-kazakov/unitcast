@@ -97,6 +97,7 @@ letters 6: M, mill, mm
 letters 9: -
 letters 12: -
 number 1: un, una
+number 100: ciento
 number 1000: mil
 number 1000000: millón, millones, millón de, millones de, mill.
 number 1000000000: mil millones, mil millones de, millardo, millardos

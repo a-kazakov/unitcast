@@ -61,6 +61,13 @@
     <string name="rates_updated">Viwango vya ubadilishaji vimesasishwa</string>
     <string name="rates_unchanged">Viwango vya ubadilishaji havijabadilika</string>
     <string name="rates_not_updated">Imeshindwa kusasisha viwango vya ubadilishaji</string>
+    <string name="on_device_model">Muundo wa lugha kwenye kifaa</string>
+    <string name="model_available">Unapatikana</string>
+    <string name="model_unavailable">Haupatikani kwenye kifaa hiki</string>
+    <string name="model_not_downloaded">Haujapakuliwa</string>
+    <string name="model_downloading">Unapakuliwa</string>
+    <string name="download_model">Pakua muundo</string>
+    <string name="interpreted">Imefasiriwa kwenye kifaa</string>
     <string name="version">Toleo</string>
 
     <string name="about">Kuhusu programu</string>

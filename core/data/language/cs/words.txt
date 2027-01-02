@@ -141,6 +141,15 @@ letters 6: M, mil., mio
 letters 9: mld, mld.
 letters 12: bil.
 number 1.5: jeden a půl, jedna a půl, jedenapůl, půldruhého, půldruhé
+number 2: dvoje
+number 3: troje
+number 4: čtvero
+number 5: patero
+number 6: šestero
+number 7: sedmero
+number 8: osmero
+number 9: devatero
+number 10: desatero
 number 1000: tisíc, tisíce, tisíci, tisících, tis, tis.
 number 1000000: milion, miliony, milionů, milionu, milión, milióny, miliónů, miliónu, mil.
 number 1000000000: miliarda, miliardy, miliard, miliardu, mld, mld.

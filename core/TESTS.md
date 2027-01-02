@@ -67,3 +67,11 @@ Paths in this table are relative to `engine/tests` unless otherwise indicated.
 | WrittenAnswersTest | `dates.rs` checks named days and local dates. `examples.rs` checks written numbers and combinations of lengths. |
 | RomanNumeralsTest | `number/tests/roman.rs` round-trips every supported integer and rejects noncanonical forms. |
 | NotationRuleTest | `rules/tests/cases/notation.txt` checks notation targets, literals, conflicts and failures. |
+
+## Formulas of a local model
+
+`engine/tests/formula.rs` checks what the engine gives an app whose platform has a language model: the words of the
+instruction can be read in every language, the numbers of a formula are compared with its phrase
+(`fixtures/formula_numbers.txt`, the same phrases in each of 15 languages), and 100 phrases in 15 languages with the
+recorded outputs of a model end as listed (`fixtures/phrases.txt`). To record another model or instruction, replace the
+fourth column and review each change of the last one. Add a phrase to all of these languages or to none.

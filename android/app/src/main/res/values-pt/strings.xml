@@ -62,6 +62,13 @@
     <string name="rates_updated">Taxas de câmbio atualizadas</string>
     <string name="rates_unchanged">As taxas de câmbio não mudaram</string>
     <string name="rates_not_updated">Não foi possível atualizar as taxas de câmbio</string>
+    <string name="on_device_model">Modelo de linguagem no dispositivo</string>
+    <string name="model_available">Disponível</string>
+    <string name="model_unavailable">Não disponível neste dispositivo</string>
+    <string name="model_not_downloaded">Não baixado</string>
+    <string name="model_downloading">Baixando</string>
+    <string name="download_model">Baixar o modelo</string>
+    <string name="interpreted">Interpretado no dispositivo</string>
     <string name="version">Versão</string>
 
     <string name="about">Sobre o app</string>

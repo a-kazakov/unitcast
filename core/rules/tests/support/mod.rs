@@ -326,6 +326,7 @@ pub fn data() -> ParserData {
             .enumerate()
             .map(|(n, name)| (name.into(), n as i32 + 1))
             .collect(),
+        ..CalendarWords::default()
     };
     data.constants.push(ConstantName {
         phrase: "euler".into(),

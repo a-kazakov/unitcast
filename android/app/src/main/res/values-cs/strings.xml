@@ -63,6 +63,13 @@
     <string name="rates_updated">Směnné kurzy byly aktualizovány</string>
     <string name="rates_unchanged">Směnné kurzy se nezměnily</string>
     <string name="rates_not_updated">Směnné kurzy se nepodařilo aktualizovat</string>
+    <string name="on_device_model">Jazykový model v zařízení</string>
+    <string name="model_available">K dispozici</string>
+    <string name="model_unavailable">V tomto zařízení není k dispozici</string>
+    <string name="model_not_downloaded">Není stažený</string>
+    <string name="model_downloading">Stahuje se</string>
+    <string name="download_model">Stáhnout model</string>
+    <string name="interpreted">Interpretováno v zařízení</string>
     <string name="version">Verze</string>
 
     <string name="about">O aplikaci</string>

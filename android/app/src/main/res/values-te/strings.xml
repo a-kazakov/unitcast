@@ -61,6 +61,13 @@
     <string name="rates_updated">మారకపు రేట్లు అప్‌డేట్ అయ్యాయి</string>
     <string name="rates_unchanged">మారకపు రేట్లు మారలేదు</string>
     <string name="rates_not_updated">మారకపు రేట్లను అప్‌డేట్ చేయడం సాధ్యం కాలేదు</string>
+    <string name="on_device_model">పరికరంలోని భాషా మోడల్</string>
+    <string name="model_available">అందుబాటులో ఉంది</string>
+    <string name="model_unavailable">ఈ పరికరంలో అందుబాటులో లేదు</string>
+    <string name="model_not_downloaded">డౌన్‌లోడ్ కాలేదు</string>
+    <string name="model_downloading">డౌన్‌లోడ్ అవుతోంది</string>
+    <string name="download_model">మోడల్‌ను డౌన్‌లోడ్ చేయండి</string>
+    <string name="interpreted">పరికరంలోనే అర్థం చేసుకుంది</string>
     <string name="version">వెర్షన్</string>
 
     <string name="about">యాప్ గురించి</string>

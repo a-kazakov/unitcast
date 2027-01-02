@@ -176,9 +176,17 @@ letters-alone 3: k
 letters 6: M, mil, mil., mio, mio., мил, мил.
 letters 9: mlrd, mlrd., mrd, млрд, млрд., мрд
 letters 12: bil, бил
+number 3: troje, троје
+number 4: četvero, četvoro, четверо, четворо
+number 5: petero, petoro, петеро, петоро
+number 6: šestero, šestoro, шестеро, шесторо
+number 7: sedmero, sedmoro, седмеро, седморо
 number 1: jedna, jednu, jednog, jedne, jednom, једна, једну, једног, једне, једном
 number 1.5: jedan i po, jedna i po, jednu i po, jedan ipo, један и по, једна и по, једну и по, један ипо
 number 2: dvije, dvoje, двије, двоје
+number 8: osmero, osmoro, осморо, осмеро
+number 9: devetero, devetoro, деветоро, деветеро
+number 10: desetero, desetoro, десеторо, десетеро
 number 21: dvadeset i jedan, dvadeset i jedna, двадесет и један, двадесет и једна
 number 22: dvadeset i dva, dvadeset i dvije, двадесет и два, двадесет и двије
 number 23: dvadeset i tri, двадесет и три

@@ -13,6 +13,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.input.key.KeyEvent
 import androidx.compose.ui.platform.InterceptPlatformTextInput
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsActions
@@ -393,6 +394,37 @@ class ScreenActionsTest {
         back()
         rule.onNodeWithTag(Tags.READING).assertDoesNotExist()
         rule.onNodeWithTag(Tags.PARSED).assertExists()
+    }
+
+    @Test
+    fun `while the model works there is a sign, and back ends the work but leaves the keyboard`() {
+        var cancels = 0
+        screen.show(ounces, 310, actions = ScreenActions(onCancel = { cancels++ }))
+        screen.state = screen.state.copy(isAsking = true, isStale = true)
+        rule.onNodeWithTag(Tags.ASKING).assertExists()
+        rule.onNodeWithTag(Tags.PARSED).assertDoesNotExist()
+        rule.onNodeWithTag(Tags.ANSWER).assertIsNotEnabled()
+        rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
+        assertEquals(1, cancels)
+        // Before Android 13, the keyboard would get the key first.
+        val guard = MenuGuard().apply { cancel = { cancels++ } }
+        val down = KeyEvent(
+            android.view.KeyEvent(android.view.KeyEvent.ACTION_DOWN, android.view.KeyEvent.KEYCODE_BACK),
+        )
+        val up = KeyEvent(android.view.KeyEvent(android.view.KeyEvent.ACTION_UP, android.view.KeyEvent.KEYCODE_BACK))
+        assertTrue(guard.onKeyBeforeKeyboard(down) && guard.onKeyBeforeKeyboard(up))
+        assertEquals(2, cancels)
+        guard.cancel = null
+        assertFalse(guard.onKeyBeforeKeyboard(up))
+    }
+
+    @Test
+    fun `a formula of the model has a sign`() {
+        screen.show(interpreted, 310, actions = actions)
+        rule.onNodeWithContentDescription("Interpreted on the device").assertExists()
+        rule.onNodeWithTag(Tags.PARSED).assertTextEquals("1 pound → kilograms")
+        screen.state = screen.state.copy(result = result("1 lb in kg"))
+        rule.onNodeWithTag(Tags.INTERPRETED).assertDoesNotExist()
     }
 
     @Test

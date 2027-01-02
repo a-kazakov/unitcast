@@ -53,6 +53,11 @@ The exchange rates, also those of android/rates/src/main/resources/net/akazakov/
 come from
 https://github.com/fawazahmed0/exchange-api, which is in the public domain (CC0 1.0).
 
+The app contains the ML Kit GenAI Prompt API and the libraries that it needs, unchanged, from https://maven.google.com.
+They are under the ML Kit Terms of Service, https://developers.google.com/ml-kit/terms, and parts of them under the
+licences that their archives list in third_party_licenses.txt. The app contains no language model: it uses the one of the
+device.
+
 The app contains the font Sofia Sans Extra Condensed, unchanged, from https://github.com/google/fonts in the file
 android/app/src/main/res/font/sofia_sans_extra_condensed.ttf:
 

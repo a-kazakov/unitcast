@@ -135,13 +135,13 @@ number 0: nol, нол
 number 0.75: to'rtdan uch, to'rtdan uchi, тўртдан уч, тўртдан учи
 number 1: bir, bitta, бир, битта
 number 1.5: bir yarim, бир ярим
-number 2: ikki, ikkita, икки, иккита
+number 2: ikki, ikkita, икки, иккита, ikkov, ikkovga, икков, икковга
 number 2.5: ikki yarim, икки ярим
-number 3: uch, uchta, уч, учта
-number 4: to'rt, to'rtta, turt, tort, тўрт, тўртта, турт, торт
-number 5: besh, beshta, беш, бешта
-number 6: olti, oltita, олти, олтита
-number 7: yetti, yettita, etti, етти, еттита, этти
+number 3: uch, uchta, уч, учта, uchov, uchovga, учов, учовга
+number 4: to'rt, to'rtta, turt, tort, тўрт, тўртта, турт, торт, toʻrtov, toʻrtovga, тўртов, тўртовга, tortov, тортов
+number 5: besh, beshta, беш, бешта, beshov, beshovga, бешов, бешовга
+number 6: olti, oltita, олти, олтита, oltov, oltovga, олтов, олтовга
+number 7: yetti, yettita, etti, етти, еттита, этти, yettov, yettovga, еттов, еттовга
 number 8: sakkiz, sakkizta, саккиз, саккизта
 number 9: to'qqiz, to'qqizta, tuqqiz, toqqiz, тўққиз, тўққизта, туққиз, тоққиз
 number 10: o'n, un, o'nta, on, ун, ўнта, он

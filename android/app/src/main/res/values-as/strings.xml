@@ -61,6 +61,13 @@
     <string name="rates_updated">বিনিময় হাৰ আপডে’ট কৰা হ’ল</string>
     <string name="rates_unchanged">বিনিময় হাৰ সলনি হোৱা নাই</string>
     <string name="rates_not_updated">বিনিময় হাৰ আপডে’ট কৰিব পৰা নগ’ল</string>
+    <string name="on_device_model">ডিভাইচত থকা ভাষাৰ মডেল</string>
+    <string name="model_available">উপলব্ধ</string>
+    <string name="model_unavailable">এই ডিভাইচত উপলব্ধ নহয়</string>
+    <string name="model_not_downloaded">ডাউনল’ড কৰা হোৱা নাই</string>
+    <string name="model_downloading">ডাউনল’ড হৈ আছে</string>
+    <string name="download_model">মডেলটো ডাউনল’ড কৰক</string>
+    <string name="interpreted">ডিভাইচতে ব্যাখ্যা কৰা হৈছে</string>
     <string name="version">সংস্কৰণ</string>
 
     <string name="about">এপৰ বিষয়ে</string>

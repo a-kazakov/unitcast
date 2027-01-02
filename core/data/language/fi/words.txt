@@ -156,6 +156,11 @@ letters 6: M, milj, milj., mn
 letters 9: mrd, mrd.
 letters 12: bilj
 number 1.5: puolitoista, puolentoista, puoltatoista
+number 4: neljästään
+number 5: viidestään
+number 7: seitsemästään
+number 9: yhdeksästään
+number 10: kymmenestään
 number 1000: tuhat, tuhatta, tuhannen, tuhansia, tuh., tuh
 number 1000000: miljoona, miljoonaa, miljoonan, miljoonia, milj., milj
 number 1000000000: miljardi, miljardia, miljardin, miljardeja, mrd., mrd

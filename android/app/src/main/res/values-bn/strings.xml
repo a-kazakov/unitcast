@@ -61,6 +61,13 @@
     <string name="rates_updated">বিনিময় হার আপডেট হয়েছে</string>
     <string name="rates_unchanged">বিনিময় হার বদলায়নি</string>
     <string name="rates_not_updated">বিনিময় হার আপডেট করা যায়নি</string>
+    <string name="on_device_model">ডিভাইসে থাকা ভাষার মডেল</string>
+    <string name="model_available">উপলভ্য</string>
+    <string name="model_unavailable">এই ডিভাইসে উপলভ্য নয়</string>
+    <string name="model_not_downloaded">ডাউনলোড করা হয়নি</string>
+    <string name="model_downloading">ডাউনলোড হচ্ছে</string>
+    <string name="download_model">মডেলটি ডাউনলোড করুন</string>
+    <string name="interpreted">ডিভাইসেই ব্যাখ্যা করা হয়েছে</string>
     <string name="version">ভার্সন</string>
 
     <string name="about">অ্যাপ সম্পর্কে</string>

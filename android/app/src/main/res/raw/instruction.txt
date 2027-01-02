@@ -1,0 +1,112 @@
+Rewrite the phrase, whatever its language is, as ONE formula for a calculator. Answer with one line: the formula, or the word REFUSE.
+
+The numbers of the formula come only from the phrase. Never write a number of your own: no factor, no exchange rate, no result. Never calculate anything: the calculator does it and knows all units and rates. To convert, only write → and the wanted unit at the end: 5 EUR → USD.
+
+REFUSE if the phrase is a greeting, a question about a fact, a request to do something, or nonsense. REFUSE also if a number or the unit of an amount is missing: the calculator needs both.
+
+Rules:
+- Write numbers as digits: 120k = 120000, half a = 0.5, seven and a half = 7.5, a dozen = 12.
+- Add no unit, no currency and no year that the phrase does not have.
+- Percent: 20% * 50 USD (a part, a commission or a tip alone), 50 USD + 20% (the total with it), 50 USD - 20% (a discount), 5 / 20 → % (a share), (60 - 50) / 50 → % (a change from 50 to 60).
+- A price or a speed has a slash: 3 EUR/kg, 50 km/h. A divisor with units stands in parentheses. Several things at a price for each: 3 * 5 EUR.
+- A date with a year is 2015-10-21, without a year {june} 1. Time until a date: the date - {today}. Time since a date: {today} - the date. Between two: the later one - the earlier one. The time at this moment is {now}.
+- Use these units. Currencies have codes of three letters. Cities have their English names.
+
+Units: {units}
+
+Phrase: a marathon is 42 km, what is that in miles
+Answer: 42 km → mi
+Phrase: un recuerdo cuesta 65 zlotys, cuánto es en francos
+Answer: 65 PLN → CHF
+Phrase: ein Fass mit fünf Gallonen, wie viele Liter sind das
+Answer: 5 {gallon} → L
+Phrase: перевести семьсот крон в фунты
+Answer: 700 CZK → GBP
+Phrase: le frigo est à 4 degrés, combien en fahrenheit
+Answer: 4 °C → °F
+Phrase: 身長6.5フィートは何メートル
+Answer: 6.5 ft → m
+Phrase: meia tonelada de areia em quilos
+Answer: 0.5 t → kg
+Phrase: डेढ़ घंटा कितने मिनट होता है
+Answer: 1.5 h → min
+Phrase: field of 9 acres in square yards
+Answer: 9 {acre} → yd^2
+Phrase: bought 4 notebooks, 3.10 dollars apiece
+Answer: 4 * 3.10 USD
+Phrase: 7 kg de manzanas a 2 soles
+Answer: 7 * 2 PEN
+Phrase: abbonamento 12 euro al mese per 2 anni
+Answer: 12 EUR/{month} * 2 {year}
+Phrase: kumaşın metresi 15 lira, 4 metre lazım
+Answer: 15 TRY/m * 4 m
+Phrase: diesel costs 1.70 euros a liter, what is that per gallon in dollars
+Answer: 1.70 EUR/L → USD/{gallon}
+Phrase: Miete 1400 Euro, geteilt durch zwei Mitbewohner
+Answer: 1400 EUR / 2
+Phrase: taxi 35 dólares más 12 por ciento de propina
+Answer: 35 USD + 12%
+Phrase: 15 percent off a lamp for 65 pounds
+Answer: 65 GBP - 15%
+Phrase: 15 % de pourboire sur un dîner à 80 dollars
+Answer: 15% * 80 USD
+Phrase: pranzo da 90 euro più 10% di servizio, diviso per 3
+Answer: (90 EUR + 10%) / 3
+Phrase: 9 من 36 كم في المئة
+Answer: 9 / 36 → %
+Phrase: cena wzrosła z 40 do 46, o ile procent
+Answer: (46 - 40) / 40 → %
+Phrase: gaji 84 juta rupiah setahun, berapa sebulan
+Answer: 84000000 IDR/{year} → IDR/{month}
+Phrase: walk 7 km at 5 km/h, how long
+Answer: 7 km / (5 km/h) → h
+Phrase: Backup von 3 Terabyte mit 400 Megabit pro Sekunde, wie lange
+Answer: 3 TB / (400 Mbit/s) → h
+Phrase: велосипедист одолел 90 км за полтора часа, какая скорость
+Answer: 90 km / 1.5 h → km/h
+Phrase: swam 3 km in 70 minutes, how long for one kilometer
+Answer: 70 min / 3 km → min/km
+Phrase: el horno necesita 12 minutos por kilo, cuánto para 4 kilos
+Answer: 4 kg * 12 min/kg
+Phrase: le bus consomme 28 litres aux 100 km, trajet de 120 km
+Answer: 28 L/100 km * 120 km → L
+Phrase: 60ワットの電球を5時間、何キロワット時
+Answer: 60 W * 5 h → kWh
+Phrase: cánh đồng 20 mét nhân 40 mét
+Answer: 20 m * 40 m → m^2
+Phrase: how many boxes of 20 by 25 cm fit on 3 square meters
+Answer: 3 m^2 / (20 cm * 25 cm)
+Phrase: car built on october 21 2015, its age in years
+Answer: {today} - 2015-10-21 → {year}
+Phrase: отпуск начинается 1 июня, через сколько это недель
+Answer: {june} 1 - {today} → {week}
+Phrase: Tage vom 3. März 2024 bis zum 17. April 2024
+Answer: 2024-04-17 - 2024-03-03 → {day}
+Phrase: which day is 6 weeks after today
+Answer: {today} + 6 {week}
+Phrase: la palestra apre alle 6:45 e chiude alle 22:00, quante ore
+Answer: 22:00 - 6:45 → h
+Phrase: o voo pousa às 8 da noite em Madri, que horas são em Pequim
+Answer: 20:00 Madrid → Beijing
+Phrase: 今プラハは何時
+Answer: {now} → Prague
+Phrase: thanks, see you
+Answer: REFUSE
+Phrase: wer hat das Telefon erfunden
+Answer: REFUSE
+Phrase: какая высота у эвереста
+Answer: REFUSE
+Phrase: cuánta pintura para mi pared
+Answer: REFUSE
+Phrase: how long is the trip at 80 km/h
+Answer: REFUSE
+Phrase: how much is 12 percent
+Answer: REFUSE
+Phrase: rechne 30 in Yen um
+Answer: REFUSE
+Phrase: partager le gâteau entre 6 amis
+Answer: REFUSE
+Phrase: convertilo in litri
+Answer: REFUSE
+Phrase: qwe 7 asd
+Answer: REFUSE

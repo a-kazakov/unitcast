@@ -13,7 +13,7 @@ mod rule;
 mod tokens;
 pub use lexicon::{ConfigError, Parser};
 pub use rule::*;
-pub use tokens::{Token, TokenKind, folded_key, phrase_key};
+pub use tokens::{Token, TokenKind, folded_key, is_letter, phrase_key};
 mod algebra;
 mod calendar;
 mod clock;

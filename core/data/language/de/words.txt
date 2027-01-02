@@ -110,7 +110,15 @@ letters 9: Mrd
 letters 12: Bio
 number 1: ein, eine, eins
 number 1.5: anderthalb, eineinhalb
+number 2: zweit
 number 2.5: zweieinhalb
+number 3: dritt
+number 4: viert
+number 5: fünft, fuenft
+number 6: sechst
+number 7: siebt
+number 9: neunt
+number 10: zehnt
 number 1000: tausend, Tsd, Tsd.
 number 1000000: Million, Millionen, Mio, Mio.
 number 1000000000: Milliarde, Milliarden, Mrd, Mrd.

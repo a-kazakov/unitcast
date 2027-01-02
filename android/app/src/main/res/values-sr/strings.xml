@@ -62,6 +62,13 @@
     <string name="rates_updated">Девизни курсеви су ажурирани</string>
     <string name="rates_unchanged">Девизни курсеви се нису променили</string>
     <string name="rates_not_updated">Ажурирање девизних курсева није успело</string>
+    <string name="on_device_model">Језички модел на уређају</string>
+    <string name="model_available">Доступан</string>
+    <string name="model_unavailable">Није доступан на овом уређају</string>
+    <string name="model_not_downloaded">Није преузет</string>
+    <string name="model_downloading">Преузима се</string>
+    <string name="download_model">Преузми модел</string>
+    <string name="interpreted">Протумачено на уређају</string>
     <string name="version">Верзија</string>
 
     <string name="about">О апликацији</string>

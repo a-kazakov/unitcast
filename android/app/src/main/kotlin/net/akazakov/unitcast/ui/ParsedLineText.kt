@@ -1,9 +1,14 @@
 package net.akazakov.unitcast.ui
 
+import androidx.compose.foundation.layout.Arrangement.spacedBy
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.InlineTextContent
 import androidx.compose.foundation.text.appendInlineContent
+import androidx.compose.material3.CircularWavyProgressIndicator
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.key
@@ -12,14 +17,17 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import net.akazakov.unitcast.R
 import net.akazakov.unitcast.calculation.ParsedLine
 import net.akazakov.unitcast.calculation.PickedReading
 import net.akazakov.unitcast.calculation.WordChoice
@@ -36,7 +44,9 @@ internal fun ParsedLineText(
     modifier: Modifier = Modifier,
 ) {
     BoxWithConstraints(modifier.padding(horizontal = SidePadding), contentAlignment = Alignment.CenterStart) {
-        if (state.problem != null) {
+        if (state.isAsking) {
+            Asking()
+        } else if (state.problem != null) {
             FittingText(
                 AnnotatedString(stringResource(state.problem.kind.message())),
                 MaterialTheme.typography.titleMedium.copy(color = MaterialTheme.colorScheme.error),
@@ -44,9 +54,39 @@ internal fun ParsedLineText(
                 space = maxHeight,
             )
         } else if (state.result != null) {
-            Formula(state.result, state.isStale, maxHeight, guard, onPick)
+            val space = maxHeight
+            Row(horizontalArrangement = spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                if (state.result.isInterpreted) InterpretedSign(state.isStale)
+                Formula(state.result, state.isStale, space, guard, onPick)
+            }
         }
     }
+}
+
+/** The model of the device reads the query, which takes about a second. */
+@Composable
+private fun Asking(modifier: Modifier = Modifier) {
+    val label = stringResource(R.string.on_device_model)
+    CircularWavyProgressIndicator(
+        modifier
+            .testTag(Tags.ASKING)
+            .size(24.dp)
+            .semantics {
+                contentDescription = label
+                liveRegion = LiveRegionMode.Polite
+            },
+    )
+}
+
+/** Says that the formula after it is not what the user has typed. */
+@Composable
+private fun InterpretedSign(isStale: Boolean, modifier: Modifier = Modifier) {
+    Icon(
+        painterResource(R.drawable.ic_interpreted),
+        stringResource(R.string.interpreted),
+        modifier.testTag(Tags.INTERPRETED).size(18.dp).alpha(if (isStale) STALE_ALPHA else 1f),
+        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
 }
 
 /** The formula of a [result]. An ambiguous word is a control that opens a menu of its readings. */

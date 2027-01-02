@@ -60,6 +60,13 @@
     <string name="rates_updated">Đã cập nhật tỷ giá</string>
     <string name="rates_unchanged">Tỷ giá không thay đổi</string>
     <string name="rates_not_updated">Không thể cập nhật tỷ giá</string>
+    <string name="on_device_model">Mô hình ngôn ngữ trên thiết bị</string>
+    <string name="model_available">Có sẵn</string>
+    <string name="model_unavailable">Không có trên thiết bị này</string>
+    <string name="model_not_downloaded">Chưa tải xuống</string>
+    <string name="model_downloading">Đang tải xuống</string>
+    <string name="download_model">Tải mô hình xuống</string>
+    <string name="interpreted">Được diễn giải trên thiết bị</string>
     <string name="version">Phiên bản</string>
 
     <string name="about">Giới thiệu</string>

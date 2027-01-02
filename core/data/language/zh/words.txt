@@ -105,7 +105,8 @@ letters 6: M
 letters 9: -
 letters 12: -
 number 0: 零
-number 2: 两, 兩
+number 2: 两, 兩, 俩, 倆
+number 3: 仨
 number 1000: 千
 number 1000000: 百万, 百萬
 number 1000000000: -

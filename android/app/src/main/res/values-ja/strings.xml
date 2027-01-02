@@ -60,6 +60,13 @@
     <string name="rates_updated">為替レートを更新しました</string>
     <string name="rates_unchanged">為替レートに変更はありません</string>
     <string name="rates_not_updated">為替レートを更新できませんでした</string>
+    <string name="on_device_model">デバイス上の言語モデル</string>
+    <string name="model_available">利用できます</string>
+    <string name="model_unavailable">このデバイスでは利用できません</string>
+    <string name="model_not_downloaded">ダウンロードされていません</string>
+    <string name="model_downloading">ダウンロード中</string>
+    <string name="download_model">モデルをダウンロード</string>
+    <string name="interpreted">デバイス上で解釈しました</string>
     <string name="version">バージョン</string>
 
     <string name="about">このアプリについて</string>

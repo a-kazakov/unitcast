@@ -60,6 +60,13 @@
     <string name="rates_updated">Kadar pertukaran dikemas kini</string>
     <string name="rates_unchanged">Kadar pertukaran tidak berubah</string>
     <string name="rates_not_updated">Kadar pertukaran tidak dapat dikemas kini</string>
+    <string name="on_device_model">Model bahasa pada peranti</string>
+    <string name="model_available">Tersedia</string>
+    <string name="model_unavailable">Tidak tersedia pada peranti ini</string>
+    <string name="model_not_downloaded">Belum dimuat turun</string>
+    <string name="model_downloading">Sedang dimuat turun</string>
+    <string name="download_model">Muat turun model</string>
+    <string name="interpreted">Ditafsirkan pada peranti</string>
     <string name="version">Versi</string>
 
     <string name="about">Perihal apl</string>

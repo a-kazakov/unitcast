@@ -103,14 +103,23 @@ letters 6: j, juta
 letters 9: b
 letters 12: t
 number 1.5: satu setengah
+number 2: berdua
 number 2.5: dua setengah
+number 3: bertiga
 number 3.5: tiga setengah
+number 4: berempat
 number 4.5: empat setengah
+number 5: berlima
 number 5.5: lima setengah
+number 6: berenam
 number 6.5: enam setengah
+number 7: bertujuh
 number 7.5: tujuh setengah
+number 8: berlapan
 number 8.5: lapan setengah
+number 9: bersembilan
 number 9.5: sembilan setengah
+number 10: bersepuluh
 number 1000: ribu, seribu
 number 1000000: juta, sejuta
 number 1000000000: bilion, sebilion

@@ -61,6 +61,13 @@
     <string name="rates_updated">Валутните курсове са обновени</string>
     <string name="rates_unchanged">Валутните курсове не са се променили</string>
     <string name="rates_not_updated">Валутните курсове не можаха да бъдат обновени</string>
+    <string name="on_device_model">Езиков модел на устройството</string>
+    <string name="model_available">Наличен</string>
+    <string name="model_unavailable">Не е наличен на това устройство</string>
+    <string name="model_not_downloaded">Не е изтеглен</string>
+    <string name="model_downloading">Изтегля се</string>
+    <string name="download_model">Изтегляне на модела</string>
+    <string name="interpreted">Тълкувано на устройството</string>
     <string name="version">Версия</string>
 
     <string name="about">За приложението</string>
