@@ -137,3 +137,17 @@ sin(30 град) | sin(30 degrees)
 курс доллара | 1 USD
 2026 римскими цифрами | 2026 → Roman numerals
 сколько дней в 2028 году | January 1, 2029 − January 1, 2028 → days
+32,12345 градуса в гр+м+с | 32,12345 degrees → degrees + arcminutes + arcseconds
+32,12345 градуса в град+м+с | 32,12345 degrees → degrees + arcminutes + arcseconds
+32,12345 градуса в гр+мин+сек | 32,12345 degrees → degrees + arcminutes + arcseconds
+32,12345 град в град+мин+с | 32,12345 degrees → degrees + arcminutes + arcseconds
+32,12345 градуса в гр. мин. сек. | 32,12345 degrees → degrees + arcminutes + arcseconds
+32 град 7 м 24 с | 32 degrees + 7 arcminutes + 24 arcseconds
+32 град + 7 м + 24 с | 32 degrees + 7 arcminutes + 24 arcseconds
+45 гр | 45 grams
+100 гр в кг | 100 grams → kilograms
+5 гр + 3 г | 5 grams + 3 grams
+sin(30 гр) | sin(30 degrees)
+45 гр в рад | 45 degrees → radians
+20° в рад | 20 degrees → radians
+3,5 ч в ч+м+с | 3,5 hours → hours + minutes + seconds

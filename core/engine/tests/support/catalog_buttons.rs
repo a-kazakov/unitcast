@@ -159,6 +159,21 @@ fn all_catalog_and_compound_buttons() {
             offered.insert(key, button.text);
         }
     }
+    let mut empty = Vec::new();
+    for id in &simple {
+        let text = format!("5 {}", offered[&id.to_string()]);
+        let result = e.answer(&text, &r);
+        if result
+            .answers
+            .iter()
+            .filter_map(|a| a.key.as_ref())
+            .any(|key| e.usual_key(key) != *id)
+            && result.buttons.unwrap_or_default().is_empty()
+        {
+            empty.push(text);
+        }
+    }
+    assert!(empty.is_empty(), "{empty:?}");
     assert!(simple.iter().all(|s| offered.contains_key(&s.to_string())));
     let missing = units
         .iter()

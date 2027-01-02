@@ -494,3 +494,44 @@ fn an_implicit_part_can_have_a_target_that_doubles_as_a_conversion_word() {
         );
     }
 }
+
+#[test]
+fn retained_buttons_complete_a_conversion_in_every_language() {
+    let mut failures = Vec::new();
+    for code in language_codes() {
+        let words = unitcast_catalog::language_files(code).unwrap().words;
+        let marker = words
+            .lines()
+            .find_map(|line| line.strip_prefix("in: "))
+            .unwrap()
+            .split(", ")
+            .find(|word| !word.contains('_') && !word.ends_with('-'))
+            .unwrap();
+        let e = engine(&[code], code);
+        let r = request(code);
+        let amount = e.answer("20°", &r);
+        let pending = format!("20° {marker}");
+        let row = e
+            .answer(&pending, &r)
+            .buttons
+            .or(amount.buttons)
+            .unwrap_or_default();
+        if row.is_empty() {
+            failures.push(format!("{code} {pending} has no buttons"));
+        }
+        for button in row {
+            let full = format!("{pending} {}", button.text);
+            let after = e.answer(&full, &r);
+            if after.answers.first().and_then(|a| a.key.as_ref()) != Some(&button.key)
+                || !after.units.iter().any(|id| id == "degree")
+            {
+                failures.push(format!(
+                    "{code} {full} -> {:?} {:?}",
+                    after.parsed.map(|p| p.text),
+                    after.error
+                ));
+            }
+        }
+    }
+    assert!(failures.is_empty(), "{}", failures.join("\n"));
+}

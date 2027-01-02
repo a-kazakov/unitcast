@@ -84,7 +84,7 @@ fn every_row_and_every_dispute() {
         failures.len(),
         failures.iter().take(20).collect::<Vec<_>>()
     );
-    assert_eq!((ids.len(), disputed), (3901, 1));
+    assert_eq!((ids.len(), disputed), (3905, 1));
     assert!(stated > 50);
 }
 

@@ -89,3 +89,4 @@ kg당 5000원 | 5000 KRW/kilogram
 오늘 무슨 요일 | December 30, 2026
 달러 환율 | 1 USD
 2026 로마 숫자로 | 2026 → Roman numerals
+32.12345 도를 도+분+초로 | 32.12345 degrees → degrees + arcminutes + arcseconds
