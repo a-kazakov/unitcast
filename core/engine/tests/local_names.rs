@@ -1503,10 +1503,10 @@ fn a_unit_cannot_mix_a_slash_and_a_shared_conversion_word() {
         .filter(|s| !s.starts_with('#'))
     {
         let mut fields = line.split(" | ");
-        let code = fields.next().unwrap();
+        let codes = fields.next().unwrap().split(',').collect::<Vec<_>>();
         let text = fields.next().unwrap();
         let expected = fields.next().unwrap();
-        let result = engine(&[code], "en").answer(text, &request(code));
+        let result = engine(&codes, "en").answer(text, &request(codes[0]));
         let actual = result
             .parsed
             .map(|p| p.text)

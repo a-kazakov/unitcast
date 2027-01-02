@@ -128,52 +128,46 @@ impl Parser {
         self.has_sense(name, |s| matches!(s, Sense::Role(role,_) if accepts(*role)))
     }
 
-    fn shared_connector(&self, word: &str) -> bool {
-        self.words.get(&folded_key(word)).is_some_and(|entries| {
-            entries.iter().any(|a| {
-                matches!(a.sense, Sense::Role(Production::JoinUnits, _))
-                    && entries.iter().any(|b| {
-                        b.lang == a.lang && matches!(b.sense, Sense::Role(Production::Target, _))
-                    })
-            })
-        })
-    }
-
-    // A rate name can spell out a connector, including a particle
-    // attached to the denominator. Look for the written denominator
-    // itself: a preposition inside a power phrase does not divide.
+    // Resolve a written divisor in the language of the catalog phrase.
+    // As with separate words, the longest connector includes its particles.
     fn shared_rate(&self, spelling: &UnitSpelling) -> bool {
         let name = spelling.text.as_str();
-        if !name.contains(' ') {
+        let factors = &spelling.reading.factors;
+        if !name.contains(' ') || !factors.iter().any(|(_, n)| *n < 0) {
             return false;
         }
-        let Some((id, _)) = spelling.reading.factors.iter().find(|(_, n)| *n < 0) else {
-            return false;
-        };
-        for (index, _) in name.char_indices().skip(1) {
-            let (start, right) = name.split_at(index);
-            let Some((_, marker)) = start.trim_end().rsplit_once(' ') else {
+        let lang = self
+            .active_languages
+            .iter()
+            .position(|code| Some(code) == spelling.language.as_ref());
+        for (space, _) in name.match_indices(' ') {
+            let Some(tail) = name.get(space.saturating_add(1)..) else {
                 continue;
             };
-            let attached;
-            let marker = if start.ends_with(' ') {
-                marker
-            } else {
-                attached = format!("{marker}_");
-                &attached
-            };
-            // A power can precede or follow its base.
-            if self.shared_connector(marker)
-                && right
-                    .split_whitespace()
-                    .chain(std::iter::once(right))
-                    .any(|base| {
-                        self.entries(&folded_key(base)).any(|(_, s)| {
-                            matches!(s.reading.factors.as_slice(), [(unit, 1)] if unit == id)
-                        })
-                    })
-            {
-                return true;
+            for (end, _) in tail.char_indices().rev().take_while(|&(i, _)| i > 0) {
+                let (marker, _) = tail.split_at(end);
+                let key = if let Some(word) = marker.strip_suffix(' ') {
+                    folded_key(word)
+                } else {
+                    folded_key(&format!("{marker}_"))
+                };
+                let Some(words) = self.words.get(&key) else {
+                    continue;
+                };
+                let mut roles =
+                    words
+                        .iter()
+                        .filter(|w| w.lang == lang)
+                        .filter_map(|w| match w.sense {
+                            Sense::Role(role, _) => Some(role),
+                            _ => None,
+                        });
+                if !roles.clone().any(|r| matches!(r, Production::JoinUnits)) {
+                    continue;
+                }
+                // The connector already identifies the division. Its
+                // object may have a dependent form or include a power.
+                return roles.any(|r| matches!(r, Production::Target));
             }
         }
         false
