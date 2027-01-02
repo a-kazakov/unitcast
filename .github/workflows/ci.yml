@@ -247,7 +247,7 @@ jobs:
       - name: Fetch the plugins that no cache had
         if: steps.gradle.outputs.cache-matched-key == ''
         working-directory: android
-        run: ./gradlew --quiet --dry-run :bindings:test :rates:test :app:connectedDebugAndroidTest
+        run: ./gradlew --quiet --dry-run :bindings:test :rates:test :app:assembleDebugAndroidTest
 
       - name: Test
         id: tests

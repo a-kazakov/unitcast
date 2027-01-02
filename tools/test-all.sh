@@ -6,21 +6,48 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
+# Cargo starts one test program after the other, and none of them keeps every processor busy until its end. Here all
+# start at once. Each one has to write down that it has passed.
+core() (
+    set +e
+    results=$(mktemp -d)
+    cd core && cargo test --workspace --locked --no-run || exit 1
+    cargo test --workspace --locked --no-run --message-format=json 2> /dev/null |
+        jq -r 'select(.executable and .profile.test)
+            | [.executable, .target.src_path, (.manifest_path | rtrimstr("/Cargo.toml"))] | @tsv' > "$results/list"
+    count=0
+    while IFS=$'\t' read -r program source folder; do
+        count=$((count + 1))
+        (cd "$folder" && "$program" && touch "$results/$count.passed") > "$results/$count.log" 2>&1 &
+        sources[count]=$source
+    done < "$results/list"
+    wait
+    for ((i = 1; i <= count; i++)); do
+        echo "== ${sources[i]#"$PWD/"}"
+        cat "$results/$i.log"
+    done
+    cargo test --workspace --locked --doc || exit 1
+    passed=$(find "$results" -name '*.passed' | wc -l)
+    echo "$passed of $count test programs have passed"
+    rm -r "$results"
+    ((count > 0 && passed == count))
+)
+
 device() {
-    local status=0 fresh bindings
+    local status=0 fresh bindings booted
     fresh=$(mktemp -d)
+    # In ci it starts during all of this.
+    # shellcheck disable=SC2016
+    (timeout 300 adb wait-for-device shell 'until [ "$(getprop sys.boot_completed)" = 1 ]; do sleep 1; done' &&
+        echo "The device was ready after ${SECONDS}s") &
+    booted=$!
     # Cargo builds for the host here and for Android in Gradle, each mostly one crate after the other.
     (android/tools/generate-bindings.sh "$fresh" && diff -r android/bindings/generated "$fresh") > "$1" 2>&1 &
     bindings=$!
     (cd android && ./gradlew :bindings:test :rates:test :app:assembleDebug :app:assembleDebugAndroidTest \
         --continue) || status=$?
-    # In ci it starts during all of this.
-    # shellcheck disable=SC2016
-    timeout 120 adb wait-for-device shell 'until [ "$(getprop sys.boot_completed)" = 1 ]; do sleep 1; done' || return
-    (cd android && ./gradlew :app:connectedDebugAndroidTest :device-tests:assembleDebugAndroidTest --continue) || status=$?
-    echo "Seconds of each device test:"
-    grep -rhoE '<testcase [^>]*' android/app/build/outputs/androidTest-results |
-        sed -E 's/.* name="([^"]*)".* time="([^"]*)".*/\2 \1/' | sort -rn || true
+    wait "$booted" || return
+    android/tools/test-app.sh || status=$?
     wait "$bindings" || { status=$?; echo "::error::Run android/tools/generate-bindings.sh"; }
     rm -r "$fresh"
     return "$status"
@@ -29,8 +56,13 @@ device() {
 suites() {
     local tasks=() cargo="" status=0 gradle
     case "$1" in
-        core) cargo=1 ;;
-        app) tasks=(detekt lint :app:verifyRoborazziDebug :architecture-tests:test) ;;
+        core)
+            node --test .github/tests/*.test.mjs || status=$?
+            core || status=$?
+            return "$status"
+            ;;
+        app) tasks=(detekt lint :app:verifyRoborazziDebug :architecture-tests:test
+            :device-tests:compileDebugAndroidTestKotlin) ;;
         device)
             device "$2"
             return

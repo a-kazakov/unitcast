@@ -34,8 +34,8 @@ const RULES = [
   [/^android\/app\/src\/test\//, ['app']],
   // The architecture tests of the engine read the code of every Android module too.
   [/^android\/[^/]+\/(src\/main|generated)\/.*\.kt$/, TESTS],
-  [/^android\/(app\/src\/androidTest|device-tests)\//, ['app', 'device']],
-  [/^android\/(fastlane|architecture-tests)\//, ['app']],
+  [/^android\/app\/src\/androidTest\//, ['app', 'device']],
+  [/^android\/(fastlane|architecture-tests|device-tests)\//, ['app']],
 ];
 
 /** The areas that a change of these files can affect. No files mean that they are not known. */

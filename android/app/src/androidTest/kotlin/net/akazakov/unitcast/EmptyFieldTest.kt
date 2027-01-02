@@ -74,8 +74,9 @@ class EmptyFieldTest {
         assertTrue("The field has lost the focus", app.field.isFocused)
     }
 
+    /** `ScreenLayoutTest` on the JVM covers an answer in a short window, and the test above turns the real one. */
     @Test
-    fun theKeyboardAndTheWindowMoveWithAnAnswer() {
+    fun theKeyboardMovesWithAnAnswer() {
         enter()
         device.pressBack()
         val closing = samples { queryParts() }
@@ -86,18 +87,6 @@ class EmptyFieldTest {
         awaitKeyboard(true)
         checkQuery()
         (closing + opening).forEach { assertEquals("$it", 3, it.size) }
-
-        device.setOrientationLandscape()
-        awaitKeyboard(true)
-        checkQuery()
-        closeKeyboard()
-        checkQuery()
-        app.field.click()
-        awaitKeyboard(true)
-        checkQuery()
-        device.setOrientationNatural()
-        awaitKeyboard(true)
-        checkQuery()
         assertEquals(QUERY, app.field.text)
     }
 

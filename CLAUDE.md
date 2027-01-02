@@ -39,6 +39,7 @@ android/tools/generate-bindings.sh
 (cd android && ./gradlew :app:testDebugUnitTest :app:verifyRoborazziDebug)  # fake calculator
 (cd android && ./gradlew :bindings:test :rates:test :architecture-tests:test)
 (cd android && ./gradlew :app:connectedDebugAndroidTest)  # running emulator
+(cd android && ./gradlew :app:assembleDebug :app:assembleDebugAndroidTest) && android/tools/test-app.sh  # the same, faster, with times
 (cd android && ./gradlew :device-tests:assembleDebugAndroidTest)
 android/tools/test-release.sh <signed APK> <APK of the tests>  # every control; replaces an installed app
 (cd android && ./gradlew :app:recordRoborazziDebug)  # inspect each changed image
