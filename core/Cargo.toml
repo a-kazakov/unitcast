@@ -33,6 +33,11 @@ num-integer.opt-level = 3
 num-rational.opt-level = 3
 num-traits.opt-level = 3
 
+# For the emulator of ci. Without link-time optimization it compiles in a third of the time of a release.
+[profile.quick]
+inherits = "dev"
+opt-level = 1
+
 [profile.release]
 strip = "debuginfo"
 lto = "thin"

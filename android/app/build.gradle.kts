@@ -20,6 +20,9 @@ val core = rootProject.layout.projectDirectory.dir("../core")
 // A pull request only needs the ABI of its emulator: `-Pabis=x86_64`. A release has all of them.
 val abis =
     providers.gradleProperty("abis").orElse("arm64-v8a,armeabi-v7a,x86_64,x86").get().split(",")
+
+// Only ci takes the profile `quick`, and never for a release.
+val libraryProfile = providers.gradleProperty("libraryProfile").orElse("release").get()
 val nativeLibraries =
     tasks.register<Exec>("nativeLibraries") {
         val script = rootProject.layout.projectDirectory.file("tools/native-libraries.sh")
@@ -27,9 +30,11 @@ val nativeLibraries =
         inputs.file(script)
         inputs.property("ndk", ndkRevision)
         inputs.property("abis", abis)
+        inputs.property("profile", libraryProfile)
         inputs.files(core.asFileTree.matching { exclude("target/**", "**/tests/**") })
         outputs.dir(output)
         commandLine(script.asFile, output.get().asFile, sdk.get().dir("ndk/$ndkRevision").asFile)
+        args(libraryProfile)
         args(abis)
     }
 

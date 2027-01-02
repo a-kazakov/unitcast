@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { test } from 'node:test';
 import { problems } from '../ci/gate.mjs';
-import { AREAS, areas, checkVersion, wasTested, withoutCache } from '../ci/plan.mjs';
+import { AREAS, areas, checkVersion, fallbacks, wasTested, withoutCache } from '../ci/plan.mjs';
 
 const workflow = fs.readFileSync(new URL('../workflows/ci.yml', import.meta.url), 'utf8');
 const job = (name) => workflow.split(`\n  ${name}:\n`)[1].split(/\n {2}\S/)[0];
@@ -131,4 +131,23 @@ test('the required job waits for all others and runs in any case', () => {
 
 test('no job of a pull request gets a secret or may write to the repository', () => {
   assert.doesNotMatch(workflow, /secrets\.|contents: write|pull_request_target/);
+});
+
+test('a run without its cache takes the last one, and main none that has grown too large', async () => {
+  const keys = { core: 'core-1-1.90.0-abc', app: 'gradle-app-1-abc', device: 'gradle-device-1-abc' };
+  const sizes = { 'core-1-1.90.0-': 1e8, 'gradle-app-1-': 1e10 };
+  const get = async (url) => {
+    const size = sizes[new URL(url, 'https://example.com').searchParams.get('key')];
+    return { actions_caches: size ? [{ size_in_bytes: size }] : [] };
+  };
+  const all = { core: 'core-1-1.90.0-', app: 'gradle-app-1-', device: 'gradle-device-1-' };
+  assert.deepEqual(await fallbacks(keys, false, 'owner/name', get), all);
+  assert.deepEqual(await fallbacks(keys, true, 'owner/name', get), { core: 'core-1-1.90.0-', app: '', device: '' });
+});
+
+test('the workflow restores what the plan names', () => {
+  for (const name of ['core', 'app', 'device', 'device-cargo']) {
+    assert.ok(workflow.includes(`restore-keys: \${{ needs.plan.outputs.${name}-fallback }}`), name);
+    assert.ok(workflow.includes(`${name}-fallback: \${{ steps.plan.outputs.${name}-fallback }}`), name);
+  }
 });

@@ -17,8 +17,10 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  # Gradle reads this as the property `abis`. The emulator needs no other ABI, and a release builds all of them.
+  # Gradle reads these as the properties `abis` and `libraryProfile`. The emulator needs no other ABI and no release
+  # build of the library. A release builds all of them, and its tests use this very build.
   ORG_GRADLE_PROJECT_abis: x86_64
+  ORG_GRADLE_PROJECT_libraryProfile: quick
 
 jobs:
   plan:
@@ -38,6 +40,10 @@ jobs:
       app-cache: ${{ steps.keys.outputs.app }}
       device-cache: ${{ steps.keys.outputs.device }}
       device-cargo-cache: ${{ steps.keys.outputs.device-cargo }}
+      core-fallback: ${{ steps.plan.outputs.core-fallback }}
+      app-fallback: ${{ steps.plan.outputs.app-fallback }}
+      device-fallback: ${{ steps.plan.outputs.device-fallback }}
+      device-cargo-fallback: ${{ steps.plan.outputs.device-cargo-fallback }}
     steps:
       - name: Check out
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -59,7 +65,7 @@ jobs:
             echo "core=core-1-$rust-$CARGO"
             echo "app=gradle-app-1-$GRADLE"
             echo "device=gradle-device-1-$GRADLE"
-            echo "device-cargo=device-cargo-1-$rust-$CARGO-$LIBRARY"
+            echo "device-cargo=device-cargo-1-$rust-$CARGO$LIBRARY"
           } >> "$GITHUB_OUTPUT"
 
       - name: Decide
@@ -91,6 +97,7 @@ jobs:
             ~/.cargo/registry
             core/target
           key: ${{ needs.plan.outputs.core-cache }}
+          restore-keys: ${{ needs.plan.outputs.core-fallback }}
 
       - name: Check the code and the other targets
         working-directory: core
@@ -138,8 +145,7 @@ jobs:
           distribution: temurin
           java-version: "21"
 
-      # After a change to the build files, the last cache still has most of the downloads. On main the cache starts
-      # empty then, or it would keep everything that was ever used.
+      # After a change to the build files, the last cache still has most of the downloads. The plan names it.
       - name: Restore the files of Gradle
         id: cache
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -148,7 +154,7 @@ jobs:
             ~/.gradle/caches
             ~/.gradle/wrapper
           key: ${{ needs.plan.outputs.app-cache }}
-          restore-keys: ${{ github.event_name == 'pull_request' && 'gradle-app-1-' || '' }}
+          restore-keys: ${{ needs.plan.outputs.app-fallback }}
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
@@ -160,7 +166,7 @@ jobs:
 
       # Downloads depend on other servers, so they do not count towards the limit of the tests.
       - name: Fetch the plugins that no cache had
-        if: steps.cache.outputs.cache-hit != 'true'
+        if: steps.cache.outputs.cache-matched-key == ''
         working-directory: android
         run: ./gradlew --quiet --dry-run detekt lint :app:verifyRoborazziDebug :architecture-tests:test
 
@@ -212,12 +218,13 @@ jobs:
         with:
           path: *cargo-paths
           key: ${{ needs.plan.outputs.device-cargo-cache }}
+          restore-keys: ${{ needs.plan.outputs.device-cargo-fallback }}
 
       # This takes longer than anything else here, so it begins before Gradle is there. Gradle finds it compiled.
       - name: Begin to compile the library
         run: |
           rustup target add x86_64-linux-android
-          android/tools/native-libraries.sh "$RUNNER_TEMP/library" "$ANDROID_HOME/ndk/29.0.14206865" x86_64 \
+          android/tools/native-libraries.sh "$RUNNER_TEMP/library" "$ANDROID_HOME/ndk/29.0.14206865" quick x86_64 \
             > /dev/null 2>&1 &
 
       - name: Set up JDK
@@ -230,7 +237,7 @@ jobs:
         with:
           path: *gradle-paths
           key: ${{ needs.plan.outputs.device-cache }}
-          restore-keys: ${{ github.event_name == 'pull_request' && 'gradle-device-1-' || '' }}
+          restore-keys: ${{ needs.plan.outputs.device-fallback }}
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
@@ -238,7 +245,7 @@ jobs:
           cache-disabled: true
 
       - name: Fetch the plugins that no cache had
-        if: steps.gradle.outputs.cache-hit != 'true'
+        if: steps.gradle.outputs.cache-matched-key == ''
         working-directory: android
         run: ./gradlew --quiet --dry-run :bindings:test :rates:test :app:connectedDebugAndroidTest
 

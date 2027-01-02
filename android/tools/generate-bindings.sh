@@ -5,7 +5,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/../../core"
 out=${1:-../android/bindings/generated}
-cargo rustc --locked -p unitcast-bindings --lib --crate-type cdylib
+cargo rustc --locked -p unitcast-bindings --features generator --lib --crate-type cdylib
 case "$(uname -s)" in
     Darwin) library=libunitcast_bindings.dylib ;;
     Linux) library=libunitcast_bindings.so ;;

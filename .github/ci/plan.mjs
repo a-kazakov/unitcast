@@ -84,6 +84,20 @@ export async function withoutCache(caches, repository, get) {
   return AREAS.filter((area) => missing.flat().includes(area));
 }
 
+/** A cache keeps what the earlier ones had. Beyond this size, in megabytes, main starts with an empty one. */
+const LARGEST = { core: 300, app: 3000, device: 2000, 'device-cargo': 500 };
+
+/** What to restore if there is no cache for a key: the last one whose name differs only in its last part, the hash. */
+export async function fallbacks(caches, isMain, repository, get) {
+  return Object.fromEntries(await Promise.all(Object.entries(caches).map(async ([name, key]) => {
+    const prefix = key.slice(0, key.lastIndexOf('-') + 1);
+    if (!isMain) return [name, prefix];
+    const query = `key=${encodeURIComponent(prefix)}&ref=refs/heads/main&sort=created_at&direction=desc&per_page=1`;
+    const { actions_caches: [last] } = await get(`/repos/${repository}/actions/caches?${query}`);
+    return [name, last && last.size_in_bytes <= LARGEST[name] * 1e6 ? prefix : ''];
+  })));
+}
+
 async function api(path) {
   const response = await fetch(`${process.env.GITHUB_API_URL}${path}`, {
     headers: { authorization: `Bearer ${process.env.GH_TOKEN}`, accept: 'application/vnd.github+json' },
@@ -94,24 +108,27 @@ async function api(path) {
 
 async function main() {
   const tree = git('rev-parse', 'HEAD^{tree}').trim();
+  const isMain = process.env.GITHUB_EVENT_NAME !== 'pull_request';
+  const repository = process.env.GITHUB_REPOSITORY;
+  const caches = JSON.parse(process.env.CACHES);
   let needed = AREAS;
-  if (process.env.GITHUB_EVENT_NAME === 'pull_request') {
+  if (!isMain) {
     // HEAD is the merge result, and its first parent is the branch that it goes to.
     const files = git('diff', '--name-only', '--no-renames', '-z', 'HEAD^1', 'HEAD').split('\0').filter(Boolean);
     if (files.includes(VERSION)) checkVersion(git('show', `HEAD^1:${VERSION}`), fs.readFileSync(VERSION, 'utf8'));
     console.log(files.join('\n'));
     needed = areas(files);
   } else {
-    const tested = await wasTested(tree, process.env.GITHUB_REPOSITORY, api).catch((error) => {
+    const tested = await wasTested(tree, repository, api).catch((error) => {
       console.log(`Not known whether these files were tested: ${error.message}`);
       return false;
     });
-    if (tested) {
-      needed = await withoutCache(JSON.parse(process.env.CACHES), process.env.GITHUB_REPOSITORY, api).catch(() => AREAS);
-    }
+    if (tested) needed = await withoutCache(caches, repository, api).catch(() => AREAS);
   }
+  const fallback = await fallbacks(caches, isMain, repository, api).catch(() => ({}));
   console.log(`Needed: ${needed.join(', ') || 'nothing'}`);
-  const output = [`tree=${tree}`, ...AREAS.map((area) => `${area}=${needed.includes(area)}`)];
+  const output = [`tree=${tree}`, ...AREAS.map((area) => `${area}=${needed.includes(area)}`),
+    ...Object.entries(fallback).map(([name, prefix]) => `${name}-fallback=${prefix}`)];
   fs.appendFileSync(process.env.GITHUB_OUTPUT, `${output.join('\n')}\n`);
 }
 

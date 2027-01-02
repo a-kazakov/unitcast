@@ -14,12 +14,15 @@ device() {
     bindings=$!
     (cd android && ./gradlew :bindings:test :rates:test :app:assembleDebug :app:assembleDebugAndroidTest \
         --continue) || status=$?
-    wait "$bindings" || { status=$?; echo "::error::Run android/tools/generate-bindings.sh"; }
-    rm -r "$fresh"
     # In ci it starts during all of this.
     # shellcheck disable=SC2016
     timeout 120 adb wait-for-device shell 'until [ "$(getprop sys.boot_completed)" = 1 ]; do sleep 1; done' || return
     (cd android && ./gradlew :app:connectedDebugAndroidTest :device-tests:assembleDebugAndroidTest --continue) || status=$?
+    echo "Seconds of each device test:"
+    grep -rhoE '<testcase [^>]*' android/app/build/outputs/androidTest-results |
+        sed -E 's/.* name="([^"]*)".* time="([^"]*)".*/\2 \1/' | sort -rn || true
+    wait "$bindings" || { status=$?; echo "::error::Run android/tools/generate-bindings.sh"; }
+    rm -r "$fresh"
     return "$status"
 }
 
