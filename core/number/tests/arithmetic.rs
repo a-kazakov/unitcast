@@ -339,3 +339,26 @@ fn roots_and_long_powers() {
     }
     assert_eq!(n("2").pow(&n("1e100")), Err(TooLarge));
 }
+
+#[test]
+fn products_and_quotients_are_reduced_with_positive_denominators() {
+    let large = BigInt::from(10).pow(1200);
+    let values = [
+        integer(0),
+        integer(1),
+        integer(-1),
+        Fraction::new(21.into(), 10.into()),
+        Fraction::new((-35).into(), 18.into()),
+        Fraction::new(large.clone(), 21.into()),
+        Fraction::new((-7).into(), large),
+    ];
+    for a in &values {
+        for b in &values {
+            assert_eq!(product(a, b).into_raw(), (a * b).into_raw());
+            assert_eq!(
+                quotient(a, b).map(Fraction::into_raw),
+                a.checked_div(b).map(Fraction::into_raw)
+            );
+        }
+    }
+}
