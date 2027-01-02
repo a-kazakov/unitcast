@@ -46,6 +46,53 @@ class SourcesTest {
     }
 
     @Test
+    fun `violation - a class extends one of the platform that handles the input`() {
+        val sources =
+            source(
+                """
+                import android.view.inputmethod.InputConnectionWrapper as Wrapper
+                class Typed : Wrapper(null, true)
+                class Input : android.view.inputmethod.InputConnectionWrapper(null, true)
+                """.trimIndent(),
+            )
+
+        assertEquals(
+            listOf(
+                Case("extends", "Typed", "Wrapper"),
+                Case("extends", "Input", "android.view.inputmethod.InputConnectionWrapper"),
+            ),
+            platformCases(sources).found(),
+        )
+    }
+
+    @Test
+    fun `violation - another clipboard for everything below`() {
+        val sources =
+            source(
+                """
+                import androidx.compose.ui.platform.Clipboard
+                import androidx.compose.ui.platform.LocalClipboard
+
+                @Composable
+                fun PlainCopies(content: @Composable () -> Unit) {
+                    val plain = PlainClipboard(LocalClipboard.current)
+                    CompositionLocalProvider(LocalClipboard provides plain, content = content)
+                }
+
+                private class PlainClipboard(clipboard: Clipboard) : Clipboard by clipboard
+                """.trimIndent(),
+            )
+
+        assertEquals(
+            listOf(
+                Case("implements", "PlainClipboard", "Clipboard"),
+                Case("provides", "Some.kt", "LocalClipboard"),
+            ),
+            platformCases(sources).found(),
+        )
+    }
+
+    @Test
     fun `violation - a class holds a service of the platform`() {
         val sources =
             source(
@@ -75,7 +122,7 @@ class SourcesTest {
             )
 
         assertEquals(emptyList<Case>(), platformCases(sources).found())
-        assertEquals(setOf("App", "Outcome", "Success"), platformCases(sources).map { it.thing }.toSet())
+        assertEquals(setOf("App", "Outcome", "Success", "Some.kt"), platformCases(sources).map { it.thing }.toSet())
     }
 
     @Test

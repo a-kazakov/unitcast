@@ -238,11 +238,12 @@ private class ScreenMeasurePolicy(
     override fun MeasureScope.measure(measurables: List<Measurable>, constraints: Constraints): MeasureResult {
         val margin = Margin.roundToPx()
         val gap = Gap.roundToPx()
-        val width = constraints.maxWidth - 2 * margin
+        // While the device turns, the window can have no size for a moment.
+        val width = maxOf(0, constraints.maxWidth - 2 * margin)
         val height = maxOf(0, constraints.maxHeight - 2 * gap)
         val isStacked = arrangement == Arrangement.Stacked
         val isAnswerBeside = arrangement == Arrangement.SideBySide
-        val column = if (isStacked) width else (width - margin) / 2
+        val column = if (isStacked) width else maxOf(0, width - margin) / 2
         val restHeight = maxOf(0, height - moving())
         val heights = heightsFor(lines, restHeight.toDp(), arrangement)
         val keysHeight = if (heights.hasKeys) lines.keys.roundToPx() else 0
