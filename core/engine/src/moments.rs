@@ -92,6 +92,19 @@ impl Render<'_> {
         Some(answer)
     }
 
+    /// Whether `row` means the same as the query, whatever the day is. A date that is today does
+    /// not say so.
+    pub fn repeats(&self, row: &str, query: &str) -> bool {
+        let mut q = self.engine.settings(row, self.request).0;
+        let day = jiff::SignedDuration::from_hours(24);
+        q.now = q.now.checked_add(day).unwrap_or(q.now);
+        let parser = &self.engine.parser;
+        let row = parser.parse(&q);
+        query.clone_into(&mut q.text);
+        let query = parser.parse(&q);
+        matches!((row, query), (Ok(a), Ok(b)) if a.tree.same_meaning(&b.tree))
+    }
+
     pub fn moments(&self, point: Moment<'_>) -> Option<Vec<Answer>> {
         let catalog = &self.engine.catalog;
         let at = point.at;
@@ -119,14 +132,10 @@ impl Render<'_> {
                 .ok()?
                 .get_days(),
         ));
-        let bare = point.day && point.written.is_some();
         let mut rows = Vec::new();
         if point.day {
             // A date is not an instant: it has no other zones and no Unix time.
             rows.push(self.local_time(at, point.zone, true));
-            if bare {
-                rows.push(self.distance(&days, &catalog.day)?);
-            }
         } else {
             let mut offsets = Vec::new();
             for (time, zone) in [
@@ -147,28 +156,26 @@ impl Render<'_> {
                 rows.push(self.local_time(&time, zone, false));
             }
         }
+        let day = catalog.unit(&catalog.day)?;
         let seconds = if point.day {
-            days.mul(catalog.unit(&catalog.day)?.scale.factor.clone())
+            days.mul(day.scale.factor.clone())
         } else {
             integer(stamp.as_second().checked_sub(now.as_second())?)
         };
-        if !seconds.is_zero() {
-            let clock = catalog.expression(&catalog.clock)?;
-            let form = self
-                .engine
-                .families
-                .related(catalog, &clock)
-                .filter(|f| f.units.len() == 1 && f.units.first().is_some_and(|u| u.len() == 1))
-                .filter_map(|f| catalog.unit(&f.key))
-                .filter(|u| u.scale.factor >= Fraction::one());
-            let mut units = form.peekable();
-            let first = *units.peek()?;
-            let unit = units
-                .find(|u| seconds.abs() >= u.scale.factor)
-                .unwrap_or(first);
-            if !bare || unit.id != catalog.day {
-                rows.push(self.distance(&seconds.checked_div(&unit.scale.factor)?, &unit.id)?);
-            }
+        // A distance has the first unit of time that it fills, and days if it fills one.
+        let clock = catalog.expression(&catalog.clock)?;
+        let first = self
+            .engine
+            .families
+            .related(catalog, &clock)
+            .filter_map(|f| catalog.unit(&f.key))
+            .filter(|u| u.scale.factor >= Fraction::one())
+            .find(|u| seconds.abs() >= u.scale.factor);
+        let days = (point.day || seconds.abs() >= day.scale.factor).then_some(day);
+        let mut units = days.into_iter().chain(first).collect::<Vec<_>>();
+        units.dedup_by_key(|u| &u.id);
+        for unit in units {
+            rows.push(self.distance(&seconds.checked_div(&unit.scale.factor)?, &unit.id)?);
         }
         if !point.day && !matches!(point.written, Some(Target::Timestamp)) {
             rows.push(unix);

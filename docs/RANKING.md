@@ -57,7 +57,7 @@ An attached power such as `in2` takes precedence over splitting off an operator 
 | its number only has a different decimal point from one that is already there: the written one, or that of an answer before it | × 1/8 |
 | readable: nothing between 1 and 3,400, and outside of that min(x, 3400/x)¹⁴; x is the number, for a set that of its largest part | × 0 … 1 |
 
-The number of a unit whose rate changes, or of a dimension with scales that have different zeros, is no hint about the unit: money and temperatures have neither of the last two hints. The catalog supplies these properties to `core/converter/src/ranking.rs`. Where the old unit's system is unknown, nothing is halved. The number of an angle says nothing either if the query names no angle unit: people use one unit for angles, so `asin(1)` and `asin(0.5)` are in the same one.
+A number is compared only with those of units of the same scale: the same dimension, currencies and zero, so their ratio is fixed. The best of them keeps its score, and the others lose by what they read worse. So 0.5 km gives way to 500 m, but 0.94 EUR has nothing to give way to, and neither does 0.5 °C. In a result, the units of another scale lose as much as its own unit does: 0.50 USD/lb gives way to 1.10 USD/kg and not to 0.47 EUR/lb. This holds for every unit, without exceptions. Where the old unit's system is unknown, nothing is halved.
 
 Units that only move the decimal point of each other, such as USD/L and USD/m³, are one choice. When one of them is the best of all, the place is that of the group, and it goes to the member with the highest score if the number counts with the power 3 instead of 14: 0.79 USD/L, and not 792 USD/m³. The others then have the hint for the decimal point.
 

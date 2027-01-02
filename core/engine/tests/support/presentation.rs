@@ -223,11 +223,10 @@ fn single_numbers_infinity_and_polar_forms() {
     let unit = |key: &str| Target::Unit(printed_factors(&catalog.expression(key).unwrap()));
     for (key, expected) in [
         ("kilometer/hour", "kilometer/hour"),
-        ("gigabyte*second/megabit", "second"),
+        ("gigabyte*second/megabit", "hour"),
     ] {
         let rows = answers(Scalar::infinity(false), Some(unit(key)), None, &[]);
-        assert_eq!(rows.len(), 1);
-        assert_eq!(rows[0].number, "∞");
+        assert!(rows.iter().all(|row| row.number == "∞"));
         assert_eq!(rows[0].key.as_deref(), Some(expected));
     }
     // An explicit conversion sets the evaluated source to the destination.
@@ -383,9 +382,9 @@ fn calendar_days_and_bare_dates() {
     let today = "2026-12-29";
     assert_eq!(day(jan, false), [jan, "in 10 days"]);
     assert_eq!(day("2026-12-27", false)[1], "2 days ago");
-    assert_eq!(day(today, false), [today]);
+    assert_eq!(day(today, false), [today, "today"]);
     assert_eq!(day(jan, true), [jan, "in 10 days"]);
-    assert_eq!(day(today, true)[..2], [today, "today"]);
+    assert_eq!(day(today, true), [today, "today"]);
     let past = day("2024-12-28", true);
     assert_eq!(past[1], "731 days ago");
     assert!(past[2].ends_with(" yr ago"));

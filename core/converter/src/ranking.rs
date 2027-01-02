@@ -22,8 +22,11 @@ struct Candidate {
     fits: bool,
     base: f64,
     readability: f64,
+    scale: Scale,
     shifted: bool,
 }
+/// Units with a fixed ratio: what they measure, their currencies and their zero.
+type Scale = (Dimension, BTreeSet<(String, i32)>, Fraction);
 impl Candidate {
     fn score(&self) -> f64 {
         self.base
@@ -48,7 +51,6 @@ struct Ranking<'a> {
     uses: Uses,
     source: Option<Form>,
     calculated: Vec<Form>,
-    open_angle: bool,
 }
 
 impl Families {
@@ -75,23 +77,16 @@ impl Families {
         });
         let source = named.cloned().or(source);
         let mut calculated = vec![];
-        let mut open_angle = false;
         if !amount.written {
             let factors = amount.inputs.iter().flatten().collect::<Vec<_>>();
-            if let Some(form) = &source {
-                open_angle = c.turning(form.first()) == Some(Turning::Angle)
-                    && amount
-                        .inputs
-                        .iter()
-                        .all(|u| c.turning(u) != Some(Turning::Angle));
-                if amount
+            if let Some(form) = &source
+                && amount
                     .source
                     .iter()
                     .flatten()
                     .all(|(id, _)| factors.iter().any(|(k, _)| id == k))
-                {
-                    calculated.push(form.clone());
-                }
+            {
+                calculated.push(form.clone());
             }
             calculated.extend(
                 amount
@@ -119,7 +114,6 @@ impl Families {
             uses: Uses::new(self, c, prefs, false),
             source,
             calculated,
-            open_angle,
         };
         rank.rows(count)
     }
@@ -205,21 +199,17 @@ impl Ranking<'_> {
         })
     }
 
+    fn scale(&self, form: &Form) -> Scale {
+        let currencies = form.first().iter().filter_map(|(k, n)| {
+            let unit = self.catalog.unit(single(k))?;
+            Some((unit.scale.currency.clone()?, *n))
+        });
+        let zero = self.conversion.zero_of(form.first());
+        (form.dimension.clone(), currencies.collect(), zero)
+    }
+
     fn ratio(&self, a: &Form, b: &Form) -> Option<Fraction> {
-        if a.units.len() != 1 || b.units.len() != 1 || a.dimension != b.dimension {
-            return None;
-        }
-        let currencies = |f: &Form| {
-            f.first()
-                .iter()
-                .filter_map(|(k, n)| {
-                    Some((self.catalog.unit(single(k))?.scale.currency.clone()?, *n))
-                })
-                .collect::<BTreeSet<_>>()
-        };
-        if currencies(a) != currencies(b)
-            || self.conversion.zero_of(a.first()) != self.conversion.zero_of(b.first())
-        {
+        if a.units.len() != 1 || b.units.len() != 1 || self.scale(a) != self.scale(b) {
             return None;
         }
         self.conversion
@@ -247,19 +237,11 @@ impl Ranking<'_> {
             .calculated
             .iter()
             .position(|c| c.key == form.key || self.ratio(c, &form).is_some_and(|n| n.is_one()));
-        let free = p.form.first().iter().any(|(id, _)| {
-            self.catalog.unit(single(id)).is_some_and(|u| {
-                u.scale.currency.is_some() || self.catalog.has_absolute_zero(&u.dimension)
-            })
-        });
-        let n = if self.open_angle || free {
-            1.
-        } else {
-            self.number(&form)
-                .and_then(|row| row.parts.first()?.value.to_f64())
-                .unwrap_or_default()
-                .abs()
-        };
+        let n = self
+            .number(&form)
+            .and_then(|row| row.parts.first()?.value.to_f64())
+            .unwrap_or_default()
+            .abs();
         let readability = if n == 0. {
             0.
         } else {
@@ -276,6 +258,7 @@ impl Ranking<'_> {
         ) * hints)
             .ln();
         Candidate {
+            scale: self.scale(&form),
             form,
             fits,
             base,
@@ -349,6 +332,32 @@ impl Ranking<'_> {
     }
     fn rows(&self, count: usize) -> Vec<Row> {
         let mut open = self.candidates();
+        // A number that reads badly tells against its unit if another one of the same scale reads
+        // better. For a result, a unit of another scale, such as another currency, is judged like
+        // the unit of the result.
+        let mut best = BTreeMap::<Scale, f64>::new();
+        for c in &open {
+            let best = best.entry(c.scale.clone()).or_insert(c.readability);
+            *best = best.max(c.readability);
+        }
+        for c in &mut open {
+            c.readability -= best.get(&c.scale).copied().unwrap_or_default();
+        }
+        let source = self
+            .source
+            .as_ref()
+            .filter(|_| !self.amount.written)
+            .map(|form| (&form.key, self.scale(form)));
+        if let Some((key, scale)) = source
+            && let Some(own) = open
+                .iter()
+                .find(|c| c.form.key == *key)
+                .map(|c| c.readability)
+        {
+            for c in open.iter_mut().filter(|c| c.scale != scale) {
+                c.readability += own;
+            }
+        }
         open.sort_by(|a, b| {
             b.score()
                 .total_cmp(&a.score())

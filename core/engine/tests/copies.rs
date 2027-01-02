@@ -547,7 +547,7 @@ fn every_rounded_number_of_an_answer_has_more_digits() {
         ),
         (
             "jan 5 2035 3 pm",
-            2,
+            3,
             "in 8.0239041096 yr",
             "in 8.023904109589041… yr",
         ),
@@ -655,7 +655,7 @@ fn problem(reader: &Reader, query: &str, answer: &Answer) -> Option<String> {
         };
         let same = match answer.kind {
             Kind::FromNow => true,
-            Kind::Combined => {
+            _ if answer.kind == Kind::Combined || first.key != answer.key => {
                 // The same unit among the answers to the query, or for a target to the longest copy.
                 let others = [query, longest.text.as_str()].map(|q| reader.rows(q));
                 let row = others.iter().flatten().find(|a| a.key == first.key);

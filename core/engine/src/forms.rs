@@ -3,12 +3,11 @@ use crate::{
     moments::Moment,
     render::{Render, amount},
 };
-use std::collections::BTreeSet;
 use std::ops::Mul;
-use unitcast_catalog::{Factor, single_id};
+use unitcast_catalog::Factor;
 use unitcast_converter::{self as display, Preferences};
 use unitcast_evaluator::{Amount, Evaluation, Evaluator, factors};
-use unitcast_number::{BigInt, Fraction, Function, One, Precision, Scalar};
+use unitcast_number::{BigInt, Fraction, Function, Precision, Scalar};
 use unitcast_number::{CheckedDiv, Signed};
 use unitcast_parser::{Target, UnitPlace};
 
@@ -30,9 +29,7 @@ impl Render<'_> {
             })?,
             Evaluation::Amount(a) => self.quantities(a, eval, prefs)?,
         };
-        answers.retain(|a| {
-            a.kind != Kind::FromNow || a.text.to_lowercase() != text.trim().to_lowercase()
-        });
+        answers.retain(|a| a.kind != Kind::FromNow || !self.repeats(&a.text, text));
         answers.truncate(self.request.count.clamp(1, 256));
         Some(answers)
     }
@@ -42,9 +39,6 @@ impl Render<'_> {
         eval: &Evaluator<'_>,
         prefs: &Preferences,
     ) -> Option<Vec<Answer>> {
-        let Some(value) = a.value.real() else {
-            return self.unusual_forms(a, eval, prefs);
-        };
         let target = a.target.as_ref().or(a.source.as_ref());
         let answer = match target {
             Some(Target::Percent) => {
@@ -52,7 +46,7 @@ impl Render<'_> {
             }
             Some(Target::Roman(_)) => {
                 use unitcast_number::{ToPrimitive, roman};
-                let n = value;
+                let n = a.value.real()?;
                 if !n.is_integer() {
                     return None;
                 }
@@ -62,20 +56,19 @@ impl Render<'_> {
                 answer
             }
             Some(Target::Rational(_)) => {
-                let plain = value.to_string();
+                let plain = a.value.real()?.to_string();
                 let mut answer = Answer::new(Kind::Digits, plain.replace('-', "−"));
                 answer.copy(Way::Number, plain);
                 answer
             }
             Some(Target::NumberBase(radix)) => self.digits(&a.value, *radix)?,
-            Some(Target::Units(units)) => {
-                let units = units.iter().map(|u| factors(u)).collect::<Vec<_>>();
-                let row = display::split(&eval.conversion, value, &units, |unit, n| {
-                    self.numbers.write(n, self.precision(unit), None).value
-                })?;
-                self.combined(a, eval, &row)?
+            None if a.dimension.is_none() => {
+                let mut rows = vec![self.single(Kind::Number, &a.value, &[], None)?];
+                if a.value.real().is_none() && !a.value.is_infinite() {
+                    rows.extend(self.polar(&a.value, eval, prefs));
+                }
+                return Some(rows);
             }
-            None if a.dimension.is_none() => self.single(Kind::Number, &a.value, &[], None)?,
             Some(Target::Unit(u)) if a.target.is_some() => {
                 let unit = factors(u);
                 self.single(
@@ -85,9 +78,28 @@ impl Render<'_> {
                     self.step(a, eval, &unit).as_ref(),
                 )?
             }
+            Some(Target::Units(units)) => {
+                let units = units.iter().map(|u| factors(u)).collect::<Vec<_>>();
+                let Some(value) = a.value.real() else {
+                    // Only a real number has a whole part.
+                    let unit = units.first()?;
+                    let value = eval.number_of(&a.value, unit)?;
+                    return Some(vec![self.single(Kind::Quantity, &value, unit, None)?]);
+                };
+                let row = display::split(&eval.conversion, value, &units, |unit, n| {
+                    self.numbers.write(n, self.precision(unit), None).value
+                })?;
+                self.combined(a, eval, &row)?
+            }
             _ => {
+                let size = Function::Absolute.apply(std::slice::from_ref(&a.value));
+                let value = a.value.real().cloned();
+                let is_real = value.is_some();
                 let amount = display::Amount {
-                    value: value.clone(),
+                    // An infinite amount has no size, so it has the rows of a single unit.
+                    value: value
+                        .or_else(|| size.ok()?.real().cloned())
+                        .or_else(|| eval.conversion.factor_of(&a.unit()))?,
                     dimension: a.dimension.clone(),
                     source: a.source.as_ref().map(|_| a.unit()),
                     written: a.is_written,
@@ -107,6 +119,7 @@ impl Render<'_> {
                 );
                 return rows
                     .iter()
+                    .filter(|row| is_real || row.parts.len() == 1)
                     .enumerate()
                     .map(|(i, row)| {
                         if row.key.contains('+') {
@@ -164,79 +177,6 @@ impl Render<'_> {
             copies.collect()
         });
         Some(a)
-    }
-
-    fn ordered_base_units(&self, amount: &Amount) -> Option<Vec<Factor>> {
-        let catalog = &self.engine.catalog;
-        let mut bases = catalog.base_units(&amount.dimension)?;
-        // The dimension map is canonical. Equal exponents on display follow
-        // the order in which their dimensions first occur in the expression.
-        let order = self
-            .inputs
-            .iter()
-            .flatten()
-            .filter_map(|(name, _)| catalog.unit(single_id(name)?))
-            .flat_map(|unit| unit.dimension.0.keys())
-            .collect::<Vec<_>>();
-        bases.sort_by_key(|(name, power)| {
-            let index = catalog
-                .unit(name)
-                .and_then(|u| u.dimension.0.keys().next())
-                .and_then(|base| order.iter().position(|key| *key == base))
-                .unwrap_or(usize::MAX);
-            (std::cmp::Reverse(*power), index)
-        });
-        Some(bases)
-    }
-    fn unusual_forms(
-        &self,
-        a: &Amount,
-        eval: &Evaluator<'_>,
-        prefs: &Preferences,
-    ) -> Option<Vec<Answer>> {
-        let catalog = &self.engine.catalog;
-        let source = a.unit();
-        let mut bases = BTreeSet::new();
-        let simple = !source.is_empty()
-            && source.len() <= 2
-            && source.iter().all(|(id, _)| {
-                single_id(id)
-                    .and_then(|name| catalog.unit(name))
-                    .is_some_and(|u| u.dimension.0.keys().all(|base| bases.insert(base)))
-            });
-        let unit = if a.target.is_some() || simple {
-            source
-        } else if a.dimension.is_none() {
-            vec![]
-        } else {
-            let members = self
-                .engine
-                .families
-                .related(catalog, &source)
-                .filter(|m| m.dimension == a.dimension)
-                .filter_map(|m| m.units.first())
-                .collect::<Vec<_>>();
-            members
-                .iter()
-                .copied()
-                .find(|u| eval.conversion.factor_of(u).is_some_and(|n| n.is_one()))
-                .or_else(|| members.first().copied())
-                .cloned()
-                .or_else(|| self.ordered_base_units(a))?
-        };
-        let value = if unit.is_empty() {
-            a.value.clone()
-        } else {
-            eval.number_of(&a.value, &unit)?
-        };
-        let mut rows = vec![self.unusual(&value, &unit)?];
-        if unit.is_empty()
-            && !value.is_infinite()
-            && let Some(polar) = self.polar(&value, eval, prefs)
-        {
-            rows.push(polar)
-        }
-        Some(rows)
     }
 
     fn polar(&self, value: &Scalar, eval: &Evaluator<'_>, prefs: &Preferences) -> Option<Answer> {
