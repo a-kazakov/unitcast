@@ -43,6 +43,8 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import org.robolectric.shadow.api.Shadow
+import org.robolectric.shadows.ShadowViewRootImpl
 
 private const val TIMEOUT_MILLIS = 20_000L
 
@@ -111,6 +113,26 @@ class MainActivityTest {
         rule.mainClock.advanceTimeBy(1_000)
         rule.waitForIdle()
         assertFalse(shadowOf(keyboard).isSoftInputVisible)
+    }
+
+    @Test
+    fun `a closed keyboard stays closed without a pause, and opens when the user comes back`() {
+        rule.waitForIdle()
+        val window = rule.activity.window.decorView
+        val keyboard = rule.activity.getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
+        keyboard.hideSoftInputFromWindow(window.windowToken, 0)
+        // A window that turns loses the focus for a moment.
+        val root = Shadow.extract<ShadowViewRootImpl>(window.parent)
+        listOf(false, true).forEach { hasFocus ->
+            rule.runOnUiThread { root.callWindowFocusChanged(hasFocus) }
+            rule.waitForIdle()
+        }
+        assertFalse(shadowOf(keyboard).isSoftInputVisible)
+
+        rule.activityRule.scenario.moveToState(Lifecycle.State.STARTED)
+        rule.activityRule.scenario.moveToState(Lifecycle.State.RESUMED)
+        rule.waitForIdle()
+        assertTrue(shadowOf(keyboard).isSoftInputVisible)
     }
 
     @Test

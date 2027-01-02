@@ -37,8 +37,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleStartEffect
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigationevent.NavigationEventInfo
 import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
@@ -306,19 +309,27 @@ private fun isKeyboardKnown(): Boolean {
 }
 
 /**
- * Puts the cursor into the field and opens the keyboard each time the screen gets [active][isActive] or its window
- * does. The keyboard closes with the screen.
+ * Puts the cursor into the field and opens the keyboard each time the screen gets [active][isActive] or the user comes
+ * back to the app. The keyboard closes with the screen.
+ *
+ * A window also loses the focus for a moment when it turns. That does not count, so a keyboard that the user has closed
+ * stays closed.
  */
 @Composable
 private fun Keyboard(isActive: Boolean, focus: FocusRequester) {
-    val hasWindow = LocalWindowInfo.current.isWindowFocused
+    val window = LocalWindowInfo.current
     val keyboard = LocalSoftwareKeyboardController.current
-    LaunchedEffect(isActive, hasWindow) {
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    LaunchedEffect(isActive, lifecycle) {
         if (!isActive) {
             keyboard?.hide()
-        } else if (hasWindow) {
-            focus.requestFocus()
-            keyboard?.show()
+        } else {
+            lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                // The system opens it only for the window that has the focus.
+                snapshotFlow { window.isWindowFocused }.first { it }
+                focus.requestFocus()
+                keyboard?.show()
+            }
         }
     }
 }
