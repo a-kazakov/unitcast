@@ -1,7 +1,7 @@
 target: {a} necha {b}
 1 120 km/soat necha mil/soat
 1 36.6 daraja necha farengeyt
-1 100 °F selsiyda
+1 100 farengeyt selsiyda
 1 5 mil necha km
 1 10 dyuym necha sm
 1 180 sm necha fut
@@ -16,7 +16,7 @@ target: {a} necha {b}
 2 80 ming so'mdan 20% chegirma
 2 dollar kursi
 2 100 dollar necha so'm
-2 50 yevro necha so‘m bo‘ladi
+2 50 yevro necha so'm bo'ladi
 3 500 ning 20 foizi
 3 20 80 ning necha foizi
 3 1999 Rim raqamlarida

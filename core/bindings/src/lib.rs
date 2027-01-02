@@ -177,6 +177,18 @@ impl Reader {
         }))
         .unwrap_or_else(|_| Output::failure(&text, Reason::Internal))
     }
+
+    /// Queries with international unit symbols, in the symbols that the
+    /// buttons have. One without such symbols stays as it is.
+    pub fn in_own_symbols(&self, queries: Vec<String>, context: Context) -> Vec<String> {
+        let Some(r) = context.request(self.zones.clone()) else {
+            return queries;
+        };
+        queries
+            .iter()
+            .map(|text| self.engine.in_own_symbols(text, &r))
+            .collect()
+    }
 }
 
 #[uniffi::export]

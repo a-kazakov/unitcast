@@ -1,8 +1,10 @@
 package net.akazakov.unitcast.bindings
 
 import com.google.gson.GsonBuilder
+import com.google.gson.JsonElement
 import com.google.gson.JsonObject
 import com.google.gson.JsonParser
+import com.google.gson.JsonPrimitive
 import com.google.gson.JsonSerializer
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
@@ -41,7 +43,8 @@ private class ScreenQuery {
         val (country, decimal, order) = when (language) {
             "en" -> Triple("US", ".", Order.MONTH_FIRST)
             "ar", "hi" -> Triple("EG", ".", Order.DAY_FIRST)
-            "ja" -> Triple("JP", ".", Order.YEAR_FIRST)
+            "ja", "ko" -> Triple("JP", ".", Order.YEAR_FIRST)
+            "he" -> Triple("IL", ".", Order.DAY_FIRST)
             else -> Triple("DE", ",", Order.DAY_FIRST)
         }
         val local = region?.let { Currency.getInstance(Locale.Builder().setRegion(it).build()).currencyCode }
@@ -111,6 +114,28 @@ class ScreenSamplesTest {
                 }
             }
         }
+        assertSamples(samples, file)
+    }
+
+    /** The lines that an empty field shows in the screenshots. */
+    @Test
+    fun everyScreenExampleHasTheSymbolsOfTheEngine() {
+        val samples = sortedMapOf<String, JsonElement>()
+        checkNotNull(readRates(resource("screen-rates.json"))).snapshot.use { rates ->
+            resource("screen-symbols.jsonl").lineSequence().filter(String::isNotBlank)
+                .map { gson.fromJson(it, ScreenQuery::class.java) }
+                .groupBy { it.language }
+                .forEach { (language, rows) ->
+                    checkNotNull(reader(listOf(language), language, null)).use { engine ->
+                        val own = engine.inOwnSymbols(rows.map { it.text }, rows.first().context(rates))
+                        rows.zip(own).forEach { (row, text) -> samples["$language|${row.text}"] = JsonPrimitive(text) }
+                    }
+                }
+        }
+        assertSamples(samples, File(System.getProperty("unitcast.samples")).resolveSibling("symbols.json"))
+    }
+
+    private fun assertSamples(samples: Map<String, JsonElement>, file: File) {
         if (java.lang.Boolean.getBoolean("unitcast.updateSamples")) {
             val json = samples.entries.joinToString(",\n", "{\n", "\n}\n") { (key, sample) ->
                 "  ${gson.toJson(key)}: ${gson.toJson(sample)}"

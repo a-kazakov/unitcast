@@ -1,7 +1,6 @@
 target: {a} ke {b}
 1 110 km sejam ke batu sejam
 1 5 kaki 7 inci berapa cm
-1 36.6 °C ke fahrenheit
 1 100 fahrenheit ke celsius
 1 5 batu ke km
 1 180 paun ke kg

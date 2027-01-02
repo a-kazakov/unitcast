@@ -10,7 +10,6 @@ target: {a} i {b}
 1 85 kvm i kvadratfod
 1 3 hektar i m2
 1 2 kubikmeter i liter
-1 200 °C i °F
 1 hvor mange cm er en tomme
 2 20% rabat på 800 kr
 2 dollarkurs

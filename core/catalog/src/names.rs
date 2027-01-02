@@ -356,6 +356,20 @@ impl Language {
         }
         self.name_of(id, place)
     }
+    /// Whether the names of units in the words of this language have the letter.
+    pub fn has_letter(&self, c: char) -> bool {
+        let lower = c.to_lowercase().next().unwrap_or(c);
+        let has = |name: &str| name.contains([c, lower]);
+        self.names.units.iter().any(|u| {
+            // A name can be the international symbol, which is not a word.
+            let symbol = u.symbol.filter(|_| u.latin_symbol);
+            let is_symbol = |form: &str| symbol.is_some_and(|s| s.0.split(';').any(|s| s == form));
+            u.name
+                .0
+                .split(';')
+                .any(|form| has(form) && !is_symbol(form))
+        }) || self.names.prefixes.iter().any(|p| has(p.word()))
+    }
     pub fn shown_as(&self, key: &str) -> Option<&str> {
         self.names
             .compounds

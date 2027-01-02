@@ -374,6 +374,10 @@ class ScreenshotTest {
     fun arabic_empty() = capture("arabic_empty") { show(null, 340, units = unitsAt("", language = "ar")) }
 
     @Test
+    @Config(qualifiers = "ko-rKR-w411dp-h915dp-mdpi")
+    fun korean_empty() = capture("korean_empty") { show(null, 340, units = unitsAt("", language = "ko")) }
+
+    @Test
     @Config(qualifiers = "ar-rEG-ldrtl-w411dp-h915dp-mdpi")
     fun arabic_history() = capture("arabic_history") {
         val texts = listOf("5 أميال بالكيلومتر", "sqrt(3^2 + 4^2)", "20 دولار باليورو", "3 م طوكيو")
@@ -397,6 +401,10 @@ class ScreenshotTest {
     @Test
     @Config(qualifiers = "es-rES-w411dp-h915dp-mdpi")
     fun spanish_readings() = capture("spanish_readings") { showIn("es", "sin(30)") }
+
+    @Test
+    @Config(qualifiers = "es-rES-w411dp-h915dp-mdpi")
+    fun spanish_empty() = capture("spanish_empty") { show(null, 340, units = unitsAt("", language = "es")) }
 
     /** Long words on a narrow screen. */
     @Test

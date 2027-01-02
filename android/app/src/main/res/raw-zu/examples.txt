@@ -1,12 +1,12 @@
 target: {a} ku-{b}
 1 120 km/h ku-mph
 1 amadigri angu-37 ku-Fahrenheit
-1 100 °F ku-Celsius
+1 100 Fahrenheit ku-Celsius
 1 5 km ngamamayela
 1 amasentimitha angu-180 ngezinyawo
 1 amakhilo angu-50 ngamaphawundi
 1 amalitha angu-20 ngamagaloni
-1 100 m² ku-ft²
+1 100 m2 ku-ft2
 1 ama-eka angu-3 ngamahektha
 1 amathani amabili ngamakhilogremu
 2 R80 ngesaphulelo sika-20%

@@ -1,5 +1,6 @@
 package net.akazakov.unitcast.data
 
+import kotlinx.coroutines.runBlocking
 import net.akazakov.unitcast.supportedLanguages
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
@@ -26,6 +27,9 @@ class ExamplePoolTest {
 
     private fun poolOf(folder: String, separator: Char) =
         ExamplePool(linesOf("raw/shared_examples.txt"), linesOf("raw$folder/examples.txt"), separator)
+
+    private fun ExamplePool.drawn(number: Int, currency: String?) =
+        runBlocking { draw(number, currency) { examples -> examples } }
 
     @Test
     fun `every language of the queries has examples, in each of its scripts`() {
@@ -58,7 +62,11 @@ class ExamplePoolTest {
         val all = pool.all("INR")
         assertEquals(folder, emptyList<Example>(), all.filter { lettersOf(it.query) > LONGEST })
         assertEquals(folder, emptySet<String>(), all.groupBy { it.query }.filter { it.value.size > 1 }.keys)
+        val inWords = all.filterNot { it.isShared }.groupBy { wordsOf(it.query).lowercase() to it.group }
+        assertEquals(folder, emptyList<List<Example>>(), inWords.values.filter { it.size > 1 })
     }
+
+    private fun wordsOf(text: String) = text.replace(Regex("""\p{Nd}+([.,:]\p{Nd}+)*|\s"""), "")
 
     /** A mark above or below a letter takes no space of its own. */
     private fun lettersOf(text: String) = text.count { it.category != CharCategory.NON_SPACING_MARK }
@@ -67,7 +75,7 @@ class ExamplePoolTest {
     fun `a draw has one example of each group first, and then a second one of each`() {
         pools.values.forEach { pool ->
             repeat(50) { number ->
-                val drawn = pool.draw(number, currency = null)
+                val drawn = pool.drawn(number, currency = null)
                 assertEquals(MOST_EXAMPLES, drawn.distinct().size)
                 assertEquals(listOf(1, 5, 8), drawn.take(3).map { it.group })
                 drawn.chunked(8).dropLast(1).forEach { round ->
@@ -82,7 +90,7 @@ class ExamplePoolTest {
     @Test
     fun `every group gets the places after the whole rounds equally often`() {
         val pool = pools.getValue("")
-        val last = (0 until 2_000).flatMap { number -> pool.draw(number, "INR").drop(16).map { it.group } }
+        val last = (0 until 2_000).flatMap { number -> pool.drawn(number, "INR").drop(16).map { it.group } }
         val counts = last.groupingBy { it }.eachCount()
         assertEquals((1..8).toSet(), counts.keys)
         assertTrue("$counts", counts.values.all { it in 900..1_100 })
@@ -91,8 +99,7 @@ class ExamplePoolTest {
     @Test
     fun `two examples of a draw differ in more than their numbers and spaces`() = pools.forEach { (folder, pool) ->
         repeat(20) { number ->
-            val words = pool.draw(number, "INR")
-                .map { it.query.replace(Regex("""\p{Nd}+([.,:]\p{Nd}+)*|\s"""), "") }
+            val words = pool.drawn(number, "INR").map { wordsOf(it.query) }
             assertEquals("$folder, $number", words.distinct(), words)
         }
     }
@@ -108,7 +115,7 @@ class ExamplePoolTest {
         val separate = listOf("1h30 * 4" to "1.5 h * 3", "22/7" to "72 / 7", "-5 °C" to "2.5 °C")
         (attached + separate).forEach { (one, other) ->
             val pool = ExamplePool(others, listOf("target: {a} in {b}", "4 $one", "4 $other"), '.')
-            val draws = (0 until 100).map { number -> pool.draw(number, null).map { it.query } }
+            val draws = (0 until 100).map { number -> pool.drawn(number, null).map { it.query } }
             assertTrue("$one and $other are never drawn", draws.any { one in it } && draws.any { other in it })
             assertTrue("$one and $other", draws.none { one in it && other in it })
         }
@@ -117,15 +124,29 @@ class ExamplePoolTest {
     @Test
     fun `the same number draws the same examples, and a different one different ones`() {
         val pool = pools.getValue("")
-        assertEquals(pool.draw(7, "USD"), poolOf("", '.').draw(7, "USD"))
-        assertNotEquals(pool.draw(7, "USD"), pool.draw(8, "USD"))
+        assertEquals(pool.drawn(7, "USD"), poolOf("", '.').drawn(7, "USD"))
+        assertNotEquals(pool.drawn(7, "USD"), pool.drawn(8, "USD"))
+    }
+
+    @Test
+    fun `examples that are long after the symbols are replaced give way to shorter ones`() {
+        val pool = pools.getValue("")
+        fun lengths(suffix: String) = (0 until 50).map { number ->
+            val drawn = runBlocking {
+                pool.draw(number, null) { lines ->
+                    lines.map { if (it.isShared) it.copy(query = it.query + suffix) else it }
+                }
+            }
+            drawn.sumOf { it.query.removeSuffix(suffix).length }
+        }.sum()
+        assertTrue(lengths("x".repeat(6)) < lengths(""))
     }
 
     @Test
     fun `any example can be drawn, in words more often`() {
         val pool = pools.getValue("")
         listOf(null, "INR").forEach { currency ->
-            val drawn = (0 until 5_000).flatMap { pool.draw(it, currency) }.toSet()
+            val drawn = (0 until 5_000).flatMap { pool.drawn(it, currency) }.toSet()
             assertEquals(pool.all(currency).toSet(), drawn)
         }
     }
@@ -134,7 +155,7 @@ class ExamplePoolTest {
     fun `the currency of the country is drawn often, but not at every start`() {
         val pool = pools.getValue("")
         fun share(currency: String?) = (0 until 1_000).count { number ->
-            pool.draw(number, currency).any { "INR" in it.query }
+            pool.drawn(number, currency).any { "INR" in it.query }
         }
         assertEquals(0, share(null))
         assertTrue("${share("INR")}", share("INR") in 200..800)
@@ -152,6 +173,11 @@ class ExamplePoolTest {
     fun `a target and a decimal number are written as the language and the country write them`() {
         val shared = listOf("# a comment", "5 3.4 kg > lb+oz", "3 sqrt(2)")
         val pool = ExamplePool(shared, listOf("target: {a}を{b}に", "3 6.4の15%"), ',')
-        assertEquals(listOf(Example(5, "3,4 kgをlb+ozに"), Example(3, "sqrt(2)"), Example(3, "6,4の15%")), pool.all(null))
+        val expected = listOf(
+            Example(5, "3,4 kgをlb+ozに", isShared = true),
+            Example(3, "sqrt(2)", isShared = true),
+            Example(3, "6,4の15%"),
+        )
+        assertEquals(expected, pool.all(null))
     }
 }

@@ -75,7 +75,7 @@ class UnitcastViewModel(
 
     /** They are queries, so the first language of the queries decides. Until it is known, there are none. */
     private val drawnExamples: Flow<List<Example>?> =
-        combine(languages.active, starts) { active, _ -> examples.draw(active.first(), draw) }
+        combine(languages.active, starts) { active, _ -> examples.draw(active, draw) }
             .onStart<List<Example>?> { emit(null) }
 
     @OptIn(ExperimentalCoroutinesApi::class)

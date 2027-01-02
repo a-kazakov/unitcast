@@ -105,6 +105,7 @@ mod moments;
 mod names;
 mod render;
 mod session;
+mod symbols;
 mod targets;
 
 #[cfg(test)]

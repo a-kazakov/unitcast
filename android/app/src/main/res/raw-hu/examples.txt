@@ -16,7 +16,7 @@ target: {a} hány {b}
 1 5 mázsa kg-ban
 1 250 gramm unciában
 1 2 deci ml-ben
-1 180 °C °F-ben
+1 180 celsius fahrenheitben
 1 100 lóerő kW-ban
 2 dollárárfolyam
 2 válts át 100 dollárt euróra

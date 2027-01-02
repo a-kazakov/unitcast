@@ -271,9 +271,9 @@ class UnitcastViewModelTest {
     @Test
     fun `the examples are in the first language of the queries`() = runTest(dispatcher) {
         val drawn = mutableListOf<String>()
-        val source = ExampleSource { language, _ ->
-            drawn += language
-            listOf(Example(1, language))
+        val source = ExampleSource { active, _ ->
+            drawn += active.first()
+            listOf(Example(1, active.first()))
         }
         val data = userData()
         val languages = languagesFor(data)

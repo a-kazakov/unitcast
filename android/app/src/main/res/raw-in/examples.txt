@@ -2,7 +2,7 @@ target: {a} ke {b}
 1 60 km/jam ke m/s
 1 5 kaki 7 inci berapa cm
 1 36.6 derajat celsius ke fahrenheit
-1 100 °F ke celsius
+1 100 fahrenheit ke celsius
 1 5 mil ke km
 1 75 kg ke pon
 1 2 ons ke gram

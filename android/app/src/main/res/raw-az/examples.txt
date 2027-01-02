@@ -1,7 +1,7 @@
 target: {a} neçə {b}
 1 120 km/saat neçə mil/saat
 1 36.6 dərəcə neçə farenheyt
-1 100 °F selsiyə
+1 100 farenheyt selsiyə
 1 5 mil neçə km
 1 10 düym neçə sm
 1 180 funt neçə kiloqramdır

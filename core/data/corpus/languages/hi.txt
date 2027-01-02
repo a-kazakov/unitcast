@@ -68,3 +68,4 @@
 10 रु | 10 INR
 10 वर्ग मीटर को ft² | 10 meters^2 → feet^2
 2 किलो * 10 मीटर/सेकंड^2 | 2 kilograms × 10 meters/second^2
+5 घं 3 मि | 5 hours + 3 minutes

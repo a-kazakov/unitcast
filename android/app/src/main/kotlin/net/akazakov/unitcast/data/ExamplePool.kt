@@ -6,8 +6,11 @@ import kotlin.random.Random
 /** As many as a phone shows above its keyboard. More would not help anyone, even on a tablet. */
 internal const val MOST_EXAMPLES = 20
 
-/** A [query] that an empty field can be filled with. The [group] is its kind, and its place on the screen. */
-data class Example(val group: Int, val query: String)
+/**
+ * A [query] that an empty field can be filled with. The [group] is its kind, and its place on the screen. If it
+ * [is shared][isShared] by all languages, its file has the international symbols of the units.
+ */
+data class Example(val group: Int, val query: String, val isShared: Boolean = false)
 
 /**
  * The groups that come first in the first round, for the smallest screens: a plain conversion, a sum of units, and a
@@ -70,34 +73,44 @@ internal class ExamplePool(shared: List<String>, worded: List<String>, private v
     /**
      * One example of each group, the most important first, because a screen with less room shows the first ones. Then
      * come more rounds, each in an order of its own, so no group has the best chances for the last places. The
-     * same [number] always gives the same ones. The [currency] is that of the country, if it has one.
+     * same [number] always gives the same ones. The [currency] is that of the country, if it has one. The
+     * shared lines are [rewritten][rewrite] for the user.
      */
-    fun draw(number: Int, currency: String?): List<Example> {
+    suspend fun draw(number: Int, currency: String?, rewrite: suspend (List<Example>) -> List<Example>): List<Example> {
         val random = Random(number)
         val rounds = generateSequence(first + others.shuffled(random)) { it.shuffled(random) }
-        return buildList {
+        val drawn = buildList {
             rounds.flatten().take(MOST_EXAMPLES).forEach { group ->
                 add(generateSequence { one(group, currency, random) }.first { !it.isLikeOneOf(this) })
             }
-        }.shortened(currency, random)
+        }
+        return rewrite(drawn).shortened(currency, random, rewrite)
     }
 
     /**
      * With a shorter example of the same group at some places, so there is room for all of them. Without the
-     * places that are free from this, nobody would ever see the longest examples.
+     * places that are free from this, nobody would ever see the longest examples. What counts is the text that the user
+     * sees. It is seldom shorter than the line in the file, so only short lines are [rewritten][rewrite] for it.
      */
-    private fun List<Example>.shortened(currency: String?, random: Random): List<Example> {
+    private suspend fun List<Example>.shortened(
+        currency: String?,
+        random: Random,
+        rewrite: suspend (List<Example>) -> List<Example>,
+    ): List<Example> {
         val shown = toMutableList()
         val places = indices.shuffled(random).drop(FREE_PLACES)
         var width = sumOf { widthOf(it.query) }
         repeat(MOST_EXCHANGES) {
             if (width <= WIDEST) return shown
             val place = places.random(random)
-            val other = one(shown[place].group, currency, random)
-            val change = widthOf(other.query) - widthOf(shown[place].query)
-            if (change < 0 && !other.isLikeOneOf(shown - shown[place])) {
-                shown[place] = other
-                width += change
+            val line = one(shown[place].group, currency, random)
+            if (widthOf(line.query) < widthOf(shown[place].query)) {
+                val other = rewrite(listOf(line)).single()
+                val change = widthOf(other.query) - widthOf(shown[place].query)
+                if (change < 0 && !other.isLikeOneOf(shown - shown[place])) {
+                    shown[place] = other
+                    width += change
+                }
             }
         }
         return shown
@@ -119,7 +132,8 @@ internal class ExamplePool(shared: List<String>, worded: List<String>, private v
 
     private fun inSymbols(line: String, currency: String?): Example {
         val parts = numbersIn(queryOf(line)).replace(OWN_CURRENCY, currency.orEmpty()).split(TARGET)
-        return Example(groupOf(line), parts.singleOrNull() ?: target.replace("{a}", parts[0]).replace("{b}", parts[1]))
+        val query = parts.singleOrNull() ?: target.replace("{a}", parts[0]).replace("{b}", parts[1])
+        return Example(groupOf(line), query, isShared = true)
     }
 
     private fun inWords(line: String) = Example(groupOf(line), numbersIn(queryOf(line)))

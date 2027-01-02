@@ -12,7 +12,6 @@ target: {a} en {b}
 1 80 meters quadrats en pes quadrats
 1 5 meters cubics en liters
 1 2 hectaras en m2
-1 20 °C en °F
 1 quants grams ha in kilo
 1 quants meters ha ina miglia
 2 20% rabat sin 80 francs

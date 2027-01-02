@@ -8,6 +8,12 @@ use unitcast_number::{BigInt, decimal};
 pub fn is_letter(c: char) -> bool {
     c.is_alphabetic() || is_combining_mark(c)
 }
+
+/// A letter, or a mark or joiner that the spelling of a word needs.
+pub fn is_part_of_word(c: char) -> bool {
+    is_letter(c) || matches!(c, '\u{200c}' | '\u{200d}')
+}
+
 pub fn phrase_key(text: &str) -> String {
     if text.is_ascii()
         && !text.contains("  ")
@@ -53,7 +59,7 @@ fn fold_key(key: &str, later_accent: bool) -> String {
         if c == '\n' {
             return Some(c);
         }
-        if matches!(c, '\u{307}' | '\u{200c}' | '\u{200d}') {
+        if matches!(c, '\u{307}' | '\u{200c}' | '\u{200d}' | '॰') {
             return None;
         }
         let optional = matches!(c as u32,0x300..=0x36f|0x591..=0x8ff|0x1ab0..=0x1aff|0x1dc0..=0x1dff|0xfe20..=0xfe2f);
@@ -336,9 +342,7 @@ impl Scanner<'_> {
             return (end, digits, kind);
         }
         if first.is_alphabetic() {
-            let end = self.run(second, |c| {
-                is_letter(c) || matches!(c, '\u{200c}' | '\u{200d}')
-            });
+            let end = self.run(second, is_part_of_word);
             return (
                 end,
                 normalize(&self.range(start, end).iter().collect::<String>()),
