@@ -25,6 +25,8 @@ pub enum AnswerKind {
     Percent,
     Digits,
     LocalTime,
+    Date,
+    Time,
     FromNow,
     Unix,
 }

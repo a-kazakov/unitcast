@@ -26,6 +26,8 @@ pub(super) fn rule() -> Rule {
         .bind("before-noon", Meridiem(true))
         .bind("after-noon", Meridiem(false))
         .bind("night", Night)
+        .bind("at-zone", AtZone)
+        .bind("time-form", TimeForm)
         .bind("zone-before", ZoneFirst)
         .bind("zone-after", ZoneLast)
         .bind("iso-separator", TimeSeparator)

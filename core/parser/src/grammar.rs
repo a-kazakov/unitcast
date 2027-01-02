@@ -13,6 +13,9 @@ pub(crate) struct WordAt<'a> {
     pub skipped_word: bool,
 }
 impl WordAt<'_> {
+    pub(super) fn numeric(&self) -> bool {
+        self.token.value().is_some() || self.alt.number_word().is_some()
+    }
     pub(super) fn multiplies(&self) -> bool {
         self.token.text == "*"
             || self
@@ -35,6 +38,7 @@ pub(crate) struct Reader<'a> {
     pub as_exponent: bool,
     pub range_start: bool,
     pub elapsed: bool,
+    pub relative_amount: bool,
     probing_rate: bool,
     pub alternate_scope: Option<usize>,
     pub(super) group_target: Option<usize>,
@@ -56,6 +60,7 @@ impl<'a> Reader<'a> {
             as_exponent: false,
             range_start: false,
             elapsed: false,
+            relative_amount: false,
             probing_rate: false,
             alternate_scope: None,
             group_target: None,
@@ -87,7 +92,10 @@ impl<'a> Reader<'a> {
         self.token().is_some_and(|t| t.text == sign)
     }
     pub fn has(&self, accept: impl Fn(Production) -> bool) -> bool {
-        self.word().is_some_and(|w| w.alt.has(accept))
+        self.has_at(0, accept)
+    }
+    pub fn has_at(&self, n: usize, accept: impl Fn(Production) -> bool) -> bool {
+        self.get(n).is_some_and(|w| w.alt.has(accept))
     }
     pub fn default(&self, accept: impl Fn(Production) -> bool) -> bool {
         self.parser.defaults.iter().copied().any(accept)
@@ -304,8 +312,8 @@ impl<'a> Reader<'a> {
         if value.kind() == Kind::Part {
             return Err(incompatible(value.span()));
         }
-        if value.kind() == Kind::Time {
-            value = self.resolve_time(value)?
+        if matches!(value.node.kind, Expr::SourceZone(..)) {
+            value = self.instant(value)?
         }
         let count = if value.plain() {
             0
@@ -342,14 +350,7 @@ impl<'a> Reader<'a> {
     // A form marked for conversion can also be an ordinary unit in a
     // second language. The mark can complete a preceding quantity.
     fn marked_target(&self, token: &Token) -> bool {
-        self.parser
-            .words
-            .get(&folded_key(&token.text))
-            .is_some_and(|words| {
-                words
-                    .iter()
-                    .any(|w| matches!(w.sense, Sense::Role(TargetForm, _)))
-            })
+        self.has_role(token, |p| matches!(p, TargetForm))
     }
     fn fraction_bar(&self) -> bool {
         self.is("/")
@@ -422,7 +423,7 @@ impl<'a> Reader<'a> {
     }
     fn read_expression(&mut self, min: u8) -> Result<Value> {
         let start = self.at;
-        let left = self.primary()?;
+        let left = self.primary(min)?;
         self.continue_expression(start, left, min, false)
     }
     fn continue_expression(
@@ -479,6 +480,32 @@ impl<'a> Reader<'a> {
                 left.each = true;
                 continue;
             }
+            if self.time_question(&left) {
+                self.step();
+                continue;
+            }
+            if min <= JOIN && left.kind() == Kind::Date && self.place_before_clock(0) {
+                let time = self.source_clock()?;
+                left = self.combine_moment(left, time)?;
+                continue;
+            }
+            if left.bare_clock()
+                && let (Some(zone), end) = self.clock_zone(false)?
+            {
+                let span = left.span().union(end);
+                left = left.local(Some(zone), span)?;
+                continue;
+            }
+            if self.zone_operation(&left) {
+                if min > JOIN
+                    || min > SUM && !self.has(|p| matches!(p, AtZone))
+                    || min > CONVERSION && !left.moment()
+                {
+                    break;
+                }
+                left = self.at_zone(left)?;
+                continue;
+            }
             if min <= NEIGHBOUR && self.starts_temporal_relation(&left) {
                 left = self.temporal_relation(left)?;
                 continue;
@@ -508,17 +535,12 @@ impl<'a> Reader<'a> {
             if w.alt.multiple
                 && matches!(left.node.kind, Expr::Convert(..))
                 && !left.grouped
-                && !(left.moment()
-                    && w.alt.has(|p| matches!(p, Production::Target))
-                    && self.get(1).is_some_and(|n| n.alt.zone.is_some()))
                 && !(w.alt.has(|p| matches!(p, Production::Target))
                     && self.get(1).is_some_and(|n| n.alt.unit.is_some())
                     && !self.next_target())
             {
                 if !w.alt.has(|r| matches!(r, Infix(CONVERSION | PRODUCT, ..)))
-                    || !self
-                        .get(1)
-                        .is_some_and(|n| n.token.value().is_some() || n.alt.number_word().is_some())
+                    || !self.get(1).is_some_and(|n| n.numeric())
                 {
                     return Err(self.failure(Reason::Syntax));
                 }
@@ -612,14 +634,7 @@ impl<'a> Reader<'a> {
             if self.range_start && self.has(|p| matches!(p, RangeMiddle)) {
                 break;
             }
-            if self.is(",")
-                && left.kind() == Kind::Date
-                && self.get(1).is_some_and(|w| {
-                    w.token.value().is_some()
-                        || w.alt
-                            .has(|r| matches!(r, ClockHour(_) | ClockPrefix | Meridiem(_) | Night))
-                })
-            {
+            if self.is(",") && left.kind() == Kind::Date && self.clock_at(1).is_some() {
                 self.step();
                 continue;
             }
@@ -646,9 +661,7 @@ impl<'a> Reader<'a> {
                 && !left.moment()
                 && w.alt
                     .has(|p| matches!(p, SuffixRelation(..) | RangeStartSuffix))
-                && self
-                    .get(1)
-                    .is_some_and(|v| v.token.value().is_some() || v.alt.number_word().is_some())
+                && self.get(1).is_some_and(|v| v.numeric())
                 && (2..=3).any(|offset| {
                     self.get(offset).is_some_and(|t| {
                         t.alt.has(|p| matches!(p, DecreaseSuffix | RemainingTenths))
@@ -676,7 +689,7 @@ impl<'a> Reader<'a> {
                 let paired = self.has(|r| matches!(r, PairedRange));
                 let end = self.has(|r| matches!(r, RangeEnd));
                 let mark = self.span();
-                self.step();
+                self.range_separator(&mut left)?;
                 let endpoint = if left.moment() && !self.has(|r| matches!(r, CurrentMoment)) {
                     JOIN
                 } else {
@@ -697,7 +710,7 @@ impl<'a> Reader<'a> {
                     || self.has(|p| matches!(p, Production::Target)) && self.next_target())
             {
                 self.step();
-                if w.alt.multiple && !self.word().is_some_and(|next| next.alt.zone.is_some()) {
+                if w.alt.multiple {
                     if matches!(left.node.kind, Expr::Convert(..)) {
                         return Err(error(Reason::Syntax, w.token.span));
                     }
@@ -873,10 +886,6 @@ impl<'a> Reader<'a> {
                 left = self.per_unit(left, units.list)?;
                 continue;
             }
-            if self.time_question(&left) {
-                self.step();
-                continue;
-            }
             let operation = w.alt.roles().find_map(|(part, _)| {
                 if let Infix(level, right, apply) = part {
                     Some((level, right, apply))
@@ -922,9 +931,7 @@ impl<'a> Reader<'a> {
                 let bare_rate = w.alt.has(|r| matches!(r, Lasting))
                     && left.shape.rate()
                     && self.unit().is_some()
-                    && self
-                        .get(1)
-                        .is_some_and(|n| n.alt.has(|p| matches!(p, JoinUnits)))
+                    && self.has_at(1, |p| matches!(p, JoinUnits))
                     && self.unit_after(2).is_some();
                 let bare_amount = w.alt.has(|r| matches!(r, Lasting))
                     && !(w.alt.multiple
@@ -982,8 +989,8 @@ impl<'a> Reader<'a> {
                         && (left.shape.rate()
                             || matches!(&left.node.kind,
                             Expr::Binary(Operator::Subtract, a, b)
-                                if matches!(a.kind, Expr::Time(..) | Expr::Moment(..) | Expr::Date(_))
-                                    && matches!(b.kind, Expr::Time(..) | Expr::Moment(..) | Expr::Date(_))))
+                                if matches!(a.kind, Expr::Time(..) | Expr::SourceZone(..) | Expr::Moment(..) | Expr::Date(_))
+                                    && matches!(b.kind, Expr::Time(..) | Expr::SourceZone(..) | Expr::Moment(..) | Expr::Date(_))))
                 {
                     self.implied_one()?
                 } else {
@@ -1305,9 +1312,7 @@ impl<'a> Reader<'a> {
                 // to the duration. It cannot also price a preceding sum.
                 if post.is_some()
                     && self.has(|p| matches!(p, RangeStartSuffix))
-                    && self
-                        .get(1)
-                        .is_some_and(|w| w.alt.has(|p| matches!(p, RelativeSuffix(_))))
+                    && self.has_at(1, |p| matches!(p, RelativeSuffix(_)))
                     && self
                         .words
                         .get(saved)
@@ -1473,6 +1478,7 @@ impl<'a> Reader<'a> {
         probe.at = self.at;
         probe.depth = self.depth.saturating_add(1);
         probe.elapsed = self.elapsed;
+        probe.relative_amount = self.relative_amount;
         probe.probing_rate = true;
         probe.alternate_scope = self.alternate_scope;
         let rate = probe
@@ -1541,10 +1547,7 @@ impl<'a> Reader<'a> {
                 .and_then(|i| self.words.get(i))
                 .is_some_and(WordAt::multiplies);
         if (!second && self.at != 0)
-            || second
-                && self
-                    .get(1)
-                    .is_some_and(|w| w.alt.has(|p| matches!(p, UnitQuestion)))
+            || second && self.has_at(1, |p| matches!(p, UnitQuestion))
             || self.unit_after(0).is_none()
             || self.unit().is_some_and(|u| {
                 u.written_before
@@ -1592,7 +1595,7 @@ impl<'a> Reader<'a> {
         Ok(None)
     }
 
-    pub fn primary(&mut self) -> Result<Value> {
+    fn primary(&mut self, min: u8) -> Result<Value> {
         let after_divisor = self
             .at
             .checked_sub(1)
@@ -1629,15 +1632,15 @@ impl<'a> Reader<'a> {
         // of one, distinct from a range with two endpoints.
         if self.has(|r| matches!(r, RangeStart))
             && self.unit_after(1).is_some()
-            && self
-                .get(2)
-                .is_some_and(|w| w.alt.has(|r| matches!(r, Production::Target)))
+            && self.has_at(2, |r| matches!(r, Production::Target))
             && self.unit_after(3).is_some()
         {
             self.step();
             return self.implied_one();
         }
-        if let Some(value) = self.day_question()? {
+        if min <= JOIN
+            && let Some(value) = self.day_question()?
+        {
             return self.postfix(value);
         }
         if let Some(value) = self.leading_clock(false)? {
@@ -1904,23 +1907,17 @@ impl<'a> Reader<'a> {
             && let Some(unit) = self.unit()
             && !unit.written_after
             && unit.reading.factors.iter().all(|(_, n)| *n < 0)
-            && self
-                .get(1)
-                .is_some_and(|w| w.alt.has(|p| matches!(p, UnitQuestion)))
+            && self.has_at(1, |p| matches!(p, UnitQuestion))
         {
             // A full rate name may already include its own count.
             // A preceding number is then the numerator, not a count
             // of the named unit.
             let counted = value.span().end <= self.span().start
                 && unit.text.split_whitespace().next().is_some_and(|first| {
-                    self.parser
-                        .words
-                        .get(&folded_key(first))
-                        .is_some_and(|entries| {
-                            entries
-                                .iter()
-                                .any(|w| matches!(&w.sense, Sense::Number(n) if n.value.is_one()))
-                        })
+                    self.parser.has_sense(
+                        &folded_key(first),
+                        |s| matches!(s, Sense::Number(n) if n.value.is_one()),
+                    )
                 });
             // Prefer the ordinary suffix if the same spelling would
             // otherwise give a prefix that identical meaning.

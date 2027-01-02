@@ -56,17 +56,17 @@
 6 литри на 100 км | 6 liters/100 kilometers
 30000 денари месечно во евра | 30.000 MKD/30 days → EUR/30 days
 15:00 по токиско време | December 31, 2026, 15:00 Tokyo
-15:00 скопско време во Њујорк | December 30, 2026, 15:00 Skopje → New York
-колку е часот во Токио | December 30, 2026, 19:00 Berlin → Tokyo
-колку е часот во Лондон | December 30, 2026, 19:00 Berlin → London, United Kingdom
-колку е часот сега во Сиднеј | December 30, 2026, 19:00 Berlin → Sydney
-време во Москва | December 30, 2026, 19:00 Berlin → Moscow
-часот во Берлин | December 30, 2026, 19:00 Berlin → Berlin
-18:30 во Скопје | December 30, 2026, 18:30 Berlin → Skopje
-3 попладне во Париз | December 30, 2026, 15:00 Berlin → Paris
-3 попладне | December 30, 2026, 15:00 Berlin
-во 8 часот наутро | December 30, 2026, 8:00 Berlin
-8 навечер | December 30, 2026, 20:00 Berlin
+15:00 скопско време во Њујорк | December 30, 2026, 15:00 Skopje at time zone New York
+колку е часот во Токио | now at time zone Tokyo
+колку е часот во Лондон | now at time zone London, United Kingdom
+колку е часот сега во Сиднеј | now at time zone Sydney
+време во Москва | now at time zone Moscow
+часот во Берлин | now at time zone Berlin
+18:30 во Скопје | December 30, 2026, 18:30 Berlin at time zone Skopje
+3 попладне во Париз | December 30, 2026, 15:00 Berlin at time zone Paris
+3 попладне | 15:00
+во 8 часот наутро | 8:00
+8 навечер | 20:00
 15 јануари 2026 | January 15, 2026
 15 јануари | January 15, 2027
 15.01.2026 | January 15, 2026
@@ -76,7 +76,7 @@
 3 дена наназад | December 30, 2026 − 3 days
 за две недели | December 30, 2026 + 2 weeks
 пред две недели | December 30, 2026 − 2 weeks
-за еден час | December 30, 2026, 19:00 Berlin + 1 hour
+за еден час | now + 1 hour
 следниот понеделник | January 4, 2027
 утре во 15:00 | December 31, 2026, 15:00 Berlin
 во петок во 20:00 | January 1, 2027, 20:00 Berlin
@@ -109,8 +109,8 @@ sin(30 степени) | sin(30 degrees)
 8 часа на ден * 5 дена | 8 hours/day × 5 days
 1000 ден. во евра | 1000 MKD → EUR
 12:00 по московско време | December 30, 2026, 12:00 Moscow
-време во Охрид | December 30, 2026, 19:00 Berlin → Ohrid
-колку е саатот во Чикаго | December 30, 2026, 19:00 Berlin → Chicago
+време во Охрид | now at time zone Ohrid
+колку е саатот во Чикаго | now at time zone Chicago
 1,5 милиони евра во денари | 1.500.000 EUR → MKD
 сто дваесет и пет евра во денари | 125 EUR → MKD
 7 л/100 км | 7 liters/100 kilometers
@@ -124,15 +124,15 @@ sin(30 степени) | sin(30 degrees)
 1000 мкд во евра | 1000 MKD → EUR
 колку минути има во 3 часа | 3 hours → minutes
 колку денари има во 1 евро | 1 EUR → MKD
-20:30 часот | December 30, 2026, 20:30 Berlin
-8 часот | December 30, 2026, 8:00 Berlin
+20:30 часот | 20:30
+8 часот | 8:00
 утре во 20:30 часот | December 31, 2026, 20:30 Berlin
 од 9:00 часот до 17:30 часот | 17:30 − 9:00
 1000 динари во евра | 1000 RSD → EUR
 час и 20 минути | 1 hour + 20 minutes
 колку дена има до 1 мај | May 1, 2027 − December 30, 2026 → days
 колку време од 9:00 до 17:30 | 17:30 − 9:00
-12 напладне | December 30, 2026, 12:00 Berlin
+12 напладне | 12:00
 кило и 200 грама | 1 kilogram + 200 grams
 од 9 до 17 | 17:00 − 9:00
 намалување 20% од 350 | 350 − 20% × 350

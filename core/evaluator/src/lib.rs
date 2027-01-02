@@ -6,7 +6,8 @@ mod calendar;
 mod lengths;
 mod source;
 
-use calendar::{CalendarSpan, Point};
+use calendar::CalendarSpan;
+use jiff::civil::{Date, Time};
 pub use lengths::units_on_calendar;
 use std::collections::BTreeMap;
 use unitcast_catalog::{Catalog, Conversion, Factor};
@@ -44,16 +45,9 @@ type Calc<T> = Result<T, Reason>;
 #[derive(Debug, Clone)]
 pub enum Evaluation {
     Amount(Amount),
+    Date(Date),
+    Time(Time),
     PointInTime(PointInTime),
-}
-
-impl Evaluation {
-    pub fn target(&self) -> Option<&Target> {
-        match self {
-            Self::Amount(a) => a.target.as_ref(),
-            Self::PointInTime(p) => p.target.as_ref(),
-        }
-    }
 }
 
 #[derive(Debug, Clone)]
@@ -82,9 +76,6 @@ impl Amount {
 pub struct PointInTime {
     pub at: jiff::ZonedDateTime,
     pub zone: NamedZone,
-    pub is_day: bool,
-    pub target: Option<Target>,
-    pub written_as: Option<Target>,
 }
 
 pub struct Evaluator<'a> {
@@ -154,10 +145,17 @@ impl Measure {
 
 enum Value {
     Amount(Box<Measure>),
-    Moment(Point),
-    Clock(jiff::civil::Time),
+    Moment(PointInTime),
+    Date(Date),
+    Clock(Time, Option<NamedZone>),
 }
 impl Value {
+    fn date(date: Date) -> Calc<Self> {
+        (1..=9999)
+            .contains(&date.year())
+            .then_some(Self::Date(date))
+            .ok_or(OutOfDomain)
+    }
     fn amount(self) -> Calc<Measure> {
         if let Self::Amount(m) = self {
             Ok(*m)
@@ -193,11 +191,7 @@ impl<'a> Evaluator<'a> {
 
     pub fn evaluate(&self, tree: &Node) -> Result<Evaluation, EvaluationError> {
         let value = self.value(tree)?;
-        let target = if let Expr::Convert(_, target, _) = &tree.kind {
-            Some(target.clone())
-        } else {
-            None
-        };
+        let target = tree.target().cloned();
         match value {
             Value::Amount(m) if m.dimension.0.values().all(Fraction::is_integer) => {
                 let (is_written, parts) = source::written(self.catalog, tree);
@@ -210,8 +204,10 @@ impl<'a> Evaluator<'a> {
                     parts,
                 }))
             }
+            Value::Date(date) => Ok(Evaluation::Date(date)),
+            Value::Clock(time, _) => Ok(Evaluation::Time(time)),
             Value::Moment(point) => point
-                .finish(tree, target)
+                .finish()
                 .map(Evaluation::PointInTime)
                 .map_err(|reason| EvaluationError {
                     reason,
@@ -286,19 +282,54 @@ impl<'a> Evaluator<'a> {
                 }
             }
             Expr::Factorial(_, step) => Measure::plain(next()?.amount()?.value.factorial(*step)?),
-            Expr::Binary(op, _, _) => return self.binary(*op, next()?, next()?),
+            Expr::Binary(op, a, _) => return self.binary(*op, a, next()?, next()?),
             Expr::Call(f, _, angle) => {
                 let arguments = args.map(Value::amount).collect::<Calc<Vec<_>>>()?;
                 self.call(*f, arguments, angle.as_ref())?
             }
-            Expr::Convert(_, target, numeric) => match next()? {
-                Value::Amount(m) => self.convert(*m, target, *numeric)?,
-                Value::Moment(p) => return Ok(Value::Moment(self.convert_time(p, target)?)),
-                Value::Clock(_) => return Err(OutOfDomain),
+            Expr::Convert(_, target, numeric) => match (next()?, target) {
+                (Value::Amount(m), _) => self.convert(*m, target, *numeric)?,
+                (Value::Moment(p), Target::Date) => return Value::date(p.at.date()),
+                (Value::Moment(p), Target::Time) => {
+                    return Ok(Value::Clock(p.finish()?.at.time(), None));
+                }
+                (v @ Value::Moment(_), Target::Timestamp) => return Ok(v),
+                _ => return Err(OutOfDomain),
             },
-            Expr::Date(date) => return Ok(Value::Moment(self.date(*date)?)),
+            Expr::Interval(a, b, reference) => {
+                let (end, start) = (next()?, next()?);
+                let clock = |v| match v {
+                    Value::Clock(t, z) => (Some(t), z),
+                    _ => (None, None),
+                };
+                if let Value::Moment(ref p) = start {
+                    let next = self.occurrence(*a.clone(), p.at.timestamp())?;
+                    return self.binary(Operator::Subtract, a, next, start);
+                }
+                let end = (a.as_ref(), clock(end));
+                let start = (b.as_ref(), clock(start));
+                let expr = Node::clock_interval(end, start, *reference, &self.here, self.zones)
+                    .ok_or(OutOfDomain)?;
+                return self
+                    .value(&Node::new(expr, a.span.union(b.span)))
+                    .map_err(|e| e.reason);
+            }
+            Expr::AtZone(_, zone) => {
+                let Value::Moment(p) = next()? else {
+                    return Err(OutOfDomain);
+                };
+                return Ok(Value::Moment(self.at_zone(p.at.timestamp(), zone)?));
+            }
+            Expr::Now(t) => return Ok(Value::Moment(self.at_zone(*t, &self.here)?)),
+            Expr::Date(date) => return Value::date(*date),
             Expr::Moment(local, zone) => return Ok(Value::Moment(self.moment(*local, zone)?)),
-            Expr::Time(time, _) => return Ok(Value::Clock(*time)),
+            Expr::Time(time) => return Ok(Value::Clock(*time, None)),
+            Expr::SourceZone(_, zone) => {
+                let Value::Clock(t, _) = next()? else {
+                    return Err(OutOfDomain);
+                };
+                return Ok(Value::Clock(t, Some(zone.clone())));
+            }
             Expr::Timestamp(_) => {
                 return Ok(Value::Moment(self.timestamp(next()?.amount()?.real()?)?));
             }
@@ -306,12 +337,25 @@ impl<'a> Evaluator<'a> {
         Ok(Value::Amount(Box::new(answer)))
     }
 
-    fn binary(&self, op: Operator, left: Value, right: Value) -> Calc<Value> {
+    fn binary(&self, op: Operator, source: &Node, left: Value, right: Value) -> Calc<Value> {
         use Value::*;
         Ok(match (left, right) {
-            (Clock(a), Clock(b)) => Amount(Box::new(self.elapsed(a.duration_since(b))?)),
-            (Moment(a), Moment(b)) => Amount(Box::new(self.difference(a, b)?)),
-            (Moment(p), Amount(m)) if matches!(op, Operator::Add | Operator::Subtract) => {
+            (Clock(a, _), Clock(b, _)) if op == Operator::Subtract => {
+                Amount(Box::new(self.elapsed(a.duration_since(b))?))
+            }
+            (Date(a), Date(b)) if op == Operator::Subtract => {
+                Amount(Box::new(self.difference(a, b)?))
+            }
+            (Date(d), Clock(t, zone)) if op == Operator::Add => {
+                let zone = zone.as_ref().or_else(|| source.date_zone());
+                Moment(self.moment(d.to_datetime(t), zone.unwrap_or(&self.here))?)
+            }
+            (Moment(a), Moment(b)) if op == Operator::Subtract => {
+                Amount(Box::new(self.elapsed(a.at.duration_since(&b.at))?))
+            }
+            (p @ (Moment(_) | Date(_)), Amount(m))
+                if matches!(op, Operator::Add | Operator::Subtract) =>
+            {
                 let mut span = m
                     .calendar
                     .clone()
@@ -319,7 +363,7 @@ impl<'a> Evaluator<'a> {
                 if op == Operator::Subtract {
                     span = span.scale(&integer(-1));
                 }
-                Moment(self.shift(p, span)?)
+                self.shift(p, span)?
             }
             (Amount(a), Amount(b)) => Amount(Box::new(match op {
                 Operator::Add | Operator::Subtract => self.sum(*a, *b, op == Operator::Subtract)?,

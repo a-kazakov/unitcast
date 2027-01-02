@@ -463,13 +463,19 @@ fn date(text: &str) -> Node {
     Node::new(Expr::Date(text.parse().unwrap()), S)
 }
 fn time(text: &str) -> Node {
-    Node::new(Expr::Time(text.parse().unwrap(), None), S)
+    Node::new(Expr::Time(text.parse().unwrap()), S)
 }
 fn moment(text: &str) -> Node {
     Node::new(Expr::Moment(text.parse().unwrap(), here()), S)
 }
 fn unix(number: Node) -> Node {
     Node::new(Expr::Timestamp(Box::new(number)), S)
+}
+fn civil(expr: Node) -> jiff::civil::Date {
+    let Evaluation::Date(d) = eval().evaluate(&expr).unwrap() else {
+        panic!("{expr:?}")
+    };
+    d
 }
 fn point(expr: Node) -> PointInTime {
     let Evaluation::PointInTime(p) = eval().evaluate(&expr).unwrap() else {
@@ -498,12 +504,21 @@ fn calendar_order_and_month_ends() {
             "2027-03-31",
         ),
     ] {
-        assert_eq!(point(expr).at.date().to_string(), expected);
+        assert_eq!(civil(expr).to_string(), expected);
     }
     let d = date("2027-01-31");
-    assert!(point(op(Add, d.clone(), q("1 week"))).is_day);
-    assert!(!point(op(Add, d, q("1 hour"))).is_day);
-    assert!(!point(op(Add, moment("2027-01-31T00:00"), q("1 day"))).is_day);
+    assert_eq!(
+        civil(op(Add, d.clone(), q("1 week"))).to_string(),
+        "2027-02-07"
+    );
+    let start = op(Add, d, time("00:00"));
+    assert_eq!(point(op(Add, start, q("1 hour"))).at.hour(), 1);
+    assert_eq!(
+        point(op(Add, moment("2027-01-31T00:00"), q("1 day")))
+            .at
+            .day(),
+        1
+    );
 }
 
 #[test]
@@ -515,7 +530,7 @@ fn clock_transitions_and_written_times() {
         (op(Add, before.clone(), q("24 hour")), "2027-03-14T13:00"),
         (op(Add, before, q("0.5 day")), "2027-03-14T00:00"),
         (
-            op(Add, date("2027-06-01"), q("0.5 month")),
+            op(Add, moment("2027-06-01T00:00"), q("0.5 month")),
             "2027-06-16T00:00",
         ),
         (gap.clone(), "2027-03-14T03:30"),
@@ -530,20 +545,7 @@ fn clock_transitions_and_written_times() {
     let repeated = point(moment("2027-11-07T01:30"));
     assert_eq!(repeated.at.offset().seconds(), -25200);
     let noon = moment("2027-01-31T12:00");
-    assert_eq!(point(noon.clone()).written_as, Some(Target::Zone(here())));
-    assert_eq!(
-        point(date("2027-01-31")).written_as,
-        Some(Target::Zone(here()))
-    );
-    assert_eq!(point(unix(num("0"))).written_as, Some(Target::Timestamp));
-    for expr in [
-        gap,
-        op(Add, noon.clone(), q("1 hour")),
-        unix(op(Multiply, num("6"), num("10"))),
-    ] {
-        assert!(point(expr).written_as.is_none());
-    }
-    let away = point(target(noon.clone(), Target::Zone(there())));
+    let away = point(Node::new(Expr::AtZone(Box::new(noon.clone()), there()), S));
     assert_eq!(
         away.at.datetime(),
         "2027-02-01T05:00".parse::<jiff::civil::DateTime>().unwrap()
@@ -552,7 +554,6 @@ fn clock_transitions_and_written_times() {
     assert_eq!(away.zone, there());
     let timestamp = point(target(noon.clone(), Target::Timestamp));
     assert_eq!(timestamp.at, point(noon).at);
-    assert_eq!(timestamp.target, Some(Target::Timestamp));
 }
 
 #[test]
@@ -561,7 +562,12 @@ fn differences_and_calendar_bounds() {
     let b = date("2027-04-01");
     let c = moment("2027-04-01T00:00");
     for (end, result, source) in [(b, "31 day", "day"), (c, "743 hour", "hour")] {
-        let diff = op(Subtract, end, a.clone());
+        let start = if matches!(end.kind, Expr::Date(_)) {
+            a.clone()
+        } else {
+            moment("2027-03-01T00:00")
+        };
+        let diff = op(Subtract, end, start);
         same(q(result), diff.clone());
         assert_eq!(key(&amount(diff).unit()), source);
     }
@@ -576,7 +582,9 @@ fn differences_and_calendar_bounds() {
     let diff = op(Subtract, time("06:00"), time("22:00"));
     same(q("-16 hour"), diff.clone());
     assert_eq!(
-        point(op(Add, date("2027-01-02"), diff)).at.datetime(),
+        point(op(Add, moment("2027-01-02T00:00"), diff))
+            .at
+            .datetime(),
         "2027-01-01T08:00".parse::<jiff::civil::DateTime>().unwrap()
     );
     let inf = Node::new(Expr::Constant(Constant::Infinity), S);
@@ -647,7 +655,7 @@ fn stated_lengths_follow_calendar_context() {
     let fractional = op(Add, d.clone(), q("1.5 month"));
     let stated = e.with_lengths(&fractional);
     assert!(stated.same_meaning(&op(Add, d, op(Add, q("1 month"), q("15 day")))));
-    assert_eq!(point(fractional.clone()).at, point(stated).at);
+    assert_eq!(civil(fractional.clone()), civil(stated));
     assert_eq!(units_on_calendar(&fractional)[0].id, "month");
 }
 
@@ -702,13 +710,22 @@ fn flat_sums_and_large_operands_use_separate_limits() {
 }
 
 #[test]
-fn a_date_is_the_same_day_in_every_place() {
-    let tokyo = || Target::Zone(there());
-    let day = point(target(date("2027-01-01"), tokyo()));
-    assert!(day.is_day);
-    assert_eq!(day.zone.name, "Tokyo");
-    assert_eq!(day.at.datetime().to_string(), "2027-01-01T00:00:00");
-    assert_eq!(day.at.offset().seconds(), 9 * 3600);
-    let noon = point(target(moment("2027-01-01T12:00"), tokyo()));
-    assert!(!noon.is_day);
+fn projections_take_the_calendar_fields_in_the_selected_zone() {
+    let here = moment("2027-01-01T12:00");
+    let there = |n| Node::new(Expr::AtZone(Box::new(n), there()), S);
+    assert_eq!(
+        civil(target(there(here.clone()), Target::Date)).to_string(),
+        "2027-01-02"
+    );
+    let Evaluation::Time(t) = eval().evaluate(&target(there(here), Target::Time)).unwrap() else {
+        panic!()
+    };
+    assert_eq!(t.hour(), 5);
+    assert_eq!(
+        eval()
+            .evaluate(&there(date("2027-01-01")))
+            .unwrap_err()
+            .reason,
+        OutOfDomain
+    );
 }

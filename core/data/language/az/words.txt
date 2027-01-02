@@ -87,6 +87,8 @@ half-past 8: doqquzun yarısı, saat doqquzun yarısı, 9-un yarısı, saat 9-un
 half-past 9: onun yarısı, saat onun yarısı, 10-un yarısı, saat 10-un yarısı
 half-past 10: on birin yarısı, saat on birin yarısı, 11-in yarısı, saat 11-in yarısı
 half-past 11: on ikinin yarısı, saat on ikinin yarısı, 12-nin yarısı, saat 12-nin yarısı
+at-zone: saat qurşağında
+time-form: vaxt
 zone-before: -
 zone-after: vaxtı ilə, vaxtı, vaxti ile, vaxtıyla, vaxtına görə, vaxtilə, saatı ilə, yerli vaxtı ilə, yerli vaxtı, yerli vaxtla
 this: bu

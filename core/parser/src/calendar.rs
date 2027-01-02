@@ -25,14 +25,23 @@ impl Reader<'_> {
             None
         }
     }
-    fn month(&self, n: usize) -> Option<i32> {
-        self.get(n)?.alt.uses.iter().find_map(|s| {
-            if let Sense::Month(m) = s {
-                Some(*m)
-            } else {
-                None
-            }
+    pub(super) fn month(&self, n: usize) -> Option<i32> {
+        self.get(n)?.alt.uses.iter().find_map(|s| match s {
+            Sense::Month(m) => Some(*m),
+            _ => None,
         })
+    }
+
+    pub(super) fn relative_date(&self, span: Span, days: i32) -> Result<Value> {
+        let delta = jiff::Span::new()
+            .try_days(days)
+            .map_err(|_| incompatible(span))?;
+        let date = self
+            .now_at(&self.home())?
+            .date()
+            .checked_add(delta)
+            .map_err(|_| incompatible(span))?;
+        Ok(Value::new(Expr::Date(date), span, Shape::of(Kind::Date)))
     }
     /// Adjacent marks are part of the date, even when the same spelling is
     /// also a unit that could follow the entire expression as its target.
@@ -240,18 +249,7 @@ impl Reader<'_> {
                 None if delta < 0 => delta.saturating_add(7),
                 _ => delta,
             };
-            let d = now
-                .checked_add(
-                    jiff::Span::new()
-                        .try_days(days)
-                        .map_err(|_| incompatible(start))?,
-                )
-                .map_err(|_| incompatible(start))?;
-            return Ok(Some(Value::new(
-                Expr::Date(d),
-                self.from(start),
-                Shape::of(Kind::Date),
-            )));
+            return self.relative_date(self.from(start), days).map(Some);
         }
         Ok(None)
     }
@@ -271,10 +269,7 @@ impl Reader<'_> {
         let saved = self.at;
         let mut year = None;
         if let Some(y) = self.calendar_digits(0, 4..=4)
-            && (self
-                .get(1)
-                .is_some_and(|w| w.alt.has(|r| matches!(r, YearMark)))
-                || self.month(1).is_some())
+            && (self.has_at(1, |r| matches!(r, YearMark)) || self.month(1).is_some())
         {
             year = Some(y);
             self.step();

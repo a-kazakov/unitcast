@@ -50,17 +50,17 @@ divi tūkstoši eiro zlotos | 2000 EUR → PLN
 100 eiro par 3 stundām | 100 EUR ÷ 3 hours
 240 km ar ātrumu 80 km/h | 240 kilometers ÷ 80 kilometers/hour
 6 litri uz 100 km | 6 liters/100 kilometers
-15:00 pēc Rīgas laika Ņujorkā | December 30, 2026, 15:00 Riga → New York
+15:00 pēc Rīgas laika Ņujorkā | December 30, 2026, 15:00 Riga at time zone New York
 15:00 pēc Tokijas laika | December 31, 2026, 15:00 Tokyo
-cik ir pulkstenis Tokijā | December 30, 2026, 19:00 Berlin → Tokyo
-cik pulkstenis Londonā | December 30, 2026, 19:00 Berlin → London, United Kingdom
-laiks Maskavā | December 30, 2026, 19:00 Berlin → Moscow
-laiks Berlīnē | December 30, 2026, 19:00 Berlin → Berlin
+cik ir pulkstenis Tokijā | now at time zone Tokyo
+cik pulkstenis Londonā | now at time zone London, United Kingdom
+laiks Maskavā | now at time zone Moscow
+laiks Berlīnē | now at time zone Berlin
 plkst. 18:30 Rīgā | December 30, 2026, 18:30 Riga
 3 pēcpusdienā Londonā | December 30, 2026, 15:00 London, United Kingdom
-8 no rīta Rīgā Ņujorkā | December 30, 2026, 8:00 Riga → New York
-trijos pēcpusdienā | December 30, 2026, 15:00 Berlin
-8 vakarā | December 30, 2026, 20:00 Berlin
+8 no rīta Rīgā Ņujorkā | December 30, 2026, 8:00 Riga at time zone New York
+trijos pēcpusdienā | 15:00
+8 vakarā | 20:00
 15. janvāris | January 15, 2027
 15.01.2026 | January 15, 2026
 pēc 3 dienām | December 30, 2026 + 3 days
@@ -69,7 +69,7 @@ pirms 3 dienām | December 30, 2026 − 3 days
 3 dienas atpakaļ | December 30, 2026 − 3 days
 pirms divām nedēļām | December 30, 2026 − 2 weeks
 pēc nedēļas | December 30, 2026 + 1 week
-pēc stundas | December 30, 2026, 19:00 Berlin + 1 hour
+pēc stundas | now + 1 hour
 nākamā pirmdiena | January 4, 2027
 nākamajā pirmdienā | January 4, 2027
 rīt 15:00 | December 31, 2026, 15:00 Berlin
@@ -101,10 +101,10 @@ cik ir 2+2 | 2 + 2
 80 eiro ar atlaidi 20% | 80 EUR − 20% × 80 EUR
 15. janvāris 2026. gads | January 15, 2026
 8 stundas dienā * 5 dienas | 8 hours/day × 5 days
-laiks Helsinkos | December 30, 2026, 19:00 Berlin → Helsinki
-laiks Atēnās | December 30, 2026, 19:00 Berlin → Athens, Greece
+laiks Helsinkos | now at time zone Helsinki
+laiks Atēnās | now at time zone Athens, Greece
 12:00 pēc Parīzes laika | December 30, 2026, 12:00 Paris
-laiks Losandželosā | December 30, 2026, 19:00 Berlin → Los Angeles
+laiks Losandželosā | now at time zone Los Angeles
 cik gramu ir mārciņā | 1 pound → grams
 cik cm ir collā | 1 inch → centimeters
 3 kg pa 2,50 eiro | 3 kilograms × 2,50 EUR/kilogram
@@ -112,10 +112,10 @@ cik cm ir collā | 1 inch → centimeters
 50 sterliņu mārciņas eiro | 50 GBP → EUR
 no 9 līdz 17 | 17:00 − 9:00
 no plkst. 9 līdz 17.30 | 17:30 − 9:00
-plkst. 3 dienā | December 30, 2026, 15:00 Berlin
+plkst. 3 dienā | 15:00
 100 poļu zloti eiro | 100 PLN → EUR
 cik dienas ir līdz 1. maijam | May 1, 2027 − December 30, 2026 → days
-cik ilgi līdz 1. maijam | May 1, 2027 − December 30, 2026
+cik ilgi līdz 1. maijam | May 1, 2027, 0:00 Berlin − now
 2 stundas ar 80 km/h | 2 hours × 80 kilometers/hour
 110 kw zirgspēkos | 110 kilowatts → metric horsepower
 ceturtdaļstunda minūtēs | 15 minutes → minutes

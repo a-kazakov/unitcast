@@ -84,6 +84,8 @@ half-past 8: pol devetih, ob pol devetih, pol 9, ob pol 9
 half-past 9: pol desetih, ob pol desetih, pol 10, ob pol 10
 half-past 10: pol enajstih, ob pol enajstih, pol 11, ob pol 11
 half-past 11: pol dvanajstih, ob pol dvanajstih, pol 12, ob pol 12
+at-zone: v časovnem pasu
+time-form: čas
 zone-before: po
 zone-after: času, čas, časa, časom
 month 1: januarja, januarju, januarjem

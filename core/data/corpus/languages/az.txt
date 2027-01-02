@@ -32,13 +32,13 @@ litri 1,2 manat | 1,2 AZN/liter
 2 kq 5 manatdan | 2 kilograms × 5 AZN/kilogram
 240 km 60 km/saat sürətlə | 240 kilometers ÷ 60 kilometers/hour
 150 at gücü neçə kVt | 150 metric horsepower → kilowatts
-Bakıda saat neçədir | December 30, 2026, 19:00 Berlin → Baku
-Nyu-Yorkda saat neçədir | December 30, 2026, 19:00 Berlin → New York
+Bakıda saat neçədir | now at time zone Baku
+Nyu-Yorkda saat neçədir | now at time zone New York
 Tokio vaxtı ilə 15:00 | December 31, 2026, 15:00 Tokyo
 Moskva vaxtı ilə axşam saat 7 | December 30, 2026, 19:00 Moscow
-Bakıda saat 15:00 Londonda | December 30, 2026, 15:00 Baku → London (December 30, 2026, 11:00 London, United Kingdom)
-səhər saat 8 | December 30, 2026, 8:00 Berlin
-saat üçün yarısı | December 30, 2026, 2:30 Berlin
+Bakıda saat 15:00 Londonda | December 30, 2026, 15:00 Baku at time zone London (December 30, 2026, 11:00 London, United Kingdom)
+səhər saat 8 | 8:00
+saat üçün yarısı | 2:30
 cümə günü saat 18:00 | January 1, 2027, 18:00 Berlin
 15 yanvar 2026 | January 15, 2026
 yanvarın 15-i | January 15, 2027
@@ -67,12 +67,12 @@ sinus 30 dərəcə | sin(30 degrees)
 9-dan 17-yə qədər | 17:00 − 9:00
 2 saat yarım dəqiqəyə | 2 hours + 0,5 hours → minutes
 25 dekabra neçə gün qalıb | December 25, 2027 − December 30, 2026 → days
-19:30-a neçə saat qalıb | December 30, 2026, 19:30 Berlin − December 30, 2026, 19:00 Berlin → hours
-19:30-a neçə dəqiqə qalıb | December 30, 2026, 19:30 Berlin − December 30, 2026, 19:00 Berlin → minutes
-19:30 neçə saat qalıb | December 30, 2026, 19:30 Berlin − December 30, 2026, 19:00 Berlin → hours
+19:30-a neçə saat qalıb | December 30, 2026, 19:30 Berlin − now → hours
+19:30-a neçə dəqiqə qalıb | December 30, 2026, 19:30 Berlin − now → minutes
+19:30 neçə saat qalıb | December 30, 2026, 19:30 Berlin − now → hours
 19:30-a əlavə 1 saat | December 30, 2026, 19:30 Berlin + 1 hour
 yanvarın 1-nə neçə həftə qalıb | January 1, 2027 − December 30, 2026 → weeks
-19:30-a qədər nece saat qalıb | December 30, 2026, 19:30 Berlin − December 30, 2026, 19:00 Berlin → hours
+19:30-a qədər nece saat qalıb | December 30, 2026, 19:30 Berlin − now → hours
 1 gündə neçə saat var | 1 day → hours
 1 saat yarımda neçə dəqiqə var | 1 hour + 0,5 hours → minutes
 1 kilo yarımda neçə qram var | 1 kilogram + 0,5 kilograms → grams

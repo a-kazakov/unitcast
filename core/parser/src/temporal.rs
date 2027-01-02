@@ -1,7 +1,25 @@
 //! Civil dates are resolved against the supplied instant and zone.
 use crate::{algebra::*, grammar::Reader, search::Result, *};
 use Production::*;
-use jiff::{ZonedDateTime, tz::AmbiguousOffset};
+use jiff::ZonedDateTime;
+
+impl Value {
+    pub fn bare_clock(&self) -> bool {
+        self.kind() == Kind::Time && !matches!(self.node.kind, Expr::SourceZone(..))
+    }
+    pub fn clock_parts(&self) -> (&Expr, Option<&NamedZone>) {
+        match &self.node.kind {
+            Expr::SourceZone(t, zone) => (&t.kind, Some(zone)),
+            t => (t, None),
+        }
+    }
+    pub fn local(self, zone: Option<NamedZone>, span: Span) -> Result<Self> {
+        match zone {
+            Some(z) => self.wrap(|n| Expr::SourceZone(n, z), span),
+            None => Ok(self),
+        }
+    }
+}
 
 impl Reader<'_> {
     // Reading an endpoint retains the enclosing range or shift on
@@ -16,23 +34,6 @@ impl Reader<'_> {
     pub fn home(&self) -> NamedZone {
         self.parser.data.zones.name_of(&self.query.zone)
     }
-    /// A date has no time of day. A question for an instant assumes midnight,
-    /// and the parsed line has to say so.
-    pub fn start_of_day(&self, node: &mut Node) {
-        if let Expr::Binary(_, point, _) = &mut node.kind {
-            return self.start_of_day(point);
-        }
-        let mut zone = None;
-        let mut day = &*node;
-        while let Expr::Convert(inner, crate::Target::Zone(place), _) = &day.kind {
-            zone.get_or_insert(place);
-            day = inner;
-        }
-        if let Expr::Date(date) = day.kind {
-            let zone = zone.cloned().unwrap_or_else(|| self.home());
-            node.kind = Expr::Moment(date.at(0, 0, 0, 0), zone);
-        }
-    }
     pub fn now_at(&self, zone: &NamedZone) -> Result<ZonedDateTime> {
         let tz = self
             .query
@@ -42,32 +43,31 @@ impl Reader<'_> {
         Ok(self.query.now.to_zoned_datetime(tz))
     }
     pub fn reference(&self, span: Span, day: bool) -> Result<Value> {
-        let home = self.home();
-        let now = self.now_at(&home)?;
-        if day {
-            return Ok(Value::new(
-                Expr::Date(now.date()),
-                span,
-                Shape::of(Kind::Date),
-            ));
-        }
-        let local = now.date().at(now.hour(), now.minute(), now.second(), 0);
-        // A written local time resolves to the first occurrence of a
-        // repeated hour. Only a timestamp can reprint the second one.
-        if let AmbiguousOffset::Fold { after, .. } =
-            now.time_zone().to_ambiguous_timestamp(local).offset()
-            && now.offset() == after
-        {
-            let mut value =
-                Value::number(unitcast_number::integer(self.query.now.as_second()), span);
-            value.shape.kind = Kind::Moment;
-            return value.wrap(Expr::Timestamp, span);
-        }
-        Ok(Value::new(
-            Expr::Moment(local, home),
-            span,
-            Shape::of(Kind::Moment),
-        ))
+        let (expr, kind) = if day {
+            (Expr::Date(self.now_at(&self.home())?.date()), Kind::Date)
+        } else {
+            let now = jiff::Timestamp::from_second(self.query.now.as_second())
+                .map_err(|_| incompatible(span))?;
+            (Expr::Now(now), Kind::Moment)
+        };
+        Ok(Value::new(expr, span, Shape::of(kind)))
+    }
+    // Count questions can precede or follow their endpoint. Only a unit
+    // in the question itself determines the kind of subtraction. One
+    // word can hold both the question and its unit.
+    fn calendar_count(&self) -> bool {
+        let asked = |w: &crate::grammar::WordAt<'_>| w.alt.has(|p| matches!(p, UnitQuestion));
+        let unit = match self.words.as_slice() {
+            [ask, unit, ..] if asked(ask) => Some(*unit),
+            [unit, ..] if unit.alt.unit.is_some() => Some(*unit),
+            _ if self.has(|p| matches!(p, CountUnit)) => self.word(),
+            _ if self.has(|p| matches!(p, UnitQuestion)) => self.get(1),
+            _ => None,
+        };
+        let Some(u) = unit.and_then(|w| self.parser.data.spellings.get(w.alt.unit?)) else {
+            return false;
+        };
+        matches!(u.reading.factors.as_slice(), [(id, 1)] if self.calendar_unit(id))
     }
     pub fn temporal(&mut self) -> Result<Option<Value>> {
         if !self.default(|p| matches!(p, Calendar)) {
@@ -84,28 +84,27 @@ impl Reader<'_> {
         }
         let relative = self.at == 0
             && self.has(|p| matches!(p, RelativePrefix(_)))
-            && self.get(1).is_some_and(|w| {
-                w.token.value().is_some() || w.alt.number_word().is_some() || w.alt.unit.is_some()
-            });
+            && self
+                .get(1)
+                .is_some_and(|w| w.numeric() || w.alt.unit.is_some());
         // An opening range end is anchored to now. A leading
         // question may specify which unit should express the wait.
-        let opening = match self.words.get(..self.at) {
-            Some([]) => true,
-            Some([unit]) => unit.alt.unit.is_some(),
-            Some([ask, unit]) => {
-                ask.alt.has(|p| matches!(p, UnitQuestion)) && unit.alt.unit.is_some()
-            }
+        let before = self.words.get(..self.at).unwrap_or_default();
+        let opening = match before {
+            [] => true,
+            [unit] => unit.alt.unit.is_some(),
+            [ask, unit] => ask.alt.has(|p| matches!(p, UnitQuestion)) && unit.alt.unit.is_some(),
             _ => false,
         };
         if opening && !relative && self.has(|p| matches!(p, RangeEnd)) {
-            let start = self
-                .at
-                .checked_sub(1)
-                .and_then(|i| self.words.get(i))
+            let start = before
+                .last()
                 .map_or(start, |unit| unit.token.span.union(start));
             self.step();
             let value = self.endpoint(SUM)?;
-            return self.remaining(value, start).map(Some);
+            return self
+                .remaining(value, start, self.calendar_count())
+                .map(Some);
         }
         if (!relative
             || self
@@ -131,12 +130,7 @@ impl Reader<'_> {
                 && let Some(phrase) = start.union(mark.token.span).text(&self.query.text)
                 && self
                     .parser
-                    .words
-                    .get(&folded_key(phrase))
-                    .is_some_and(|ws| {
-                        ws.iter()
-                            .any(|w| matches!(w.sense, crate::lexicon::Sense::Role(RangeStart, _)))
-                    })
+                    .role_in(&folded_key(phrase), |r| matches!(r, RangeStart))
             {
                 left.node.span.start = hour.token.span.start;
             }
@@ -163,11 +157,8 @@ impl Reader<'_> {
             {
                 return Err(error(Reason::Syntax, start));
             }
-            if !self.has(|p| matches!(p, RangeMiddle)) {
-                return Err(self.failure(Reason::Syntax));
-            }
-            self.step();
-            let right = self.endpoint(SUM)?;
+            self.range_separator(&mut left)?;
+            let right = self.endpoint(if left.moment() { JOIN } else { SUM })?;
             let mut result = self
                 .range(left, right)
                 .map_err(|_| incompatible(self.from(start)))?;
@@ -217,7 +208,10 @@ impl Reader<'_> {
                     }
                     self.implied_one()?
                 } else {
-                    self.endpoint(SUM)?
+                    self.relative_amount = true;
+                    let amount = self.endpoint(SUM);
+                    self.relative_amount = false;
+                    amount?
                 };
                 return self.relative(value, start, after).map(Some);
             }
@@ -226,97 +220,12 @@ impl Reader<'_> {
             if self.has(|r| matches!(r, ClockPrefix)) {
                 self.penalty = self.penalty.saturating_sub(crate::weights::CLOCK_TIE);
             }
-            let date = self
-                .now_at(&self.home())?
-                .date()
-                .checked_add(
-                    jiff::Span::new()
-                        .try_days(n.unwrap_or_default())
-                        .map_err(|_| incompatible(start))?,
-                )
-                .map_err(|_| incompatible(start))?;
-            return Ok(Some(Value::new(
-                Expr::Date(date),
-                start,
-                Shape::of(Kind::Date),
-            )));
+            return self.relative_date(start, n.unwrap_or_default()).map(Some);
         }
-        if let Some(zone) = word.alt.zone.clone() {
-            if self.at != 0 {
-                return Err(error(Reason::UnknownWord, start));
-            }
-            self.step();
-            // A second place question asks for the same instant. Keep
-            // its destination outside the first question's source.
-            if self.has(|p| matches!(p, CurrentMoment | ZoneLast))
-                && (self.get(1).is_some_and(|w| w.alt.zone.is_some())
-                    && self
-                        .get(2)
-                        .is_some_and(|w| w.alt.has(|p| matches!(p, CurrentMoment | ZoneLast)))
-                    || self
-                        .get(1)
-                        .is_some_and(|w| w.alt.has(|p| matches!(p, CurrentMoment)))
-                        && self.get(2).is_some_and(|w| w.alt.zone.is_some()))
-            {
-                let question = if self.place_particle(start) {
-                    self.span()
-                } else {
-                    self.shared_zone_suffix().unwrap_or_else(|| self.span())
-                };
-                let source = start.union(question);
-                self.step();
-                let now = self.reference(source, false)?;
-                return self
-                    .convert(now, crate::Target::Zone(zone), self.from(start))
-                    .map(Some);
-            }
-            if self.has(|p| matches!(p, CurrentMoment | ZoneLast))
-                && (self.get(1).is_none()
-                    || self.get(2).is_none()
-                        && self.get(1).is_some_and(|w| {
-                            w.alt.roles().any(|r| matches!(r, (RelativeDay, Some(0))))
-                        }))
-            {
-                self.step();
-                if self.word().is_some() {
-                    self.step();
-                }
-                let now = self.reference(self.from(start), false)?;
-                return self
-                    .convert(now, crate::Target::Zone(zone), self.from(start))
-                    .map(Some);
-            }
-            if self.has(|p| matches!(p, ZoneLast | Infix(..))) {
-                self.step()
-            }
-            if let Some(mut v) = self.clock_value(true).map_err(|mut e| {
-                if e.reason == Reason::InvalidNumber {
-                    e.span = start.union(e.span);
-                }
-                e
-            })? && let Expr::Time(_, ref mut place) = v.node.kind
-            {
-                if let Some(target) = place.replace(zone) {
-                    if self.has(|r| matches!(r, CurrentMoment)) {
-                        self.step();
-                    }
-                    v.node.span = start.union(v.node.span);
-
-                    return self
-                        .convert(v, crate::Target::Zone(target), self.from(start))
-                        .map(Some);
-                }
-
-                v.node.span = self.from(start);
-                return Ok(Some(v));
-            }
-            return Err(error(Reason::UnknownWord, start));
+        if word.alt.zone.is_some() {
+            return self.source_clock().map(Some);
         }
-        if self
-            .words
-            .get(..self.at)
-            .and_then(|s| s.last())
-            .is_none_or(|w| w.token.text == "(")
+        if self.at_start()
             && let Some(value) = self.inflected_duration()?
         {
             return Ok(Some(value));
@@ -335,22 +244,14 @@ impl Reader<'_> {
         let Some(word) = self.get(1) else {
             return Ok(None);
         };
-        let Some(entry) = word
-            .alt
-            .unit
-            .and_then(|i| self.parser.data.spellings.get(i))
-        else {
+        let spellings = &self.parser.data.spellings;
+        let Some(entry) = word.alt.unit.and_then(|i| spellings.get(i)) else {
             return Ok(None);
         };
         let [(id, -1)] = entry.reading.factors.as_slice() else {
             return Ok(None);
         };
-        let units = &self.parser.data.units;
-        if !units
-            .get(id)
-            .zip(units.get(&self.parser.data.clock))
-            .is_some_and(|(a, b)| a.dimension == b.dimension)
-        {
+        if !self.duration_unit(id) {
             return Ok(None);
         }
         let suffix = self.get(2).and_then(|w| {
@@ -424,49 +325,63 @@ impl Reader<'_> {
         }
         self.relative(amount, relation, after).map(Some)
     }
-    pub fn resolve_time(&self, mut value: Value) -> Result<Value> {
-        if let Expr::Time(time, zone) = &value.node.kind {
-            let zone = zone.clone().unwrap_or_else(|| self.home());
-            let date = self.now_at(&zone)?.date();
-            value.node.kind = Expr::Moment(date.to_datetime(*time), zone);
-            value.shape.kind = Kind::Moment;
+    /// Supply missing fields only where an instant is required.
+    pub fn instant(&mut self, value: Value) -> Result<Value> {
+        let span = value.span();
+        match value.kind() {
+            Kind::Moment => Ok(value),
+            Kind::Date => {
+                let zone = value.node.date_zone().is_none().then(|| self.home());
+                let clock = Value::new(
+                    Expr::Time(jiff::civil::Time::MIN),
+                    span,
+                    Shape::of(Kind::Time),
+                );
+                self.combine_moment(value, clock.local(zone, span)?)
+            }
+            Kind::Time => {
+                let home = self.home();
+                let zone = value.clock_parts().1.unwrap_or(&home);
+                let day = Value::new(
+                    Expr::Date(self.now_at(zone)?.date()),
+                    span,
+                    Shape::of(Kind::Date),
+                );
+                let mut moment = self.combine_moment(day, value)?;
+                moment.undated = true;
+                Ok(moment)
+            }
+            _ => Err(incompatible(span)),
         }
-        Ok(value)
     }
     pub fn combine_moment(&mut self, mut left: Value, mut right: Value) -> Result<Value> {
-        let date_last = right.kind() == Kind::Date;
-        if date_last {
-            if self.words.first().is_some_and(|w| w.alt.zone.is_some()) {
-                // A leading zone introduces only the clock that follows.
-                return Err(error(Reason::MissingOperator, right.span()));
+        if right.kind() == Kind::Date {
+            std::mem::swap(&mut left, &mut right);
+            if right.bare_clock() {
+                let (source, end) = self.clock_zone(false)?;
+                let span = right.span().union(end);
+                right = right.local(source, span)?;
             }
-            std::mem::swap(&mut left, &mut right)
         }
-        let mut span = left.span().union(right.span());
-        let (Expr::Date(date), Expr::Time(time, zone)) = (&left.node.kind, &right.node.kind) else {
+        let span = left.span().union(right.span());
+        if left.kind() != Kind::Date || right.kind() != Kind::Time {
             return Err(incompatible(span));
+        }
+        let (clock, zone) = right.clock_parts();
+        let literal = match (&left.node.kind, clock) {
+            (Expr::Date(d), Expr::Time(t)) => Some(Expr::Moment(
+                d.to_datetime(*t),
+                zone.cloned().unwrap_or_else(|| self.home()),
+            )),
+            _ => None,
         };
-        // A clock followed by its date can still have a source zone
-        // after the date. Resolve the device default only once both are read.
-        let source = if date_last && zone.is_none() {
-            let (source, end) = self.clock_zone(false)?;
-            if source.is_some() {
-                span = span.union(end);
-            }
-            source
-        } else {
-            zone.clone()
-        };
-        let mut result = Value::new(
-            Expr::Moment(
-                date.to_datetime(*time),
-                source.unwrap_or_else(|| self.home()),
-            ),
-            span,
-            Shape::of(Kind::Moment),
-        );
-        result.shifted = right.shifted;
-        result.year_inferred = left.year_inferred;
+        let (shifted, half) = (right.shifted, right.explicit_half);
+        let mut result = left.join(Operator::Add, right, Shape::of(Kind::Moment))?;
+        if let Some(kind) = literal {
+            result.node.kind = kind;
+        }
+        result.shifted = shifted;
+        result.explicit_half = half;
         Ok(result)
     }
     pub fn relative(&mut self, mut value: Value, span: Span, after: bool) -> Result<Value> {
@@ -495,13 +410,7 @@ impl Reader<'_> {
                 && (count != &unitcast_number::integer(1)
                     || span.text(&self.query.text).is_some_and(|name| {
                         self.parser
-                            .words
-                            .get(&folded_key(name))
-                            .is_some_and(|words| {
-                                words.iter().any(|w| {
-                                    matches!(w.sense, crate::lexicon::Sense::Role(Lasting, _))
-                                })
-                            })
+                            .role_in(&folded_key(name), |r| matches!(r, Lasting))
                     }))
                 && let Some(first) = unit
                     .span
@@ -565,7 +474,7 @@ impl Reader<'_> {
             return self.relative(value, span, after);
         }
         if word.alt.has(|r| matches!(r, RangeEndSuffix)) && value.moment() {
-            return self.remaining(value, span);
+            return self.remaining(value, span, self.calendar_count());
         }
         if word.alt.has(|r| matches!(r, PartSuffix)) {
             let half = unitcast_number::decimal("0.5").map_err(|_| incompatible(span))?;
@@ -580,13 +489,7 @@ impl Reader<'_> {
                 .is_some_and(|w| w.token.text == ":")
             && self
                 .parser
-                .words
-                .get(&folded_key(&word.token.text))
-                .is_some_and(|entries| {
-                    entries
-                        .iter()
-                        .any(|w| matches!(w.sense, crate::lexicon::Sense::Role(Ignore, _)))
-                })
+                .role_in(&folded_key(&word.token.text), |r| matches!(r, Ignore))
         {
             return Err(error(Reason::Syntax, span));
         }

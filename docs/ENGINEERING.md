@@ -90,7 +90,9 @@ fails if a library brings them back or adds a permission.
 - Every node keeps its source span. A failure carries a typed reason and a span. Positions in
   input and output are UTF-16 offsets. Unknown words are errors. A number before `(` is an error
   (`6/2(1+2)`, `2(3+4)`). A number before a constant or function multiplies (`2pi`, `2sqrt(3)`).
-- The parsed line prints only numbers, units, dates, functions, parentheses and `+ − × ÷ / ^ →`.
+- The parsed line prints numbers, units, dates, clocks, functions, parentheses and operations.
+  A zone acts on a moment. Print that operation in the language of the interface.
+  The arrow introduces the form of an answer, including a date or a time of day.
   A slash stands before a unit. Retyping it must preserve its meaning. Show every assumption that
   affects the calculation, including an implied angle unit or duration of a month or year.
   Calendar months stay calendar months. Offer choices for open assumptions in the same menus.

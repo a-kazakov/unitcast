@@ -42,19 +42,19 @@
 150 к.с. в kW | 150 metric horsepower → kilowatts
 150 коня в киловати | 150 metric horsepower → kilowatts
 15:00 токийско време | December 31, 2026, 15:00 Tokyo
-18:00 софийско време в Лондон | December 30, 2026, 18:00 Sofia → London, United Kingdom
-колко е часът в Ню Йорк | December 30, 2026, 19:00 Berlin → New York
-колко е часът в Токио | December 30, 2026, 19:00 Berlin → Tokyo
-часът в Лондон | December 30, 2026, 19:00 Berlin → London, United Kingdom
-3 следобед | December 30, 2026, 15:00 Berlin
-в 3 часа следобед | December 30, 2026, 15:00 Berlin
+18:00 софийско време в Лондон | December 30, 2026, 18:00 Sofia at time zone London, United Kingdom
+колко е часът в Ню Йорк | now at time zone New York
+колко е часът в Токио | now at time zone Tokyo
+часът в Лондон | now at time zone London, United Kingdom
+3 следобед | 15:00
+в 3 часа следобед | 15:00
 утре в 15:00 | December 31, 2026, 15:00 Berlin
 утре в 15 ч. | December 31, 2026, 15:00 Berlin
 15 януари 2026 г. | January 15, 2026
 15.01.2026 | January 15, 2026
 след 3 дни | December 30, 2026 + 3 days
 преди 3 дни | December 30, 2026 − 3 days
-след един час | December 30, 2026, 19:00 Berlin + 1 hour
+след един час | now + 1 hour
 преди две седмици | December 30, 2026 − 2 weeks
 следващия понеделник | January 4, 2027
 миналия петък | December 25, 2026
@@ -80,7 +80,7 @@
 колко грама в един паунд | 1 pound → grams
 колко см е един инч | 1 inch → centimeters
 час и 20 минути | 1 hour + 20 minutes
-в 20:30 ч | December 30, 2026, 20:30 Berlin
+в 20:30 ч | 20:30
 утре в 20:30 ч | December 31, 2026, 20:30 Berlin
 20:30 ч | 20,5 hours
 от 9:00 ч до 17:30 ч | 17:30 − 9:00
@@ -93,7 +93,7 @@
 час и четвърт в минути | 1 hour + (1 ÷ 4) hours → minutes
 кило и 200 грама | 1 kilogram + 200 grams
 метър и половина в см | 1 meter + 0,5 meters → centimeters
-12 на обяд | December 30, 2026, 12:00 Berlin
+12 на обяд | 12:00
 от 9 до 17 | 17:00 − 9:00
 3 на трета степен | 3^3
 колко е час в минути | 1 hour → minutes

@@ -173,7 +173,7 @@ fn all_language_rows_and_localized_round_trips() {
                 .parsed
                 .map(|p| p.text)
                 .unwrap_or_else(|| format!("{:?}", a.error));
-            if actual.contains(['→', '←']) && a.answers.len() > 1 {
+            if (actual.contains(['→', '←']) || a.many_targets) && a.answers.len() > 1 {
                 let first = &a.answers[0];
                 let target = if first.unit.is_empty() {
                     &first.text

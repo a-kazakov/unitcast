@@ -54,14 +54,14 @@ sto petindvajset evrov v funtih | 125 EUR → GBP
 2,5 ure v minutah | 2,5 hours → minutes
 pol ure v sekundah | (1 ÷ 2) hours → seconds
 uro in pol v minutah | 1,5 hours → minutes
-koliko je ura v Tokiu | December 30, 2026, 19:00 Berlin → Tokyo
-koliko je ura v New Yorku | December 30, 2026, 19:00 Berlin → New York
-koliko je ura v Londonu | December 30, 2026, 19:00 Berlin → London, United Kingdom
-čas v Moskvi | December 30, 2026, 19:00 Berlin → Moscow
+koliko je ura v Tokiu | now at time zone Tokyo
+koliko je ura v New Yorku | now at time zone New York
+koliko je ura v Londonu | now at time zone London, United Kingdom
+čas v Moskvi | now at time zone Moscow
 15:00 po tokijskem času | December 31, 2026, 15:00 Tokyo
-15:00 v Ljubljani | December 30, 2026, 15:00 Berlin → Ljubljana
-9 zjutraj v Parizu | December 30, 2026, 9:00 Berlin → Paris
-ob 3 popoldne | December 30, 2026, 15:00 Berlin
+15:00 v Ljubljani | December 30, 2026, 15:00 Berlin at time zone Ljubljana
+9 zjutraj v Parizu | December 30, 2026, 9:00 Berlin at time zone Paris
+ob 3 popoldne | 15:00
 jutri ob 15:00 | December 31, 2026, 15:00 Berlin
 v petek ob 20h | January 1, 2027, 20:00 Berlin
 naslednji ponedeljek | January 4, 2027
@@ -88,7 +88,7 @@ koliko dni med 1. januarjem in 15. marcem | March 15, 2027 − January 1, 2027 �
 3 hektarji v m2 | 3 hectares → meters^2
 2 tedna v dnevih | 2 weeks → days
 čez teden dni | December 30, 2026 + 1 week
-čez uro in pol | December 30, 2026, 19:00 Berlin + 1,5 hours
+čez uro in pol | now + 1,5 hours
 od 9 do 17 ure | 17:00 − 9:00
 300 kalorij v kj | 300 calories → kilojoules
 5 kom po 3 evre | 5 pieces × 3 EUR/piece

@@ -32,10 +32,10 @@
 8 ლ/100 კმ | 8 liters/100 kilometers
 120 ცხენის ძალა კილოვატში | 120 metric horsepower → kilowatts
 15:00 ტოკიოს დროით | December 31, 2026, 15:00 Tokyo
-თბილისის დროით 18:00 ლონდონში | December 30, 2026, 18:00 Tbilisi → London, United Kingdom
-რომელი საათია ლონდონში | December 30, 2026, 19:00 Berlin → London, United Kingdom
-რომელი საათია ნიუ-იორკში | December 30, 2026, 19:00 Berlin → New York
-თბილისში რომელი საათია | December 30, 2026, 19:00 Berlin → Tbilisi
+თბილისის დროით 18:00 ლონდონში | December 30, 2026, 18:00 Tbilisi at time zone London, United Kingdom
+რომელი საათია ლონდონში | now at time zone London, United Kingdom
+რომელი საათია ნიუ-იორკში | now at time zone New York
+თბილისში რომელი საათია | now at time zone Tbilisi
 2026 წლის 15 იანვარი | January 15, 2026
 15 იანვარი 2026 | January 15, 2026
 3 დღის შემდეგ | December 30, 2026 + 3 days
@@ -44,11 +44,11 @@
 2 კვირის შემდეგ | December 30, 2026 + 2 weeks
 მომავალ ორშაბათს | January 4, 2027
 გასულ პარასკევს | December 25, 2026
-საღამოს 8 საათზე | December 30, 2026, 20:00 Berlin
-დილის 9 საათი | December 30, 2026, 9:00 Berlin
-დღის 3 საათზე | December 30, 2026, 15:00 Berlin
+საღამოს 8 საათზე | 20:00
+დილის 9 საათი | 9:00
+დღის 3 საათზე | 15:00
 ხვალ 15:00-ზე | December 31, 2026, 15:00 Berlin
-სამის ნახევარზე | December 30, 2026, 2:30 Berlin
+სამის ნახევარზე | 2:30
 9:00-დან 18:30-მდე | 18:30 − 9:00
 1 მაისიდან 9 მაისამდე | May 9, 2027 − May 1, 2027
 დღეს პლუს 45 დღე | December 30, 2026 + 45 days

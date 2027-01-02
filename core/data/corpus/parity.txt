@@ -23,11 +23,11 @@ money | 100 usd to rub | 100 USD → RUB | 8,223.08 RUB
 money | dollar rate | 1 USD | 0.94 EUR
 money | 1 btc to usd | 1 BTC → USD | 48,937.59 USD
 
-time and dates | time in Moscow | December 29, 2026, 9:36 pm Pacific → Moscow | December 30, 2026, 8:36 am Moscow
-time and dates | Moscow time | December 29, 2026, 9:36 pm Pacific → Moscow | December 30, 2026, 8:36 am Moscow
-time and dates | what time is it in Moscow | December 29, 2026, 9:36 pm Pacific → Moscow | December 30, 2026, 8:36 am Moscow
-time and dates | EST time now | December 29, 2026, 9:36 pm Pacific → Eastern | December 30, 2026, 12:36 am Eastern
-time and dates | time in UTC | December 29, 2026, 9:36 pm Pacific → UTC | December 30, 2026, 5:36 am UTC
+time and dates | time in Moscow | now at time zone Moscow | December 30, 2026, 8:36 am Moscow
+time and dates | Moscow time | now at time zone Moscow | December 30, 2026, 8:36 am Moscow
+time and dates | what time is it in Moscow | now at time zone Moscow | December 30, 2026, 8:36 am Moscow
+time and dates | EST time now | now at time zone Eastern | December 30, 2026, 12:36 am Eastern
+time and dates | time in UTC | now at time zone UTC | December 30, 2026, 5:36 am UTC
 time and dates | 90 days from today | December 29, 2026 + 90 days | Monday, March 29, 2027
 time and dates | what day of the week is July 4 2027 | July 4, 2027 | Sunday, July 4, 2027
 time and dates | today's date | December 29, 2026 | Tuesday, December 29, 2026

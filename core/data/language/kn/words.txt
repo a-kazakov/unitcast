@@ -74,6 +74,8 @@ oclock: ಗಂಟೆಗೆ, ಗಂಟೆ
 oclock-before: -
 and-half: -
 past-oclock: ನಿಮಿಷ, ನಿಮಿಷಕ್ಕೆ, ನಿಮಿಷಗಳು
+at-zone: ಸಮಯ ವಲಯದಲ್ಲಿ
+time-form: ಸಮಯ
 zone-before: -
 zone-after: ಸಮಯ, ಸಮಯದಲ್ಲಿ, ಸಮಯದ ಪ್ರಕಾರ, ಕಾಲಮಾನ, ಟೈಮ್, _ದ ಸಮಯ, _ನ ಸಮಯ, _ಯ ಸಮಯ, _ಿನ ಸಮಯ
 month 6: ಜೂನ್, ಜೂನು

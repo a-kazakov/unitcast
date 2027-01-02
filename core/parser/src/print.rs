@@ -159,15 +159,34 @@ impl ParsedLine {
     }
 }
 
+// Keep the inferred date dependent on the clock in the editable range.
+fn restore_clock(node: &mut Node) {
+    match &mut node.kind {
+        Expr::Moment(local, zone) => {
+            let time = Node::new(Expr::Time(local.time()), node.span);
+            node.kind = Expr::SourceZone(Box::new(time), zone.clone());
+        }
+        Expr::Binary(Operator::Add, day, clock) if matches!(day.kind, Expr::Date(_)) => {
+            *node = *clock.clone()
+        }
+        Expr::Binary(_, n, _) | Expr::AtZone(n, _) | Expr::Convert(n, ..) => restore_clock(n),
+        _ => {}
+    }
+}
+
 fn level(kind: &Expr) -> u8 {
     match kind {
-        Expr::Convert(..) => 1,
+        Expr::Convert(..) | Expr::Interval(..) => 1,
         Expr::Binary(Operator::Add | Operator::Subtract, ..) => 2,
         Expr::Binary(Operator::Multiply | Operator::Divide, ..) => 3,
         Expr::Negate(_) => 4,
         Expr::Binary(Operator::Power, ..) => 5,
         Expr::Quantity(n, _) | Expr::Timestamp(n) if matches!(n.kind, Expr::Negate(_)) => 4,
-        Expr::Quantity(..) | Expr::Timestamp(_) | Expr::PerUnit(..) | Expr::Percent(_) => 6,
+        Expr::Quantity(..)
+        | Expr::Timestamp(_)
+        | Expr::PerUnit(..)
+        | Expr::Percent(_)
+        | Expr::AtZone(..) => 6,
         _ => 7,
     }
 }
@@ -384,7 +403,8 @@ impl Writer<'_> {
             Target::Rational(phrase) => self.put(self.words.rational_format().unwrap_or(phrase)),
             Target::Roman(phrase) => self.put(self.words.roman_format().unwrap_or(phrase)),
             Target::NumberBase(n) => self.put(&format!("{} {n}", self.words.number_base())),
-            Target::Zone(z) => self.zone(z),
+            Target::Date => self.put(self.words.temporal().date),
+            Target::Time => self.put(self.words.temporal().time),
         }
     }
     fn magnitude(&mut self, n: &Node, arg: bool) {
@@ -418,6 +438,32 @@ impl Writer<'_> {
                     self.segment(&c.phrase, n.span)
                 }
             }
+            Expr::Interval(end, start, reference) => {
+                use IntervalKind::*;
+                let mut end = end.clone();
+                let (a, sign, b) = match reference {
+                    Next => {
+                        restore_clock(&mut end);
+                        (start, " … ", &end)
+                    }
+                    Distance => (&end, " − ", start),
+                    Forward(_, half) if matches!(end.kind, Expr::Number(..)) => {
+                        (start, if *half { " …₁₂ " } else { " …₂₄ " }, &end)
+                    }
+                    Forward(..) => (start, " … ", &end),
+                };
+                self.node(a, level(&a.kind) < 7, arg);
+                self.put(sign);
+                self.node(b, level(&b.kind) < 7, arg);
+            }
+            Expr::Now(_) => self.segment(self.words.temporal().now, n.span),
+            Expr::AtZone(value, zone) => {
+                self.node(value, level(&value.kind) < 6, arg);
+                self.put(" ");
+                self.put(self.words.temporal().at_zone);
+                self.put(" ");
+                self.zone(zone);
+            }
             Expr::Date(day) => self.segment(&self.date(*day), n.span),
             Expr::Moment(moment, z) => {
                 let text = self
@@ -427,12 +473,11 @@ impl Writer<'_> {
                 self.put(" ");
                 self.zone(z);
             }
-            Expr::Time(t, z) => {
-                self.segment(&self.time(*t), n.span);
-                if let Some(z) = z {
-                    self.put(" ");
-                    self.zone(z)
-                }
+            Expr::Time(t) => self.segment(&self.time(*t), n.span),
+            Expr::SourceZone(t, z) => {
+                self.node(t, level(&t.kind) < 7, arg);
+                self.put(" ");
+                self.zone(z)
             }
             Expr::Negate(operand) => {
                 self.put("−");

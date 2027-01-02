@@ -34,6 +34,9 @@
 moment: {date}, {time}
 silent: ¿, ¡
 at: @
+until: …
+range-clock 12: …₁₂
+range-clock 24: …₂₄
 percent: %
 unix: unix
 times: x

@@ -1,57 +1,74 @@
 use crate::{Answer, Kind, Span, Way, render::Render};
-use jiff::{Timestamp, ZonedDateTime, tz::TimeZone};
+use jiff::{ZonedDateTime, tz::TimeZone};
 use std::ops::Mul;
 use unitcast_catalog::universal_zone;
 use unitcast_number::{CheckedDiv, Fraction, One, Precision, Signed, Zero, integer};
 use unitcast_parser::{Expr, NamedZone, Node, Target, UnitPlace};
 
-pub(crate) struct Moment<'a> {
-    pub at: &'a ZonedDateTime,
-    pub zone: &'a NamedZone,
-    pub day: bool,
-    pub target: Option<&'a Target>,
-    pub written: Option<&'a Target>,
-}
+use jiff::civil::{Date, Time};
+use unitcast_evaluator::PointInTime;
 
 impl Render<'_> {
-    fn local_time(&self, at: &ZonedDateTime, name: &NamedZone, day: bool) -> Answer {
-        let kind = if day {
-            Expr::Date(at.date())
-        } else {
-            Expr::Moment(at.datetime(), name.clone())
-        };
-        let printed = self.engine.parser.print(
-            &Node::new(kind, Span::default()),
-            &self.request.locale,
-            &self.engine.shown,
-        );
-        let text = if day {
-            self.engine
-                .shown
-                .name_weekday(&printed.text, at.date().weekday() as i32)
-        } else {
-            printed.text.clone()
-        };
-        let mut answer = Answer::new(Kind::LocalTime, text);
-        answer.copy(Way::Formatted, printed.text);
+    fn printed(&self, kind: Expr) -> String {
+        self.engine
+            .parser
+            .print(
+                &Node::new(kind, Span::default()),
+                &self.request.locale,
+                &self.engine.shown,
+            )
+            .text
+    }
+    pub fn clock(&self, time: Time) -> Answer {
+        let mut answer = Answer::new(Kind::Time, self.printed(Expr::Time(time)));
         answer.formatted();
-        if day {
-            answer.copy(Way::Iso, at.date().to_string());
-        } else {
-            let stamp = at.timestamp();
-            let offset = at.offset().seconds();
-            if offset % 60 == 0 {
-                let suffix = if offset == 0 {
-                    "Z".to_owned()
-                } else {
-                    at.strftime("%:z").to_string()
-                };
-                answer.copy(Way::Iso, format!("{}{suffix}", at.datetime()));
-            }
-            answer.copy(Way::IsoUtc, stamp.to_string());
-            answer.copy(Way::Unix, stamp.as_second().to_string());
-        }
+        answer.copy(Way::Iso, time.to_string());
         answer
+    }
+    fn local_time(&self, at: &ZonedDateTime, name: &NamedZone) -> Answer {
+        let mut answer = Answer::new(
+            Kind::LocalTime,
+            self.printed(Expr::Moment(at.datetime(), name.clone())),
+        );
+        answer.formatted();
+        let stamp = at.timestamp();
+        let offset = at.offset().seconds();
+        if offset % 60 == 0 {
+            let suffix = if offset == 0 {
+                "Z".to_owned()
+            } else {
+                at.strftime("%:z").to_string()
+            };
+            answer.copy(Way::Iso, format!("{}{suffix}", at.datetime()));
+        }
+        answer.copy(Way::IsoUtc, stamp.to_string());
+        answer.copy(Way::Unix, stamp.as_second().to_string());
+        answer
+    }
+    pub fn dates(&self, date: Date) -> Option<Vec<Answer>> {
+        let printed = self.printed(Expr::Date(date));
+        let text = self
+            .engine
+            .shown
+            .name_weekday(&printed, date.weekday() as i32);
+        let mut answer = Answer::new(Kind::Date, text);
+        answer.copy(Way::Formatted, printed);
+        answer.formatted();
+        answer.copy(Way::Iso, date.to_string());
+        let mut rows = vec![answer];
+        if !matches!(self.tree.kind, Expr::Convert(..)) {
+            let catalog = &self.engine.catalog;
+            let home = self.request.zones.resolve(&self.request.zone)?;
+            let today = self.request.now.to_zoned_datetime(home).date();
+            let days = integer(i64::from(today.until(date).ok()?.get_days()));
+            let bare = matches!(self.tree.kind, Expr::Date(_));
+            if bare {
+                rows.push(self.distance(&days, &catalog.day));
+            }
+            let seconds = days.mul(catalog.unit(&catalog.day)?.scale.factor.clone());
+            self.distances(&mut rows, seconds, bare)?;
+        }
+        Some(rows)
     }
 
     fn distance(&self, number: &Fraction, unit: &str) -> Answer {
@@ -75,66 +92,54 @@ impl Render<'_> {
         answer
     }
 
-    pub fn moments(&self, point: Moment<'_>) -> Option<Vec<Answer>> {
-        let catalog = &self.engine.catalog;
-        let at = point.at;
+    pub fn moments(&self, point: &PointInTime) -> Option<Vec<Answer>> {
+        let at = &point.at;
         let stamp = at.timestamp();
         let mut unix = Answer::new(
             Kind::Unix,
             self.numbers.ungrouped(&integer(stamp.as_second())),
         );
         unix.copy(Way::Number, unix.text.replace('−', "-"));
-        if let Some(target) = point.target {
-            return Some(vec![if matches!(target, Target::Timestamp) {
-                unix
-            } else {
-                self.local_time(at, point.zone, point.day)
-            }]);
+        if matches!(self.tree.kind, Expr::Convert(_, Target::Timestamp, _)) {
+            return Some(vec![unix]);
+        }
+        if self.tree.destination().is_some() {
+            return Some(vec![self.local_time(at, &point.zone)]);
         }
         let home = self.request.zones.resolve(&self.request.zone)?;
         let here = self.engine.parser.data.zones.name_of(&self.request.zone);
         let universal = self.engine.parser.data.zones.name_of(universal_zone());
-        let now = Timestamp::from_second(self.request.now.as_second()).ok()?;
-        let days = integer(i64::from(
-            now.to_zoned_datetime(home.clone())
-                .date()
-                .until(at.date())
-                .ok()?
-                .get_days(),
-        ));
-        let bare = point.day && point.written.is_some();
+        let mut offsets = Vec::new();
         let mut rows = Vec::new();
-        if point.day {
-            // A date is not an instant: it has no other zones and no Unix time.
-            rows.push(self.local_time(at, point.zone, true));
-            if bare {
-                rows.push(self.distance(&days, &catalog.day));
+        let written = matches!(self.tree.kind, Expr::Moment(t, _) if t == at.datetime());
+        for (time, zone) in [
+            (at.with_time_zone(home), &here),
+            (at.clone(), &point.zone),
+            (at.with_time_zone(TimeZone::UTC), &universal),
+        ] {
+            if offsets.contains(&time.offset()) {
+                continue;
             }
-        } else {
-            let mut offsets = Vec::new();
-            for (time, zone) in [
-                (at.with_time_zone(home), &here),
-                (at.clone(), point.zone),
-                (at.with_time_zone(TimeZone::UTC), &universal),
-            ] {
-                if offsets.contains(&time.offset()) {
-                    continue;
-                }
-                offsets.push(time.offset());
-                if offsets.len() > 1
-                    && matches!(point.written, Some(Target::Zone(_)))
-                    && time.offset() == at.offset()
-                {
-                    continue;
-                }
-                rows.push(self.local_time(&time, zone, false));
+            offsets.push(time.offset());
+            if offsets.len() > 1 && written && time.offset() == at.offset() {
+                continue;
             }
+            rows.push(self.local_time(&time, zone));
         }
-        let seconds = if point.day {
-            days.mul(catalog.unit(&catalog.day)?.scale.factor.clone())
-        } else {
-            integer(stamp.as_second().checked_sub(now.as_second())?)
-        };
+        let seconds = integer(
+            stamp
+                .as_second()
+                .checked_sub(self.request.now.as_second())?,
+        );
+        self.distances(&mut rows, seconds, false)?;
+        if !matches!(&self.tree.kind, Expr::Timestamp(n) if matches!(n.kind, Expr::Number(..))) {
+            rows.push(unix);
+        }
+        Some(rows)
+    }
+
+    fn distances(&self, rows: &mut Vec<Answer>, seconds: Fraction, bare: bool) -> Option<()> {
+        let catalog = &self.engine.catalog;
         if !seconds.is_zero() {
             let clock = catalog.expression(&catalog.clock)?;
             let form = self
@@ -153,10 +158,7 @@ impl Render<'_> {
                 rows.push(self.distance(&seconds.checked_div(&unit.scale.factor)?, &unit.id));
             }
         }
-        if !point.day && !matches!(point.written, Some(Target::Timestamp)) {
-            rows.push(unix);
-        }
-        Some(rows)
+        Some(())
     }
 }
 
@@ -183,7 +185,7 @@ mod tests {
         let at = r
             .now
             .to_zoned_datetime(BundledZones.resolve(&zone.id).unwrap());
-        let a = render.local_time(&at, &zone, false);
+        let a = render.local_time(&at, &zone);
         assert_eq!(
             a.copies
                 .iter()

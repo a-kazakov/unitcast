@@ -44,12 +44,12 @@ mes'ura en minutas | (1 ÷ 2) hours → minutes
 in'ura e 20 minutas | 1 hour + 20 minutes
 las 15:00 a Tokio | December 31, 2026, 15:00 Tokyo
 15:00 ura da Tokio | December 31, 2026, 15:00 Tokyo
-tge ura èsi a Tokio | December 30, 2026, 19:00 Berlin → Tokyo
-quant'ura èsi a Londra | December 30, 2026, 19:00 Berlin → London, United Kingdom
-ura actuala a New York | December 30, 2026, 19:00 Berlin → New York
+tge ura èsi a Tokio | now at time zone Tokyo
+quant'ura èsi a Londra | now at time zone London, United Kingdom
+ura actuala a New York | now at time zone New York
 las 9 da la damaun a Londra | December 30, 2026, 9:00 London, United Kingdom
-las 5 da la saira | December 30, 2026, 17:00 Berlin
-las 3 e mesa | December 30, 2026, 3:30 Berlin
+las 5 da la saira | 17:00
+las 3 e mesa | 3:30
 damaun a las 15:30 | December 31, 2026, 15:30 Berlin
 proxim glindesdi | January 4, 2027
 l'ultim venderdi | December 25, 2026

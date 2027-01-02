@@ -284,11 +284,18 @@ fn moment_date_and_duration_have_different_copy_formats() {
             "{q}"
         );
     }
+    let clock = reader.rows("3 pm");
+    assert_eq!(clock.len(), 1);
+    assert_eq!(clock[0].kind, Kind::Time);
+    assert_eq!(
+        copies(&clock[0]),
+        [(Formatted, "3:00 pm"), (Iso, "15:00:00")]
+    );
     let date = reader.rows("jan 5");
     let row = |kind| copies(date.iter().find(|a| a.kind == kind).unwrap());
     assert_eq!(row(Kind::FromNow), [(Formatted, "in 7 days")]);
     assert_eq!(
-        row(Kind::LocalTime),
+        row(Kind::Date),
         [
             (Formatted, "January 5, 2027"),
             (Formatted, "Tuesday, January 5, 2027"),

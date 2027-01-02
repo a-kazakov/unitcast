@@ -37,16 +37,16 @@
 କିଲୋ ପିଛା 60 ଟଙ୍କା * 250 ଗ୍ରାମ | 60 INR/kilogram × 250 grams
 ସନ୍ଧ୍ୟା 5ଟା ଟୋକିଓ | December 31, 2026, 5:00 pm Tokyo
 ସକାଳ 9ଟା ନ୍ୟୁୟର୍କ ସମୟ | December 30, 2026, 9:00 am New York
-ଟୋକିଓରେ ଏବେ ସମୟ କେତେ | December 30, 2026, 7:00 pm Berlin → Tokyo
-ଲଣ୍ଡନରେ କେତେଟା ବାଜିଛି | December 30, 2026, 7:00 pm Berlin → London, United Kingdom
-ନ୍ୟୁୟର୍କରେ ସମୟ କେତେ | December 30, 2026, 7:00 pm Berlin → New York
-ଭୁବନେଶ୍ୱରରେ ସମୟ | December 30, 2026, 7:00 pm Berlin → Bhubaneswar
+ଟୋକିଓରେ ଏବେ ସମୟ କେତେ | now at time zone Tokyo
+ଲଣ୍ଡନରେ କେତେଟା ବାଜିଛି | now at time zone London, United Kingdom
+ନ୍ୟୁୟର୍କରେ ସମୟ କେତେ | now at time zone New York
+ଭୁବନେଶ୍ୱରରେ ସମୟ | now at time zone Bhubaneswar
 କାଲି ସକାଳ 9ଟାରେ | December 31, 2026, 9:00 am Berlin
 15 ଅଗଷ୍ଟ 2027 | August 15, 2027
 ୨୬ ଜାନୁଆରୀ ୨୦୨୭ | January 26, 2027
 3 ଦିନ ପରେ | December 30, 2026 + 3 days
 3 ଦିନ ତଳେ | December 30, 2026 − 3 days
-2 ଘଣ୍ଟା ପରେ | December 30, 2026, 7:00 pm Berlin + 2 hours
+2 ଘଣ୍ଟା ପରେ | now + 2 hours
 2 ସପ୍ତାହ ପୂର୍ବେ | December 30, 2026 − 2 weeks
 ଆସନ୍ତା ସୋମବାର | January 4, 2027
 ଗତ ଶୁକ୍ରବାର | December 25, 2026
@@ -64,10 +64,10 @@
 5 ଟନ କିଲୋଗ୍ରାମରେ | 5 metric tons → kilograms
 100 ହର୍ସପାୱାର କିଲୋୱାଟରେ | 100 horsepower → kilowatts
 10 ଜିବି କେତେ ଏମବି | 10 gigabytes → megabytes
-ଏବେ ଦୁବାଇରେ ସମୟ କେତେ | December 30, 2026, 7:00 pm Berlin → Dubai
+ଏବେ ଦୁବାଇରେ ସମୟ କେତେ | now at time zone Dubai
 100 ୟୁରୋରେ କେତେ ଟଙ୍କା | 100 EUR → INR
 ଗୋଟିଏ ମାଇଲରେ କେତେ କିଲୋମିଟର | 1 mile → kilometers
-ରାତି 9ଟା 30 ମିନିଟ | December 30, 2026, 9:30 pm Berlin
+ରାତି 9ଟା 30 ମିନିଟ | 9:30 pm
 ଜଣକୁ 250 ଟଙ୍କା * 12 ଜଣ | 250 INR/person × 12 people
 15 ଅଗଷ୍ଟ 1947ରୁ ଆଜି ପର୍ଯ୍ୟନ୍ତ | December 30, 2026 − August 15, 1947
 40 ଡିଗ୍ରୀ କେତେ ଫାରେନହାଇଟ | 40 degrees Celsius → degrees Fahrenheit

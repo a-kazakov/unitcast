@@ -1,6 +1,5 @@
 use crate::{
     Answer, Kind, Way,
-    moments::Moment,
     render::{Render, amount},
 };
 use std::collections::BTreeSet;
@@ -21,13 +20,9 @@ impl Render<'_> {
         prefs: &Preferences,
     ) -> Option<Vec<Answer>> {
         let mut answers = match result {
-            Evaluation::PointInTime(p) => self.moments(Moment {
-                at: &p.at,
-                zone: &p.zone,
-                day: p.is_day,
-                target: p.target.as_ref(),
-                written: p.written_as.as_ref(),
-            })?,
+            Evaluation::PointInTime(p) => self.moments(p)?,
+            Evaluation::Date(d) => self.dates(*d)?,
+            Evaluation::Time(t) => vec![self.clock(*t)],
             Evaluation::Amount(a) => self.quantities(a, eval, prefs)?,
         };
         answers.retain(|a| {

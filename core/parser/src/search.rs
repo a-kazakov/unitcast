@@ -259,7 +259,7 @@ impl Parser {
             })
         });
         let mut reader = Reader::new(self, q, words.collect::<Option<Vec<_>>>()?);
-        let zone = reader.marked_zone(false).ok()??;
+        let zone = reader.zone(false).ok()??;
         reader.word().is_none().then_some(zone)
     }
     pub fn analyze<'a>(&'a self, q: &'a Query) -> Result<Analysis<'a>> {
@@ -463,7 +463,8 @@ impl Parser {
             }
             let mut reader = Reader::new(self, q, words);
             let result = reader.finish().and_then(|answer| {
-                let unanswered = question.filter(|_| !matches!(answer.0.kind, Expr::Convert(..)));
+                let unanswered = question
+                    .filter(|_| answer.0.target().is_none() && answer.0.destination().is_none());
                 if let Some(span) = missing_part.or(unanswered) {
                     Err(ParseError {
                         span,

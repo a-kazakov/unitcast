@@ -87,6 +87,8 @@ half-past 8: halv ni, halv 9
 half-past 9: halv ti, halv 10
 half-past 10: halv elleve, halv 11
 half-past 11: halv tolv, halv 12
+at-zone: i tidssonen
+time-form: tid
 zone-before: -
 zone-after: tid, lokal tid, lokaltid, _tid
 weekday 1: mandagen, måndag

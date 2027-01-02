@@ -30,12 +30,12 @@
 প্ৰতি ঘণ্টা ৩০০ টকা * ৮ ঘণ্টা | 300 INR/hour × 8 hours
 টোকিঅ’ত আবেলি ৩ বজা | December 31, 2026, 3:00 pm Tokyo
 লণ্ডনৰ সময় ৰাতিপুৱা ৯ বজা | December 30, 2026, 9:00 am London, United Kingdom
-নিউয়ৰ্কত এতিয়া কিমান বাজিছে | December 30, 2026, 7:00 pm Berlin → New York
-টকিঅ’ত কিমান বাজিছে | December 30, 2026, 7:00 pm Berlin → Tokyo
-লণ্ডনত এতিয়া সময় কিমান | December 30, 2026, 7:00 pm Berlin → London, United Kingdom
+নিউয়ৰ্কত এতিয়া কিমান বাজিছে | now at time zone New York
+টকিঅ’ত কিমান বাজিছে | now at time zone Tokyo
+লণ্ডনত এতিয়া সময় কিমান | now at time zone London, United Kingdom
 কাইলৈ ৰাতিপুৱা ৯ বজাত | December 31, 2026, 9:00 am Berlin
-গধূলি ৬ বজা | December 30, 2026, 6:00 pm Berlin
-ৰাতি ১০ বজা | December 30, 2026, 10:00 pm Berlin
+গধূলি ৬ বজা | 6:00 pm
+ৰাতি ১০ বজা | 10:00 pm
 ১৫ জানুৱাৰী ২০২৬ | January 15, 2026
 এপ্ৰিলৰ ১৪ তাৰিখ | April 14, 2027
 ৩ দিন পিছত | December 30, 2026 + 3 days

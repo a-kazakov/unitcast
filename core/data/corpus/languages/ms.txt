@@ -34,9 +34,9 @@ gaji RM3000 sebulan | 3000 MYR/30 days
 2 jam dengan kelajuan 90 km/j | 2 hours × 90 kilometers/hour
 8 jam sehari | 8 hours/day
 pukul 3 petang waktu Tokyo | December 31, 2026, 3:00 pm Tokyo
-pukul berapa di London | December 30, 2026, 7:00 pm Berlin → London (December 30, 2026, 6:00 pm London, United Kingdom)
-pukul berapa sekarang di Mekah | December 30, 2026, 7:00 pm Berlin → Mecca
-sekarang pukul berapa di New York | December 30, 2026, 7:00 pm Berlin → New York
+pukul berapa di London | now at time zone London (December 30, 2026, 6:00 pm London, United Kingdom)
+pukul berapa sekarang di Mekah | now at time zone Mecca
+sekarang pukul berapa di New York | now at time zone New York
 esok pukul 9 pagi | December 31, 2026, 9:00 am Berlin
 3 hari lagi | December 30, 2026 + 3 days
 3 hari lepas | December 30, 2026 − 3 days
@@ -64,9 +64,9 @@ punca kuasa tiga 27 | cbrt(27)
 RM1.5 juta ke dolar | 1,500,000 MYR → dolar (USD)
 berapa gram dalam satu paun | 1 pound → grams
 dari 9 pagi hingga 5 petang | 5:00 pm − 9:00 am
-5.30 petang | December 30, 2026, 5:30 pm Berlin
+5.30 petang | 5:30 pm
 6% atas RM200 | 6% × 200 MYR
-12 tengah malam | December 30, 2026, 12:00 am Berlin
+12 tengah malam | 12:00 am
 berapa hari lagi hingga 31 ogos | August 31, 2027 − December 30, 2026 → days
 diskaun 20% untuk 80 | 80 − 20% × 80
 diskaun 20% daripada 80 | 80 − 20% × 80

@@ -50,18 +50,18 @@ kaks tuhat eurot rootsi kroonides | 2000 EUR → SEK
 1500 eurot kuus dollarites | 1500 EUR/30 days → dollarites/30 days (USD/mo)
 240 km kiirusega 80 km/h | 240 kilometers ÷ 80 kilometers/hour
 6 liitrit 100 km kohta | 6 liters/100 kilometers
-15:00 Tallinna aja järgi New Yorgis | December 30, 2026, 15:00 Tallinn → New York
+15:00 Tallinna aja järgi New Yorgis | December 30, 2026, 15:00 Tallinn at time zone New York
 15:00 Tokyo aja järgi | December 31, 2026, 15:00 Tokyo
-mis kell on Tokyos | December 30, 2026, 19:00 Berlin → Tokyo
-mis kell Londonis on | December 30, 2026, 19:00 Berlin → London, United Kingdom
-mis kell on praegu Moskvas | December 30, 2026, 19:00 Berlin → Moscow
-kell New Yorgis | December 30, 2026, 19:00 Berlin → New York
-kellaaeg Berliinis | December 30, 2026, 19:00 Berlin → Berlin
+mis kell on Tokyos | now at time zone Tokyo
+mis kell Londonis on | now at time zone London, United Kingdom
+mis kell on praegu Moskvas | now at time zone Moscow
+kell New Yorgis | now at time zone New York
+kellaaeg Berliinis | now at time zone Berlin
 kell 18:30 Riias | December 30, 2026, 18:30 Riga
-8 hommikul Tallinnas New Yorgis | December 30, 2026, 8:00 Tallinn → New York
-3 pärastlõunal | December 30, 2026, 15:00 Berlin
-kell kolm pärastlõunal | December 30, 2026, 15:00 Berlin
-8 õhtul | December 30, 2026, 20:00 Berlin
+8 hommikul Tallinnas New Yorgis | December 30, 2026, 8:00 Tallinn at time zone New York
+3 pärastlõunal | 15:00
+kell kolm pärastlõunal | 15:00
+8 õhtul | 20:00
 15. jaanuar 2026 | January 15, 2026
 15. jaanuar | January 15, 2027
 15.01.2026 | January 15, 2026
@@ -70,8 +70,8 @@ kolme päeva pärast | December 30, 2026 + 3 days
 3 päeva tagasi | December 30, 2026 − 3 days
 kahe nädala eest | December 30, 2026 − 2 weeks
 nädala pärast | December 30, 2026 + 1 week
-tunni aja pärast | December 30, 2026, 19:00 Berlin + 1 hour
-tunni pärast | December 30, 2026, 19:00 Berlin + 1 hour
+tunni aja pärast | now + 1 hour
+tunni pärast | now + 1 hour
 järgmine esmaspäev | January 4, 2027
 homme kell 15:00 | December 31, 2026, 15:00 Berlin
 9:00-st 17:30-ni | 17:30 − 9:00
@@ -99,8 +99,8 @@ kakskümmend viis kilomeetrit miilides | 25 kilometers → miles
 2 baari psi | 2 bars → pounds-force/inch^2
 kui palju on 2+2 | 2 + 2
 8 tundi päevas * 5 päeva | 8 hours/day × 5 days
-mis kell Los Angeleses on | December 30, 2026, 19:00 Berlin → Los Angeles
-aeg Kiievis | December 30, 2026, 19:00 Berlin → Kyiv
+mis kell Los Angeleses on | now at time zone Los Angeles
+aeg Kiievis | now at time zone Kyiv
 12:00 Moskva aja järgi | December 30, 2026, 12:00 Moscow
 40 tundi nädalas | 40 hours/week
 3 eurot tükk * 5 | 3 EUR/piece × 5
@@ -112,7 +112,7 @@ mitu cm on tollis | 1 inch → centimeters
 mitu päeva 1. maini | May 1, 2027 − December 30, 2026 → days
 mitu päeva reedeni | January 1, 2027 − December 30, 2026 → days
 1. jaanuarist 15. märtsini | March 15, 2027 − January 1, 2027
-pooleteise tunni pärast | December 30, 2026, 19:00 Berlin + 1,5 hours
+pooleteise tunni pärast | now + 1,5 hours
 100 € naeltes | 100 EUR → GBP
 kell 8.15 kuni 16.45 | 16:45 − 8:15
 kuu aja pärast | December 30, 2026 + 1 month

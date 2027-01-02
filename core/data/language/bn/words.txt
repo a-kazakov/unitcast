@@ -74,6 +74,8 @@ oclock: টা, টায়, টার, _টা, _টায়, _টার, ট
 oclock-before: -
 and-half: -
 past-oclock: মিনিট
+at-zone: সময় অঞ্চলে
+time-form: সময়
 zone-before: -
 zone-after: সময়, সময়ে, টাইম, সময় অনুযায়ী, এর সময়, _ের সময়, _র সময়
 this: এই, চলতি

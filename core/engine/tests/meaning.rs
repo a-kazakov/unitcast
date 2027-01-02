@@ -114,12 +114,8 @@ fn describes(target: &Target, name: &str, result: &Evaluation, answer: &Answer) 
             let sets = |key: &String| key.contains('+');
             answer.units.iter().all(|u| sets(u) || asked.contains(u))
         }
-        Target::Zone(zone) => match result {
-            Evaluation::PointInTime(p) => {
-                p.zone.id == zone.id && (p.is_day || answer.text.ends_with(&zone.name))
-            }
-            Evaluation::Amount(_) => false,
-        },
+        Target::Date => matches!(result, Evaluation::Date(_)) && answer.kind == Kind::Date,
+        Target::Time => matches!(result, Evaluation::Time(_)) && answer.kind == Kind::Time,
         Target::Percent => answer.kind == Kind::Percent && answer.text.ends_with(name),
         Target::NumberBase(radix) => {
             name.ends_with(&radix.to_string())
@@ -150,7 +146,10 @@ fn what_stands_after_the_last_arrow_describes_the_first_answer() {
         .lines()
         .filter_map(|line| line.split(" | ").nth(1).map(str::to_owned));
     let corpus = rows().map(|row| row["query"].as_str().unwrap().to_owned());
-    for q in corpus.chain(searches) {
+    for q in corpus
+        .chain(searches)
+        .chain(["now in time".into(), "now in date".into()])
+    {
         let response = engine.answer(&q, &world.r);
         let (Some(line), Some(first)) = (response.parsed, response.answers.first()) else {
             continue;
@@ -166,7 +165,7 @@ fn what_stands_after_the_last_arrow_describes_the_first_answer() {
         }
     }
     assert!(failures.is_empty(), "{failures:#?}");
-    assert_eq!(kinds.len(), 8, "the corpus has every kind of target");
+    assert_eq!(kinds.len(), 9, "the corpus has every kind of target");
 }
 
 #[test]
@@ -352,6 +351,8 @@ fn random_formulas_preserve_the_quantity_or_moment() {
             .ok()
             .and_then(|p| eval.evaluate(&p.tree).ok());
         let ok = match (value, again) {
+            (Evaluation::Date(a), Some(Evaluation::Date(b))) => a == b,
+            (Evaluation::Time(a), Some(Evaluation::Time(b))) => a == b,
             (Evaluation::PointInTime(a), Some(Evaluation::PointInTime(b))) => a.at == b.at,
             (Evaluation::Amount(a), Some(Evaluation::Amount(b))) => {
                 a.dimension == b.dimension && a.value == b.value

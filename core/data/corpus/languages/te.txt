@@ -36,10 +36,10 @@
 గంటకు 500 రూపాయల చొప్పున 8 గంటలు | 500 INR/hour × 8 hours
 మధ్యాహ్నం 3 గంటలకు టోక్యో | December 31, 2026, 3:00 pm Tokyo
 టోక్యో సమయం మధ్యాహ్నం 3 గంటలు | December 31, 2026, 3:00 pm Tokyo
-టోక్యోలో ఇప్పుడు సమయం ఎంత | December 30, 2026, 7:00 pm Berlin → Tokyo
-న్యూయార్క్‌లో సమయం ఎంత | December 30, 2026, 7:00 pm Berlin → New York
-లండన్ లో టైం ఎంత | December 30, 2026, 7:00 pm Berlin → London, United Kingdom
-హైదరాబాద్ సమయం | December 30, 2026, 7:00 pm Berlin → Hyderabad, India
+టోక్యోలో ఇప్పుడు సమయం ఎంత | now at time zone Tokyo
+న్యూయార్క్‌లో సమయం ఎంత | now at time zone New York
+లండన్ లో టైం ఎంత | now at time zone London, United Kingdom
+హైదరాబాద్ సమయం | now at time zone Hyderabad, India
 రేపు ఉదయం 9 గంటలకు | December 31, 2026, 9:00 am Berlin
 15 జనవరి 2026 | January 15, 2026
 జనవరి 15, 2026 | January 15, 2026
@@ -61,10 +61,10 @@
 3 రోజుల్లో | December 30, 2026 + 3 days
 గజానికి 25000 రూపాయలు | 25,000 INR/yard^2
 200 గజాలు ఎన్ని చదరపు అడుగులు | 200 yards^2 → feet^2
-సియాటిల్‌లో సమయం | December 30, 2026, 7:00 pm Berlin → Seattle
+సియాటిల్‌లో సమయం | now at time zone Seattle
 రేపు రాత్రి 9 గంటలకు | December 31, 2026, 9:00 pm Berlin
-రాత్రి 11 గంటలు | December 30, 2026, 11:00 pm Berlin
-సియాటిల్ మధ్యాహ్నం 3 గంటలు లండన్ సమయం ఎంత | December 30, 2026, 3:00 pm Seattle → London, United Kingdom
+రాత్రి 11 గంటలు | 11:00 pm
+సియాటిల్ మధ్యాహ్నం 3 గంటలు లండన్ సమయం ఎంత | December 30, 2026, 3:00 pm Seattle at time zone London, United Kingdom
 గంటకు 60 కిమీ వేగంతో 240 కిమీ | 240 kilometers ÷ 60 kilometers/hour
 రెండున్నర లక్షల రూపాయలు | 250,000 INR
 ఉదయం 9 గంటల నుండి సాయంత్రం 5 గంటల వరకు | 5:00 pm − 9:00 am

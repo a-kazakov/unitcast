@@ -77,6 +77,8 @@ oclock: -
 oclock-before: alas, alas-, ala, ala-, sa ganap na
 and-half: at kalahati, 'y medya, y medya, _'y medya, at medya, medya, imedya, i medya
 past-oclock: -
+at-zone: sa time zone
+time-form: oras
 zone-before: oras sa, sa oras ng, oras ng, sa, ng oras ng, sa oras sa
 zone-after: time, ngayon, na oras
 this: ngayong, ngayon, itong

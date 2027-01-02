@@ -38,13 +38,13 @@
 บ่ายสามโมงเวลาโตเกียว | December 31, 2026, 15:00 Tokyo
 ตี 2 เวลาลอนดอน | December 30, 2026, 2:00 London, United Kingdom
 9 โมงเช้าเวลานิวยอร์ก | December 30, 2026, 9:00 New York
-6 โมงเย็น | December 30, 2026, 18:00 Berlin
+6 โมงเย็น | 18:00
 15:30 น. เวลาลอนดอน | December 30, 2026, 15:30 London, United Kingdom
-ตอนนี้กี่โมงที่โตเกียว | December 30, 2026, 19:00 Berlin → Tokyo
-ที่นิวยอร์กกี่โมงแล้ว | December 30, 2026, 19:00 Berlin → New York
-โตเกียวกี่โมง | December 30, 2026, 19:00 Berlin → Tokyo
-เวลาในปารีส | December 30, 2026, 19:00 Berlin → Paris
-เวลาลอนดอน | December 30, 2026, 19:00 Berlin → London, United Kingdom
+ตอนนี้กี่โมงที่โตเกียว | now at time zone Tokyo
+ที่นิวยอร์กกี่โมงแล้ว | now at time zone New York
+โตเกียวกี่โมง | now at time zone Tokyo
+เวลาในปารีส | now at time zone Paris
+เวลาลอนดอน | now at time zone London, United Kingdom
 อีก 3 วัน | December 30, 2026 + 3 days
 3 วันก่อน | December 30, 2026 − 3 days
 3 วันที่แล้ว | December 30, 2026 − 3 days
@@ -84,14 +84,14 @@
 พันล้าน | 1,000,000,000
 3 แสน 5 หมื่นบาท | 350,000 THB
 ลิตรละ 35 บาทเป็นดอลลาร์ต่อแกลลอน | 35 THB/liter → USD/US gallon
-9 โมงเช้าเวลาไทยเป็นเวลาลอนดอน | December 31, 2026, 9:00 Bangkok → London, United Kingdom
+9 โมงเช้าเวลาไทยเป็นเวลาลอนดอน | December 31, 2026, 9:00 Bangkok at time zone London, United Kingdom
 100 วันหลังจาก 1 มกราคม 2026 | January 1, 2026 + 100 days
 60 กม. ด้วยความเร็ว 80 กม./ชม. | 60 kilometers ÷ 80 kilometers/hour
 สามในสี่ชั่วโมง | (3 ÷ 4) hours
 20% จาก 800 | 20% × 800
 พรุ่งนี้ 2 ทุ่ม | December 31, 2026, 20:00 Berlin
-3 ทุ่มครึ่ง | December 30, 2026, 21:30 Berlin
-บ่าย 3 โมงที่ซีแอตเทิล ลอนดอนกี่โมง | December 30, 2026, 15:00 Seattle → London, United Kingdom
+3 ทุ่มครึ่ง | 21:30
+บ่าย 3 โมงที่ซีแอตเทิล ลอนดอนกี่โมง | December 30, 2026, 15:00 Seattle at time zone London, United Kingdom
 ความเร็ว 60 กม./ชม. ระยะทาง 240 กม. | 240 kilometers ÷ 60 kilometers/hour
 2 ล้านครึ่ง | 2,500,000
 2 ล้านครึ่งบาท | 2,500,000 THB

@@ -83,6 +83,8 @@ half-past 8: pool üheksa, pool 9
 half-past 9: pool kümme, pool 10
 half-past 10: pool üksteist, pool 11
 half-past 11: pool kaksteist, pool 12
+at-zone: ajavööndis
+time-form: kellaaeg
 zone-before: -
 zone-after: aja järgi, aeg, ajal, aja, ajas, järgi, kohaliku aja järgi
 weekday 1: esmaspäeval, esmaspäeva

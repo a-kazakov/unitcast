@@ -76,6 +76,8 @@ in-unit: sekundga, sekundlarda, minutga, minutlarda, daqiqaga, daqiqalarda, soat
 oclock-before: soat, соат
 and-half: yarim, ярим
 past-oclock: daqiqa, minut, daq, min, дақиқа, минут, дақ, мин
+at-zone: vaqt mintaqasida
+time-form: vaqt
 zone-before: -
 zone-after: vaqti bilan, vaqti, vaqtida, vaqti bo'yicha, vaqtiga, mahalliy vaqti bilan, mahalliy vaqti, вақти билан, вақти, вақтида, вақти бўйича, вақтига, маҳаллий вақти билан, маҳаллий вақти
 this: shu, bu, ushbu, joriy, шу, бу, ушбу, жорий

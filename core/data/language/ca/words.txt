@@ -82,6 +82,8 @@ half-past 8: dos quarts de nou, dos quarts d'nou, les dos quarts de nou, dos qua
 half-past 9: dos quarts de deu, dos quarts d'deu, les dos quarts de deu, dos quarts de 10
 half-past 10: dos quarts de onze, dos quarts d'onze, les dos quarts de onze, dos quarts de 11
 half-past 11: dos quarts de dotze, dos quarts d'dotze, les dos quarts de dotze, dos quarts de 12
+at-zone: al fus horari
+time-form: hora
 zone-before: hora de, hora d', hora del, hora de la, hora de l', de, d', del, de la
 zone-after: -
 this: aquest, aquesta

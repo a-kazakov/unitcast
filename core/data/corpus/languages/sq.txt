@@ -56,19 +56,19 @@ dy mijë euro në franga zvicerane | 2000 EUR → CHF
 100 euro për 3 orë | 100 EUR ÷ 3 hours
 240 km me shpejtësi 80 km/h | 240 kilometers ÷ 80 kilometers/hour
 6 litra për 100 km | 6 liters/100 kilometers
-ora 15:00 në Tiranë | December 30, 2026, 3:00 pm Berlin → Tirana
+ora 15:00 në Tiranë | December 30, 2026, 3:00 pm Berlin at time zone Tirana
 15:00 me kohën e Tokios | December 31, 2026, 3:00 pm Tokyo
-ora 15:00 e Tiranës në Nju Jork | December 30, 2026, 3:00 pm Tirana → New York
-sa është ora në Tokio | December 30, 2026, 7:00 pm Berlin → Tokyo
-sa është ora në Londër | December 30, 2026, 7:00 pm Berlin → London, United Kingdom
-sa eshte ora ne new york | December 30, 2026, 7:00 pm Berlin → New York
-ora në Moskë | December 30, 2026, 7:00 pm Berlin → Moscow
-ora tani në Berlin | December 30, 2026, 7:00 pm Berlin → Berlin
-ora në Stamboll | December 30, 2026, 7:00 pm Berlin → Istanbul
-3 pasdite në Paris | December 30, 2026, 3:00 pm Berlin → Paris
-ora 3 pasdite | December 30, 2026, 3:00 pm Berlin
-ora 8 e mëngjesit | December 30, 2026, 8:00 am Berlin
-8 e mbrëmjes | December 30, 2026, 8:00 pm Berlin
+ora 15:00 e Tiranës në Nju Jork | December 30, 2026, 3:00 pm Tirana at time zone New York
+sa është ora në Tokio | now at time zone Tokyo
+sa është ora në Londër | now at time zone London, United Kingdom
+sa eshte ora ne new york | now at time zone New York
+ora në Moskë | now at time zone Moscow
+ora tani në Berlin | now at time zone Berlin
+ora në Stamboll | now at time zone Istanbul
+3 pasdite në Paris | December 30, 2026, 3:00 pm Berlin at time zone Paris
+ora 3 pasdite | 3:00 pm
+ora 8 e mëngjesit | 8:00 am
+8 e mbrëmjes | 8:00 pm
 15 janar 2026 | January 15, 2026
 15 janar | January 15, 2027
 15.01.2026 | January 15, 2026
@@ -77,7 +77,7 @@ pas 3 ditësh | December 30, 2026 + 3 days
 para 3 ditësh | December 30, 2026 − 3 days
 pas dy javësh | December 30, 2026 + 2 weeks
 pas një jave | December 30, 2026 + 1 week
-pas një ore | December 30, 2026, 7:00 pm Berlin + 1 hour
+pas një ore | now + 1 hour
 të hënën e ardhshme | January 4, 2027
 nesër në 15:00 | December 31, 2026, 3:00 pm Berlin
 nesër në orën 15:00 | December 31, 2026, 3:00 pm Berlin
@@ -105,15 +105,15 @@ njëzet e pesë kilometra në milje | 25 kilometers → miles
 sa bëjnë 2+2 | 2 + 2
 8 orë në ditë * 5 ditë | 8 hours/day × 5 days
 12:00 me kohën e Londrës | December 30, 2026, 12:00 pm London, United Kingdom
-ora në Shkup | December 30, 2026, 7:00 pm Berlin → Skopje
+ora në Shkup | now at time zone Skopje
 sa gramë ka 1 paund | 1 pound → grams
 1 inç sa cm | 1 inch → centimeters
 sinusi i 30 gradëve | sin(30 degrees)
 40 000 lekë në muaj në euro | 40 000 ALL/30 days → EUR/30 days
-ora në Los Anxhelos | December 30, 2026, 7:00 pm Berlin → Los Angeles
+ora në Los Anxhelos | now at time zone Los Angeles
 1 milion lekë të vjetra në euro | 100 000 ALL → EUR
 1.5 milion euro në lekë | 1 500 000 EUR → ALL
-ora në Durrës | December 30, 2026, 7:00 pm Berlin → Durrës
+ora në Durrës | now at time zone Durrës
 sa gramë ka një paund | 1 pound → grams
 sa cm është një inç | 1 inch → centimeters
 sa minuta ka në 3 orë | 3 hours → minutes
@@ -127,7 +127,7 @@ kile e gjysmë në gram | 1 kilogram + 0,5 kilograms → grams
 1 milioni lekë në euro | 1 000 000 ALL → EUR
 sa kohë nga 9:00 deri në 17:30 | 5:30 pm − 9:00 am
 sa ditë kanë mbetur deri më 1 maj | May 1, 2027 − December 30, 2026 → days
-2 e drekës | December 30, 2026, 2:00 pm Berlin
+2 e drekës | 2:00 pm
 rrënjë katrore e 144 | sqrt(144)
 nga 9 deri në 17 | 5:00 pm − 9:00 am
 2 dylym në m2 | 2000 meters^2 → meters^2

@@ -14,6 +14,7 @@ pub struct CatalogUnit {
     pub id: String,
     pub dimension: Dimension,
     pub size_rank: i32,
+    pub calendar_step: bool,
     pub angle_group: Option<usize>,
     pub rate: Option<RateShape>,
     pub standard: Option<String>,
@@ -71,6 +72,7 @@ pub struct ParserData {
     pub units: BTreeMap<String, CatalogUnit>,
     pub spellings: Vec<UnitSpelling>,
     pub clock: String,
+    pub day: String,
     pub angles: Vec<String>,
     pub circular: String,
     pub languages: Vec<LanguageWords>,
@@ -187,6 +189,13 @@ pub enum UnitPlace<'a> {
     Alone,
 }
 
+pub struct TemporalWords<'a> {
+    pub now: &'a str,
+    pub at_zone: &'a str,
+    pub date: &'a str,
+    pub time: &'a str,
+}
+
 /// Text of the formula in the output language.
 pub trait PrintedWords: Send + Sync {
     fn name_of(&self, id: &str, place: UnitPlace<'_>) -> String;
@@ -200,6 +209,7 @@ pub trait PrintedWords: Send + Sync {
     fn time(&self, digits: &str, before_noon: bool) -> String;
     fn moment(&self, date: &str, time: &str) -> String;
     fn percent(&self) -> &str;
+    fn temporal(&self) -> TemporalWords<'_>;
     fn timestamp(&self) -> &str;
     fn number_base(&self) -> &str;
     fn roman_format(&self) -> Option<&str> {

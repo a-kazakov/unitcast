@@ -40,12 +40,12 @@ två miljoner kronor i dollar | 2 000 000 SEK → dollar (USD)
 35000 kr i månaden i euro | 35 000 SEK/30 days → EUR/30 days
 240 km i 80 km/h | 240 kilometers ÷ 80 kilometers/hour
 1200 kr på 4 personer | 1200 SEK ÷ 4 people
-kl 15:00 i Tokyo | December 30, 2026, 15:00 Berlin → Tokyo
+kl 15:00 i Tokyo | December 30, 2026, 15:00 Berlin at time zone Tokyo
 15:00 Tokyo tid | December 31, 2026, 15:00 Tokyo
-klockan 9:00 svensk tid i New York | December 30, 2026, 9:00 Stockholm → New York
-vad är klockan i Tokyo | December 30, 2026, 19:00 Berlin → Tokyo
-hur mycket är klockan i New York | December 30, 2026, 19:00 Berlin → New York
-tid i London | December 30, 2026, 19:00 Berlin → London (December 30, 2026, 18:00 London, United Kingdom)
+klockan 9:00 svensk tid i New York | December 30, 2026, 9:00 Stockholm at time zone New York
+vad är klockan i Tokyo | now at time zone Tokyo
+hur mycket är klockan i New York | now at time zone New York
+tid i London | now at time zone London (December 30, 2026, 18:00 London, United Kingdom)
 i morgon kl 15:00 | December 31, 2026, 15:00 Berlin
 på lördag kl 20:00 | January 2, 2027, 20:00 Berlin
 15 januari 2026 | January 15, 2026
@@ -53,7 +53,7 @@ på lördag kl 20:00 | January 2, 2027, 20:00 Berlin
 om 3 dagar | December 30, 2026 + 3 days
 för 3 dagar sedan | December 30, 2026 − 3 days
 två veckor sedan | December 30, 2026 − 2 weeks
-om en timme | December 30, 2026, 19:00 Berlin + 1 hour
+om en timme | now + 1 hour
 nästa måndag | January 4, 2027
 från 9:00 till 17:30 | 17:30 − 9:00
 tjugofem gånger fyra | 25 × 4
@@ -83,10 +83,10 @@ hur många cm är en tum | 1 inch → centimeters
 en timme och en kvart | 1 hour + 15 minutes
 en kvarts timme i minuter | 15 minutes → minutes
 dagar kvar till 1 juni | June 1, 2027 − December 30, 2026 → days
-hur länge är det till 1 juni | June 1, 2027 − December 30, 2026
+hur länge är det till 1 juni | June 1, 2027, 0:00 Berlin − now
 3 dagar sen | December 30, 2026 − 3 days
 kl 8.15 till 16.45 | 16:45 − 8:15
-ikväll kl 8 | December 30, 2026, 20:00 Berlin
+ikväll kl 8 | 20:00
 antal dagar till 5 maj | May 5, 2027 − December 30, 2026 → days
 300 danska kronor i svenska | 300 DKK → SEK
 nästkommande fredag | January 1, 2027

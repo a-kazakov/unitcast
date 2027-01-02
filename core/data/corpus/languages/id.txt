@@ -32,10 +32,10 @@ Rp50.000 per jam x 8 jam | 50.000 IDR/hour × 8 hours
 gaji 5 juta rupiah sebulan | 5.000.000 IDR/30 days
 8 jam sehari | 8 hours/day
 jam 3 sore waktu Tokyo | December 31, 2026, 15:00 Tokyo
-jam berapa di Tokyo | December 30, 2026, 19:00 Berlin → Tokyo
-jam berapa sekarang di New York | December 30, 2026, 19:00 Berlin → New York
-sekarang jam berapa di Arab Saudi | December 30, 2026, 19:00 Berlin → Riyadh
-19:00 WIB di Tokyo | December 31, 2026, 19:00 Jakarta → Tokyo
+jam berapa di Tokyo | now at time zone Tokyo
+jam berapa sekarang di New York | now at time zone New York
+sekarang jam berapa di Arab Saudi | now at time zone Riyadh
+19:00 WIB di Tokyo | December 31, 2026, 19:00 Jakarta at time zone Tokyo
 besok jam 9 pagi | December 31, 2026, 9:00 Berlin
 3 hari lagi | December 30, 2026 + 3 days
 3 hari yang lalu | December 30, 2026 − 3 days
@@ -61,7 +61,7 @@ akar pangkat tiga dari 27 | cbrt(27)
 2 jam dengan kecepatan 60 km/jam | 2 hours × 60 kilometers/hour
 38 derajat | 38 degrees Celsius
 tiga perempat jam | (3 ÷ 4) hours
-jam setengah 3 | December 30, 2026, 2:30 Berlin
+jam setengah 3 | 2:30
 besok jam 8 malam | December 31, 2026, 20:00 Berlin
 kecepatan 60 km/jam 240 km | 240 kilometers ÷ 60 kilometers/hour
 240 km dengan kecepatan 60 km/jam | 240 kilometers ÷ 60 kilometers/hour

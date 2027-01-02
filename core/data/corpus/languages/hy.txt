@@ -30,15 +30,15 @@
 240 կմ 60 կմ/ժ արագությամբ | 240 kilometers ÷ 60 kilometers/hour
 8 լիտր 100 կմ-ին | 8 liters/100 kilometers
 150 ձիաուժը քանի կՎտ է | 150 metric horsepower → kilowatts
-ժամը քանի՞սն է Տոկիոյում | December 30, 2026, 19:00 Berlin → Tokyo
-Նյու Յորքում ժամը քանիսն է | December 30, 2026, 19:00 Berlin → New York
+ժամը քանի՞սն է Տոկիոյում | now at time zone Tokyo
+Նյու Յորքում ժամը քանիսն է | now at time zone New York
 Մոսկվայի ժամանակով 15:00 | December 30, 2026, 15:00 Moscow
-Երևանում 15:00 Մոսկվայում | December 30, 2026, 15:00 Yerevan → Moscow
-ժամը 15:00-ին | December 30, 2026, 15:00 Berlin
-երեկոյան ժամը 7-ին | December 30, 2026, 19:00 Berlin
-առավոտյան 8-ին | December 30, 2026, 8:00 Berlin
-ժամը երեքն անց կես | December 30, 2026, 3:30 Berlin
-երեքն անց կես | December 30, 2026, 3:30 Berlin
+Երևանում 15:00 Մոսկվայում | December 30, 2026, 15:00 Yerevan at time zone Moscow
+ժամը 15:00-ին | 15:00
+երեկոյան ժամը 7-ին | 19:00
+առավոտյան 8-ին | 8:00
+ժամը երեքն անց կես | 3:30
+երեքն անց կես | 3:30
 ուրբաթ օրը ժամը 18:00 | January 1, 2027, 18:00 Berlin
 2026 թ. հունվարի 15 | January 15, 2026
 հունվարի 1-ից մինչև մարտի 1-ը քանի օր է | March 1, 2027 − January 1, 2027 → days

@@ -73,6 +73,8 @@ oclock: ਵਜੇ, ਵੱਜੇ, ਵੱਜ ਕੇ, ਵਜ ਕੇ
 oclock-before: -
 and-half: -
 past-oclock: ਮਿੰਟ
+at-zone: ਸਮਾਂ ਖੇਤਰ ਵਿੱਚ
+time-form: ਸਮਾਂ
 zone-before: -
 zone-after: ਸਮਾਂ, ਦਾ ਸਮਾਂ, ਦੇ ਸਮੇਂ, ਸਮੇਂ, ਦੇ ਸਮੇਂ ਅਨੁਸਾਰ, ਟਾਈਮ, ਦਾ ਟਾਈਮ, ਟਾਇਮ
 month 2: ਫਰਵਰੀ, ਫ਼ਰਵਰੀ

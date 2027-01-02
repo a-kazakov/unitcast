@@ -126,6 +126,8 @@ pub enum Kind {
     Percent,
     Digits,
     LocalTime,
+    Date,
+    Time,
     FromNow,
     Unix,
 }

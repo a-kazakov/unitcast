@@ -143,12 +143,12 @@ class ReadingsOfUserTest {
     }
 
     @Test
-    fun `a copied line of a target goes first the next time, and the history keeps its order`() = runTest(dispatcher) {
+    fun `a copied destination goes first the next time, and the history keeps its order`() = runTest(dispatcher) {
         val data = userData()
         val model = sampleModel(data)
         val query = "now in Portland"
         fun places() = model.answers().map { it.text.substringAfterLast("m ") }
-        assertEquals("December 29, 2026, 9:36 pm Pacific → Portland", model.ask(query))
+        assertEquals("now at time zone Portland", model.ask(query))
         assertEquals(emptyList<WordChoice>(), model.state.value.result?.words)
         model.onDone()
         val entry = model.state.value.history.single()

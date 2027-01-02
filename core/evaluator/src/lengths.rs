@@ -6,9 +6,15 @@ use unitcast_number::{BigInt, CheckedDiv};
 
 fn point(node: &Node) -> bool {
     match &node.kind {
-        Expr::Date(_) | Expr::Moment(..) | Expr::Timestamp(_) | Expr::Time(..) => true,
+        Expr::Now(_)
+        | Expr::AtZone(..)
+        | Expr::Date(_)
+        | Expr::Moment(..)
+        | Expr::Timestamp(_)
+        | Expr::SourceZone(..)
+        | Expr::Time(..) => true,
         Expr::Convert(child, ..) => point(child),
-        Expr::Binary(_, a, b) => point(a) && !point(b),
+        Expr::Binary(op, a, b) => point(a) && (*op == Operator::Add || !point(b)),
         _ => false,
     }
 }
@@ -289,6 +295,12 @@ impl Evaluator<'_> {
             Expr::Percent(_) => Expr::Percent(Box::new(ready.pop()?)),
             Expr::Negate(_) => Expr::Negate(Box::new(ready.pop()?)),
             Expr::Factorial(_, k) => Expr::Factorial(Box::new(ready.pop()?), *k),
+            Expr::Interval(_, _, reference) => {
+                let start = ready.pop()?;
+                Expr::Interval(Box::new(ready.pop()?), Box::new(start), *reference)
+            }
+            Expr::SourceZone(_, zone) => Expr::SourceZone(Box::new(ready.pop()?), zone.clone()),
+            Expr::AtZone(_, zone) => Expr::AtZone(Box::new(ready.pop()?), zone.clone()),
             Expr::Timestamp(_) => Expr::Timestamp(Box::new(ready.pop()?)),
             Expr::Call(f, args, angle) => Expr::Call(
                 *f,

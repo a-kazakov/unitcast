@@ -3793,6 +3793,8 @@ enum class AnswerKind {
     PERCENT,
     DIGITS,
     LOCAL_TIME,
+    DATE,
+    TIME,
     FROM_NOW,
     UNIX;
 
