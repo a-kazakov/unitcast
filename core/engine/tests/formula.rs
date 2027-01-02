@@ -35,6 +35,17 @@ fn check_words(code: &str) {
         let foreign = e.foreign_numbers(&formula, &formula, &r);
         assert!(foreign.is_empty(), "{code}: {formula}: {foreign:?}");
     }
+    // The number in the name of a unit is a number of the formula.
+    assert_eq!(e.foreign_numbers("7", "7 L/100 km", &r), ["100"], "{code}");
+    // A subscript belongs to the name.
+    for (phrase, formula, foreign) in [
+        ("40 m/s^2", "40 m/s^2 → g₀", &[][..]),
+        ("7 g₀", "7 g₀ → m/s^2", &[]),
+        ("7 g₀", "7 g₀ * 0", &["0"]),
+    ] {
+        let found = e.foreign_numbers(phrase, formula, &r);
+        assert_eq!(found, foreign, "{code}: {phrase}: {formula}");
+    }
     for unit in &words.units {
         let error = e.answer(&format!("2 {}", unit.symbol), &r).error;
         assert!(error.is_none(), "{code}: {unit:?}: {error:?}");
