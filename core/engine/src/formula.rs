@@ -19,8 +19,8 @@ use unitcast_catalog::{Language, language_codes};
 use unitcast_evaluator::{Evaluator, factors};
 use unitcast_number::{One, integer};
 use unitcast_parser::{
-    Expr, Fraction, NamedZone, Node, Operator, PrintedWords, Query, Span, Target, UnitFactor,
-    UnitPlace, is_letter,
+    Expr, Fraction, NamedZone, Node, Operator, PrintedWords, Query, Span, Target, TokenKind,
+    UnitFactor, UnitPlace, is_letter,
 };
 
 /// A unit that people use every day.
@@ -363,6 +363,20 @@ impl Reader<'_> {
         })
     }
 
+    /// The numbers written out in the symbol of a unit. A subscript, as in `g₀`, belongs to the name.
+    fn numbers_in_name(&self, id: &str) -> Vec<Fraction> {
+        let symbol = self.engine.typed().symbol_of(id, UnitPlace::After(None));
+        let tokens = self.engine.parser.tokens(&self.query(&symbol));
+        tokens
+            .into_iter()
+            .flatten()
+            .filter_map(|token| match token.kind {
+                TokenKind::Number(number) => Some(number),
+                _ => None,
+            })
+            .collect()
+    }
+
     /// `two hours and a half`: the second number has no unit of its own and continues with the one
     /// before.
     fn number_around_unit(&self, node: &Node, text: &str) -> Option<Fraction> {
@@ -493,11 +507,10 @@ impl Collector<'_> {
         }
     }
 
-    /// `per 100 g` has a number of its own, as do all names of some units, such as `L/100 km`.
+    /// `per 100 g` has a number of its own, as does a unit name such as `L/100 km`.
     fn add_counts(&self, node: &Node, units: &[UnitFactor], stated: &mut Vec<Stated>) {
         for unit in units {
-            let named = self.reader.engine.catalog.unit(&unit.id);
-            let named = named.and_then(|unit| unit.traits.per).map(integer);
+            let named = self.reader.numbers_in_name(&unit.id);
             let count = Fraction::from_integer(unit.count.clone());
             for count in named.into_iter().chain([count]).filter(|n| !n.is_one()) {
                 stated.push(Stated {
