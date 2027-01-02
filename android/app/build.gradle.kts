@@ -111,6 +111,7 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.tooling)
 
     androidTestImplementation(libs.androidx.test.runner)
+    androidTestImplementation(libs.androidx.test.uiautomator)
     androidTestImplementation(libs.junit4)
 
     testImplementation(platform(libs.androidx.compose.bom))

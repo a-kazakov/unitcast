@@ -10,7 +10,6 @@ import net.akazakov.unitcast.bindings.Span
 
 private const val LEFT_TO_RIGHT = '\u200e'
 private const val RIGHT_TO_LEFT = '\u200f'
-internal val directionMarks = setOf(LEFT_TO_RIGHT, RIGHT_TO_LEFT)
 private const val APPROXIMATELY = '≈'
 private const val WORD = """[\p{L}\p{M}]+\.?"""
 
