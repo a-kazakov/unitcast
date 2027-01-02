@@ -1,5 +1,5 @@
 # The Swahili words. The header of ../common/words.txt explains the lines.
-silent: ngapi, ni ngapi, ni kiasi gani, kiasi gani, bei gani, je, badilisha, badili, geuza, kokotoa, hesabu, tafadhali, ni sawa na ngapi, tarehe, mshahara, mshahara wa, takriban, karibu, kama, zote, kiwango cha, thamani ya, bei ya, ni, kiwango cha ubadilishaji, kiwango cha kubadilisha fedha, bei
+silent: ngapi, ni ngapi, ni kiasi gani, kiasi gani, bei gani, je, badilisha, badili, geuza, kokotoa, hesabu, tafadhali, ni sawa na ngapi, tarehe, mshahara, mshahara wa, takriban, karibu, kama, zote, kiwango cha, thamani ya, bei ya, ni, kiwango cha ubadilishaji, kiwango cha kubadilisha fedha, bei, siku ya wiki, ni siku gani, siku gani, siku gani ya wiki
 # --- words of rules
 per: kwa, kwa kila, kila, kwa kila mmoja
 per-after: -
@@ -60,6 +60,7 @@ decimal-mark: nukta, pointi
 ordinal: -
 era: -
 now: sasa, sasa hivi, saa ngapi, ni saa ngapi, saa ngapi sasa, sasa ni saa ngapi, sasa hivi ni saa ngapi, muda, muda wa sasa, wakati wa sasa, muda wa, saa ngapi hapa
+today: tarehe, tarehe ya sasa, siku, tarehe ya leo, leo ni siku gani, leo ni tarehe ngapi, leo tarehe ngapi
 noon: adhuhuri, sita mchana, 6 mchana, 12 mchana
 midnight: usiku wa manane, sita usiku, 6 usiku, sita za usiku
 before-noon: asubuhi, alfajiri, ya asubuhi, za asubuhi
@@ -76,8 +77,6 @@ this: hii, huu, hili
 next: ijayo, ujao, lijalo
 last: iliyopita, uliopita, lililopita
 place-ending: -
-which-weekday: siku ya wiki, ni siku gani, siku gani, siku gani ya wiki
-which-weekday-today: tarehe ya leo, leo ni siku gani, leo ni tarehe ngapi, leo tarehe ngapi
 zone-difference: tofauti ya saa kati ya, tofauti ya saa, tofauti ya wakati kati ya, tofauti ya muda kati ya
 place Washington D.C.: Washington
 place London: Uingereza

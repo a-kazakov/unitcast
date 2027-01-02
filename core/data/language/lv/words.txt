@@ -1,5 +1,5 @@
 # The Latvian words. The header of ../common/words.txt explains the lines.
-silent: cik ir, cik tas ir, cik būs, cik, cik daudz ir, cik daudz, cik maksā, cik sanāk, tas ir, pārvērst, pārvērt, pārrēķināt, pārrēķini, pārrēķins, konvertēt, konvertē, aprēķināt, aprēķini, lūdzu, cik ilgi, ir, kurss, valūtas kurss, maiņas kurss
+silent: cik ir, cik tas ir, cik būs, cik, cik daudz ir, cik daudz, cik maksā, cik sanāk, tas ir, pārvērst, pārvērt, pārrēķināt, pārrēķini, pārrēķins, konvertēt, konvertē, aprēķināt, aprēķini, lūdzu, cik ilgi, ir, kurss, valūtas kurss, maiņas kurss, nedēļas diena, kura nedēļas diena ir, kura nedēļas diena, kāda nedēļas diena ir, kāda diena ir
 # --- words of rules
 per: uz, par, katru, uz katru, par katru
 per-after: -
@@ -60,6 +60,7 @@ decimal-mark: komats
 ordinal: .
 era: gads, gada, gadā, g., g, . gada, . gads, . g., .
 now: tagad, cik ir pulkstenis, cik pulkstenis, cik tagad ir pulkstenis, cik ir pulkstenis tagad, pulkstenis, laiks, pašreizējais laiks, precīzs laiks, vietējais laiks
+today: datums, pašreizējais datums, diena, šodienas datums, kāds šodien datums, kas šodien par dienu, kāda šodien diena, kura nedēļas diena šodien ir
 noon: pusdienlaiks, pusdienlaikā, dienas vidus, dienas vidū
 midnight: pusnakts, pusnaktī
 before-noon: no rīta, rītā, pulksten no rīta, šorīt
@@ -107,8 +108,6 @@ this: šis, šī, šo, šajā, šai
 next: nākamais, nākamā, nākamo, nākamajā, nākošais, nākošā, nākošo, nākošajā, nākam_
 last: pagājušais, pagājušā, pagājušo, pagājušajā, iepriekšējais, iepriekšējā, iepriekšējo, iepriekšējajā
 place-ending: as>a, es>e, pilī>pils, u>as, os>i, u>i, s>
-which-weekday: nedēļas diena, kura nedēļas diena ir, kura nedēļas diena, kāda nedēļas diena ir, kāda diena ir
-which-weekday-today: šodienas datums, kāds šodien datums, kas šodien par dienu, kāda šodien diena, kura nedēļas diena šodien ir
 zone-difference: laika starpība starp, laika starpība
 place Washington D.C.: Vašingtona
 place Toronto: Toronto

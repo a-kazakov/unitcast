@@ -1,5 +1,5 @@
 # The Slovene words. The header of ../common/words.txt explains the lines.
-silent: popustom, popusti, koliko je, koliko to znaša, koliko znaša, koliko stane, koliko so, koliko je to, koliko bo, koliko, pretvori, pretvorba, pretvoriti, preračunaj, preračunati, spremeni, izračunaj, izračun, prosim, to, je, so, znaša, tečaj, menjalni tečaj, devizni tečaj, tečajnica
+silent: popustom, popusti, koliko je, koliko to znaša, koliko znaša, koliko stane, koliko so, koliko je to, koliko bo, koliko, pretvori, pretvorba, pretvoriti, preračunaj, preračunati, spremeni, izračunaj, izračun, prosim, to, je, so, znaša, tečaj, menjalni tečaj, devizni tečaj, tečajnica, dan v tednu, kateri dan v tednu je, kateri dan v tednu, kateri dan je, kateri dan je bil, kateri dan
 # --- words of rules
 per: na, za, v, per, na vsak, na vsako, za vsak, za vsako
 per-after: -
@@ -60,6 +60,7 @@ decimal-mark: cela, celi, celih, vejica
 ordinal: .
 era: leta, l.
 now: zdaj, koliko je ura, koliko je zdaj ura, koliko je ura zdaj, koliko je sedaj ura, kateri čas je, trenutni čas, točen čas, lokalni čas, sedaj, čas, ura
+today: datum, trenutni datum, dan, današnji datum, kateri dan je danes, kateri datum je danes, katerega smo danes
 from-today 0: danes
 from-today 1: jutri
 noon: poldne, opoldne
@@ -108,8 +109,6 @@ this: ta, tega, tem, v ta
 next: naslednji, naslednja, naslednjo, naslednje, naslednjega, naslednjem, prihodnji, prihodnja, prihodnjo, prihodnje, prihodnjem, v naslednji, v naslednjo
 last: prejšnji, prejšnja, prejšnjo, prejšnje, prejšnjem, pretekli, preteklo, pretekle, zadnji, zadnjo, minuli, minulo
 place-ending: u>, u>o, u>e, ju>, i>a, a>, a>o, a>e, e>a, ah>e, em>a, em>o, ega>o, jem>je, pru>per, nu>en, na>en, dnu>den
-which-weekday: dan v tednu, kateri dan v tednu je, kateri dan v tednu, kateri dan je, kateri dan je bil, kateri dan
-which-weekday-today: današnji datum, kateri dan je danes, kateri datum je danes, katerega smo danes
 zone-difference: časovna razlika med, časovna razlika
 place Washington D.C.: Washington
 place Ljubljana: Ljubljana, ljubljanskem, slovenskem, srednjeevropskem, SEČ, Slovenija

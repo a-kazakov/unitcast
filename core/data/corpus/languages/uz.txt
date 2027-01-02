@@ -76,8 +76,8 @@ sinus 30 gradus | sin(30 degrees)
 1 yanvargacha necha kun qoldi | January 1, 2027 − December 30, 2026 → days
 19:30 gacha qancha soat qoldi | December 30, 2026, 19:30 Berlin − December 30, 2026, 19:00 Berlin → hours
 20 80 ning necha foizi | 20 ÷ 80 → %
-4-iyul, 2027 haftaning qaysi kuni | July 4, 2027 → day of the week
-bugun haftaning qaysi kuni | December 30, 2026 → day of the week
+4-iyul, 2027 haftaning qaysi kuni | July 4, 2027
+bugun haftaning qaysi kuni | December 30, 2026
 dollar kursi | 1 USD
 2026 rim raqamlarida | 2026 → Roman numerals
 2028 yilda necha kun bor | January 1, 2029 − January 1, 2028 → days

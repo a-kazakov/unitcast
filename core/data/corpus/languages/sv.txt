@@ -98,8 +98,8 @@ rabatt 20% på 80 | 80 − 20% × 80
 från kl 18 till 6 | December 31, 2026, 6:00 Berlin − December 30, 2026, 18:00 Berlin
 från kl. 17.00 till 8.00 | December 31, 2026, 8:00 Berlin − December 30, 2026, 17:00 Berlin
 hur många procent är 20 av 80 | 20 ÷ 80 → %
-vilken veckodag är 4 juli 2027 | July 4, 2027 → day of the week
-vilken dag är det idag | December 30, 2026 → day of the week
+vilken veckodag är 4 juli 2027 | July 4, 2027
+vilken dag är det idag | December 30, 2026
 kurs dollar | 1 USD
 2026 med romerska siffror | 2026 → Roman numerals
 hur många dagar har 2028 | January 1, 2029 − January 1, 2028 → days

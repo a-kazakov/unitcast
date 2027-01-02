@@ -1,5 +1,5 @@
 # The Romanian words. The header of ../common/words.txt explains the lines.
-silent: de, ora, cât face, cât fac, cât costă, cât înseamnă, cât este, cât e, cât, câți, câte, câtă, convertește, convertire, convertiți, conversie, transformă, transformați, transformare, schimbă, calculează, te rog, vă rog, iată, cati, cate, sunt, este, fac, face, curs valutar, curs, cursul, curs BNR, cursul valutar, curs de schimb
+silent: de, ora, cât face, cât fac, cât costă, cât înseamnă, cât este, cât e, cât, câți, câte, câtă, convertește, convertire, convertiți, conversie, transformă, transformați, transformare, schimbă, calculează, te rog, vă rog, iată, cati, cate, sunt, este, fac, face, curs valutar, curs, cursul, curs BNR, cursul valutar, curs de schimb, ziua săptămânii, ce zi a săptămânii este, ce zi a săptămânii, ce zi este, ce zi e, ce zi a fost, ce zi pică, ce zi
 # --- words of rules
 per: pe, la, pentru, pentru fiecare, de fiecare
 per-after: -
@@ -60,6 +60,7 @@ decimal-mark: virgulă
 ordinal: -
 era: -
 now: acum, ora, ora actuală, ora exactă, ora locală, cât e ceasul, cât este ceasul, ce oră este, ce oră e, cât este ora, cât e ora, ce ora este acum, ceasul
+today: data, data curentă, data actuală, ziua, zi, data de azi, data de astăzi, ce zi este azi, ce zi e azi, ce dată este azi, ce zi este astăzi, în ce dată suntem
 noon: prânz, la prânz, amiază, la amiază
 midnight: miezul nopții, la miezul nopții
 before-noon: dimineața, dimineață, a dimineții
@@ -75,8 +76,6 @@ this: acest, această, aceasta, acesta, asta, ăsta
 next: viitor, viitoare, următor, următoare, următorul, următoarea
 last: trecut, trecută, precedent, precedentă
 place-ending: ei>a
-which-weekday: ziua săptămânii, ce zi a săptămânii este, ce zi a săptămânii, ce zi este, ce zi e, ce zi a fost, ce zi pică, ce zi
-which-weekday-today: data de azi, data de astăzi, ce zi este azi, ce zi e azi, ce dată este azi, ce zi este astăzi, în ce dată suntem
 zone-difference: diferența de fus orar între, diferența de fus orar, diferența de ore între, diferență de fus orar între, diferență de fus orar, diferența orară între
 place Washington D.C.: Washington
 place New York: New York, New York-ul

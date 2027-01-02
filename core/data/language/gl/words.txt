@@ -1,5 +1,5 @@
 # The Galician words. The header of ../common/words.txt explains the lines.
-silent: canto é, canto e, canto son, canto fai, canto fan, canto dá, canto vale, canto valen, canto custa, canto custan, canto, canta, cantos, cantas, cal é, converte, converter, conversión de, pasa, pasar, calcula, calcular, por favor, o, os, as, cántos, cántas, son, é, tipo de cambio, taxa de cambio, cotización, cambio
+silent: canto é, canto e, canto son, canto fai, canto fan, canto dá, canto vale, canto valen, canto custa, canto custan, canto, canta, cantos, cantas, cal é, converte, converter, conversión de, pasa, pasar, calcula, calcular, por favor, o, os, as, cántos, cántas, son, é, tipo de cambio, taxa de cambio, cotización, cambio, día da semana, que día da semana é, que día da semana, que día é, que día cae, que día foi
 # --- words of rules
 per: por, o, a, ao, á, por cada, cada
 per-after: -
@@ -60,6 +60,7 @@ decimal-mark: coma
 ordinal: º, o
 era: -
 now: agora, hora, a hora, hora actual, que hora é, que hora e, que horas son, que hora é agora, que hora, hora é
+today: data, a data, data actual, día, data de hoxe, que día é hoxe, que data é hoxe, a data de hoxe
 noon: mediodía, o mediodía, ao mediodía
 midnight: medianoite, a medianoite, á medianoite
 before-noon: da mañá, da madrugada, am, a.m.
@@ -75,8 +76,6 @@ this: este, esta
 next: próximo, próxima, o próximo, a próxima, que vén, que ven, vindeiro, vindeira, o vindeiro, a vindeira
 last: pasado, pasada, último, última, o pasado, a pasada
 place-ending: -
-which-weekday: día da semana, que día da semana é, que día da semana, que día é, que día cae, que día foi
-which-weekday-today: data de hoxe, que día é hoxe, que data é hoxe, a data de hoxe
 zone-difference: diferenza horaria entre, diferenza horaria
 place Washington D.C.: Washington
 place New York: Nova York

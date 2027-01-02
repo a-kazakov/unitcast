@@ -1,5 +1,5 @@
 # The Swedish words. The header of ../common/words.txt explains the lines.
-silent: rabatten, vad är, vad blir, vad kostar, hur mycket är, hur mycket blir, hur mycket, hur många, hur långt är, hur tungt är, det är, är det, blir det, går det, det går, finns det, räkna ut, räkna om, omräkna, omräknat, omvandla, konvertera, konverterat, växla, tack, snälla, den, det, de, på, för, ca, cirka, antal, hur länge, hur lång tid, är, kurs, växelkurs, valutakurs, kurs på, växelkurs idag, kursen på
+silent: rabatten, vad är, vad blir, vad kostar, hur mycket är, hur mycket blir, hur mycket, hur många, hur långt är, hur tungt är, det är, är det, blir det, går det, det går, finns det, räkna ut, räkna om, omräkna, omräknat, omvandla, konvertera, konverterat, växla, tack, snälla, den, det, de, på, för, ca, cirka, antal, hur länge, hur lång tid, är, kurs, växelkurs, valutakurs, kurs på, växelkurs idag, kursen på, veckodag, vilken veckodag är, vilken dag är, vilken veckodag var, vilken dag var, vilken veckodag, vilken dag infaller
 # --- words of rules
 per: per, i, om, på, varje, pr, pr.
 per-after: -
@@ -60,6 +60,7 @@ decimal-mark: komma
 ordinal: :e, :a, e, a
 era: -
 now: nu, tid, tiden, klockan, vad är klockan, vad är klockan nu, vad är klockan just nu, hur mycket är klockan, hur mycket är klockan nu, vad är tiden, just nu, aktuell tid, lokal tid
+today: datum, datumet, aktuellt datum, dag, dagen, dagens datum, datum idag, vilken dag är det, vilken dag är det idag, vilket datum är det, vilket datum är det idag, vad är det för dag idag, vad är det för datum idag
 from-today 0: idag
 from-today 1: imorgon
 from-today 2: iövermorgon, övermorgon
@@ -103,8 +104,6 @@ this: denna, den här, detta, det här, nästkommande
 next: nästa, kommande
 last: förra, senaste, föregående
 place-ending: s>
-which-weekday: veckodag, vilken veckodag är, vilken dag är, vilken veckodag var, vilken dag var, vilken veckodag, vilken dag infaller
-which-weekday-today: dagens datum, datum idag, vilken dag är det, vilken dag är det idag, vilket datum är det, vilket datum är det idag, vad är det för dag idag, vad är det för datum idag
 zone-difference: tidsskillnad mellan, tidsskillnad, tidsskillnaden mellan
 place Washington D.C.: Washington
 place Stockholm: svensk, svenska, Sverige

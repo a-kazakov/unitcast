@@ -1,5 +1,5 @@
 # The Bosnian words. The header of ../common/words.txt explains the lines. The Cyrillic words follow the Latin ones.
-silent: popustom, koliko je, koliko su, koliko ima, koliko iznosi, koliko košta, koliko, iznosi, pretvori, pretvoriti, pretvaranje, preračunaj, izračunaj, konvertuj, molim, molim te, to je, oko, попустом, колико је, колико су, колико има, колико износи, колико кошта, колико, износи, претвори, претворити, претварање, прерачунај, израчунај, конвертуј, молим, молим те, то је, око, su, je, су, је, kurs, devizni kurs, tečaj, kursna lista, курс, девизни курс
+silent: popustom, koliko je, koliko su, koliko ima, koliko iznosi, koliko košta, koliko, iznosi, pretvori, pretvoriti, pretvaranje, preračunaj, izračunaj, konvertuj, molim, molim te, to je, oko, попустом, колико је, колико су, колико има, колико износи, колико кошта, колико, износи, претвори, претворити, претварање, прерачунај, израчунај, конвертуј, молим, молим те, то је, око, su, je, су, је, kurs, devizni kurs, tečaj, kursna lista, курс, девизни курс, dan u sedmici, koji dan u sedmici je, koji je dan, koji dan je, koji dan, дан у седмици, који је дан
 # --- words of rules
 per: na, u, za, svaki, svaka, svaku, на, у, за, сваки, свака, сваку
 per-after: -
@@ -60,6 +60,7 @@ decimal-mark: zarez, cijelih, cijela, cijelo, зарез, цијелих, циј
 ordinal: -og, -oga, -i, ., -ог, -ога, -и
 era: ., g, g., godine, godina, . godine, . g., . god., године, година
 now: sada, sad, koliko je sati, koliko je sada sati, koliko je sati sada, koliko je sad sati, vrijeme, tačno vrijeme, trenutno vrijeme, koje je vrijeme, lokalno vrijeme, сада, сад, колико је сати, колико је сада сати, колико је сати сада, колико је сад сати, вријеме, тачно вријеме, тренутно вријеме, које је вријеме, локално вријеме
+today: datum, trenutni datum, датум, тренутни датум, dan, дан, današnji datum, koji je danas dan, koji je danas datum, koji je dan danas, koji je datum danas, данашњи датум, који је данас дан, који је данас датум
 from-today 0: danas, данас
 from-today 1: sutra, сутра
 noon: podne, u podne, подне
@@ -108,8 +109,6 @@ this: ovaj, ova, ovu, ovo, ove, овај, ова, ову, ово, ове
 next: sljedeći, sljedeća, sljedeću, sljedeće, sljedećeg, sljedećoj, slijedeći, slijedeća, slijedeću, slijedeće, naredni, naredna, narednu, naredne, narednog, idući, iduća, iduću, iduće, сљедећи, сљедећа, сљедећу, сљедеће, сљедећег, сљедећој, слиједећи, слиједећа, слиједећу, слиједеће, наредни, наредна, наредну, наредне, наредног, идући, идућа, идућу, идуће
 last: prošli, prošla, prošlu, prošle, prošlog, prošloj, protekli, proteklu, zadnji, zadnju, zadnja, прошли, прошла, прошлу, прошле, прошлог, прошлој, протекли, протеклу, задњи, задњу, задња
 place-ending: u>, a>, om>, iju>io, ija>io, u>o, a>o, ju>, ja>, i>a, e>a, ci>ka, zi>ga, oj>a, e>, u>a, gu>g, у>, а>, ом>, ију>ио, ија>ио, у>о, а>о, ју>, ја>, и>а, е>а, ци>ка, зи>га, ој>а, е>, у>а, гу>г
-which-weekday: dan u sedmici, koji dan u sedmici je, koji je dan, koji dan je, koji dan, дан у седмици, који је дан
-which-weekday-today: današnji datum, koji je danas dan, koji je danas datum, koji je dan danas, koji je datum danas, данашњи датум, који је данас дан, који је данас датум
 zone-difference: vremenska razlika između, vremenska razlika, razlika u vremenu između, razlika u vremenu, временска разлика између, временска разлика
 place Washington D.C.: Vašington, Вашингтон
 place Sarajevo: Sarajevo, sarajevskom, bosanskom, Bosna, Bosni, Сарајево, сарајевском, босанском, Босна, Босни

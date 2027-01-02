@@ -29,7 +29,6 @@ enum Head {
     TargetRational,
     TargetRoman,
     TargetTimestamp,
-    TargetDay(Option<String>),
     Date(jiff::civil::Date),
     Moment(jiff::civil::DateTime, String),
     Time(jiff::civil::Time, Option<String>),
@@ -96,7 +95,6 @@ impl Node {
                 Target::Rational(_) => Head::TargetRational,
                 Target::Roman(_) => Head::TargetRoman,
                 Target::Timestamp => Head::TargetTimestamp,
-                Target::Day(z) => Head::TargetDay(z.as_ref().map(|z| z.id.clone())),
             },
             Expr::Binary(
                 operator @ (Operator::Add | Operator::Subtract | Operator::Power),

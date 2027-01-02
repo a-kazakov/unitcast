@@ -1,5 +1,5 @@
 # The Azerbaijani words. The header of ../common/words.txt explains the lines.
-silent: -a qədər, -ə qədər, -ya qədər, -yə qədər, -a, -ə, -e, -ya, -yə, qədər, qeder, neçədir, necedir, neçəyə, nə qədər, ne qeder, nə qədərdir, ne qederdir, neçə olar, neçə edir, neçə eləyir, nə qədər edir, edir, eləyir, edər, olar, olur, çevir, çevirin, çevirmək, konvertasiya et, dəyiş, keçir, hesabla, hesablayın, zəhmət olmasa, xahiş edirəm, lütfən, mənə, var, qalıb, civarı, _da, _də, _de, _a, _ə, _e, _ya, _yə, _ye, _ı, _i, _u, _ü, _nı, _ni, _nu, _nü, _dan, _dən, _den, _ın, _in, _un, _ün, _nın, _nin, _nun, _nün, _sı, _si, _su, _sü, _dır, _dir, _dur, _dür, _lıq, _lik, _luq, _lük, -da, -də, -de, -ye, -na, -nə, -ne, -ı, -i, -u, -ü, -nı, -ni, -nu, -nü, -dan, -dən, -den, -ın, -in, -un, -ün, -nın, -nin, -nun, -nün, -sı, -si, -su, -sü, -dır, -dir, -dur, -dür, neçə, arasında, arası, _la, _lə, -la, -lə, _yla, _ylə, qalib, arasinda, -dək, -dak, _dək, _dak, -a kimi, -ə kimi, -ya kimi, -yə kimi, _a kimi, _ə kimi, _ya kimi, _yə kimi, məzənnə, məzənnəsi, valyuta məzənnəsi, kurs, kursu, mezenne, -də neçə, -da neçə
+silent: -a qədər, -ə qədər, -ya qədər, -yə qədər, -a, -ə, -e, -ya, -yə, qədər, qeder, neçədir, necedir, neçəyə, nə qədər, ne qeder, nə qədərdir, ne qederdir, neçə olar, neçə edir, neçə eləyir, nə qədər edir, edir, eləyir, edər, olar, olur, çevir, çevirin, çevirmək, konvertasiya et, dəyiş, keçir, hesabla, hesablayın, zəhmət olmasa, xahiş edirəm, lütfən, mənə, var, qalıb, civarı, _da, _də, _de, _a, _ə, _e, _ya, _yə, _ye, _ı, _i, _u, _ü, _nı, _ni, _nu, _nü, _dan, _dən, _den, _ın, _in, _un, _ün, _nın, _nin, _nun, _nün, _sı, _si, _su, _sü, _dır, _dir, _dur, _dür, _lıq, _lik, _luq, _lük, -da, -də, -de, -ye, -na, -nə, -ne, -ı, -i, -u, -ü, -nı, -ni, -nu, -nü, -dan, -dən, -den, -ın, -in, -un, -ün, -nın, -nin, -nun, -nün, -sı, -si, -su, -sü, -dır, -dir, -dur, -dür, neçə, arasında, arası, _la, _lə, -la, -lə, _yla, _ylə, qalib, arasinda, -dək, -dak, _dək, _dak, -a kimi, -ə kimi, -ya kimi, -yə kimi, _a kimi, _ə kimi, _ya kimi, _yə kimi, məzənnə, məzənnəsi, valyuta məzənnəsi, kurs, kursu, mezenne, -də neçə, -da neçə, həftənin günü, həftənin hansı günü, həftənin hansı günüdür, hansı gün, hansı gündür
 # --- words of rules
 per: hər, başına
 per-after: _da, _də, _de, _a, _ə, _ya, _yə, -a, -ə, -e, -ya, -yə, -da, -də, _ı, _i, _u, _ü, _sı, _si, _su, _sü
@@ -60,6 +60,7 @@ decimal-mark: vergül
 ordinal: -ı, -i, -u, -ü, -sı, -si, -da, -də, -de, -na, -nə, -ne, -ci, -cı, -cu, -cü, ci, cı, cu, cü
 era: il, -ci il, -cı il, -cu il, -cü il, ci il, cı il, cu il, cü il, -ci ilin, -cı ilin, -cu ilin, -cü ilin, -ci ildə, -cı ildə, -cu ildə, -cü ildə, -ci ilə, -cı ilə, -cu ilə, -cü ilə, -yə, -ya, -a, -ə
 now: indi, hazırda, saat, saat neçədir, saat necedir, saat neçə, indi saat neçədir, saat indi neçədir, yerli vaxt, vaxt, vaxtı
+today: tarix, tarixi, cari tarix, gün, bugünkü tarix, bu gün ayın neçəsidir, bu gün hansı gündür, bu günün tarixi, bu gün nə günüdür
 from-today 0: bugün, bugünkü
 from-today 1: sabahkı
 from-today 2: birisi gün, birigün
@@ -111,8 +112,6 @@ month 10: oktyabrın, oktyabrda, oktyabra
 month 11: noyabrın, noyabrda, noyabra
 month 12: dekabrın, dekabrda, dekabra
 place-ending: -
-which-weekday: həftənin günü, həftənin hansı günü, həftənin hansı günüdür, hansı gün, hansı gündür
-which-weekday-today: bugünkü tarix, bu gün ayın neçəsidir, bu gün hansı gündür, bu günün tarixi, bu gün nə günüdür
 zone-difference: saat fərqi, vaxt fərqi
 place Baku: Azərbaycan
 place New York: Nyu-York, Nyu York, Nyu-Yorkda, Nyu-Yorkun, Nyuyork, Nyu-Yorka

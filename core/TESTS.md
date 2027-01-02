@@ -25,7 +25,7 @@ Paths in this table are relative to `engine/tests` unless otherwise indicated.
 | AlternativesTest | `examples.rs` checks every convertible unit with peers and the order of other answers. |
 | BoundsTest | `meaning.rs` checks parsing, printing and UTF-16 limits. `support/growth.rs` measures allocations and stack limits. |
 | CombinedAnswersTest | `support/combined.rs` lists, requests, retypes and prefers each set of units and checks order through the first combined answer. |
-| CorpusTest | `corpus.rs` checks the shared rows, disputes and both clock formats. `meaning.rs` checks printed trees and meanings. |
+| CorpusTest | `corpus.rs` checks the shared rows, disputes and both clock formats. `meaning.rs` checks printed trees and meanings, and that the words after the last arrow describe the first answer, for every kind of target. |
 | NextToEnglishTest | `corpus.rs` checks English beside every other language. |
 | OtherReadingsTest | `support/readings.rs` compares each change of reading against a fresh parse. |
 | MemoTest | `support/readings.rs` checks unchanged, single and simultaneous choices including overlapping unit names. An Analysis reuses all tokens and lexical alternatives. Search results are local to a choice, so there is no dependency chain to invalidate. `support/growth.rs` checks the work bound. |

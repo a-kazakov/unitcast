@@ -1,5 +1,5 @@
 # The Romansh words (Rumantsch Grischun). The header of ../common/words.txt explains the lines.
-silent: quant, quanta, quants, quantas, quant è, quant fa, quant fan, quant èn, quants èn, quantas èn, quant custa, quant custan, quant vala, quant valan, tge è, converter, convertir, converta, conversiun, calcular, calculescha, per plaschair, il, la, ils, las, l', datti, èn, è, fan, curs, curs da barat, curs da midada
+silent: quant, quanta, quants, quantas, quant è, quant fa, quant fan, quant èn, quants èn, quantas èn, quant custa, quant custan, quant vala, quant valan, tge è, converter, convertir, converta, conversiun, calcular, calculescha, per plaschair, il, la, ils, las, l', datti, èn, è, fan, curs, curs da barat, curs da midada, di da l'emna, tge di da l'emna è, tge di è, tge di da l'emna
 # --- words of rules
 per: per, a l', il, la, l', a la, mintga
 per-after: -
@@ -60,6 +60,7 @@ decimal-mark: comma
 ordinal: .
 era: -
 now: ussa, ura actuala, uras, ura, tge ura èsi, tge uras èsi, tge ura è, tge ura è quai, quant'ura èsi, quant'uras èsi, quant ura èsi, quantas uras èsi, tge ura èsi ussa, quant'ura è, temp local, ura locala, uss
+today: data, la data, data actuala, di, data dad oz, tge di è oz, tge data è oz
 from-today -2: stersas, stersa
 from-today 2: puschmaun
 noon: mezdi, da mezdi, a mezdi
@@ -89,8 +90,6 @@ this: quest, questa, quests, questas
 next: proxim, proxima, il proxim, la proxima, vegnint, vegninta, che vegn, il vegnint, la vegninta
 last: ultim, ultima, l'ultim, l'ultima, passà, passada
 place-ending: -
-which-weekday: di da l'emna, tge di da l'emna è, tge di è, tge di da l'emna
-which-weekday-today: data dad oz, tge di è oz, tge data è oz
 zone-difference: differenza d'urari tranter, differenza d'urari, differenza da temp tranter
 place Washington D.C.: Washington
 place New York: Nov York

@@ -1,5 +1,5 @@
 # The Portuguese words, of Portugal and of Brazil. The header of ../common/words.txt explains the lines.
-silent: no, na, quanto é, quanto e, quanto são, quantos são, quanto dá, quanto da, quanto custa, quanto custam, quanto vale, quanto valem, quanto, quanta, quantos, quantas, qual é, converter, converta, converte, conversão de, passar, transformar, calcular, por favor, o, os, as, equivale, equivalem, a, são, é, dá, dão, cotação, taxa de câmbio, câmbio, cotação hoje, cotação do, câmbio do, cotação atual
+silent: no, na, quanto é, quanto e, quanto são, quantos são, quanto dá, quanto da, quanto custa, quanto custam, quanto vale, quanto valem, quanto, quanta, quantos, quantas, qual é, converter, converta, converte, conversão de, passar, transformar, calcular, por favor, o, os, as, equivale, equivalem, a, são, é, dá, dão, cotação, taxa de câmbio, câmbio, cotação hoje, cotação do, câmbio do, cotação atual, dia da semana, que dia da semana é, que dia da semana, que dia é, que dia cai, que dia foi, que dia da semana foi, que dia da semana cai
 # --- words of rules
 per: por, à, ao, o, por cada
 per-after: -
@@ -60,6 +60,7 @@ decimal-mark: vírgula, ponto
 ordinal: º, o, ª, a
 era: -
 now: agora, hora, a hora, hora atual, hora actual, hora certa, que horas são, são que horas, que hora é, horas são, horário, que horas
+today: data, a data, data atual, data actual, dia, data de hoje, que dia é hoje, qual a data de hoje, que data é hoje, a data de hoje, que dia da semana é hoje
 from-today -2: antes de ontem
 noon: meio-dia, meio dia, ao meio-dia, ao meio dia
 midnight: meia-noite, meia noite, à meia-noite, à meia noite
@@ -81,8 +82,6 @@ this: este, esta, neste, nesta, esse, essa, nesse, nessa
 next: próximo, próxima, no próximo, na próxima, que vem, da semana que vem
 last: passado, passada, último, última, no último, na última, no passado, na passada
 place-ending: -
-which-weekday: dia da semana, que dia da semana é, que dia da semana, que dia é, que dia cai, que dia foi, que dia da semana foi, que dia da semana cai
-which-weekday-today: data de hoje, que dia é hoje, qual a data de hoje, que data é hoje, a data de hoje, que dia da semana é hoje
 zone-difference: diferença de fuso horário entre, diferença de fuso horário, diferença horária entre, diferença horária, diferença de horário entre, fuso horário entre
 place Rio de Janeiro: Rio de Janeiro, Rio
 place New York: NY

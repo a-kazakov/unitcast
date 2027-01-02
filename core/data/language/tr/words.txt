@@ -1,5 +1,5 @@
 # The Turkish words. The header of ../common/words.txt explains the lines.
-silent: kadar, 'a kadar, 'e kadar, 'ya kadar, 'ye kadar, kaç, kaçtır, ne kadar, ne kadar eder, eder, yapar, kaç eder, kaç yapar, çevir, dönüştür, kaçta, 'e, 'a, 'ye, 'ya, 'i, 'ı, 'u, 'ü, 'yi, 'yı, 'yu, 'yü, 'de, 'da, 'te, 'ta, 'den, 'dan, 'ten, 'tan, 'si, 'sı, 'su, 'sü, 'in, 'ın, 'un, 'ün, 'nin, 'nın, 'nun, 'nün, _e, _a, _ye, _ya, _i, _ı, _u, _ü, _yi, _yı, _yu, _yü, _de, _da, _te, _ta, _den, _dan, _ten, _tan, _si, _sı, _su, _sü, _in, _ın, _un, _ün, _nin, _nın, _nun, _nün, _dir, _dır, _dur, _dür, _tir, _tır, _tur, _tür, _lık, _lik, _luk, _lük, _a kadar, _e kadar, _ya kadar, _ye kadar, kaldı, var, arası, arasında, arasındaki, fark, üzerinden, kur, kuru, döviz kuru, güncel kur, fiyatı
+silent: kadar, 'a kadar, 'e kadar, 'ya kadar, 'ye kadar, kaç, kaçtır, ne kadar, ne kadar eder, eder, yapar, kaç eder, kaç yapar, çevir, dönüştür, kaçta, 'e, 'a, 'ye, 'ya, 'i, 'ı, 'u, 'ü, 'yi, 'yı, 'yu, 'yü, 'de, 'da, 'te, 'ta, 'den, 'dan, 'ten, 'tan, 'si, 'sı, 'su, 'sü, 'in, 'ın, 'un, 'ün, 'nin, 'nın, 'nun, 'nün, _e, _a, _ye, _ya, _i, _ı, _u, _ü, _yi, _yı, _yu, _yü, _de, _da, _te, _ta, _den, _dan, _ten, _tan, _si, _sı, _su, _sü, _in, _ın, _un, _ün, _nin, _nın, _nun, _nün, _dir, _dır, _dur, _dür, _tir, _tır, _tur, _tür, _lık, _lik, _luk, _lük, _a kadar, _e kadar, _ya kadar, _ye kadar, kaldı, var, arası, arasında, arasındaki, fark, üzerinden, kur, kuru, döviz kuru, güncel kur, fiyatı, haftanın günü, hangi gün, hangi güne denk geliyor, haftanın hangi günü, hangi gündü, günlerden ne, günlerden hangi gün
 # --- words of rules
 per: başına, bölü, her
 per-after: için, _te, _ta, _de, _da
@@ -60,6 +60,7 @@ decimal-mark: virgül
 ordinal: -
 era: -
 now: şimdi, şu an, saat, saat kaç, şu anki saat, saati, yerel saat
+today: tarih, tarihi, güncel tarih, gün, bugünün tarihi, bugün günlerden ne, bugün hangi gün, bugün ayın kaçı, bugünkü tarih, bugün ne günü, bugün tarih ne
 noon: öğlen, öğle
 midnight: gece yarısı
 before-noon: sabah
@@ -76,8 +77,6 @@ this: bu, bu hafta
 next: gelecek, gelecek hafta, önümüzdeki, haftaya
 last: geçen, geçen hafta
 place-ending: -
-which-weekday: haftanın günü, hangi gün, hangi güne denk geliyor, haftanın hangi günü, hangi gündü, günlerden ne, günlerden hangi gün
-which-weekday-today: bugünün tarihi, bugün günlerden ne, bugün hangi gün, bugün ayın kaçı, bugünkü tarih, bugün ne günü, bugün tarih ne
 zone-difference: saat farkı, zaman farkı
 place Washington D.C.: Washington
 place London: Londra

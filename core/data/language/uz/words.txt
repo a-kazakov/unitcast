@@ -1,5 +1,5 @@
 # The Uzbek words (Latin script). The header of ../common/words.txt explains the lines.
-silent: hozir, qancha, qanchaga, qanchadir, nechta, nechchi, nechaga, necha bo'ladi, qancha bo'ladi, bo'ladi, buladi, bo'lar, edi, aylantir, aylantiring, aylantirish, konvertatsiya, konvertatsiya qil, o'tkaz, o'tkazish, hisobla, hisoblang, hisoblab ber, iltimos, menga, bor, qoldi, atrofida, taxminan, teng, tengdir, narxi, narx, _ni, _ning, _ga, _ka, _qa, _da, _dan, _i, _si, _dir, _lik, _ta, _gacha, _ini, _sini, ni, ning, ga, da, dan, gacha, -ni, -ning, -ga, -da, -dan, -gacha, -i, -si, boshlab, necha, orasida, orasidagi, qolgan, turadi, ichida qancha, ҳозир, қанча, қанчага, қанчадир, нечта, неччи, нечага, неча бўлади, қанча бўлади, бўлади, булади, бўлар, эди, айлантир, айлантиринг, айлантириш, конвертатсия, конвертатсия қил, ўтказ, ўтказиш, ҳисобла, ҳисобланг, ҳисоблаб бер, илтимос, менга, бор, қолди, атрофида, тахминан, тенг, тенгдир, нархи, нарх, _ни, _нинг, _га, _ка, _қа, _да, _дан, _и, _си, _дир, _лик, _та, _гача, _ини, _сини, ни, нинг, га, да, дан, гача, -ни, -нинг, -га, -да, -дан, -гача, -и, -си, бошлаб, неча, орасида, орасидаги, қолган, туради, ичида қанча, kurs, kursi, valyuta kursi, almashuv kursi, ayirboshlash kursi
+silent: hozir, qancha, qanchaga, qanchadir, nechta, nechchi, nechaga, necha bo'ladi, qancha bo'ladi, bo'ladi, buladi, bo'lar, edi, aylantir, aylantiring, aylantirish, konvertatsiya, konvertatsiya qil, o'tkaz, o'tkazish, hisobla, hisoblang, hisoblab ber, iltimos, menga, bor, qoldi, atrofida, taxminan, teng, tengdir, narxi, narx, _ni, _ning, _ga, _ka, _qa, _da, _dan, _i, _si, _dir, _lik, _ta, _gacha, _ini, _sini, ni, ning, ga, da, dan, gacha, -ni, -ning, -ga, -da, -dan, -gacha, -i, -si, boshlab, necha, orasida, orasidagi, qolgan, turadi, ichida qancha, ҳозир, қанча, қанчага, қанчадир, нечта, неччи, нечага, неча бўлади, қанча бўлади, бўлади, булади, бўлар, эди, айлантир, айлантиринг, айлантириш, конвертатсия, конвертатсия қил, ўтказ, ўтказиш, ҳисобла, ҳисобланг, ҳисоблаб бер, илтимос, менга, бор, қолди, атрофида, тахминан, тенг, тенгдир, нархи, нарх, _ни, _нинг, _га, _ка, _қа, _да, _дан, _и, _си, _дир, _лик, _та, _гача, _ини, _сини, ни, нинг, га, да, дан, гача, -ни, -нинг, -га, -да, -дан, -гача, -и, -си, бошлаб, неча, орасида, орасидаги, қолган, туради, ичида қанча, kurs, kursi, valyuta kursi, almashuv kursi, ayirboshlash kursi, hafta kuni, haftaning qaysi kuni, qaysi kun, qanday kun
 # --- words of rules
 per: har, har bir, boshiga, ҳар, ҳар бир, бошига
 per-after: _iga, _siga, _i, _si, _ga, _da, boshiga, ga, -ga, _ига, _сига, _и, _си, _га, _да, бошига, га, -га
@@ -60,6 +60,7 @@ decimal-mark: butun, vergul, бутун, вергул
 ordinal: -, -chi, -si, -i, -da, -ga, chi, nchi, -nchi, iga, ida, idan, _iga, _ida, _idan, -чи, -си, -и, -да, -га, чи, нчи, -нчи, ига, ида, идан, _ига, _ида, _идан
 era: yil, -yil, -yilning, -yili, -yilda, -yilgi, yilning, yilda, yili, y., йил, -йил, -йилнинг, -йили, -йилда, -йилги, йилнинг, йилда, йили
 now: hozir, hozirgi, soat, soat necha, soat nechi, soat nechchi, soat necha bo'ldi, soat nechi bo'ldi, soat nechada, soat necha hozir, hozir soat necha, hozir soat nechi, hozir soat necha bo'ldi, hozirgi vaqt, vaqt, vaqti, mahalliy vaqt, ayni vaqt, ҳозир, ҳозирги, соат, соат неча, соат нечи, соат неччи, соат неча бўлди, соат нечи бўлди, соат нечада, соат неча ҳозир, ҳозир соат неча, ҳозир соат нечи, ҳозир соат неча бўлди, ҳозирги вақт, вақт, вақти, маҳаллий вақт, айни вақт
+today: sana, hozirgi sana, сана, ҳозирги сана, kun, кун, bugungi sana, bugun qaysi kun, bugun haftaning qaysi kuni, bugun nechanchi sana, bugun qanday kun
 from-today 0: bugungi, бугун, бугунги
 from-today 1: ertangi, erta, эртага, эртанги, эрта
 from-today 2: indinga, indin, индинга, индин
@@ -100,8 +101,6 @@ month 10: -oktabr, oktyabr, -oktyabr, -oktabrning, -oktabrda, октабр, Ок
 month 11: -noyabr, -noyabrning, -noyabrda, ноябр, Ноябр, ной, Ной, -ноябр, -ноябрнинг, -ноябрда
 month 12: -dekabr, -dekabrning, -dekabrda, декабр, Декабр, дек, Дек, -декабр, -декабрнинг, -декабрда
 place-ending: -
-which-weekday: hafta kuni, haftaning qaysi kuni, qaysi kun, qanday kun
-which-weekday-today: bugungi sana, bugun qaysi kun, bugun haftaning qaysi kuni, bugun nechanchi sana, bugun qanday kun
 zone-difference: vaqt farqi, soat farqi
 place Tashkent: Tashkent, Ташкент, Тошкент, Ўзбекистон
 place New York: Nyu York, Nyuyork, Nyu-Yorkda, Nyu-Yorkdan, Nyu-Yorkka, Ню Ёрк, Нюёрк, Ню-Ёркда, Ню-Ёркдан, Ню-Ёркка, Ню-Ёрк

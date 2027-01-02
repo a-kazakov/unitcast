@@ -140,26 +140,21 @@ impl Evaluator<'_> {
         )
     }
     pub(super) fn convert_time(&self, point: Point, target: &Target) -> Calc<Point> {
-        if let Target::Day(zone) = target {
-            let place = zone.as_ref().unwrap_or(&point.zone);
-            let tz = self.zones.resolve(&place.id).ok_or(OutOfDomain)?;
-            let date = if point.is_day {
-                point.at.date()
-            } else {
-                point.at.timestamp().to_zoned_datetime(tz.clone()).date()
-            };
-            let start = date.to_zoned_datetime(tz).map_err(|_| OutOfDomain)?;
-            Point::new(start, place.clone(), true)
-        } else if let Target::Zone(zone) = target {
-            let tz = self.zones.resolve(&zone.id).ok_or(OutOfDomain)?;
-            Point::new(
-                point.at.timestamp().to_zoned_datetime(tz),
-                zone.clone(),
-                false,
-            )
+        let Target::Zone(zone) = target else {
+            return Ok(point);
+        };
+        let tz = self.zones.resolve(&zone.id).ok_or(OutOfDomain)?;
+        // A date is the same day everywhere.
+        let at = if point.is_day {
+            point
+                .at
+                .date()
+                .to_zoned_datetime(tz)
+                .map_err(|_| OutOfDomain)?
         } else {
-            Ok(point)
-        }
+            point.at.timestamp().to_zoned_datetime(tz)
+        };
+        Point::new(at, zone.clone(), point.is_day)
     }
 
     pub(super) fn shift(&self, p: Point, span: CalendarSpan) -> Calc<Point> {

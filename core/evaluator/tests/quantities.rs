@@ -702,18 +702,13 @@ fn flat_sums_and_large_operands_use_separate_limits() {
 }
 
 #[test]
-fn a_local_day_starts_at_midnight_but_a_date_is_the_same_everywhere() {
-    let noon = moment("2027-01-01T12:00");
-    let tokyo = Target::Day(Some(there()));
-    let there = point(target(noon.clone(), tokyo.clone()));
-    assert!(there.is_day);
-    assert_eq!(there.zone.name, "Tokyo");
-    assert_eq!(there.at.datetime().to_string(), "2027-01-02T00:00:00");
-    assert_eq!(there.at.offset().seconds(), 9 * 3600);
-    let local = point(target(noon, Target::Day(None)));
-    let unchanged = point(target(date("2027-01-01"), tokyo));
-    for p in [local, unchanged] {
-        assert!(p.is_day);
-        assert_eq!(p.at.datetime().to_string(), "2027-01-01T00:00:00");
-    }
+fn a_date_is_the_same_day_in_every_place() {
+    let tokyo = || Target::Zone(there());
+    let day = point(target(date("2027-01-01"), tokyo()));
+    assert!(day.is_day);
+    assert_eq!(day.zone.name, "Tokyo");
+    assert_eq!(day.at.datetime().to_string(), "2027-01-01T00:00:00");
+    assert_eq!(day.at.offset().seconds(), 9 * 3600);
+    let noon = point(target(moment("2027-01-01T12:00"), tokyo()));
+    assert!(!noon.is_day);
 }

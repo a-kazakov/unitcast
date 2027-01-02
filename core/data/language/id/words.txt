@@ -1,5 +1,5 @@
 # The Indonesian words. The header of ../common/words.txt explains the lines.
-silent: berapa, berapakah, itu, adalah, ada, itu berapa, sama dengan berapa, setara dengan, setara, konversi, konversikan, ubah, hitung, tolong, mohon, tukar, kurs, harga, yaitu, ya, sekitar, kira-kira, tanggal, gaji, upah, hasil, jam, hari, nilai tukar, kurs hari ini
+silent: berapa, berapakah, itu, adalah, ada, itu berapa, sama dengan berapa, setara dengan, setara, konversi, konversikan, ubah, hitung, tolong, mohon, tukar, kurs, harga, yaitu, ya, sekitar, kira-kira, tanggal, gaji, upah, hasil, jam, hari, nilai tukar, kurs hari ini, hari dalam seminggu, hari apa, jatuh pada hari apa, hari apakah
 # --- words of rules
 per: per, tiap, setiap, se_, untuk
 per-after: -
@@ -60,6 +60,7 @@ decimal-mark: koma
 ordinal: -
 era: -
 now: sekarang, saat ini, jam berapa, jam berapa sekarang, sekarang jam berapa, pukul berapa, pukul berapa sekarang, waktu, waktu sekarang, waktu saat ini, waktu setempat, jam
+today: tanggal, tanggal sekarang, hari, tanggal hari ini, hari ini hari apa, hari ini tanggal berapa, tanggal berapa hari ini, hari apa sekarang, hari apa hari ini, sekarang hari apa, sekarang tanggal berapa
 noon: tengah hari
 midnight: tengah malam
 before-noon: pagi, subuh, dini hari
@@ -87,8 +88,6 @@ this: ini, minggu ini
 next: depan, minggu depan, berikutnya, mendatang, yang akan datang
 last: lalu, yang lalu, minggu lalu, kemarin
 place-ending: -
-which-weekday: hari dalam seminggu, hari apa, jatuh pada hari apa, hari apakah
-which-weekday-today: tanggal hari ini, hari ini hari apa, hari ini tanggal berapa, tanggal berapa hari ini, hari apa sekarang, hari apa hari ini, sekarang hari apa, sekarang tanggal berapa
 zone-difference: perbedaan waktu antara, perbedaan waktu, selisih waktu antara, selisih waktu, beda waktu antara, beda waktu
 place Jakarta: Jakarta, WIB, Waktu Indonesia Barat
 place Makassar: WITA, Waktu Indonesia Tengah

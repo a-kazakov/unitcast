@@ -88,8 +88,6 @@ pub enum Production {
     RelativeDay,
     WeekOffset(i8),
     WeekdayShift(i8),
-    WeekdayQuestion,
-    WeekdayToday,
     ZoneDifference,
     ZoneOpening,
     ZoneConnector,

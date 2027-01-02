@@ -1,5 +1,5 @@
 # The Icelandic words. The header of ../common/words.txt explains the lines.
-silent: síðan, hvað er, hvað eru, hvað kostar, hvað kosta, hvað mikið, hvað margir, hvað margar, hvað mörg, hvað er mikið, hvað eru margir, hvað eru margar, hvað eru mörg, hversu mikið, hversu mikið er, hversu margir, hversu margar, hversu mörg, hversu margir eru, hversu margar eru, hversu mörg eru, hve mikið, hve margir, hve margar, hve mörg, breyta, breyttu, umreikna, umreiknaðu, umreiknað, reikna, reiknaðu, reikna út, vinsamlegast, takk, það er, það eru, er það, eru það, eru, er, um það bil, ca, ca., gengi, gengið, gengi á
+silent: síðan, hvað er, hvað eru, hvað kostar, hvað kosta, hvað mikið, hvað margir, hvað margar, hvað mörg, hvað er mikið, hvað eru margir, hvað eru margar, hvað eru mörg, hversu mikið, hversu mikið er, hversu margir, hversu margar, hversu mörg, hversu margir eru, hversu margar eru, hversu mörg eru, hve mikið, hve margir, hve margar, hve mörg, breyta, breyttu, umreikna, umreiknaðu, umreiknað, reikna, reiknaðu, reikna út, vinsamlegast, takk, það er, það eru, er það, eru það, eru, er, um það bil, ca, ca., gengi, gengið, gengi á, vikudagur, hvaða vikudagur er, hvaða dagur er, hvaða vikudagur var, hvaða dag er
 # --- words of rules
 per: á, per, pr., pr, hver, hvern, hvert, hverja, fyrir
 per-after: -
@@ -60,6 +60,7 @@ decimal-mark: komma
 ordinal: .
 era: árið, ársins
 now: núna, nú, klukkan, hvað er klukkan, hvað er klukkan núna, hvað er klukkan orðin, klukkan núna, tími, tíminn, tíminn núna, staðartími, hvaða tími er, hvað er kl, hvað er kl., hvað er kl orðin
+today: dagsetning, dagsetningin, dagur, dagurinn, dagsetningin í dag, hvaða dagur er í dag, hvaða vikudagur er í dag, hver er dagsetningin í dag
 from-today 0: ídag
 from-today 1: ámorgun, morgun
 from-today 2: hinn daginn
@@ -98,8 +99,6 @@ this: þessi, þessa, þessum, þennan, þetta, þessu, núna á
 next: næsti, næsta, næstu, næstkomandi, komandi
 last: síðasti, síðasta, síðustu, síðastliðinn, síðastliðna, seinasta
 place-ending: u>a, um>ir, i>ur, i>, s>, s>ur, ar>, ls>ll
-which-weekday: vikudagur, hvaða vikudagur er, hvaða dagur er, hvaða vikudagur var, hvaða dag er
-which-weekday-today: dagsetningin í dag, hvaða dagur er í dag, hvaða vikudagur er í dag, hver er dagsetningin í dag
 zone-difference: tímamismunur á milli, tímamismunur, tímamunur á milli, tímamunur
 place Reykjavik: Íslandi, Ísland, Íslands, íslenskum, íslenskur, Rvk
 place New York: New York, Nýju Jórvík, Nýja Jórvík

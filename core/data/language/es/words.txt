@@ -1,5 +1,5 @@
 # The Spanish words. The header of ../common/words.txt explains the lines.
-silent: cuánto es, cuánto son, cuánto, cuánta, cuántos, cuántas, convertir, pasar, el, los, las, equivale, equivalen, con un, con el, con una, con, son, es, calcula, calcular, por favor, cuánto vale, convierte, qué es, cuál es, cuál es el, cuál es la, cuanto es, tipo de cambio, tasa de cambio, cotización, cambio, tipo de cambio hoy, cotización del, tipo de cambio del, precio del
+silent: cuánto es, cuánto son, cuánto, cuánta, cuántos, cuántas, convertir, pasar, el, los, las, equivale, equivalen, con un, con el, con una, con, son, es, calcula, calcular, por favor, cuánto vale, convierte, qué es, cuál es, cuál es el, cuál es la, cuanto es, tipo de cambio, tasa de cambio, cotización, cambio, tipo de cambio hoy, cotización del, tipo de cambio del, precio del, día de la semana, qué día de la semana es, qué día de la semana, qué día es, qué día cae, qué día fue, dia de la semana, que dia es, que dia cae
 # --- words of rules
 per: por, al, a la, por cada, el
 per-after: -
@@ -60,6 +60,7 @@ decimal-mark: coma, punto
 ordinal: º, o, ro
 era: -
 now: ahora, hora, hora actual, qué hora es, la hora, qué hora, que hora es, que hora
+today: fecha, la fecha, fecha actual, día, fecha de hoy, qué día es hoy, qué fecha es hoy, qué fecha es, la fecha de hoy, a qué día estamos, qué día es, que dia es hoy
 noon: mediodía, el mediodía, al mediodía
 midnight: medianoche, la medianoche
 before-noon: de la mañana, de la madrugada
@@ -75,8 +76,6 @@ this: este, esta
 next: próximo, próxima, el próximo
 last: pasado, último, el pasado
 place-ending: -
-which-weekday: día de la semana, qué día de la semana es, qué día de la semana, qué día es, qué día cae, qué día fue, dia de la semana, que dia es, que dia cae
-which-weekday-today: fecha de hoy, qué día es hoy, qué fecha es hoy, qué fecha es, la fecha de hoy, a qué día estamos, qué día es, que dia es hoy
 zone-difference: diferencia horaria entre, diferencia horaria, diferencia de horario entre, diferencia de hora entre
 place New York: New York
 # --- arithmetic

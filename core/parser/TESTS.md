@@ -373,9 +373,9 @@ The grammar suites in `parser/tests` and `rules/tests` exercise the parser with 
 
 ### Rules for calendar questions
 
-- WhichDayRuleTest → rules/tests/cases/whichday.txt covers the question on either side of a date, the day here and in another zone, adjacent words asking for the time, joining a day and a zone in either order and rejection of quantities.
+- WhichDayRuleTest → rules/tests/cases/today.txt covers the word for the date alone and with a place in either order, adjacent words asking for the time, and a question for the day on either side of a date, which is left out.
 - ZoneDifferenceRuleTest → rules/tests/cases/zonedifference.txt covers reversed, joined and adjacent places and a missing second place.
-- WrittenAnswersTest → engine/tests/dates.rs checks weekday names, the printed target, localized round trips, local time today and a separate answer for each city of the same name.
+- WrittenAnswersTest → engine/tests/dates.rs checks weekday names, localized round trips, every word for today in every language, local time today and a separate answer for each city of the same name.
 
 ### Questions about periods, prices and proportions
 

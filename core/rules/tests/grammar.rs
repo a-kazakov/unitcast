@@ -217,7 +217,7 @@ fn units_and_signs() {
 #[test]
 fn rule_registration() {
     let rules = unitcast_rules::rules();
-    assert_eq!(rules.len(), 28);
+    assert_eq!(rules.len(), 27);
     assert_eq!(
         rules
             .iter()
@@ -613,8 +613,8 @@ fn round_trip() {
 }
 
 #[test]
-fn weekday_questions() {
-    check(include_str!("cases/whichday.txt"));
+fn today() {
+    check(include_str!("cases/today.txt"));
 }
 
 #[test]

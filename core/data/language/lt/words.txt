@@ -1,5 +1,5 @@
 # The Lithuanian words. The header of ../common/words.txt explains the lines.
-silent: d., dieną, kiek yra, kiek tai, kiek bus, kiek kainuoja, kiek sudaro, kiek, nuolaidą, greičiu, paversk, paversti, pakeisti, konvertuok, konvertuoti, perskaičiuok, perskaičiuoti, apskaičiuok, apskaičiuoti, suskaičiuok, prašau, tai, yra, kursas, valiutos kursas, valiutų kursas, keitimo kursas
+silent: d., dieną, kiek yra, kiek tai, kiek bus, kiek kainuoja, kiek sudaro, kiek, nuolaidą, greičiu, paversk, paversti, pakeisti, konvertuok, konvertuoti, perskaičiuok, perskaičiuoti, apskaičiuok, apskaičiuoti, suskaičiuok, prašau, tai, yra, kursas, valiutos kursas, valiutų kursas, keitimo kursas, savaitės diena, kokia savaitės diena, kokia savaitės diena yra, kokia diena, kokia diena yra
 # --- words of rules
 per: per, už, kas, vienam, vienai
 per-after: -
@@ -60,6 +60,7 @@ decimal-mark: kablelis, sveikų, sveiki, sveikas
 ordinal: d., d, -oji, -ąją, -ąja, -osios, -os, -tą, -a, -ą, dieną, diena, dienos
 era: m., metų, metai, metais
 now: dabar, laikas, kiek valandų, kiek dabar valandų, kiek valandų dabar, kuri valanda, kuri dabar valanda, kelinta valanda, kelinta dabar valanda, tikslus laikas, dabartinis laikas, vietos laikas, koks laikas, koks dabar laikas
+today: data, dabartinė data, diena, šiandienos data, kokia šiandien diena, kelinta šiandien diena, kokia šiandien data, kokia šiandien savaitės diena
 from-today 0: šiandien, šiandiena, šiandieną
 from-today 1: rytoj, rytdiena
 noon: vidurdienis, vidurdienį, vidudienis, vidudienį
@@ -109,8 +110,6 @@ this: šis, šį, ši, šią, šio, šios
 next: kitas, kitą, kita, kito, kitos, ateinantis, ateinantį, ateinančią, sekantis, sekantį, sekančią, artimiausias, artimiausią
 last: praėjęs, praėjusį, praėjusi, praėjusią, praėjusio, praeitas, praeitą, praeita, pereitą, paskutinis, paskutinį
 place-ending: iuje>ius, uje>us, juje>jas, e>as, oje>a, ėje>ė, uose>ai, iuose>iai, yje>is, ose>os, o>as, aus>us, os>a, ės>ė, io>is, ų>ai, ių>iai, ą>as, ą>a, ę>ė, į>is, ų>us, us>ai, us>as
-which-weekday: savaitės diena, kokia savaitės diena, kokia savaitės diena yra, kokia diena, kokia diena yra
-which-weekday-today: šiandienos data, kokia šiandien diena, kelinta šiandien diena, kokia šiandien data, kokia šiandien savaitės diena
 zone-difference: laiko skirtumas tarp, laiko skirtumas
 place Vilnius: Vilnius, Lietuva
 place Kaunas: Kaunas

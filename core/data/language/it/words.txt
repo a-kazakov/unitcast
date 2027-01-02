@@ -1,5 +1,5 @@
 # The Italian words. The header of ../common/words.txt explains the lines.
-silent: quanto fa, quanto fanno, quanto è, quanto e, quanti sono, quante sono, quanto costa, quanto vale, quanto valgono, quanto, quanta, quanti, quante, a quanto, a quanti, a quante, converti, convertire, conversione, trasforma, calcola, per favore, il, lo, la, i, gli, le, sono, è, fanno, fa, tasso di cambio, cambio, quotazione, tasso di cambio oggi, cambio oggi, cambio del, quotazione del
+silent: quanto fa, quanto fanno, quanto è, quanto e, quanti sono, quante sono, quanto costa, quanto vale, quanto valgono, quanto, quanta, quanti, quante, a quanto, a quanti, a quante, converti, convertire, conversione, trasforma, calcola, per favore, il, lo, la, i, gli, le, sono, è, fanno, fa, tasso di cambio, cambio, quotazione, tasso di cambio oggi, cambio oggi, cambio del, quotazione del, giorno della settimana, che giorno della settimana è, che giorno della settimana, che giorno è, che giorno è il, che giorno era il, che giorno cade il, che giorno cade
 # --- words of rules
 per: per, all', al, alla, allo, il, lo, la, l', per ogni
 per-after: -
@@ -60,6 +60,7 @@ decimal-mark: virgola
 ordinal: º, °, o
 era: -
 now: adesso, ora, ora attuale, che ore sono, che ora è, che ora e, l'ora, ore, orario
+today: data, la data, data attuale, giorno, data di oggi, la data di oggi, che giorno è oggi, che giorno è, quanti ne abbiamo oggi, che data è oggi, data odierna
 from-today -2: altro ieri, altroieri, l'altroieri, avant'ieri, avantieri
 noon: mezzogiorno, a mezzogiorno
 midnight: mezzanotte, a mezzanotte
@@ -76,8 +77,6 @@ this: questo, questa
 next: prossimo, prossima, il prossimo, la prossima
 last: scorso, scorsa, passato, passata, ultimo, ultima, lo scorso, la scorsa, l'ultimo, l'ultima
 place-ending: -
-which-weekday: giorno della settimana, che giorno della settimana è, che giorno della settimana, che giorno è, che giorno è il, che giorno era il, che giorno cade il, che giorno cade
-which-weekday-today: data di oggi, la data di oggi, che giorno è oggi, che giorno è, quanti ne abbiamo oggi, che data è oggi, data odierna
 zone-difference: differenza di fuso orario tra, differenza di fuso orario, fuso orario tra, differenza oraria tra, differenza oraria
 place Rome: italiana
 place Cairo: Cairo

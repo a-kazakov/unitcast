@@ -761,7 +761,7 @@ fn answer_kinds() {
         ("10 in binary", Kind::Digits, "1010"),
         ("now in unix", Kind::Unix, "1798608960"),
         ("now", Kind::LocalTime, "December 29, 2026, 9:36 pm Pacific"),
-        ("tomorrow", Kind::FromNow, "in 1 day"),
+        ("tomorrow", Kind::LocalTime, "Wednesday, December 30, 2026"),
     ] {
         let a = e.main(q);
         assert_eq!((a.kind, a.text.as_str()), (kind, want), "{q}");
@@ -772,31 +772,59 @@ fn answer_kinds() {
 #[test]
 fn date_and_distance() {
     let mut e = Reader::new();
-    let times = [
-        "in 7 days",
-        "January 5, 2027",
-        "January 5, 2027, 8:00 am UTC",
-        "1799136000",
-    ];
-    assert_eq!(e.texts("jan 5"), times);
-    assert_eq!(e.texts("In 7 days"), times[1..]);
+    // A date is not a moment: it has no time in another zone and no Unix time.
+    let date = "Tuesday, January 5, 2027";
+    assert_eq!(e.texts("jan 5"), [date, "in 7 days"]);
+    assert_eq!(e.texts("In 7 days"), [date]);
+    assert_eq!(e.texts("dec 29 + 7 days"), [date, "in 7 days"]);
+    assert_eq!(e.texts("(date in Tokyo) + 6 days"), [date, "in 7 days"]);
+    assert_eq!(e.texts("dec 29 + 7 h").len(), 4);
     assert_eq!(
         e.texts("dec 25, 2026")[..2],
-        ["4 days ago", "December 25, 2026"]
+        ["Friday, December 25, 2026", "4 days ago"]
     );
-    assert_eq!(e.texts("dec 29")[..2], ["today", "December 29, 2026"]);
+    assert_eq!(
+        e.texts("dec 29")[..2],
+        ["Tuesday, December 29, 2026", "today"]
+    );
     e.check_main(&[
-        ("january 1, 2028", "in 368 days"),
-        ("today", "December 29, 2026"),
-        ("4 days ago", "December 25, 2026"),
+        ("january 1, 2028", "Saturday, January 1, 2028"),
+        ("today", "Tuesday, December 29, 2026"),
+        ("4 days ago", "Friday, December 25, 2026"),
         ("2 hours ago", "December 29, 2026, 7:36 pm Pacific"),
-        ("dec 29 + 7 days", "January 5, 2027"),
+        ("dec 29 + 7 days", "Tuesday, January 5, 2027"),
         ("jan 5 at 9 am", "January 5, 2027, 9:00 am Pacific"),
     ]);
-    assert_eq!(e.texts("jan 5 in unix"), ["1799136000"]);
+    // A question for the moment says which one it takes, and so its line has the same answer.
+    for (query, line, stamp) in [
+        (
+            "jan 5 in unix",
+            "January 5, 2027, 12:00 am Pacific → unix",
+            "1799136000",
+        ),
+        (
+            "jan 5 + 3 days in unix",
+            "January 5, 2027, 12:00 am Pacific + 3 days → unix",
+            "1799395200",
+        ),
+        (
+            "date in UTC to unix",
+            "December 30, 2026, 12:00 am UTC → unix",
+            "1798588800",
+        ),
+        (
+            "date in Tokyo to UTC to unix",
+            "December 30, 2026, 12:00 am UTC → unix",
+            "1798588800",
+        ),
+    ] {
+        assert_eq!(e.line(query), line);
+        assert_eq!(e.texts(query), [stamp], "{query}");
+        assert_eq!(e.texts(line), [stamp], "{line}");
+    }
     for q in ["jan 5", "next friday", "march 3, 1985", "january 1, 2030"] {
         let rows = e.texts(q);
-        assert_eq!(rows[1], e.main(&rows[0]).text, "{q}");
+        assert_eq!(rows[0], e.main(&rows[1]).text, "{q}");
     }
     e.r.count = 1;
     assert_eq!(e.texts("today").len(), 1);

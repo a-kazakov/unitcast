@@ -28,9 +28,9 @@ time and dates | Moscow time | December 29, 2026, 9:36 pm Pacific → Moscow | D
 time and dates | what time is it in Moscow | December 29, 2026, 9:36 pm Pacific → Moscow | December 30, 2026, 8:36 am Moscow
 time and dates | EST time now | December 29, 2026, 9:36 pm Pacific → Eastern | December 30, 2026, 12:36 am Eastern
 time and dates | time in UTC | December 29, 2026, 9:36 pm Pacific → UTC | December 30, 2026, 5:36 am UTC
-time and dates | 90 days from today | December 29, 2026 + 90 days | March 29, 2027
-time and dates | what day of the week is July 4 2027 | July 4, 2027 → day of the week | Sunday, July 4, 2027
-time and dates | today's date | December 29, 2026 → day of the week | Tuesday, December 29, 2026
+time and dates | 90 days from today | December 29, 2026 + 90 days | Monday, March 29, 2027
+time and dates | what day of the week is July 4 2027 | July 4, 2027 | Sunday, July 4, 2027
+time and dates | today's date | December 29, 2026 | Tuesday, December 29, 2026
 time and dates | sunrise Seattle
 
 percent | 15% of 80 | 15% × 80 | 12

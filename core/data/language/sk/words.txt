@@ -1,5 +1,5 @@
 # The Slovak words. The header of ../common/words.txt explains the lines.
-silent: vo, koľko je, koľko to je, koľko sú, koľko je to, koľko činí, koľko stojí, koľko bude, koľko, preveď, previesť, prevod, prepočítať, prepočítaj, prepočet, premeň, premeniť, spočítaj, vypočítaj, vypočítať, prosím, prosím ťa, to, kolko, je, sú, činí, kurz, výmenný kurz, menový kurz, aktuálny kurz, kurz dnes
+silent: vo, koľko je, koľko to je, koľko sú, koľko je to, koľko činí, koľko stojí, koľko bude, koľko, preveď, previesť, prevod, prepočítať, prepočítaj, prepočet, premeň, premeniť, spočítaj, vypočítaj, vypočítať, prosím, prosím ťa, to, kolko, je, sú, činí, kurz, výmenný kurz, menový kurz, aktuálny kurz, kurz dnes, deň v týždni, aký deň v týždni je, aký deň v týždni, aký deň je, ktorý deň je, aký deň bol, aký deň bude, aký deň
 # --- words of rules
 per: za, na, v, per, za každý, za každú
 per-after: -
@@ -60,6 +60,7 @@ decimal-mark: celá, celých, celé, čiarka
 ordinal: .
 era: r., r, roku, rok
 now: teraz, koľko je hodín, koľko je teraz hodín, koľko je hodín teraz, koľko hodín je, aktuálny čas, presný čas, miestny čas, aký je čas, čas, hodiny
+today: dátum, aktuálny dátum, deň, dnešný dátum, dátum dnes, aký je dnes deň, koľkého je dnes, aký je dnes dátum, čo je dnes za deň
 from-today 0: dnes, dneška, dnešku
 from-today 1: zajtra, zajtrajška
 noon: poludnie, na poludnie, napoludnie
@@ -108,8 +109,6 @@ this: tento, táto, toto, túto, tohto
 next: budúci, budúca, budúcu, budúce, ďalší, ďalšiu, ďalšie, najbližší, najbližšiu, nasledujúci, nasledujúcu
 last: minulý, minulá, minulé, minulú, minulého
 place-ending: ze>ha, ciach>ce, ach>y, iach>e, ách>y, och>e, och>y, e>a, e>o, e>, y>a, a>, a>o, u>o, u>, i>, i>ť, i>a, ni>eň, ne>eň, i>ň, ci>ec, ca>ec, ej>á, ej>a, om>ý, ého>ý, om>o, om>e
-which-weekday: deň v týždni, aký deň v týždni je, aký deň v týždni, aký deň je, ktorý deň je, aký deň bol, aký deň bude, aký deň
-which-weekday-today: dnešný dátum, dátum dnes, aký je dnes deň, koľkého je dnes, aký je dnes dátum, čo je dnes za deň
 zone-difference: časový rozdiel medzi, časový rozdiel
 place Washington D.C.: Washington
 place Bratislava: Bratislava, Blava, Slovensko, bratislavského, slovenského, stredoeurópskeho, SEČ, Slovensku

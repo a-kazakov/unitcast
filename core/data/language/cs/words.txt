@@ -1,5 +1,5 @@
 # The Czech words. The header of ../common/words.txt explains the lines.
-silent: kolik je, kolik to je, kolik jsou, kolik je to, kolik činí, kolik stojí, kolik, převeď, převést, převod, přepočítat, přepočti, přepočet, přepočítej, spočítej, vypočítej, vypočítat, prosím, to, je, jsou, činí, kurz, směnný kurz, kurs, aktuální kurz, kurz dnes
+silent: kolik je, kolik to je, kolik jsou, kolik je to, kolik činí, kolik stojí, kolik, převeď, převést, převod, přepočítat, přepočti, přepočet, přepočítej, spočítej, vypočítej, vypočítat, prosím, to, je, jsou, činí, kurz, směnný kurz, kurs, aktuální kurz, kurz dnes, den v týdnu, jaký den v týdnu je, jaký den v týdnu, jaký den je, který den je, jaký den byl, jaký den bude, jaký den
 # --- words of rules
 per: za, na, v, ve, per, za každý, za každou, má, je
 per-after: -
@@ -60,6 +60,7 @@ decimal-mark: celá, čárka
 ordinal: .
 era: r., r, roku, rok
 now: teď, nyní, kolik je hodin, kolik je teď hodin, kolik je nyní hodin, kolik je hodin teď, kolik hodin je, aktuální čas, přesný čas, místní čas, čas, hodiny
+today: datum, aktuální datum, den, dnešní datum, datum dnes, jaký je dnes den, kolikátého je dnes, co je dnes za den, jaké je dnes datum
 noon: poledne, v poledne
 midnight: půlnoc, o půlnoci, půlnoci
 before-noon: ráno, dopoledne, nad ránem, hodin ráno, hodiny ráno, hodin dopoledne
@@ -87,8 +88,6 @@ this: tento, tato, toto, tuto, tenhle, tahle, tuhle, tohle
 next: příští, další, následující
 last: minulý, minulá, minulé, minulou, minulého
 place-ending: ze>ha, ze>ga, ze>cha, ce>ka, ře>ra, ě>o, ě>a, ě>, e>a, e>o, e>, y>a, a>, a>o, u>o, u>, i>, ni>eň, i>ň, i>ť, zni>zeň, ci>ec, ích>e, ách>y, ech>y, ých>é, ých>y, ém>ý, ém>é, ém>o, é>á, ou>a
-which-weekday: den v týdnu, jaký den v týdnu je, jaký den v týdnu, jaký den je, který den je, jaký den byl, jaký den bude, jaký den
-which-weekday-today: dnešní datum, datum dnes, jaký je dnes den, kolikátého je dnes, co je dnes za den, jaké je dnes datum
 zone-difference: časový rozdíl mezi, časový rozdíl, rozdíl času mezi
 place Prague: Praha, pražského, českého, středoevropského, SEČ, Česku
 place Brno: Brno, Brně

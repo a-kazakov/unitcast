@@ -73,8 +73,8 @@ T	iso-separator
 Z	iso-utc
 ero	source-after
 alo	target-after
-which-weekday	which-weekday
-which-weekday-today	which-weekday-today
+which-weekday	silent
+date	today
 zone-difference	zone-difference
 kun rabato	off-after
 kun rabato over	off
