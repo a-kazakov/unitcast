@@ -142,15 +142,15 @@ the APK have no names of functions, so every release has both as files. Take tho
 report:
 
 ```bash
-gh release download v0.1.56 --pattern '*mapping*' --pattern '*symbols*' && gunzip unitcast-v0.1.56-mapping.txt.gz
-"$ANDROID_HOME/cmdline-tools/latest/bin/retrace" unitcast-v0.1.56-mapping.txt report.txt
+gh release download v0.1.60 --pattern '*mapping*' --pattern '*symbols*' && gunzip unitcast-v0.1.60-mapping.txt.gz
+"$ANDROID_HOME/cmdline-tools/latest/bin/retrace" unitcast-v0.1.60-mapping.txt report.txt
 
 # A native crash: the folder is the one for the first ABI in the line "Device"
-mkdir symbols && tar -xzf unitcast-v0.1.56-native-symbols.tar.gz -C symbols
+mkdir symbols && tar -xzf unitcast-v0.1.60-native-symbols.tar.gz -C symbols
 "$ANDROID_HOME/ndk/29.0.14206865/ndk-stack" -sym symbols/aarch64-linux-android -dump report.txt
 ```
 
-Releases before 0.1.56 have no such files.
+Releases before 0.1.60 have no such files.
 
 ## 6. Required reading before the first line of code
 Read fully, then follow: https://developer.android.com/topic/architecture/recommendations , https://developer.android.com/topic/modularization , https://developer.android.com/develop/ui/compose/system/insets-ui , https://developer.android.com/develop/ui/compose/designsystems/material3 , https://developer.android.com/quality , the current AGP, Kotlin and Compose release notes, and every skill in `.claude/skills`.
