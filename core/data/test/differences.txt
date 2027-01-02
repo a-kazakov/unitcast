@@ -1,0 +1,136 @@
+# The allowed differences between things of one kind.
+#
+# Tests ask the same of every dimension and every language. The shape of the majority is the rule. For these checks the
+# rule is known:
+#   versions: a name offers all the units that share it;
+#   targets: a unit that fits is converted into, and any other is an error, or a quotient if the word also divides;
+#   marks: a mark is common;
+#   sources: a class, a kind of answer or a language is like the others.
+# Each other shape needs a line here. A line that no longer matches fails, as does a difference without a line: the test
+# prints the line to add. First look for a way to treat the thing like all others.
+#
+# check | pattern | shape | things | languages | reason
+#
+# The four fields in the middle hold names with `; ` between them, and the line is for all combinations. `*` is
+# everything, `* -a -b` everything else.
+#
+# reason: one of
+#   a property of the thing, such as a scale with its own zero, that makes the rule impossible for it;
+#   `to remove ID: why` = a defect, which a later change repairs;
+#   `to decide ID: why` = nobody has decided yet which shape is right.
+#   The ids group the lines with one cause. `FINDINGS` in engine/tests/allowed_differences.rs counts their names, and the
+#   numbers only get smaller.
+#
+# The shape of a line: `A` and `B` are the units of the query, `U` is any other unit and `n` a number.
+#
+# A job of ci asks a sample of the languages, and another one asks all of them. Only the second one knows that no
+# language needs a line any more: UNITCAST_FULL_SWEEPS=1 cargo test -p unitcast --test all guard
+# --- line: the parsed line of one pattern for one unit of each dimension
+line | 1 / (7 {a}); 2 * 7 {a}; 7 {a} * 2; 7 {a} * 1.5; 7 {a} / 3; 7 {a} / (30 h); 10 {by} 5 {a}; 20% {off} 7 {a}; 7 {a} {for} 5 {person} | error | celsius | * -is | its scale has a zero of its own, so an amount has no multiples
+line | 1 / (7 {a}); 2 * 7 {a}; 7 {a} * 2; 7 {a} * 1.5; 7 {a} / 3; 7 {a} / (30 h); 10 {by} 5 {a}; 20% {off} 7 {a}; 7 {a} {for} 5 {person}; 7 {a} {per} 3 h; 5 {person} {for} 7 {a}; 12 kg {each} 3 {a} | n × n A/A; n U/A × n; n U/A ÷ n; n A/A ÷ n U; n ÷ n U/A; n U ÷ n A/A; n A/A × n A/A; n U/A − n% × n U/A; n U/A ÷ n U | celsius | is | its name has the word for a rate, and its scale has no multiples
+line | 7 {a} {per} 3 h | error | celsius | * -is | its scale has a zero of its own, so an amount has no multiples
+line | 5 {person} {for} 7 {a} | error | celsius | * -is -sw | its scale has a zero of its own, so nothing can be divided by an amount
+line | 12 kg {each} 3 {a} | error | celsius | * -de -es -is | its scale has a zero of its own, so nothing can be divided by an amount
+line | 7 {a} + 7 {a}; 20% {off} 7 {a}; 7 {a} {and-half} | error | decibel | * | its scale is a logarithm, so the amounts of two things have no plain sum
+line | 7 {symbol} | n U | farad | en; af; am; as; az; bg; bn; bs; ca; cs; da; de; el; es; et; fi; fil; fr; gl; gu; he; hi; hr; hu; id; is; it; ja; km; kn; ko; lo; lt; lv; mk; ml; ms; my; nb; ne; nl; or; pa; pl; pt; rm; ro; sk; sl; sq; sr; sv; sw; ta; te; tr; ur; uz; vi; zh; zu | its letter is the usual one for a scale of temperature
+line | 7 {symbol} | n U | coulomb | en; af; am; as; az; bg; bn; bs; ca; cs; da; de; el; es; et; fi; fil; fr; gl; gu; he; hi; hr; hu; id; is; it; ja; km; kn; ko; lo; lt; lv; mk; ml; ms; my; nb; ne; nl; or; pa; pl; pt; rm; ro; sk; sl; sq; sr; sv; sw; ta; te; th; tr; ur; uz; vi; zh; zu | its letter is the usual one for a scale of temperature
+line | 7 {symbol} | error; n U | roentgen | * -be -ka -kk -ky -mn -uk | to remove LANG-22: a printed symbol is not read
+line | 7 {symbol} | n U | standard-gravity | be; hy; ru; uk | its letter is also the usual one for a gram in the language
+line | 7 {symbol} | n U | gray | ka | its letter is also the usual one for a gram in the language
+line | 5M {a} | n A → A; error; n B → A; n U → A; n U | * | ar; as; be; bg; bn; fa; gu; hi; ka; kk; kn; ko; ky; mk; ml; mn; mr; ms; my; ne; or; pa; ru; si; ta; te; uk; ur; vi | to remove LANG-8: the letter for a million is missing
+line | 5M {a} | n A → A; n U → A | meter; diopter | en; af; am; az; bs; ca; cs; da; de; el; es; et; eu; fi; fil; fr; gl; he; hr; hu; hy; id; is; it; ja; km; lo; lt; lv; nb; nl; pl; pt; rm; ro; sk; sl; sq; sr; sv; sw; th; tr; uz; zh; zu | to decide PARSE-4: a letter for a number is read as a unit next to some units
+line | 5M {a} | n B → A | second | en; lv | to decide PARSE-4: a letter for a number is read as a unit next to some units
+line | 5M {a} | n U | piece | uz | to decide PARSE-4: a letter for a number is read as a unit next to some units
+line | 5k {a} | n × U → A | second | et | to decide PARSE-4: a letter for a number is read as a unit next to some units
+line | 5k {a} | n U → A | celsius | * | to decide PARSE-4: a letter for a number is read as a unit next to some units
+line | 10 {by} 5 {a} | n A × n A | knot; meter; radian | * | to remove PARSE-7: a square without a name is no area
+line | 12 kg {each} 3 {a} | error | USD; US-cent; ampere; item; knot; person; piece; sverdrup; token; user; watt | en; af; am; be; bg; bn; cs; el; eu; fi; fr; gu; hi; it; ja; lt; lv; mk; mr; my; ne; pl; pt; ro; ru; sk; sl; te; uk; zh | to remove PARSE-5: the word for "every" refuses some quantities
+line | 12 kg {each} 3 {a} | n U × n A/U | ampere; item; knot; person; piece; sverdrup; token; user; watt | de | to remove PARSE-5: the word for "every" refuses some quantities
+line | 12 kg {each} 3 {a} | n U ÷ n U ÷ n U; error | kilowatt-hour-per-100-km; liter-per-100-km | en; af; am; be; bg; bn; cs; de; el; eu; fi; fr; gu; hi; it; ja; lt; lv; mk; mr; my; ne; pl; pt; ro; ru; sk; sl; te; uk; zh | to remove ENGINE-18: "per 100 km" is a part of two units
+line | 12 kg {each} 3 {a} | n U × n A/U | celsius | de; es | to remove PARSE-6: money decides whether a word is "at" or "per"
+line | 12 kg {each} 3 {a} | n U × n A/U | USD; US-cent | de; es | to remove PARSE-6: money decides whether a word is "at" or "per"
+line | 5 kg {at} 10 {a} | n U × n U/U ÷ n U; error | kilowatt-hour-per-100-km; liter-per-100-km | en; af; ar; as; az; be; bn; ca; da; de; es; et; fi; fr; gu; he; hi; hu; hy; id; is; it; kn; lo; lt; lv; ml; mr; ms; nb; ne; nl; or; pa; pl; pt; rm; si; sk; sl; sv; sw; th; tr; uk; ur; uz; vi; zh; zu | to remove ENGINE-18: "per 100 km" is a part of two units
+line | 5 kg {at} 10 {a} | n U × n A/U | USD; US-cent; celsius | am; bg; bs; cs; el; fa; fil; gl; hr; km; mk; my; ro; ru; sq; sr | to remove PARSE-6: money decides whether a word is "at" or "per"
+line | 5 {person} {for} 7 {a} | n U × n A/U | celsius | sw | to remove PARSE-1: money after people turns the division round
+line | 5 {person} {for} 7 {a} | n A ÷ n U; n U × n A/U | USD; US-cent | * | to remove PARSE-1: money after people turns the division round
+line | 7 {a} {per} 3 h | n A × n U | ampere; knot; sverdrup; watt | am; be; bs; ca; cs; es; fi; gl; hr; is; it; lt; lv; mk; pl; pt; rm; ro; ru; sk; sl; sq; sr; sw; uk | to remove PARSE-8: the rate inside a unit is not seen
+line | 20% {off} 7 {a} | (n U − n% × n U) ÷ n U | kilowatt-hour-per-100-km; liter-per-100-km | vi | to remove ENGINE-18: "per 100 km" is a part of two units
+line | 20% {off} 7 {a} | error | acre; US-cent; knot; standard-gravity; newton-meter; diopter; user | vi | to remove GUARD-2: a percentage in front of a unit with two words is an error
+line | -7 {a}; 5 kg {at} 10 {a} | error | second | lv | to remove GUARD-1: a form of a unit of time is an error after a sign or a word
+line | 7 {a} {per} 3 h | error | liter | as; bn | to remove LANG-3: prices for one unit are rows of their own
+line | 7 {a} {per} 3 h | error | meter; person | bn | to remove LANG-3: prices for one unit are rows of their own
+line | 7 {a} {per} 3 h | error | second | or | to remove LANG-3: prices for one unit are rows of their own
+line | {b} {in} 7 {a} | n B ÷ n A | gram | bs; hr; pl; sr | to remove PARSE-15: a target before the amount is checked in another way
+line | {b} {in} 7 {a} | n B ÷ n A | newton; newton-meter | bs; hr; sr | to remove PARSE-15: a target before the amount is checked in another way
+# --- buttons: the units above the keyboard
+buttons | 7 {a} * 2; 7 {a} * 1.5; 7 {a} / 3 | none; some | * | * | to remove ENGINE-2: a formula that ends in a plain number has no buttons
+buttons | 7 {symbol} | some | acre | am; bn; el; gu; hi; kk; ky; mn; mr; ms; nb; or; pa; si; ta; th; ur; uz | to remove ENGINE-1: an answer has no button
+buttons | 7 {a}; -7 {a}; 2 * 7 {a}; 5k {a}; 5M {a} | some | acre | am; bn; el; gu; hi; hu; kk; ky; mn; mr; ms; nb; or; pa; si; ta; th; tr; ur; uz | to remove ENGINE-1: an answer has no button
+buttons | 7 {a} / (30 h) | some | knot | gl; pt | to remove ENGINE-1: an answer has no button
+buttons | 7 {symbol} | none | liter-per-100-km | ar | to remove ENGINE-1: an answer has no button
+buttons | 7 {symbol} | none | byte | te | to remove ENGINE-1: an answer has no button
+buttons | 5M {a} | none | piece | uz | to decide PARSE-4: a letter for a number is read as a unit next to some units
+buttons | 1 / (7 {a}) | none | celsius | is | its name has the word for a rate, and its scale has no multiples
+# --- digits: how the first answer is rounded
+digits | 7 {a} * 1.5 | 10.50 | USD | * | to remove ENGINE-4: money is rounded in its own way
+digits | 7 {a} / 3 | 2.333333333 | radian | * | to remove ENGINE-5: radians have ten digits
+# --- targets: a target that measures something else
+targets | * | the unit | acre → liter-per-100-km; liter-per-100-km → acre; kilowatt-hour-per-100-km → newton; newton → kilowatt-hour-per-100-km | * | to remove ENGINE-33: different quantities convert into each other
+targets | 7 {a} {is in or per} {b} | no target | unrelated units; second → radian; liter → liter-per-100-km | af; bg; bs; cs; hr; nb; pl; sk; sl; sr; sv | to remove GUARD-4: a phrase for a target falls apart if its last word can divide
+targets | 7 {a} {is in or per} {b} | no target | newton-meter → kilowatt-hour-per-100-km | af; cs; hr; nb; pl; sk | to remove GUARD-4: a phrase for a target falls apart if its last word can divide
+targets | 7 {a} {in or per} {b} | the quotient | kilowatt-hour-per-100-km → newton-meter; liter-per-100-km → liter | * | to remove ENGINE-18: "per 100 km" is a part of two units
+targets | 7 {a} → {b} | error | kilowatt-hour-per-100-km → newton-meter | en; am; ar; as; az; be; bg; bn; bs; ca; da; es; et; eu; fil; fr; gl; gu; he; hi; hy; id; it; ja; ka; kk; km; kn; ky; lo; lt; mk; ml; mn; mr; ms; my; ne; or; pa; pt; rm; ro; ru; si; sl; sq; sr; sv; sw; ta; te; th; tr; uk; ur; uz; vi | to remove ENGINE-18: "per 100 km" is a part of two units
+targets | 7 {a} {in} {b} | error | kilowatt-hour-per-100-km → newton-meter | en; am; ar; as; az; bn; bs; ca; da; es; et; eu; fa; fil; fr; gl; gu; he; hi; hy; id; ja; ka; kk; km; kn; ky; lo; lt; mk; ml; mn; mr; ms; my; ne; or; pa; pt; rm; ro; ru; si; sk; sl; sq; sr; sw; ta; te; th; tr; ur | to remove ENGINE-18: "per 100 km" is a part of two units
+targets | 7 {a} {is in or per} {b} | error | kilowatt-hour-per-100-km → newton-meter | bg; bs; cs; da; gl; mk; rm; sk; sl; sq; sr; uk | to remove ENGINE-18: "per 100 km" is a part of two units
+targets | 7 {a} {is in or per} {b} | error and no target | kilowatt-hour-per-100-km → newton-meter | nb; sv | to remove ENGINE-18: "per 100 km" is a part of two units
+targets | 7 {a} {is in or per} {b} | no target | kilowatt-hour-per-100-km → newton-meter | af | to remove ENGINE-18: "per 100 km" is a part of two units
+targets | 7 {a} → {b} | error | liter-per-100-km → liter | am; as; bn; da; eu; fr; he; hy; ja; km; lo; lt; si; ta; th; ur | to remove ENGINE-18: "per 100 km" is a part of two units
+targets | 7 {a} {in} {b} | error | liter-per-100-km → liter | am; as; bn; da; eu; fa; fr; he; hy; ja; km; lo; lt; si; sk; ta; th; ur | to remove ENGINE-18: "per 100 km" is a part of two units
+targets | 7 {a} {is in or per} {b} | error | liter-per-100-km → liter | bg; da; gl; mk; sq; uk | to remove ENGINE-18: "per 100 km" is a part of two units
+targets | 7 {a} {is in or per} {b} | error and no target | liter-per-100-km → liter | bs; cs; nb; sk; sl; sv | to remove ENGINE-18: "per 100 km" is a part of two units
+targets | 7 {a} {is in or per} {b} | no target | liter-per-100-km → liter | af; hr; pl; sr | to remove ENGINE-18: "per 100 km" is a part of two units
+targets | 7 {a} → {b} | another unit | newton-meter → kilowatt-hour-per-100-km | cs; hr; is; lv; pl; sk | to remove ENGINE-18: "per 100 km" is a part of two units
+targets | 7 {a} → {b} | the unit | liter → liter-per-100-km | be; bs; ca; cs; es; gl; hr; is; it; lv; pl; pt; ru; sk; sl; sq; sr; sw; uk | to remove ENGINE-18: "per 100 km" is a part of two units
+targets | 7 {a} → {b} | another unit | liter → liter-per-100-km | mk; rm; ro | to remove ENGINE-18: "per 100 km" is a part of two units
+targets | 7 {a} {is in or per} {b} | another unit | liter → liter-per-100-km | rm | to remove ENGINE-18: "per 100 km" is a part of two units
+# --- words: words that every language has
+words | {word} alone | error | noon | az; el; fa; km; lo; ms; zh | to remove LANG-9: the word for noon is an error alone
+words | 20% {on} 80 | +× | on | en; de; fa; km | to remove LANG-20: a percentage "on" an amount is added in some languages
+# --- versions: which versions of a unit the menu has
+versions | 7 {a} | without decade and decade-366 and decade-julian and decade-average | decade and decade-366 and decade-julian and decade-average | az | a number in front of this short form of the name is a date or a time
+versions | 7 {a}; 7 {a} * 2; 7 {a} / (30 h) | without petameter and picometer | petameter and picometer | zu | a number in front of this short form of the name is a date or a time
+# --- numbers: neighbouring numbers in the same query
+numbers | 10 km {in} {n}:30 | n A ÷ (n U + n U), kilometer/hour, kilometer, hour, minute | 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23 | * | to remove PARSE-3: a duration with a colon changes its unit at 24
+numbers | {n} {off} 80 | n − n × n | 0.1; 0.2; 0.3; 0.4; 0.5; 0.6; 0.7; 0.8; 0.9 | * | to remove PARSE-2: a number below one is a share
+numbers | 20 EUR / ({n} {day}) | n U ÷ n U, EUR, MKD | 21; 31; 61; 91 | mk | to decide GUARD-3: the word for one day is also the short form of a currency
+numbers | 20 EUR {per} {n} {day} | n U ÷ n U, EUR, MKD | 21; 61; 91 | mk | to decide GUARD-3: the word for one day is also the short form of a currency
+numbers | 20 EUR {per} {n} {day} | n U/U, USD/week, EUR/week | 7 | mn | seven days are the word for a week in the language
+numbers | 20 EUR / ({n} {day}); 20 EUR {per} {n} {day} | n U/U, EUR/day, EUR, day; n U/U, USD/month-28, EUR/month-28; n U/U, USD/month-29, EUR/month-29; n U/U, USD/month, EUR/month; n U/U, USD/month-31, EUR/month-31; n U/U, USD/year, EUR/year; n U/U, USD/year-366, EUR/year-366 | 28; 29; 30; 31; 365; 366 | * -mk | to remove ENGINE-3: some numbers of days are a month or a year
+numbers | 20 EUR / ({n} {day}) | n U/U, EUR/day, EUR, day | 28; 29; 30; 365; 366 | mk | to remove ENGINE-3: some numbers of days are a month or a year
+numbers | 20 EUR {per} {n} {day} | n U/U, USD/month-28, EUR/month-28; n U/U, USD/month-29, EUR/month-29; n U/U, USD/month, EUR/month; n U/U, USD/month-31, EUR/month-31; n U/U, USD/year, EUR/year; n U/U, USD/year-366, EUR/year-366 | 28; 29; 30; 31; 365; 366 | mk | to remove ENGINE-3: some numbers of days are a month or a year
+# --- marks: marks and keys of the data that few rows or languages have
+marks | units.txt | rare | share | - | to remove PARSE-1: one unit says that it shares a total
+marks | units.txt | rare | log | - | a logarithm is a scale of its own, and one unit in the data has it
+marks | units.txt | rare | angle; cycle | - | turns have no dimension, so the unit has to say what it measures
+marks | units.txt | rare | days; months; % | - | the calendar has no fixed length for a month and a year
+marks | units.txt | rare | factor+zero | - | the scale has a zero of its own
+marks | units.txt | rare | &; part | - | to remove ENGINE-9: two lists say which unit follows a unit
+marks | units.txt | rare | dimension;!rate | - | to remove ENGINE-18: "per 100 km" is a part of two units
+marks | units.txt | rare | big; bin | - | a bit has no fractions, and its multiples are also powers of 1,024
+marks | names | rare | @region | - | to remove ENGINE-10: a region changes two units and not their whole system
+marks | names | rare | ? | - | to remove LANG-25: the forms for a question are listed by hand for a few units
+marks | words | rare | ago-before; at-after; exponent-before; for-after; from-after; how-many-unit; in-unit; oclock-before; of-after; of-reversed; off-before; per-after; percent-before; percent-of; percent-off; share-after; source-after; target-after; until-after; zone-after; zone-before | - | the place of a word before or after another one is the grammar of the language
+marks | words | rare | after; and-half; article; before; between; choose; era; for; from; less-than; more-than; of; off; over; place-ending; share-of | - | other languages say it with another role, an ending or nothing at all
+marks | words | rare | decimals-after; half-past; moment; myriad; oclock; tenths-left | - | each language has its own way to count and to tell the time
+marks | words | rare | into; out-of | - | to remove LANG-26: one language has a key for another word of a role that exists
+marks | words | rare | letters | - | to remove LANG-8: the letter for a million is missing
+marks | words | rare | on | - | to remove LANG-20: a percentage "on" an amount is added in some languages
+# --- sources: the sources and resources of the app
+sources | implements | Configuration.Provider | UnitcastApplication | - | the library for background work asks the application for its workers in this way only
+sources | implements | MeasurePolicy | ScreenMeasurePolicy | - | the screen has a layout of its own, and every layout implements this interface
+sources | implements | TextAutoSize | LargestFit | - | the platform rounds the size that it has tried, which cuts off the end of a text
+sources | implements | DropdownMenuPopupPositionProvider | MenuPosition | - | to decide APP-19: menus cover the keyboard, which the default position does not know
+sources | holds | Clipboard and HapticFeedback | CopyState | - | one tap copies an answer, vibrates and marks it, so its state needs both
+sources | names a kind of answer | Answers.kt | Unix | - | to remove APP-6: one kind of answer has a note in its row
+sources | has | missing | store/title.txt; store/short_description.txt; store/full_description.txt | * -en -ar -zh | to remove APP-14: the store has texts in three languages
+sources | has a second script | Latn; Hant | values/strings.xml; raw/examples.txt | sr; zh | to decide APP-12: two languages have texts in two scripts and answers in one
