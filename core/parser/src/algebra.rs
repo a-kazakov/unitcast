@@ -393,7 +393,12 @@ impl Reader<'_> {
                     l.node.kind,
                     Expr::Quantity(..) | Expr::Binary(Operator::Add, ..)
                 )
-                && left_unit.is_some_and(|u| u.part.is_some()),
+                && left_unit.is_some_and(|u| u.part.is_some())
+                // The word for one can also say that a price is for each.
+                && !r.span().text(&self.query.text).is_some_and(|word| {
+                    self.parser
+                        .has_role(word, |p| matches!(p, Production::AmountEach))
+                }),
         }
     }
     pub fn attach(

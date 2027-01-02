@@ -41,6 +41,14 @@ cal: calorie, kilocalorie
 calorie: calorie, kilocalorie
 calories: calorie, kilocalorie
 cent: US-cent, EUR-cent, AUD-cent, CAD-cent, HKD-cent, SGD-cent, NZD-cent
+centavo: MXN-cent, BRL-cent, PHP-cent, COP-cent, ARS-cent, MZN-cent, GTQ-cent, BOB-cent, CUP-cent, DOP-cent, HNL-cent, NIO-cent, CVE-cent
+centavos: MXN-cent, BRL-cent, PHP-cent, COP-cent, ARS-cent, MZN-cent, GTQ-cent, BOB-cent, CUP-cent, DOP-cent, HNL-cent, NIO-cent, CVE-cent
+centesimo: PAB-cent, UYU-cent
+centesimos: PAB-cent, UYU-cent
+centime: CHF-cent, CDF-cent, DZD-cent, MAD-cent, HTG-cent
+centimes: CHF-cent, CDF-cent, DZD-cent, MAD-cent, HTG-cent
+centimo: PEN-cent, AOA-cent, VES-cent, CRC-cent, STN-cent
+centimos: PEN-cent, AOA-cent, VES-cent, CRC-cent, STN-cent
 cents: US-cent, EUR-cent, AUD-cent, CAD-cent, HKD-cent, SGD-cent, NZD-cent
 cfa franc: XOF, XAF
 cfa francs: XOF, XAF
@@ -55,6 +63,7 @@ dirham: AED, MAD
 dirhams: AED, MAD
 dollar: USD, AUD, CAD, HKD, SGD, NZD, TWD, LRD, JMD, NAD, TTD, FJD, GYD, SBD, SRD, XCD, BND, BZD, BSD, BBD, BMD, KYD
 dollars: USD, AUD, CAD, HKD, SGD, NZD, TWD, LRD, JMD, NAD, TTD, FJD, GYD, SBD, SRD, XCD, BND, BZD, BSD, BBD, BMD, KYD
+fils: AED-cent, BHD-cent, JOD-cent, KWD-cent
 franc: CHF, XOF, CDF, XAF, GNF, RWF, BIF, DJF, KMF, XPF
 francs: CHF, XOF, CDF, XAF, GNF, RWF, BIF, DJF, KMF, XPF
 g: gram, standard-gravity
@@ -98,6 +107,8 @@ pennies: penny, US-cent
 penny: penny, US-cent
 peso: MXN, CLP, PHP, COP, ARS, CUP, DOP, UYU
 pesos: MXN, CLP, PHP, COP, ARS, CUP, DOP, UYU
+piastre: EGP-cent, SDG-cent, SSP-cent
+piastres: EGP-cent, SDG-cent, SSP-cent
 pint: pint, imperial-pint
 pints: pint, imperial-pint
 pound: pound, pound-force, GBP, EGP, SDG, SYP, SSP, LBP, GIP, SHP, FKP
@@ -119,6 +130,7 @@ sec: second, arcsecond
 second: second, arcsecond
 seconds: second, arcsecond
 secs: second, arcsecond
+sen: IDR-cent, KHR-cent
 shilling: TZS, KES, UGX, SOS
 shillings: TZS, KES, UGX, SOS
 som: UZS, KGS

@@ -48,7 +48,7 @@ An attached power such as `in2` takes precedence over splitting off an operator 
 
 ## 4. Which units answer, and in which order
 
-`families.txt` gives each kind of thing three columns: metric, US, other. The place is the position in the column; a set such as `foot+inch` is a member like others. Candidates are all members, and every unit of the same kind that the user has used or the query calculates with. A quotient or product without a family (EUR/kg) has candidates: itself with one factor swapped for another unit of the family of that factor, and those that the user has used. The new factor has the score, compared with the one that it replaces; only the number is that of the whole.
+`families.txt` gives each kind of thing three columns: metric, US, other. The place is the position in the column; a set such as `foot+inch` is a member like others. A unit in several families belongs to the one where it comes first. Candidates are all members, and every unit of the same kind that the user has used or the query calculates with. A quotient or product without a family (EUR/kg) has candidates: itself with one factor swapped for another unit of the family of that factor, and those that the user has used. The new factor has the score, compared with the one that it replaces; only the number is that of the whole.
 
 | Hint | Factor |
 |---|---|
@@ -65,7 +65,7 @@ Units that only move the decimal point of each other, such as USD/L and USD/m³,
 
 All lengths of a year or a month are one unit here. The answer has the length of the query, or else the one that the user uses most. Moments keep a fixed order of forms: they are not units.
 
-**Buttons:** after an amount, and after an amount with an unfinished rest, the units of its answers in their order, then the other likely ones that convert it. Otherwise start + uses, with the place in `starters.txt` for the country and the uses counted as for answers: those of a compound unit that no family lists count for its parts. At most 24.
+**Buttons:** after an amount, and after an amount with an unfinished rest, the units of its answers in their order, then the other likely ones that convert it. Otherwise start + uses, with the place among the units marked with `!` in `families.txt`, two of each family at a time, the system of the country first, and the uses counted as for answers: those of a compound unit that no family lists count for its parts. At most 24.
 
 ## 5. What the user does
 

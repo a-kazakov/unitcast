@@ -80,38 +80,70 @@ impl Family {
     fn lists(&self, key: &str) -> bool {
         self.members().any(|m| m.key == key)
     }
+    fn opens(&self, key: &str) -> bool {
+        self.columns
+            .iter()
+            .filter_map(|column| column.first())
+            .any(|m| m.key == key)
+    }
 }
 
 pub struct Families {
     pub(crate) all: Vec<Family>,
-    starters: Vec<(Vec<&'static str>, Vec<Form>)>,
+    /// Where people use the system of the US.
+    customary: BTreeSet<&'static str>,
+    /// For the metric system and for that of the US.
+    starters: [Vec<Form>; 2],
     pub(crate) listed: BTreeSet<String>,
 }
 
-fn lines(text: &str) -> impl Iterator<Item = &str> {
-    text.lines()
-        .map(str::trim)
-        .filter(|s| !s.is_empty() && !s.starts_with('#'))
+/// Two units of each family at a time, one of the system that the user has and one of the other.
+fn starters(marked: &[Vec<Vec<Form>>], own: usize) -> Vec<Form> {
+    let mut rounds = BTreeMap::<usize, Vec<Form>>::new();
+    for columns in marked {
+        let (systems, others) = columns.split_at(columns.len().min(2));
+        let longest = systems.iter().map(Vec::len).max().unwrap_or_default();
+        let family = (0..longest)
+            .flat_map(|n| [own, 1_usize.abs_diff(own)].map(|i| systems.get(i)?.get(n)))
+            .flatten()
+            .chain(others.iter().flatten());
+        for (n, form) in family.enumerate() {
+            rounds.entry(n / 2).or_default().push(form.clone());
+        }
+    }
+    rounds.into_values().flatten().collect()
 }
 
 impl Families {
     pub fn load(c: &Catalog) -> Option<Self> {
-        let forms = |s: &str| {
+        let forms = |s: &str, all: bool| {
             words(s)
-                .map(|name| Form::parse(c, name))
+                .filter(|name| all || name.ends_with('!'))
+                .map(|name| Form::parse(c, name.trim_end_matches('!')))
                 .collect::<Option<Vec<_>>>()
         };
         let mut all = vec![];
-        for row in lines(include_str!("../../data/converter/families.txt")) {
+        let mut marked = vec![];
+        let mut customary = BTreeSet::new();
+        for row in unitcast_catalog::families() {
+            if let Some(regions) = row.strip_prefix('@') {
+                customary.extend(words(regions));
+                continue;
+            }
             let mut fields = row.split('|').map(str::trim);
             let special = fields.next()?.ends_with('*');
-            let columns = fields.map(forms).collect::<Option<Vec<_>>>()?;
-            all.push(Family { special, columns });
-        }
-        let mut starters = vec![];
-        for row in lines(include_str!("../../data/converter/starters.txt")) {
-            let (regions, keys) = row.split_once('|')?;
-            starters.push((words(regions).collect(), forms(keys)?));
+            let columns = fields.collect::<Vec<_>>();
+            let read = |all| {
+                columns
+                    .iter()
+                    .map(|s| forms(s, all))
+                    .collect::<Option<Vec<_>>>()
+            };
+            marked.push(read(false)?);
+            all.push(Family {
+                special,
+                columns: read(true)?,
+            });
         }
         let listed = all
             .iter()
@@ -120,14 +152,19 @@ impl Families {
             .collect();
         Some(Self {
             all,
-            starters,
+            customary,
+            starters: [0, 1].map(|own| starters(&marked, own)),
             listed,
         })
     }
 
     pub(crate) fn family(&self, form: Option<&Form>, dimension: &Dimension) -> Option<&Family> {
         if let Some(f) = form
-            && let Some(found) = self.all.iter().find(|family| family.lists(&f.key))
+            && let Some(found) = self
+                .all
+                .iter()
+                .find(|family| family.opens(&f.key))
+                .or_else(|| self.all.iter().find(|family| family.lists(&f.key)))
         {
             return Some(found);
         }
@@ -195,12 +232,11 @@ impl Families {
     }
 
     pub fn starters(&self, c: &Catalog, region: &str, p: &Preferences) -> Vec<String> {
-        let Some((_, list)) = self
-            .starters
-            .iter()
-            .find(|(regions, _)| regions.contains(&region) || regions.contains(&"*"))
-        else {
-            return vec![];
+        let [metric, customary] = &self.starters;
+        let list = if self.customary.contains(region) {
+            customary
+        } else {
+            metric
         };
         let starters = Self::local(c, list.iter().map(|f| self.version(c, f, p)).collect(), p);
         let uses = Uses::new(self, c, p, true);

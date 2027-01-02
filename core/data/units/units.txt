@@ -11,7 +11,6 @@
 #        the amount plus s, times f.
 # traits: joined by `+`, `-` = none. Prefixes: `si`, `bin` (binary), `big` (kilo and above). Turns: `angle` and
 #        `cycle`, see `Turning`. Length in the calendar: `days:n`, `months:n`; prefixed units do not have it.
-#        `part:id` = the unit that a number after it has, as in `5 ft 11` or `1h30`.
 #        An angle without a written unit, as in a sine, can be in every unit with `angle`, usually in the first one.
 #        Pi takes the one of size 1.
 #        `log` = a logarithmic scale, whose amounts cannot be added.
@@ -21,21 +20,14 @@
 #        of them is a unit of its own with the same names, so a word for it has several readings, in this order. A unit
 #        whose factor names such a unit has a length for each of these. `=name`: what its id ends with instead of the
 #        number. The length is written as it is here, even as a quotient.
-#
-# `&id,...`: a set of units that people use together for one amount, the largest first.
-&week,day,hour,minute,second
-&foot,inch
-&pound,ounce
-&stone,pound
-&degree,arcminute,arcsecond
 # --- the lengths of units that have no fixed one
 %month|31,28,29,365/12=twelfth,365.25/12=julian,365.2425/12=average
 %year|366,365.25=julian,365.2425=average
 # --- length
-meter|L|1|si+part:centimeter
+meter|L|1|si
 mile|L|5280*foot|-
 yard|L|3*foot|-
-foot|L|0.3048|part:inch
+foot|L|0.3048|-
 inch|L|0.0254|-
 smoot|L|67*inch|si
 furlong|L|660*foot|-
@@ -75,9 +67,9 @@ potrzebie|L|0.0022633484517438173216473|-
 # --- mass
 gram|M|0.001|si
 ounce|M|1/16*pound|-
-pound|M|0.45359237|part:ounce
-stone|M|14*pound|part:pound
-tonne|M|1000|-
+pound|M|0.45359237|-
+stone|M|14*pound|-
+tonne|M|1000|big
 short-ton|M|2000*pound|-
 long-ton|M|2240*pound|-
 troy-ounce|M|480*grain|-
@@ -149,8 +141,8 @@ dunam|L^2|1000|-
 stremma|L^2|1000|-
 # --- time
 second|T|1|si
-minute|T|60|part:second
-hour|T|3600|part:minute
+minute|T|60|-
+hour|T|3600|-
 day|T|86400|days:1
 week|T|604800|days:7
 fortnight|T|14*day|si+days:14
@@ -177,7 +169,7 @@ pound-force|M L T^-2|pound*standard-gravity|-
 kilogram-force|M L T^-2|9.80665|-
 kip|M L T^-2|1000*pound-force|-
 poundal|M L T^-2|0.45359237*0.3048|-
-dyne|M L T^-2|1e-5|-
+dyne|M L T^-2|1e-5|si
 newton-meter|M L^2 T^-2|1|-
 pound-foot|M L^2 T^-2|pound-force*foot|-
 inch-pound|M L^2 T^-2|inch*pound-force|-
@@ -185,13 +177,13 @@ ounce-inch|M L^2 T^-2|1/16*pound-force*inch|-
 kilogram-force-centimeter|M L^2 T^-2|0.01*9.80665|-
 joule|M L^2 T^-2|1|si
 watt-hour|M L^2 T^-2|3600|si
-calorie|M L^2 T^-2|4.184|-
+calorie|M L^2 T^-2|4.184|si
 kilocalorie|M L^2 T^-2|4184|-
 electronvolt|M L^2 T^-2|1.602176634e-19|si
 btu|M L^2 T^-2|1055.05585262|-
 therm|M L^2 T^-2|105480400|-
 quad|M L^2 T^-2|1e15*btu|-
-erg|M L^2 T^-2|1e-7|-
+erg|M L^2 T^-2|1e-7|si
 foe|M L^2 T^-2|1e44|-
 foot-pound|M L^2 T^-2|foot*pound-force|-
 horsepower-hour|M L^2 T^-2|horsepower*hour|-
@@ -205,7 +197,7 @@ ton-of-refrigeration|M L^2 T^-3;M L^2 T^-2/T|12000*btu/hour|-
 pascal|M L^-1 T^-2|1|si
 bar|M L^-1 T^-2|100000|si
 atmosphere|M L^-1 T^-2|101325|-
-torr|M L^-1 T^-2|101325/760|-
+torr|M L^-1 T^-2|101325/760|si
 millimeter-mercury|M L^-1 T^-2|133.322387415|-
 inch-mercury|M L^-1 T^-2|25.4*133.322387415|-
 # --- data
@@ -247,7 +239,7 @@ nit|Cd L^-2|1|-
 stilb|Cd L^-2|10000|-
 foot-lambert|Cd L^-2|1/pi/0.3048/0.3048|-
 diopter|L^-1|1|-
-jansky|M T^-2|1e-26|-
+jansky|M T^-2|1e-26|si
 # --- fuel use
 liter-per-100-km|L^2;!L^3/L|0.001/100000|-
 # --- energy use
@@ -261,43 +253,10 @@ piece|piece|1|-
 decibel|level|1|log
 # --- parts of a currency; the currencies are in currencies.txt
 US-cent|S|1/100*USD|-
-EUR-cent|S|1/100*EUR|-
 penny|S|1/100*GBP|-
 jiao|S|1/10*CNY|-
-CNY-cent|S|1/100*CNY|-
-CHF-cent|S|1/100*CHF|-
-AUD-cent|S|1/100*AUD|-
-CAD-cent|S|1/100*CAD|-
-HKD-cent|S|1/100*HKD|-
-SGD-cent|S|1/100*SGD|-
 paisa|S|1/100*INR|-
-SEK-cent|S|1/100*SEK|-
-NZD-cent|S|1/100*NZD|-
-NOK-cent|S|1/100*NOK|-
-BRL-cent|S|1/100*BRL|-
-ZAR-cent|S|1/100*ZAR|-
-PLN-cent|S|1/100*PLN|-
-DKK-cent|S|1/100*DKK|-
-TRY-cent|S|1/100*TRY|-
-THB-cent|S|1/100*THB|-
-ILS-cent|S|1/100*ILS|-
-CZK-cent|S|1/100*CZK|-
-PHP-cent|S|1/100*PHP|-
-MYR-cent|S|1/100*MYR|-
-RON-cent|S|1/100*RON|-
-BGN-cent|S|1/100*BGN|-
 kopeck|S|1/100*RUB|-
-PKR-cent|S|1/100*PKR|-
-BDT-cent|S|1/100*BDT|-
 toman|S|10*IRR|-
-UZS-cent|S|1/100*UZS|-
-UAH-cent|S|1/100*UAH|-
-NPR-cent|S|1/100*NPR|-
-KZT-cent|S|1/100*KZT|-
-AZN-cent|S|1/100*AZN|-
-BYN-cent|S|1/100*BYN|-
-KGS-cent|S|1/100*KGS|-
-GEL-cent|S|1/100*GEL|-
-BAM-cent|S|1/100*BAM|-
 satoshi|S|1e-8*BTC|-
 gwei|S|1e-9*ETH|-

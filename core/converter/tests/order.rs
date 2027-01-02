@@ -61,6 +61,120 @@ fn each_family_member_can_win() {
     assert!(pairs >= 500 && set);
 }
 
+/// The few rows of a phone with the open keyboard have a usual unit of each system, however rare the written unit is.
+#[test]
+fn the_usual_units_are_always_in_the_first_rows() {
+    let e = Examples::new();
+    let prefs = Preferences::default();
+    let rates = e
+        .catalog
+        .currencies
+        .iter()
+        .map(|id| (id.clone(), integer(2)))
+        .collect();
+    let conversion = e.catalog.conversion(&rates);
+    let table = unitcast_catalog::families()
+        .filter(|row| !row.starts_with('@'))
+        .map(|row| {
+            row.split('|')
+                .skip(1)
+                .map(|column| {
+                    column
+                        .split(',')
+                        .map(|key| key.trim().trim_end_matches('!'))
+                        .filter(|key| !key.is_empty())
+                        .collect::<Vec<_>>()
+                })
+                .collect::<Vec<_>>()
+        })
+        .collect::<Vec<_>>();
+    let (mut checked, mut missing) = (0, vec![]);
+    for unit in &e.catalog.units {
+        let source = vec![(unit.id.clone(), 1)];
+        let related = e
+            .families
+            .related(&e.catalog, &source)
+            .map(|form| form.key.as_str())
+            .collect::<Vec<_>>();
+        let Some(family) = table.iter().find(|row| row.concat() == related) else {
+            assert!(related.is_empty());
+            continue;
+        };
+        // A kind of thing without systems has its units in the last column.
+        let (systems, others) = family.split_at(2);
+        let columns = if systems.concat().is_empty() {
+            others
+        } else {
+            systems
+        };
+        let columns = columns
+            .iter()
+            .filter(|column| !column.is_empty() && !column.contains(&unit.usual_id()))
+            .collect::<Vec<_>>();
+        for size in ["0.05", "5", "700"] {
+            let amount = Amount {
+                value: decimal(size).unwrap() * conversion.factor_of(&source).unwrap()
+                    + conversion.zero_of(&source),
+                dimension: unit.dimension.clone(),
+                source: Some(source.clone()),
+                written: true,
+                inputs: vec![source.clone()],
+                parts: vec![],
+            };
+            let rows = e.families.rank(&e.catalog, &rates, &amount, &prefs, 5);
+            let shown = keys(&rows);
+            for column in &columns {
+                if !column.iter().any(|key| shown.contains(key)) {
+                    missing.push(format!("{size} {}: {}", unit.id, shown.join(", ")));
+                }
+                checked += 1;
+            }
+        }
+    }
+    assert!(missing.is_empty(), "{}", missing.join("\n"));
+    assert!(checked > 1000);
+}
+
+/// An amount of one thing for another one can be said both ways, and both are answers.
+#[test]
+fn a_quotient_and_its_inverse_are_answers_to_each_other() {
+    let e = Examples::new();
+    let forms = unitcast_catalog::families()
+        .filter(|row| !row.starts_with('@'))
+        .flat_map(|row| row.split(['|', ',']).skip(1))
+        .map(|key| key.trim().trim_end_matches('!'))
+        .filter_map(|key| e.catalog.expression(key))
+        .collect::<Vec<_>>();
+    for source in &forms {
+        let inverse = e.catalog.dimension(source).unwrap().inverse();
+        if source.len() > 1
+            && inverse.0.len() > 1
+            && forms
+                .iter()
+                .any(|f| e.catalog.dimension(f).unwrap() == inverse)
+        {
+            let mut related = e.families.related(&e.catalog, source);
+            assert!(related.any(|f| f.dimension == inverse), "{source:?}");
+        }
+    }
+    let p = Preferences::default();
+    assert_eq!(
+        keys(&e.rows(&e.amount("5 minute/kilometer", true), 3, &p)),
+        ["minute/mile", "mile/hour", "kilometer/hour"]
+    );
+    // All numbers are hard to read, and those of a pace are the hardest.
+    let rows = e.rows(&e.amount("2 light-speed", true), 9, &p);
+    let fast = keys(&rows);
+    assert!(
+        fast.len() > 5
+            && fast
+                .iter()
+                .rev()
+                .take(2)
+                .all(|key| key.starts_with("minute/"))
+    );
+}
+
 #[test]
 fn starters_count_compound_parts_and_skip_sets() {
     let c = Catalog::load().unwrap();
@@ -81,7 +195,33 @@ fn starters_count_compound_parts_and_skip_sets() {
         expected.insert(0, code.into());
         assert_eq!(f.starters(&c, "*", &p), expected);
     }
-    assert_eq!(best(&[])[0], "USD");
+    assert_eq!(usual.len(), 23);
+    assert_eq!(
+        usual[..8],
+        [
+            "USD",
+            "EUR",
+            "kilometer",
+            "mile",
+            "kilogram",
+            "pound",
+            "celsius",
+            "fahrenheit"
+        ]
+    );
+    assert_eq!(
+        best(&[])[..8],
+        [
+            "USD",
+            "EUR",
+            "mile",
+            "kilometer",
+            "pound",
+            "kilogram",
+            "fahrenheit",
+            "celsius"
+        ]
+    );
     assert_eq!(best(&["EUR/hour"])[..2], ["EUR", "hour"]);
     assert_eq!(best(&["kilometer/hour"])[0], "kilometer/hour");
     assert_eq!(best(&["foot+inch", "foot", "inch"])[..2], ["foot", "inch"]);

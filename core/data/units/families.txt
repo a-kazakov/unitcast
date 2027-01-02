@@ -1,30 +1,39 @@
-# Units that people use for the same kind of thing. Members have one dimension or its inverse.
+# The one table of the units that belong together. Members of a family have one dimension or its inverse.
 #
 # name | metric units | US units | other units
 #
-# In each column the usual unit comes first, and the order seeds the scores. `foot+inch` is an amount in both
-# units. A name with `*` is for units like its own, while other units of its dimension mean something else: J/kg is not
-# always a dose of radiation.
+# In each column the usual unit comes first, and the order seeds the scores. A unit in several families belongs
+# to the one where it comes first, or else to the first one that has it. A name with `*` is for units like its own, while other units of its
+# dimension mean something else: J/kg is not always a dose of radiation.
+#
+# `foot+inch`: a set, units that people use together for one amount, the largest first. An answer and a target can be in
+# the units of a set, and a number without a unit after one of them has the next one, as in `5 ft 11` or `1h30`.
+#
+# `!`: a unit that people start with, before the app knows their own ones. Each kind of thing gives two at a time, one of
+# the system that the user has and one of the other. They are as many as the row of a tablet can show.
+#
+# `@regions`: where this is the system of the US, because people measure in miles or in degrees Fahrenheit.
 #
 # A unit that is not listed belongs to the first family of its dimension with a member of the same shape (L/mile is like
 # km/L, a rood is like an acre), or else to the first of its dimension. Energy therefore comes before torque.
 #
 # The currencies are the five most traded ones in the world, in this order: 89.2%, 28.9%, 16.8%, 10.2% and 8.5% of the
 # turnover in April 2025, BIS Triennial Central Bank Survey, https://www.bis.org/statistics/rpfx25_fx.pdf
-money | | | USD, EUR, JPY, GBP, CNY
-temperature | celsius | fahrenheit | kelvin
-length | kilometer, meter, centimeter, millimeter, micrometer, nanometer | mile, foot, foot+inch, inch, yard | light-year, astronomical-unit
-mass | kilogram, gram, milligram, tonne, microgram | pound, pound+ounce, ounce, short-ton, stone, stone+pound |
-volume | liter, milliliter, meter^3 | gallon, quart, cup, fluid-ounce, tablespoon, teaspoon, foot^3 |
+@US, LR, BS, BZ, KY, PW, FM, MH
+money | | | USD!, EUR!, JPY!, GBP, CNY
+length | kilometer!, meter!, centimeter!, millimeter, micrometer, nanometer, meter+centimeter | mile!, foot!, foot+inch, inch!, yard! | light-year, astronomical-unit
+mass | kilogram!, gram!, milligram, tonne, microgram, kilogram+gram | pound!, pound+ounce, ounce!, short-ton, stone, stone+pound |
+temperature | celsius! | fahrenheit! | kelvin
+volume | liter!, milliliter!, meter^3 | gallon!, quart, cup, fluid-ounce, tablespoon, teaspoon, foot^3 |
 area | kilometer^2, hectare, meter^2, centimeter^2, millimeter^2 | mile^2, acre, foot^2, inch^2, yard^2 |
 fuel-use | liter-per-100-km, kilometer/liter | mile/gallon |
 energy-use* | kilowatt-hour-per-100-km, watt-hour/kilometer | mile/kilowatt-hour, watt-hour/mile |
-speed | kilometer/hour, meter/second | mile/hour, foot/second | knot
-pace | minute/kilometer, second/meter | minute/mile |
+speed | kilometer/hour!, meter/second, minute/kilometer | mile/hour!, foot/second, minute/mile | knot
+pace | minute/kilometer, second/meter, kilometer/hour | minute/mile, mile/hour |
 acceleration | meter/second^2 | foot/second^2 | standard-gravity
 flow | liter/minute, meter^3/hour, milliliter/minute | gallon/minute, foot^3/minute | liter/second, meter^3/second
 density | kilogram/meter^3, gram/milliliter, gram/liter, milligram/liter | pound/foot^3, pound/gallon |
-time | | | year, day, week, hour, minute, week+day+hour+minute+second, second, month, millisecond, microsecond, nanosecond
+time | | | year, day, week, hour!, minute!, week+day+hour+minute+second, second, month, millisecond, microsecond, nanosecond
 force | newton, kilonewton | pound-force | kilogram-force
 energy | kilowatt-hour, kilojoule, joule, watt-hour, megajoule | btu | kilocalorie, calorie, electronvolt
 torque | newton-meter | pound-foot, inch-pound | kilogram-force-centimeter
@@ -33,7 +42,7 @@ pressure | bar, kilopascal, pascal, megapascal | pound-force/inch^2 | atmosphere
 data | | | terabyte, gigabyte, megabyte, kilobyte, byte, bit, gibibyte, mebibyte
 data-rate | | | gigabit/second, megabit/second, kilobit/second, bit/second, megabyte/second, gigabyte/hour
 frequency | | | gigahertz, megahertz, kilohertz, hertz, revolution/minute
-rotation | | | revolution/minute, degree/second, radian/second, hertz
+rotation | | | revolution/minute, hertz, degree/second, radian/second
 angle | | | degree, radian, turn, arcminute, degree+arcminute+arcsecond, arcsecond
 absorbed-dose* | | | gray, milligray, rad
 dose | | | millisievert, microsievert, sievert, rem
@@ -47,3 +56,4 @@ current | | | ampere, milliampere, microampere
 voltage | | | kilovolt, volt, millivolt
 resistance | | | megaohm, kiloohm, ohm, milliohm
 capacitance | | | farad, millifarad, microfarad, nanofarad, picofarad
+spectral-flux | | | jansky, millijansky, microjansky

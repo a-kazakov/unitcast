@@ -128,19 +128,29 @@ struct Line {
     divisor: i32,
 }
 
-fn table(day: &str) -> Result<(Vec<Line>, Vec<UnitSet>)> {
-    let mut sets = Vec::new();
+/// The rows of the table of the units that belong together.
+pub fn families() -> impl Iterator<Item = &'static str> {
+    lines(include_str!("../../data/units/families.txt"))
+}
+
+fn sets() -> Vec<UnitSet> {
+    families()
+        .flat_map(|row| row.split(['|', ',']))
+        .map(str::trim)
+        .filter(|key| key.contains('+'))
+        .map(|key| UnitSet {
+            units: key.split('+').map(String::from).collect(),
+            key: key.into(),
+        })
+        .collect()
+}
+
+fn table(day: &str) -> Result<Vec<Line>> {
     let mut lengths = BTreeMap::new();
     let mut rows = Vec::new();
     let mut definitions = Vec::new();
     for line in lines(include_str!("../../data/units/units.txt")) {
-        if let Some(group) = line.strip_prefix('&') {
-            let units = list(group).map(String::from).collect::<Vec<_>>();
-            sets.push(UnitSet {
-                key: units.join("+"),
-                units,
-            });
-        } else if let Some(variants) = line.strip_prefix('%') {
+        if let Some(variants) = line.strip_prefix('%') {
             let (name, values) = variants.split_once('|').ok_or(MalformedTable)?;
             lengths.insert(name, values);
         } else {
@@ -192,7 +202,7 @@ fn table(day: &str) -> Result<(Vec<Line>, Vec<UnitSet>)> {
             }
         }
     }
-    Ok((rows, sets))
+    Ok(rows)
 }
 
 fn prefixes() -> Result<BTreeMap<&'static str, Vec<Prefix>>> {
@@ -254,7 +264,33 @@ fn rank_units(units: &mut [Unit], by_id: &BTreeMap<String, usize>) -> Result<()>
 impl Catalog {
     pub fn load() -> Result<Self> {
         let day = role("calendar-day")?;
-        let (mut rows, sets) = table(day)?;
+        let mut rows = table(day)?;
+        let sets = sets();
+        let currency = role("currency-dimension")?;
+        // What a number without a unit has after each unit.
+        let mut parts = BTreeMap::new();
+        for pair in sets.iter().flat_map(|set| set.units.windows(2)) {
+            if let [unit, next] = pair {
+                parts.entry(unit.clone()).or_insert_with(|| next.clone());
+            }
+        }
+        for (code, size) in currency_parts() {
+            let formula = format!("1/{size}*{code}");
+            let named = rows.iter().find(|row| row.formula == formula);
+            let id = named.map_or_else(|| format!("{code}-cent"), |row| row.id.clone());
+            if named.is_none() {
+                rows.push(Line {
+                    id: id.clone(),
+                    dimensions: currency,
+                    formula,
+                    marks: "",
+                    usual: None,
+                    decided_by: None,
+                    divisor: 1,
+                });
+            }
+            parts.insert(code.into(), id);
+        }
         let currencies = currency_codes().map(String::from).collect::<Vec<_>>();
         let circle = unitcast_number::pi();
         let scales = scales::resolve(
@@ -263,7 +299,6 @@ impl Catalog {
             &currencies,
             &circle,
         )?;
-        let currency = role("currency-dimension")?;
         rows.extend(currencies.iter().map(|id| Line {
             id: id.clone(),
             dimensions: currency,
@@ -282,7 +317,6 @@ impl Catalog {
             let scale = scales.get(&row.id).ok_or(Error::UnknownUnit)?.clone();
             let (dimension, rate) = shape(row.dimensions)?;
             let mut traits = Traits::default();
-            let mut part = None;
             let mut receives_share = false;
             let mut available = Vec::new();
             for mark in row.marks.split('+') {
@@ -296,7 +330,6 @@ impl Catalog {
                         traits.turning = Some(Turning::Angle);
                         angles.push(row.id.clone());
                     }
-                    "part" => part = Some(arg.to_owned()),
                     "share" => receives_share = true,
                     "" | "-" => {}
                     group => {
@@ -314,7 +347,7 @@ impl Catalog {
                 rate,
                 standard: scale.currency.clone(),
                 receives_share,
-                part,
+                part: None,
                 arbitrary_zero: !scale.shift.is_zero(),
                 usual: row.usual,
             };
@@ -327,7 +360,6 @@ impl Catalog {
                 let mut prefixed = unit.clone();
                 prefixed.id = format!("{}{}", prefix.id, unit.id);
                 prefixed.usual = unit.usual.as_ref().map(|id| format!("{}{id}", prefix.id));
-                prefixed.part = None;
                 prefixed.counted = false;
                 let mut length = length.clone();
                 if let Some(info) = &mut length {
@@ -378,6 +410,7 @@ impl Catalog {
         let mut affine = BTreeSet::new();
         let mut bases = BTreeMap::new();
         for (i, u) in distinct.iter_mut().enumerate() {
+            u.unit.part = parts.remove(&u.id);
             if let Some(length) = &u.length {
                 variants.entry(u.usual_id().into()).or_default().push(i);
                 followers.entry(u.id.clone()).or_default().push(i);
@@ -565,9 +598,30 @@ pub fn key(factors: &[Factor]) -> String {
     format!("{}{below}", above.join("*"))
 }
 
+fn currency_lines() -> impl Iterator<Item = (Option<&'static str>, &'static str)> {
+    lines(include_str!("../../data/units/currencies.txt")).map(|line| {
+        line.split_once('|')
+            .map_or((None, line), |(size, codes)| (Some(size), codes))
+    })
+}
+
 /// Rate feeds can be checked without constructing all the unit tables.
 pub fn currency_codes() -> impl Iterator<Item = &'static str> {
-    lines(include_str!("../../data/units/currencies.txt")).flat_map(str::split_ascii_whitespace)
+    let mut known = BTreeSet::new();
+    currency_lines()
+        .flat_map(|(_, codes)| codes.split_ascii_whitespace())
+        .filter(move |code| known.insert(*code))
+}
+
+/// The currencies with a part, and how many parts are one unit.
+fn currency_parts() -> impl Iterator<Item = (&'static str, &'static str)> {
+    let sizes = currency_lines()
+        .filter_map(|(size, codes)| Some((size?, codes)))
+        .flat_map(|(size, codes)| codes.split_ascii_whitespace().map(move |code| (code, size)))
+        .collect::<BTreeMap<_, _>>();
+    currency_codes()
+        .map(move |code| (code, sizes.get(code).copied().unwrap_or("100")))
+        .filter(|(_, size)| *size != "1")
 }
 
 pub fn main_currencies() -> impl Iterator<Item = &'static str> {

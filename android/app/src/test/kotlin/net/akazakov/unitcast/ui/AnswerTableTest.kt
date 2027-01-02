@@ -314,7 +314,7 @@ class AnswerTableTest {
 
     /** Some numbers with their signs are a little longer than one half of the line, and the others a little shorter. */
     private fun assertSpeedsAreAligned(answers: List<ShownAnswer>, isMirrored: Boolean = false) {
-        val rows = rows(answers.drop(1).take(5), isMirrored, main = answers.first())
+        val rows = rows(answers.drop(1).take(4), isMirrored, main = answers.first())
         assertEquals(4, rows.size)
         assertAligned(rows + mainRow(isMirrored))
         val units = (rows + mainRow(isMirrored)).map { it.unit }
@@ -332,7 +332,7 @@ class AnswerTableTest {
     @Config(qualifiers = "w360dp-h915dp-xxhdpi")
     fun `amounts of money of the same lengths do too`() = assertSpeedsAreAligned(money)
 
-    private val money = result(LONG_NUMBERS).answers.zip(listOf("USD", "EUR", "JPY", "GBP", "CNY", "USD")) {
+    private val money = result(LONG_NUMBERS).answers.zip(listOf("USD", "EUR", "JPY", "GBP", "CNY")) {
             speed,
             unit,
         ->

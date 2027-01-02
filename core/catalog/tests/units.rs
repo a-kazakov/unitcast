@@ -142,7 +142,7 @@ fn formulas_agree_with_dimensions() {
     let mut mismatches = Vec::new();
     for line in include_str!("../../data/units/units.txt")
         .lines()
-        .filter(|line| !line.is_empty() && !line.starts_with(['#', '%', '&']))
+        .filter(|line| !line.is_empty() && !line.starts_with(['#', '%']))
     {
         let mut fields = line.split('|');
         let id = fields.next().unwrap();
@@ -172,6 +172,38 @@ fn formulas_agree_with_dimensions() {
 }
 
 #[test]
+fn every_currency_in_use_has_the_part_of_its_standard() {
+    let catalog = Catalog::load().unwrap();
+    let mut without = vec![];
+    for code in &catalog.currencies {
+        let Some(part) = &catalog.unit(code).unwrap().part else {
+            without.push(code.as_str());
+            continue;
+        };
+        let part = catalog.unit(part).unwrap();
+        assert_eq!(part.scale.currency.as_ref(), Some(code));
+        let size = if "BHD JOD TND LYD OMR KWD".contains(code) {
+            1000
+        } else {
+            100
+        };
+        assert_eq!(part.scale.factor, Fraction::one() / integer(size), "{code}");
+    }
+    let legal = include_str!("../../data/corpus/currencies-in-use.txt")
+        .lines()
+        .filter(|line| !line.starts_with('#'))
+        .map(|line| line.split('|').next().unwrap())
+        .collect::<BTreeSet<_>>();
+    without.retain(|code| legal.contains(code));
+    without.sort_unstable();
+    assert_eq!(
+        without.join(" "),
+        "AFN ALL ANG BIF CLP DJF GNF IQD IRR ISK JPY KMF KPW KRW LAK LBP MGA MMK MRU PYG RSD RWF SOS SYP UGX VND VUV \
+         XAF XOF XPF YER"
+    );
+}
+
+#[test]
 fn sets_and_lengths() {
     let catalog = Catalog::load().unwrap();
     assert!(catalog.sets.len() >= 5);
@@ -185,6 +217,16 @@ fn sets_and_lengths() {
             let b = catalog.unit(&pair[1]).unwrap();
             assert_eq!(a.dimension, b.dimension);
             assert!(a.size_rank > b.size_rank);
+            let part = a.part.as_deref();
+            assert!(
+                catalog.sets.iter().any(|set| {
+                    set.units
+                        .windows(2)
+                        .any(|next| next[0] == a.id && Some(next[1].as_str()) == part)
+                }),
+                "{} {part:?}",
+                a.id
+            );
         }
         let last_two = set.units.iter().rev().take(2).cloned().collect::<Vec<_>>();
         assert_eq!(catalog.unit_set_of(&last_two), Some(set));

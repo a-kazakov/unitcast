@@ -61,7 +61,11 @@ fn every_row_and_every_dispute() {
             })
             .map(|a| a.number == "0")
             .collect::<BTreeSet<_>>();
-        assert!(zero.len() <= 1, "{id} mixes zero and nonzero quantities");
+        // The inverse of an infinite amount is zero.
+        assert!(
+            zero.len() <= 1 || a.answers[0].number == "∞",
+            "{id} mixes zero and nonzero quantities"
+        );
         for answer in &a.answers {
             assert!(!answer.text.trim().is_empty(), "{id}");
             assert!(
@@ -95,7 +99,7 @@ fn parsed_lines_keep_their_meaning_with_either_clock() {
     let rows = rows().collect::<Vec<_>>();
     for hour24 in [false, true] {
         let checked = batches::run(&rows, 24, |batch| lines_keep_their_meaning(batch, hour24));
-        assert_eq!(checked.iter().sum::<usize>(), 3253);
+        assert_eq!(checked.iter().sum::<usize>(), 3254);
     }
 }
 

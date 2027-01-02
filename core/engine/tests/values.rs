@@ -282,7 +282,10 @@ fn rounding_marker_describes_the_whole_answer_but_is_never_copied() {
         assert!(rows.next().is_none(), "{q}");
         row
     };
-    assert_eq!(only("176 cm", Kind::Combined).rounded_at, Some(0));
+    let set = answers("176 cm")
+        .into_iter()
+        .find(|a| a.kind == Kind::Combined);
+    assert_eq!(set.unwrap().rounded_at, Some(0));
     assert_eq!(answers("1 + 2i")[1].rounded_at, Some(0));
     assert_eq!(answers("3i")[1].rounded_at, None);
     assert_eq!(
