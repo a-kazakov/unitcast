@@ -20,6 +20,7 @@ import androidx.test.core.app.ActivityScenario
 import androidx.work.testing.WorkManagerTestInitHelper
 import net.akazakov.unitcast.MainActivity
 import net.akazakov.unitcast.UnitcastApplication
+import net.akazakov.unitcast.data.startReportsProvider
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -48,6 +49,7 @@ class CrashNoticeTest {
     @Before
     fun setUp() {
         WorkManagerTestInitHelper.initializeTestWorkManager(app)
+        startReportsProvider(app)
         val exit = ApplicationExitInfoBuilder.newBuilder().setPid(PID).setReason(ApplicationExitInfo.REASON_CRASH)
             .setImportance(IMPORTANCE_FOREGROUND).setTimestamp(System.currentTimeMillis())
         shadowOf(app.getSystemService(ActivityManager::class.java)).addApplicationExitInfo(exit.build())

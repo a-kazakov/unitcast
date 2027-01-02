@@ -5,6 +5,7 @@ import android.app.ActivityManager.RunningAppProcessInfo.IMPORTANCE_CACHED
 import android.app.ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND
 import android.app.Application
 import android.app.ApplicationExitInfo
+import android.content.Context
 import android.net.Uri
 import android.os.Process
 import kotlinx.coroutines.CoroutineScope
@@ -15,6 +16,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
+import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -33,6 +35,10 @@ private const val PID = 4321
 /** A whole query: a part of it would be left in a report. */
 private const val SECRET = "my rent / 31 days"
 
+/** Android does this before the app starts. Without it, the provider has the folders of an earlier test. */
+internal fun startReportsProvider(context: Context) =
+    checkNotNull(context.contentResolver.acquireContentProviderClient("${context.packageName}.reports")).close()
+
 @RunWith(RobolectricTestRunner::class)
 @Config(application = Application::class)
 class CrashReportsTest {
@@ -40,6 +46,9 @@ class CrashReportsTest {
     private val folder = app.noBackupFilesDir.resolve("crashes")
     private val now: Instant = Instant.now()
     private val handler = Thread.getDefaultUncaughtExceptionHandler()
+
+    @Before
+    fun setUp() = startReportsProvider(app)
 
     @After
     fun tearDown() = Thread.setDefaultUncaughtExceptionHandler(handler)
@@ -213,8 +222,6 @@ class CrashReportsTest {
         val report = crashWithQuery("42 ", exception).report(withQuery = false)
         val expected = """
             a.b: [query]
-            [query]
-            and 7 more
             \tat a.b.c(SourceFile:42)
             \tSuppressed: a.d42
             \t\tat a.b.e(SourceFile:1)
@@ -222,6 +229,13 @@ class CrashReportsTest {
             \t... 42 more
         """.trimIndent().replace("\\t", "\t")
         assertTrue(report, report.endsWith("\nThread: main\n$expected"))
+    }
+
+    @Test
+    fun `a query of several lines is hidden too`() {
+        val query = "5 km\nin m"
+        val crash = crashWithQuery(query, "a.b: bad place in $query\nCaused by: a.c: $query")
+        assertTrue(crash.report(withQuery = false).endsWith("\na.b: [query]\nCaused by: a.c: [query]"))
     }
 
     @Test

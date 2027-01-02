@@ -41,7 +41,7 @@ internal fun tombstoneText(tombstone: ByteArray): String {
             val address = "fault address 0x${signal.number(FAULT_ADDRESS).toULong().toString(HEX)}"
             add("signal ${signal.number(1)} (${signal.text(2)}), $code, $address")
         }
-        message.text(ABORT_MESSAGE).takeIf { it.isNotEmpty() }?.let { add(ABORT_MESSAGE_START + it.replace('\n', ' ')) }
+        message.text(ABORT_MESSAGE).takeIf { it.isNotEmpty() }?.let { add(ABORT_MESSAGE_START + it.inOneLine()) }
         message.messages(CAUSES).forEach { add("Cause: ${it.text(1)}") }
         (first + others).forEach { thread ->
             add("")

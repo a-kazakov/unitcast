@@ -13,6 +13,7 @@ import org.junit.BeforeClass
 import org.junit.Rule
 import org.junit.Test
 import java.time.Instant
+import java.time.temporal.ChronoUnit
 
 private const val QUERY = "7 stone"
 private const val READER = "Report reader"
@@ -84,16 +85,22 @@ class CrashReportTest {
         private val context = InstrumentationRegistry.getInstrumentation().targetContext
         private val crashes = (context.applicationContext as UnitcastApplication).services.crashes
 
-        /** Only once: after several in a row, Android shows a message on top of the app. */
+        /** Only once, because Android treats an app that crashes again and again in another way. */
         @BeforeClass
         @JvmStatic
         fun crash() {
-            val start = Instant.now()
+            // Older versions keep the times of files only in seconds.
+            val start = Instant.now().truncatedTo(ChronoUnit.SECONDS)
             val fault = Intent(context, CrashActivity::class.java).putExtra(Intent.EXTRA_TEXT, QUERY)
             context.startActivity(fault.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
             await("The crash is not known") {
                 crashes.find()
                 crashes.crash.value.let { it != null && it.time >= start && it.query == QUERY }
+            }
+            // Some versions show a message on top of the app, and the process only ends when it is closed.
+            await("The process does not end") {
+                shell("am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS")
+                shell("pidof ${context.packageName}:crash").isBlank()
             }
         }
 

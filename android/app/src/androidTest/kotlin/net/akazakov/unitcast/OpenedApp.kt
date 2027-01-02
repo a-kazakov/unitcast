@@ -41,13 +41,10 @@ class OpenedApp : ExternalResource() {
 
     /** Types with the keys, so the field has to have the focus. */
     fun type(text: String) {
-        run("input text $text")
+        shell("input text $text")
     }
 
-    fun isKeyboardShown(): Boolean = "mInputShown=true" in run("dumpsys input_method")
-
-    private fun run(command: String): String =
-        AutoCloseInputStream(instrumentation.uiAutomation.executeShellCommand(command)).reader().use { it.readText() }
+    fun isKeyboardShown(): Boolean = "mInputShown=true" in shell("dumpsys input_method")
 }
 
 /** Waits until something [isThere], and fails with [what] is wrong if it does not come. */
@@ -55,4 +52,10 @@ fun await(what: String, isThere: () -> Boolean) {
     val end = SystemClock.uptimeMillis() + TIMEOUT_MILLIS
     while (!isThere() && SystemClock.uptimeMillis() < end) SystemClock.sleep(PAUSE_MILLIS)
     assertTrue(what, isThere())
+}
+
+/** What the [command] prints. It has the rights of adb, but no shell reads it, so there are no quotes and no pipes. */
+internal fun shell(command: String): String {
+    val automation = InstrumentationRegistry.getInstrumentation().uiAutomation
+    return AutoCloseInputStream(automation.executeShellCommand(command)).reader().use { it.readText() }
 }
