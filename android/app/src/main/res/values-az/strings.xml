@@ -79,9 +79,9 @@
     <string name="names_of_units">Vahid və tarix adları</string>
     <string name="libraries">Kitabxanalar</string>
 
-    <string name="crashed">Tətbiq gözlənilmədən bağlandı</string>
+    <string name="crash_report">Qəza hesabatı</string>
     <string name="save_report">Hesabatı saxla</string>
     <string name="share_report">Hesabatı paylaş</string>
-    <string name="dismiss">Bağla</string>
+    <string name="report_not_saved">Hesabatı saxlamaq mümkün olmadı</string>
     <string name="with_last_query">Son sorğu ilə: %1$s</string>
 </resources>

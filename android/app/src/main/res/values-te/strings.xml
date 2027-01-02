@@ -79,9 +79,9 @@
     <string name="names_of_units">యూనిట్లు మరియు తేదీల పేర్లు</string>
     <string name="libraries">లైబ్రరీలు</string>
 
-    <string name="crashed">యాప్ అనుకోకుండా మూసుకుపోయింది</string>
+    <string name="crash_report">క్రాష్ నివేదిక</string>
     <string name="save_report">నివేదికను సేవ్ చేయండి</string>
     <string name="share_report">నివేదికను షేర్ చేయండి</string>
-    <string name="dismiss">మూసివేయండి</string>
+    <string name="report_not_saved">నివేదికను సేవ్ చేయడం సాధ్యం కాలేదు</string>
     <string name="with_last_query">చివరి ఇన్‌పుట్‌తో పాటు: %1$s</string>
 </resources>

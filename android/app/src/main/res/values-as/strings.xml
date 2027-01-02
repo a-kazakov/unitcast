@@ -79,9 +79,9 @@
     <string name="names_of_units">একক আৰু তাৰিখৰ নাম</string>
     <string name="libraries">লাইব্ৰেৰী</string>
 
-    <string name="crashed">এপটো অপ্ৰত্যাশিতভাৱে বন্ধ হৈছিল</string>
+    <string name="crash_report">ক্ৰেশ্ব ৰিপ’ৰ্ট</string>
     <string name="save_report">ৰিপ’ৰ্ট ছেভ কৰক</string>
     <string name="share_report">ৰিপ’ৰ্ট শ্বেয়াৰ কৰক</string>
-    <string name="dismiss">বন্ধ কৰক</string>
+    <string name="report_not_saved">ৰিপ’ৰ্টটো ছেভ কৰিব পৰা নগ’ল</string>
     <string name="with_last_query">শেষৰ প্ৰশ্নৰ সৈতে: %1$s</string>
 </resources>

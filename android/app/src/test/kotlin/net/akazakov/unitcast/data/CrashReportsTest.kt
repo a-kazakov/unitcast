@@ -10,6 +10,12 @@ import android.net.Uri
 import android.os.Process
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.toList
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.test.advanceTimeBy
+import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -28,9 +34,11 @@ import java.io.File
 import java.time.Clock
 import java.time.Duration
 import java.time.Instant
+import java.time.ZoneId
 import java.time.ZoneOffset
 
 private const val PID = 4321
+private val Recent: Duration = Duration.ofDays(1)
 
 /** A whole query: a part of it would be left in a report. */
 private const val SECRET = "my rent / 31 days"
@@ -124,8 +132,7 @@ class CrashReportsTest {
         val crash = checkNotNull(found())
         assertEquals("5 km", crash.query)
         assertTrue("boom" in crash.report(withQuery = false))
-        reports().dismiss(crash)
-        assertNull(found())
+        assertNull(found(now + Recent))
     }
 
     @Test
@@ -171,20 +178,54 @@ class CrashReportsTest {
     }
 
     @Test
-    fun `a saved crash does not come back, but the next one does`() {
+    fun `a saved report can be taken again for a day, and the next crash takes its place`() = runTest {
         exit(ApplicationExitInfo.REASON_CRASH, before = Duration.ofMinutes(9))
-        val target = File(app.cacheDir, "chosen.txt")
-        reports().save(Uri.fromFile(target))
-        assertTrue(target.readText().startsWith("Crash report of One-Line Unit Converter"))
-        assertNull(found())
+        val reports = reports().apply { find() }
+        listOf("first.txt", "second.txt").forEach { name ->
+            val target = File(app.cacheDir, name)
+            reports.save(Uri.fromFile(target)) {}
+            assertTrue(target.readText().startsWith("Crash report of One-Line Unit Converter"))
+        }
+        assertEquals(found()?.time, reports.recentTime.first())
+        assertNull(found(now + Recent))
         exit(ApplicationExitInfo.REASON_CRASH, before = Duration.ofMinutes(1))
         assertEquals((now - Duration.ofMinutes(1)).toEpochMilli(), checkNotNull(found()).time.toEpochMilli())
     }
 
     @Test
-    fun `a report that could not be written is still offered`() {
+    @OptIn(ExperimentalCoroutinesApi::class)
+    fun `whoever watches the crash sees it go when it is a day old`() = runTest {
         exit(ApplicationExitInfo.REASON_CRASH)
-        reports().save(Uri.fromFile(File(app.cacheDir, "missing/chosen.txt")))
+        val clock = object : Clock() {
+            override fun instant() = now.plusMillis(testScheduler.currentTime)
+            override fun getZone() = ZoneOffset.UTC
+            override fun withZone(zone: ZoneId?) = this
+        }
+        val reports = CrashReports(app, CoroutineScope(Dispatchers.Unconfined), clock)
+        val seen = mutableListOf<Instant?>()
+        backgroundScope.launch { reports.recentTime.toList(seen) }
+        runCurrent()
+        assertEquals("nothing is known yet", emptyList<Instant?>(), seen)
+        reports.find()
+        runCurrent()
+        val time = checkNotNull(seen.single())
+        val left = Duration.between(now, time + Recent)
+        advanceTimeBy(left.toMillis() - 1)
+        runCurrent()
+        assertEquals(listOf<Instant?>(time), seen)
+        advanceTimeBy(1)
+        runCurrent()
+        assertEquals(listOf(time, null), seen)
+    }
+
+    @Test
+    fun `a report that could not be written remains available, and the failure is reported`() {
+        exit(ApplicationExitInfo.REASON_CRASH)
+        var failures = 0
+        reports().save(Uri.fromFile(File(app.cacheDir, "missing/chosen.txt"))) { failures++ }
+        assertEquals(1, failures)
+        reports().save(Uri.fromFile(File(app.cacheDir, "chosen.txt"))) { failures++ }
+        assertEquals(1, failures)
         assertTrue(found() != null)
     }
 
@@ -253,7 +294,7 @@ class CrashReportsTest {
         crash.choose(withQuery = false)
         assertFalse(checkNotNull(found()).withQuery.value)
         val target = File(app.cacheDir, "chosen.txt")
-        reports().save(Uri.fromFile(target))
+        reports().save(Uri.fromFile(target)) {}
         assertFalse(SECRET in target.readText())
 
         exit(ApplicationExitInfo.REASON_CRASH, before = Duration.ofSeconds(1))

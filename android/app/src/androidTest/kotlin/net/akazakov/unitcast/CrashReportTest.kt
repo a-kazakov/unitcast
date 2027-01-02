@@ -4,8 +4,8 @@ import android.content.Intent
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.uiautomator.By
 import androidx.test.uiautomator.UiObject2
-import org.junit.AfterClass
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.BeforeClass
 import org.junit.Rule
@@ -16,8 +16,11 @@ import java.time.temporal.ChronoUnit
 private const val QUERY = "7 stone"
 private const val READER = "Report reader"
 
-/** Each takes 5 ms. */
-private const val SWIPE_STEPS = 40
+/** Older than all files of a test, so that earlier reports are kept. */
+private const val MARK = "/data/local/tmp/unitcast-crash-test"
+
+/** Finds the reports that the test has saved with the file picker, which are in shared storage. */
+private const val SAVED_FILES = "find /sdcard/ -name unitcast-crash-* -newer $MARK"
 
 /** Another process of the app has crashed, and another app gets the report. */
 class CrashReportTest {
@@ -27,42 +30,72 @@ class CrashReportTest {
 
     /** The JVM has the texts of the report, with the query and without it. */
     @Test
-    fun theUserLeavesTheListOfAppsAndThenAnotherAppReadsTheReport() {
+    fun theUserClosesTheListOfAppsAndThenAnotherAppReadsTheReport() {
         crash.choose(withQuery = true)
         app.open()
+        openReport()
         openListOfApps()
+        app.device.pressBack()
+        app.awaitFocus()
+        // The title of a page is visible at any scroll position.
+        app.find(By.text(context.getString(R.string.crash_report)))
+        assertFalse("The keyboard covers a page without a field", app.isKeyboardShown())
+        app.device.pressBack()
+        app.find(By.text(context.getString(R.string.settings)))
         app.device.pressBack()
         await("The keyboard does not come back") { app.field.isFocused && app.isKeyboardShown() }
         app.type("123+4")
         app.find(By.text("127"))
         assertEquals("123+4", app.field.text)
-        app.find(By.desc(context.getString(R.string.clear))).click()
 
-        val report = shared()
+        openReport()
+        openListOfApps().click()
+        val report = app.find(By.textStartsWith("Crash report of")).text
         assertTrue(report, "Last query: $QUERY" in report && "A crash for a test at $QUERY" in report)
         assertTrue(report, "at net.akazakov.unitcast.CrashActivity.onCreate" in report)
     }
 
-    /** Returns the other app in the list, which may have it below its first rows. */
-    private fun openListOfApps(): UiObject2 {
-        app.find(By.desc(context.getString(R.string.share_report))).click()
-        val device = app.device
-        await("The list does not open") { !device.hasObject(By.clazz("android.widget.EditText")) }
-        await("$READER is not in the list") {
-            device.hasObject(By.text(READER)).also { isThere ->
-                val x = device.displayWidth / 2
-                val height = device.displayHeight
-                if (!isThere) device.swipe(x, height * 4 / 5, x, height / 3, SWIPE_STEPS)
-            }
+    @Test
+    fun theUserSavesTheReportUnderAnotherName() {
+        crash.choose(withQuery = false)
+        app.open()
+        openReport()
+        shell("touch $MARK")
+        try {
+            app.find(By.text(context.getString(R.string.save_report))).click()
+            val name = app.find(By.clazz("android.widget.EditText"))
+            name.click()
+            await("The keyboard does not open") { app.isKeyboardShown() }
+            name.text = "unitcast-crash-edited.txt"
+            app.find(By.res("android", "button1").enabled(true)).click()
+            app.awaitFocus()
+            app.find(By.text(context.getString(R.string.save_report)))
+            await("The keyboard covers a page without a field") { !app.isKeyboardShown() }
+            await("The report is not saved") { "IllegalStateException: [query]" in saved() }
+            assertFalse(saved(), QUERY in saved())
+        } finally {
+            shell("$SAVED_FILES -delete")
+            shell("rm $MARK")
         }
-        device.waitForIdle()
-        return app.find(By.text(READER))
     }
 
-    /** What the other app shows after the user has chosen it. */
-    private fun shared(): String {
-        openListOfApps().click()
-        return app.find(By.textStartsWith("Crash report of")).text
+    private fun openReport() {
+        app.find(By.desc(context.getString(R.string.more_options))).click()
+        app.find(By.text(context.getString(R.string.settings))).click()
+        app.find(By.text(context.getString(R.string.exchange_rates)))
+        app.scrollTo(context.getString(R.string.crash_report)).click()
+        app.find(By.text(context.getString(R.string.share_report)))
+    }
+
+    /** The text of all saved reports. */
+    private fun saved() = shell("$SAVED_FILES -exec cat {} +")
+
+    /** Returns the other app in the list, which may have it below its first rows. */
+    private fun openListOfApps(): UiObject2 {
+        app.find(By.text(context.getString(R.string.share_report))).click()
+        val device = app.device
+        await("The list does not open") { !device.hasObject(By.clazz("android.widget.EditText")) }
+        return app.scrollTo(READER)
     }
 
     companion object {
@@ -86,12 +119,6 @@ class CrashReportTest {
                 shell("am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS")
                 shell("pidof ${context.packageName}:crash").isBlank()
             }
-        }
-
-        @AfterClass
-        @JvmStatic
-        fun dismiss() {
-            crashes.crash.value?.let(crashes::dismiss)
         }
     }
 }

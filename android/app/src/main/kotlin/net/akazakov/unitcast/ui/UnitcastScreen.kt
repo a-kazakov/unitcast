@@ -2,6 +2,7 @@ package net.akazakov.unitcast.ui
 
 import android.widget.Toast
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.ContentTransform
 import androidx.compose.animation.core.LinearOutSlowInEasing
 import androidx.compose.animation.core.rememberTransition
 import androidx.compose.animation.core.tween
@@ -10,7 +11,6 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
@@ -100,7 +100,7 @@ fun UnitcastScreen(
         modifier,
         // Read only while a page needs them.
         settings = { settingsViewModel.state.collectAsStateWithLifecycle().value },
-        notice = { CrashNotice(crashes) },
+        crashReport = { onBack -> CrashReportScreen(crashes, onBack) },
     )
 }
 
@@ -139,6 +139,11 @@ internal class ScreenActions(
     val onDownloadModel: () -> Unit = {},
 )
 
+/** One after the other: during a slow gesture, two texts on top of each other cannot be read. */
+private fun betweenPages(): ContentTransform =
+    fadeIn(tween(FADE_IN_MILLIS, FADE_OUT_MILLIS, LinearOutSlowInEasing)) togetherWith
+        fadeOut(tween(FADE_OUT_MILLIS)) + scaleOut(tween(FADE_OUT_MILLIS + FADE_IN_MILLIS), targetScale = 0.9f)
+
 /** The app without its view models: the main screen, and the other pages on top of it. */
 @Composable
 internal fun UnitcastContent(
@@ -147,18 +152,14 @@ internal fun UnitcastContent(
     actions: ScreenActions,
     modifier: Modifier = Modifier,
     settings: @Composable () -> SettingsState? = { null },
-    /** Above the examples, so it is there only while the field is empty, and typing is not disturbed. */
-    notice: @Composable () -> Unit = {},
+    crashReport: @Composable (onBack: () -> Unit) -> Unit = {},
 ) {
     var page by rememberSaveable { mutableStateOf(Page.Main) }
+    KeyboardWithWindow(page)
     val transition = rememberTransition(pageTransition(page) { page = it })
     transition.AnimatedContent(
         modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface),
-        transitionSpec = {
-            // One after the other: during a slow gesture, two texts on top of each other cannot be read.
-            fadeIn(tween(FADE_IN_MILLIS, FADE_OUT_MILLIS, LinearOutSlowInEasing)) togetherWith
-                fadeOut(tween(FADE_OUT_MILLIS)) + scaleOut(tween(FADE_OUT_MILLIS + FADE_IN_MILLIS), targetScale = 0.9f)
-        },
+        transitionSpec = { betweenPages() },
     ) { shown ->
         when (shown) {
             Page.Main -> MainScreen(
@@ -171,7 +172,6 @@ internal fun UnitcastContent(
                 },
                 onSettingsClick = { page = Page.Settings },
                 isActive = page == Page.Main,
-                notice,
             )
 
             Page.History -> HistoryScreen(
@@ -192,6 +192,7 @@ internal fun UnitcastContent(
                 actions.onUseModel,
                 actions.onDownloadModel,
                 onAddLanguage = { page = Page.AddLanguage },
+                onCrashReport = { page = Page.CrashReport },
                 onAbout = { page = Page.About },
                 onAttempts = { page = Page.Attempts },
                 onBack = { page = Page.Main },
@@ -208,6 +209,8 @@ internal fun UnitcastContent(
                 )
             }
 
+            Page.CrashReport -> crashReport { page = Page.Settings }
+
             Page.About -> AboutScreen(onBack = { page = Page.Settings })
 
             Page.Attempts -> AttemptsScreen(settings()?.attempts.orEmpty(), onBack = { page = Page.Settings })
@@ -223,7 +226,6 @@ private fun MainScreen(
     onHistoryClick: () -> Unit,
     onSettingsClick: () -> Unit,
     isActive: Boolean,
-    notice: @Composable () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val guard = remember { MenuGuard() }
@@ -255,20 +257,14 @@ private fun MainScreen(
             answers = { isAlone -> Answers(shown, copy, isAlone) },
             rest = { Rest(shown, copy) },
             examples = {
-                if (isEmpty) {
-                    Column {
-                        notice()
-                        if (state.examples != null && isKeyboardKnown) {
-                            Examples(
-                                state.examples,
-                                onClick = { query ->
-                                    actions.onExample(query)
-                                    field.setTextAndPlaceCursorAtEnd(query)
-                                },
-                                Modifier.weight(1f),
-                            )
-                        }
-                    }
+                if (isEmpty && state.examples != null && isKeyboardKnown) {
+                    Examples(
+                        state.examples,
+                        onClick = { query ->
+                            actions.onExample(query)
+                            field.setTextAndPlaceCursorAtEnd(query)
+                        },
+                    )
                 }
             },
             keys = { Keys(state.units, field) },

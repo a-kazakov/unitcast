@@ -79,9 +79,9 @@
     <string name="names_of_units">Namen der Einheiten und Daten</string>
     <string name="libraries">Bibliotheken</string>
 
-    <string name="crashed">Die App wurde unerwartet beendet</string>
+    <string name="crash_report">Absturzbericht</string>
     <string name="save_report">Bericht speichern</string>
     <string name="share_report">Bericht teilen</string>
-    <string name="dismiss">Schließen</string>
+    <string name="report_not_saved">Der Bericht konnte nicht gespeichert werden</string>
     <string name="with_last_query">Mit der letzten Eingabe: %1$s</string>
 </resources>

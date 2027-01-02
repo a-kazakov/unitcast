@@ -79,9 +79,9 @@
     <string name="names_of_units">Birim ve tarih adları</string>
     <string name="libraries">Kitaplıklar</string>
 
-    <string name="crashed">Uygulama beklenmedik şekilde kapandı</string>
+    <string name="crash_report">Kilitlenme raporu</string>
     <string name="save_report">Raporu kaydet</string>
     <string name="share_report">Raporu paylaş</string>
-    <string name="dismiss">Kapat</string>
+    <string name="report_not_saved">Rapor kaydedilemedi</string>
     <string name="with_last_query">Son sorguyla birlikte: %1$s</string>
 </resources>

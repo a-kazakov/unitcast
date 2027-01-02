@@ -79,9 +79,9 @@
     <string name="names_of_units">Nomes de unidades e datas</string>
     <string name="libraries">Bibliotecas</string>
 
-    <string name="crashed">A aplicación pechouse de forma inesperada</string>
+    <string name="crash_report">Informe de fallo</string>
     <string name="save_report">Gardar o informe</string>
     <string name="share_report">Compartir o informe</string>
-    <string name="dismiss">Pechar</string>
+    <string name="report_not_saved">Non se puido gardar o informe</string>
     <string name="with_last_query">Coa última consulta: %1$s</string>
 </resources>

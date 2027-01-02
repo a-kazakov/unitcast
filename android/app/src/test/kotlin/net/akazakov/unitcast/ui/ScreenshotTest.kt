@@ -1,7 +1,8 @@
 package net.akazakov.unitcast.ui
 
 import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
-import androidx.compose.runtime.Composable
+import androidx.compose.ui.test.hasScrollAction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.longClick
@@ -11,8 +12,8 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTouchInput
-import androidx.compose.ui.test.swipeUp
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.captureRoboImage
 import com.github.takahirom.roborazzi.captureScreenRoboImage
@@ -21,12 +22,11 @@ import net.akazakov.unitcast.data.HistoryEntry
 import net.akazakov.unitcast.model.Attempt
 import net.akazakov.unitcast.model.LocalModel
 import net.akazakov.unitcast.model.Refusal
-import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import kotlin.time.Duration.Companion.milliseconds
 
@@ -435,47 +435,42 @@ class ScreenshotTest {
 
     @Test
     @Config(qualifiers = "w411dp-h915dp-mdpi")
-    fun crash() = capture("crash") { show(null, 340, notice = { Notice("date in seattle") }) }
-
-    @Test
-    @Config(qualifiers = "w411dp-h915dp-mdpi")
-    fun crash_dark() = capture("crash_dark") { show(null, 340, dark = true, notice = { Notice("date in seattle") }) }
+    fun settings_crash() = capture("settings_crash") { openSettingsAfterCrash("date in seattle") }
 
     @Test
     @Config(qualifiers = "ar-rEG-ldrtl-w411dp-h915dp-mdpi")
-    fun arabic_crash() = capture("arabic_crash") {
-        show(null, 340, units = unitsAt("", language = "ar"), notice = { Notice("5 أميال + 300 متر") })
-    }
+    fun arabic_settings_crash() = capture("arabic_settings_crash") { openSettingsAfterCrash("5 أميال + 300 متر") }
+
+    @Test
+    @Config(qualifiers = "w411dp-h915dp-mdpi")
+    fun crash_report() = capture("crash_report") { openCrashReport("date in seattle") }
+
+    @Test
+    @Config(qualifiers = "w411dp-h915dp-mdpi")
+    fun crash_report_dark() = capture("crash_report_dark") { openCrashReport("date in seattle", dark = true) }
+
+    @Test
+    @Config(qualifiers = "ar-rEG-ldrtl-w411dp-h915dp-mdpi")
+    fun arabic_crash_report() = capture("arabic_crash_report") { openCrashReport("5 أميال + 300 متر") }
 
     /** Long words, large letters and a long query. */
     @Test
-    @Config(qualifiers = "de-rDE-w360dp-h640dp-mdpi", fontScale = 2f)
-    fun crash_font_200() = capture("crash_font_200") { show(null, 260, notice = { Notice(MANY_WORDS) }) }
+    @Config(qualifiers = "es-rES-w360dp-h640dp-mdpi", fontScale = 2f)
+    fun crash_report_font_200() = capture("crash_report_font_200") { openCrashReport(MANY_WORDS) }
 
-    /** One movement of the finger brings up the button that the keyboard leaves no room for. */
-    @Test
-    @Config(qualifiers = "de-rDE-w360dp-h640dp-mdpi", fontScale = 2f)
-    fun crash_font_200_scrolled() {
-        var isSaved = false
-        capture("crash_font_200_scrolled") {
-            show(null, 260, notice = { CrashNotice(MANY_WORDS, withQuery = true, {}, { isSaved = true }, {}, {}) })
-            rule.onNodeWithTag(Tags.CRASH).performTouchInput { swipeUp() }
-            rule.waitForIdle()
-            val save = rule.onNodeWithText("Bericht speichern")
-            // The bounds are only what the notice shows of the button.
-            save.fetchSemanticsNode().let { assertEquals(it.size.height.toFloat(), it.boundsInRoot.height, 0.5f) }
-            save.performClick()
-        }
-        assertTrue(isSaved)
+    private fun ScreenRobot.openSettingsAfterCrash(query: String, dark: Boolean = false) {
+        settings = settings.copy(crashTime = crashTime)
+        crashQuery = query
+        show(null, dark = dark)
+        rule.openPage(R.string.settings)
     }
 
-    /** What does not fit scrolls. */
-    @Test
-    @Config(qualifiers = "w640dp-h360dp-land-mdpi")
-    fun crash_landscape() = capture("crash_landscape") { show(null, 200, notice = { Notice("date in seattle") }) }
-
-    @Composable
-    private fun Notice(query: String) = CrashNotice(query, withQuery = true, {}, {}, {}, {})
+    private fun ScreenRobot.openCrashReport(query: String, dark: Boolean = false) {
+        openSettingsAfterCrash(query, dark)
+        val name = RuntimeEnvironment.getApplication().getString(R.string.crash_report)
+        rule.onNode(hasScrollAction()).performScrollToNode(hasText(name))
+        rule.onNodeWithText(name).performClick()
+    }
 
     /** An amount in two taps: `50`, then AUD, then USD. */
     @Test

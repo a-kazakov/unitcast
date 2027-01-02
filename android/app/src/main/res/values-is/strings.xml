@@ -79,9 +79,9 @@
     <string name="names_of_units">Heiti eininga og dagsetninga</string>
     <string name="libraries">Söfn</string>
 
-    <string name="crashed">Forritið lokaðist óvænt</string>
+    <string name="crash_report">Hrunskýrsla</string>
     <string name="save_report">Vista skýrslu</string>
     <string name="share_report">Deila skýrslu</string>
-    <string name="dismiss">Loka</string>
+    <string name="report_not_saved">Ekki tókst að vista skýrsluna</string>
     <string name="with_last_query">Með síðustu fyrirspurn: %1$s</string>
 </resources>

@@ -79,9 +79,9 @@
     <string name="names_of_units">نام واحدها و تاریخ‌ها</string>
     <string name="libraries">کتابخانه‌ها</string>
 
-    <string name="crashed">برنامه به‌طور غیرمنتظره بسته شد</string>
+    <string name="crash_report">گزارش خرابی</string>
     <string name="save_report">ذخیرهٔ گزارش</string>
     <string name="share_report">هم‌رسانی گزارش</string>
-    <string name="dismiss">بستن</string>
+    <string name="report_not_saved">گزارش ذخیره نشد</string>
     <string name="with_last_query">همراه با آخرین عبارت: %1$s</string>
 </resources>

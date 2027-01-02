@@ -81,9 +81,9 @@
     <string name="names_of_units">Názvy jednotiek a dátumov</string>
     <string name="libraries">Knižnice</string>
 
-    <string name="crashed">Aplikácia sa neočakávane zavrela</string>
+    <string name="crash_report">Hlásenie o páde</string>
     <string name="save_report">Uložiť hlásenie</string>
     <string name="share_report">Zdieľať hlásenie</string>
-    <string name="dismiss">Zavrieť</string>
+    <string name="report_not_saved">Hlásenie sa nepodarilo uložiť</string>
     <string name="with_last_query">S posledným zadaním: %1$s</string>
 </resources>

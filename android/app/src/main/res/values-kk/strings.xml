@@ -79,9 +79,9 @@
     <string name="names_of_units">Бірліктер мен күндердің атаулары</string>
     <string name="libraries">Кітапханалар</string>
 
-    <string name="crashed">Қолданба күтпеген жерден жабылды</string>
+    <string name="crash_report">Ақау туралы есеп</string>
     <string name="save_report">Есепті сақтау</string>
     <string name="share_report">Есеппен бөлісу</string>
-    <string name="dismiss">Жабу</string>
+    <string name="report_not_saved">Есепті сақтау мүмкін болмады</string>
     <string name="with_last_query">Соңғы сұраумен бірге: %1$s</string>
 </resources>
