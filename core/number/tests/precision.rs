@@ -12,6 +12,11 @@ const FORMAT: NumberText = NumberText {
     group: None,
 };
 
+fn precise(style: NumberText, number: &Scalar, shown: &Fraction) -> Vec<PreciseCopy> {
+    let numbers = [(number.clone(), shown.clone())];
+    style.precise(&numbers).into_iter().flatten().collect()
+}
+
 #[test]
 fn machine_and_extended_functions_agree() {
     fn compare(x: &Scalar) {
@@ -106,7 +111,7 @@ fn logarithms_exponentials_and_tangents_keep_the_last_copied_digit() {
         ),
     ] {
         assert_eq!(
-            FORMAT.precise(&value, &integer(0)).last().unwrap().text,
+            precise(FORMAT, &value, &integer(0)).last().unwrap().text,
             expected
         );
     }
@@ -167,18 +172,17 @@ fn cancellations_preserve_a_hundred_digits() {
     for (value, expected) in examples {
         let result = value.add(&one).unwrap();
         assert_eq!(
-            FORMAT.precise(&result, &integer(1)).last().unwrap().text,
+            precise(FORMAT, &result, &integer(1)).last().unwrap().text,
             expected
         );
     }
     let x = one.sub(&unary(Cosine, n("1e-10"))).unwrap();
     assert_eq!(
-        FORMAT.precise(&x, &integer(0)).last().unwrap().text,
+        precise(FORMAT, &x, &integer(0)).last().unwrap().text,
         "4.999999999999999999995833333333333333333334722222222222222222221974206349206349206349233906525573192e-21"
     );
     assert_eq!(
-        FORMAT
-            .precise(&unary(Sine, n("1e500")), &integer(0))
+        precise(FORMAT, &unary(Sine, n("1e500")), &integer(0))
             .last()
             .unwrap()
             .text,
@@ -199,19 +203,11 @@ fn no_uncertain_jump_is_copied() {
     ] {
         let result = unary(f, operand);
         assert_eq!(result, expected.into());
-        assert!(
-            FORMAT
-                .precise(&result.add(&radical).unwrap(), &integer(0))
-                .is_empty()
-        );
+        assert!(precise(FORMAT, &result.add(&radical).unwrap(), &integer(0)).is_empty());
     }
     let remainder = Modulo.apply(&[unsure, 2.into()]).unwrap();
     assert!(remainder.is_zero());
-    assert!(
-        FORMAT
-            .precise(&remainder.add(&radical).unwrap(), &integer(0))
-            .is_empty()
-    );
+    assert!(precise(FORMAT, &remainder.add(&radical).unwrap(), &integer(0)).is_empty());
     let exact = radical.mul(&unary(SquareRoot, 8.into())).unwrap();
     for operand in [
         unary(Ceiling, exact),
@@ -220,11 +216,7 @@ fn no_uncertain_jump_is_copied() {
         unary(Round, n("3.5")),
     ] {
         assert_eq!(operand, 4.into());
-        assert!(
-            !FORMAT
-                .precise(&operand.mul(&radical).unwrap(), &integer(0))
-                .is_empty()
-        );
+        assert!(!precise(FORMAT, &operand.mul(&radical).unwrap(), &integer(0)).is_empty());
     }
 }
 
@@ -279,7 +271,7 @@ fn real_results_keep_precision_after_complex_or_infinite_steps() {
         ),
     ];
     for (value, digits) in cases {
-        let copy = FORMAT.precise(&value, &integer(0));
+        let copy = precise(FORMAT, &value, &integer(0));
         assert_eq!(copy.last().map(|c| c.text.as_str()), Some(digits));
     }
     assert_eq!(
@@ -308,8 +300,7 @@ fn angles_on_the_negative_real_axis_keep_the_principal_logarithm() {
         .unwrap()
         .cleaned();
     assert_eq!(
-        FORMAT
-            .precise(&a, &integer(0))
+        precise(FORMAT, &a, &integer(0))
             .last()
             .map(|c| c.text.as_str()),
         Some(

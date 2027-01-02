@@ -92,6 +92,13 @@ impl Scalar {
     pub fn is_zero(&self) -> bool {
         self.value.is_zero()
     }
+    pub fn magnitude(&self) -> Self {
+        if self.is_negative() {
+            self.negated()
+        } else {
+            self.clone()
+        }
+    }
     pub fn is_negative(&self) -> bool {
         self.value.negative()
     }

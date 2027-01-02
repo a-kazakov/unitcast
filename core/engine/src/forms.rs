@@ -1,14 +1,14 @@
 use crate::{
-    Answer, Kind, Way,
+    Answer, AnswerCopy, Kind, Way,
     render::{Render, amount},
 };
 use std::collections::BTreeSet;
-use std::ops::{Mul, Sub};
+use std::ops::Mul;
 use unitcast_catalog::{Factor, single_id};
-use unitcast_converter::{self as display, Preferences, Row};
+use unitcast_converter::{self as display, Preferences};
 use unitcast_evaluator::{Amount, Evaluation, Evaluator, factors};
-use unitcast_number::{BigInt, Fraction, Function, One, Precision, Scalar};
-use unitcast_number::{CheckedDiv, Signed, integer};
+use unitcast_number::{BigInt, Fraction, Function, One, PreciseCopy, Precision, Scalar};
+use unitcast_number::{CheckedDiv, Signed};
 use unitcast_parser::{Target, UnitPlace};
 
 impl Render<'_> {
@@ -20,8 +20,8 @@ impl Render<'_> {
         prefs: &Preferences,
     ) -> Option<Vec<Answer>> {
         let mut answers = match result {
-            Evaluation::PointInTime(p) => self.moments(p)?,
-            Evaluation::Date(d) => self.dates(*d)?,
+            Evaluation::PointInTime(p) => self.moments(p, eval)?,
+            Evaluation::Date(d) => self.dates(*d, eval)?,
             Evaluation::Time(t) => vec![self.clock(*t)],
             Evaluation::Amount(a) => self.quantities(a, eval, prefs)?,
         };
@@ -42,13 +42,9 @@ impl Render<'_> {
         };
         let target = a.target.as_ref().or(a.source.as_ref());
         let answer = match target {
-            Some(Target::Percent) => self.single(
-                Kind::Percent,
-                &a.value.mul(&100.into()).ok()?,
-                &[],
-                None,
-                true,
-            )?,
+            Some(Target::Percent) => {
+                self.single(Kind::Percent, &a.value.mul(&100.into()).ok()?, &[], None)?
+            }
             Some(Target::Roman(_)) => {
                 use unitcast_number::{ToPrimitive, roman};
                 let n = value;
@@ -56,27 +52,20 @@ impl Render<'_> {
                     return None;
                 }
                 let text = roman::encode(n.to_integer().to_u32()?)?;
-                let mut answer = Answer::new(Kind::Digits, text.clone());
-                answer.copy(Way::Number, text);
-                answer
+                self.notation(text, &a.value, |_| None)?
             }
             Some(Target::Rational(_)) => {
-                let plain = value.to_string();
-                let mut answer = Answer::new(Kind::Digits, plain.replace('-', "−"));
-                answer.copy(Way::Number, plain);
-                answer
+                self.notation(value.to_string().replace('-', "−"), &a.value, |_| None)?
             }
-            Some(Target::NumberBase(radix)) => self.digits(value, *radix)?,
+            Some(Target::NumberBase(radix)) => self.digits(&a.value, *radix)?,
             Some(Target::Units(units)) => {
                 let units = units.iter().map(|u| factors(u)).collect::<Vec<_>>();
                 let row = display::split(&eval.conversion, value, &units, |unit, n| {
                     self.numbers.write(n, self.precision(unit), None).value
                 })?;
-                self.combination(a, eval, &row, true)?
+                self.combined(a, eval, &row)?
             }
-            None if a.dimension.is_none() => {
-                self.single(Kind::Number, &a.value, &[], None, true)?
-            }
+            None if a.dimension.is_none() => self.single(Kind::Number, &a.value, &[], None)?,
             Some(Target::Unit(u)) if a.target.is_some() => {
                 let unit = factors(u);
                 self.single(
@@ -84,7 +73,6 @@ impl Render<'_> {
                     &eval.number_of(&a.value, &unit)?,
                     &unit,
                     self.step(a, eval, &unit).as_ref(),
-                    true,
                 )?
             }
             _ => {
@@ -112,7 +100,7 @@ impl Render<'_> {
                     .enumerate()
                     .map(|(i, row)| {
                         if row.key.contains('+') {
-                            return self.combination(a, eval, row, i == 0);
+                            return self.combined(a, eval, row);
                         }
                         let part = row.parts.first()?;
                         let scalar = eval.converted(a, &part.unit)?;
@@ -121,7 +109,7 @@ impl Render<'_> {
                         } else {
                             None
                         };
-                        self.single(Kind::Quantity, &scalar, &part.unit, step.as_ref(), i == 0)
+                        self.single(Kind::Quantity, &scalar, &part.unit, step.as_ref())
                     })
                     .collect();
             }
@@ -141,29 +129,50 @@ impl Render<'_> {
             .checked_div(&eval.conversion.factor_of(unit)?)
     }
 
-    fn combination(
-        &self,
-        a: &Amount,
-        eval: &Evaluator<'_>,
-        row: &Row,
-        main: bool,
-    ) -> Option<Answer> {
-        let only = match row.parts.as_slice() {
-            [part] => eval.converted(a, &part.unit),
-            _ => None,
-        };
-        self.combined(row, only.as_ref(), main)
-    }
-
-    fn digits(&self, value: &Fraction, radix: u32) -> Option<Answer> {
-        let text = self.numbers.digits(value, radix).ok()?;
+    fn digits(&self, number: &Scalar, radix: u32) -> Option<Answer> {
+        let value = number.real()?;
+        let text = self.numbers.digits(value, radix, 12).ok()?;
         let places = text
             .split_once(self.request.locale.decimal_separator)
             .map_or(0, |(_, s)| s.len());
         let scale = BigInt::from(radix).pow(u32::try_from(places).ok()?);
-        let mut a = Answer::new(Kind::Digits, text);
+        let numbers = self.numbers;
+        let longer = move |n: &Scalar| numbers.precise_digits(n, radix);
+        let mut a = self.notation(text, number, longer)?;
         a.rounded_at = (!value.mul(scale).is_integer()).then_some(0);
-        a.copy(Way::Number, a.text.replace('−', "-"));
+        Some(a)
+    }
+
+    /// A number in a notation other than the usual one: its text, followed by the usual number with
+    /// its own ways to copy. `longer` has more digits in the same notation.
+    fn notation(
+        &self,
+        text: String,
+        number: &Scalar,
+        longer: impl Fn(&Scalar) -> Option<PreciseCopy> + Send + Sync + 'static,
+    ) -> Option<Answer> {
+        let usual = self.single(Kind::Number, number, &[], None)?;
+        let mut a = Answer::new(Kind::Digits, text);
+        let plain = a.text.replace('−', "-");
+        a.copy(Way::Formatted, plain);
+        for copy in &usual.copies {
+            a.copy(copy.way, copy.text.clone());
+        }
+        let known = a.copies.iter().map(|c| c.text.clone());
+        let known = known.collect::<BTreeSet<_>>();
+        let shown = vec![(number.clone(), number.real()?.abs())];
+        a.precision(shown, move |list| {
+            let digits = list.iter().filter_map(|(n, _)| longer(n));
+            let same = digits.map(|n| AnswerCopy {
+                way: Way::Precise,
+                text: n.text,
+                shown: n.shown,
+                digits: n.digits,
+            });
+            let mut known = known.clone();
+            let all = same.chain(usual.precise());
+            all.filter(|copy| known.insert(copy.text.clone())).collect()
+        });
         Some(a)
     }
 
@@ -230,7 +239,7 @@ impl Render<'_> {
         } else {
             eval.number_of(&a.value, &unit)?
         };
-        let mut rows = vec![self.unusual(&value, &unit)];
+        let mut rows = vec![self.unusual(&value, &unit)?];
         if unit.is_empty()
             && !value.is_infinite()
             && let Some(polar) = self.polar(&value, eval, prefs)
@@ -258,26 +267,19 @@ impl Render<'_> {
                     .cloned()
             })?;
         let size = Function::Absolute.apply(std::slice::from_ref(value)).ok()?;
-        let angle = Function::Argument
-            .apply(std::slice::from_ref(value))
-            .ok()?
-            .div(&eval.conversion.factor_of(&unit)?.into())
-            .ok()?;
-        let s = self.numbers.write(size.real()?, Precision::Quantity, None);
-        let n = self.numbers.write(angle.real()?, Precision::Quantity, None);
+        let angle = Function::Argument.apply(std::slice::from_ref(value)).ok()?;
+        let angle = eval.number_of(&angle, &unit)?;
         let symbol = self
             .engine
             .unit_text(&self.engine.shown, &unit, UnitPlace::After(None), true);
-        let mut answer = Answer::new(
-            Kind::Number,
-            format!("{} ∠ {}", s.text, amount(&n.text, &symbol)),
-        );
-        let differs = |value: &Fraction, shown: &Fraction| {
-            value.abs().sub(shown).abs().mul(integer(1_000_000_000_000)) > value.abs()
+        let layout = move |n: &[(&str, &Fraction)]| match n {
+            [(size, _), (angle, _)] => format!("{size} ∠ {}", amount(angle, &symbol)),
+            _ => String::new(),
         };
-        answer.rounded_at =
-            (differs(size.real()?, &s.value) || differs(angle.real()?, &n.value)).then_some(0);
-        answer.formatted();
-        Some(answer)
+        let parts = vec![size, angle];
+        let (kind, way) = (Kind::Number, Way::Number);
+        let mut a = self.composed(kind, way, parts, Precision::Quantity, layout)?;
+        a.formatted();
+        Some(a)
     }
 }

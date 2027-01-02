@@ -179,7 +179,7 @@ impl Session<'_> {
                                     self.engine.parser.print(
                                         &tree,
                                         &self.q.locale,
-                                        &self.engine.shown,
+                                        &*self.engine.shown,
                                     )
                                 })
                             });

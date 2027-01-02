@@ -169,6 +169,38 @@ fn exact_operations_and_inverse_functions() {
     assert!(found > 300);
 }
 
+#[test]
+fn both_parts_of_a_complex_number_stay_exact() {
+    let i = Scalar::imaginary();
+    let z = root(2).add(&i.div(&3.into()).unwrap()).unwrap();
+    let turn = i.mul(&angle(1, 3)).unwrap();
+    for v in [
+        z.clone(),
+        z.negated(),
+        z.sub(&i).unwrap(),
+        z.mul(&z).unwrap(),
+        Scalar::from(1).div(&z).unwrap(),
+        z.pow(&3.into()).unwrap(),
+        z.pow(&(-2).into()).unwrap(),
+        root(-5),
+        unary(Exponential, turn.clone()),
+        Constant::E.value().pow(&turn).unwrap(),
+        Constant::E
+            .value()
+            .pow(&turn.add(&2.into()).unwrap())
+            .unwrap(),
+    ] {
+        assert!(matches_digits(&unary(Re, v.clone())), "{v:?}");
+        assert!(matches_digits(&unary(Im, v.clone())), "{v:?}");
+        assert!(v.exact().is_none(), "{v:?}");
+    }
+    assert!(matches_digits(&unary(Absolute, z)));
+    assert_eq!(
+        root(-5).mul(&root(-5)).unwrap().exact_fraction(),
+        Some(integer(-5))
+    );
+}
+
 fn matches_digits(value: &Scalar) -> bool {
     let estimate = value.exact().unwrap().estimate().unwrap();
     let actual = value.real().unwrap().to_f64().unwrap();
