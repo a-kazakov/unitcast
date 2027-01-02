@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
-# Build the same optimized core for debug and release. Screen tests use no native libraries.
+# Builds the core for Android. Screen tests use no native libraries.
 #
-#   android/tools/native-libraries.sh <output directory> <Android NDK directory> <ABI>...
+#   android/tools/native-libraries.sh <output directory> <Android NDK directory> <release | quick> <ABI>...
 set -euo pipefail
 out=${1:?provide the output directory}
 ndk=${2:?provide the Android NDK directory}
-: "${3:?provide at least one ABI}"
-shift 2
+profile=${3:?provide the profile of Cargo}
+: "${4:?provide at least one ABI}"
+shift 3
 # A library from an earlier build for a different ABI would stay in the package.
 rm -rf "$out"
 cd "$(dirname "$0")/../../core"
@@ -28,11 +29,11 @@ build() {
     # The lines stay in the file under target/, which every release publishes for crash reports.
     env "CARGO_TARGET_${variable}_LINKER=$linker" \
         CARGO_PROFILE_RELEASE_DEBUG=line-tables-only CARGO_PROFILE_RELEASE_STRIP=none \
-        cargo rustc --locked --release --target "$target" -p unitcast-bindings --lib --crate-type cdylib \
+        cargo rustc --locked --profile "$profile" --target "$target" -p unitcast-bindings --lib --crate-type cdylib \
         -- -C link-arg=-Wl,-z,max-page-size=16384 -C link-arg=-Wl,--build-id
     mkdir -p "$out/$abi"
     "$bin/llvm-strip" --strip-unneeded -o "$out/$abi/libunitcast_bindings.so" \
-        "${CARGO_TARGET_DIR:-target}/$target/release/libunitcast_bindings.so"
+        "${CARGO_TARGET_DIR:-target}/$target/$profile/libunitcast_bindings.so"
 }
 for abi in "$@"; do
     case "$abi" in

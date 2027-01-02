@@ -23,7 +23,9 @@ val hostLibrary =
     tasks.register<Exec>("hostLibrary") {
         workingDir(core)
         inputs.files(core.asFileTree.matching { exclude("target/**", "**/tests/**") })
-        commandLine("cargo", "rustc", "--locked", "-p", "unitcast-bindings", "--lib", "--crate-type", "cdylib")
+        // The same features as in tools/generate-bindings.sh, or Cargo would compile everything twice.
+        commandLine("cargo", "rustc", "--locked", "-p", "unitcast-bindings", "--features", "generator")
+        args("--lib", "--crate-type", "cdylib")
     }
 
 tasks.test {
