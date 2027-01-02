@@ -65,8 +65,8 @@ cubit|one=siko;alone=siko;na siko||cubit,cubits
 hand|one=hand;hands||
 torr|torr|Torr|
 gradian|one=gradian;gradians|gon|gon
-arcminute|one=arcminute;arcminutes|arcmin|arcmin,arcmins,&minuto
-arcsecond|one=arcsecond;arcseconds|arcsec|arcsec,arcsecs,&segundo
+arcminute|one=arcminute;arcminutes|arcmin|arcmin,arcmins
+arcsecond|one=arcsecond;arcseconds|arcsec|arcsec,arcsecs
 curie|one=curie;curies|Ci|~Ci
 roentgen|one=roentgen;roentgens|R|
 erg|one=erg;ergs|erg|

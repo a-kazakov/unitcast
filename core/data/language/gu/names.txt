@@ -23,8 +23,8 @@ decade|one=દાયકો;દાયકા||
 stone|સ્ટોન|સ્ટોન|
 volt|વૉલ્ટ||
 minute|મિનિટ|મિનિટ|
-arcminute|ચાપ મિનિટ||&મિનિટ,ચાપમિનિટ
-arcsecond|ચાપ સેકન્ડ||&સેકન્ડ,&સેકંડ,ચાપસેકન્ડ
+arcminute|ચાપ મિનિટ||ચાપમિનિટ
+arcsecond|ચાપ સેકન્ડ||ચાપસેકન્ડ
 millimeter-mercury|મિલિમીટર પારો|mm Hg|mm Hg,પારાનું મિલિમીટર
 inch-mercury|ઇંચ પારો||પારાના ઇંચ
 kilowatt-hour|કિલોવૉટ-કલાક|kWh|kWh

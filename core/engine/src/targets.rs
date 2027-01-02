@@ -144,6 +144,20 @@ impl Session<'_> {
                 Some(picks)
             }))
             .take(128);
+        // A conventional set resolves its members together. Replacing
+        // just one member must not turn it into an unrelated list.
+        let set = |t: &Target| {
+            let Target::Units(units) = t else { return None };
+            let keys = units
+                .iter()
+                .map(|u| unitcast_catalog::key(&factors(u)))
+                .collect::<Vec<_>>();
+            self.engine.catalog.unit_set_of(&keys)
+        };
+        let selected_set = match &self.parsed.tree.kind {
+            Expr::Convert(_, target, _) => set(target),
+            _ => None,
+        };
         let mut all = Vec::<Alternative>::new();
         for choices in combinations {
             let Some(tree) = self.meaning(&choices) else {
@@ -163,6 +177,9 @@ impl Session<'_> {
                 continue;
             };
             let Some(t) = result.target() else { continue };
+            if matches!(t, Target::Units(_)) && selected_set.is_some() && set(t) != selected_set {
+                continue;
+            }
             let symbols = target_units(t)
                 .into_iter()
                 .map(|u| {

@@ -37,8 +37,8 @@ fortnight|fortnayt||
 celsius|Selsiy darajasi|°C|daraja Selsiy,gradus Selsiy,Selsiy,Selsiy gradus,Selsiy bo'yicha,gradus Selsiy bo'yicha,Tselsiy,daraja,gradus,grad
 fahrenheit|Farengeyt darajasi|°F|daraja Farengeyt,gradus Farengeyt,Farengeyt,Farengeyt bo'yicha,Fahrenheit,Farangeyt,daraja,gradus
 degree|burchak gradusi|°|gradus,daraja,grad
-arcminute|yoy daqiqasi|arcmin|&daqiqa,&daq,&minut
-arcsecond|yoy soniyasi|arcsec|&soniya,&son,&sekund
+arcminute|yoy daqiqasi|arcmin|
+arcsecond|yoy soniyasi|arcsec|
 light-speed|yorug‘lik tezligi|c|!c
 standard-gravity|erkin tushish tezlanishi|g₀|
 kilogram-force|kilogramm-kuch|kgk|kgk
@@ -207,8 +207,8 @@ UZS-cent|tiyin||
 +revolution|айланиш,марта айланиш,марта айл.,айл
 +radian|радиан
 +degree|градус,град,бурчак градуси,даража
-+arcminute|ёй дақиқаси,ёй дақ.,&дақиқа,&дақ,&минут
-+arcsecond|ёй сонияси,ёй сон.,&сония,&сон,&секунд
++arcminute|ёй дақиқаси,ёй дақ.
++arcsecond|ёй сонияси,ёй сон.
 +ampere|ампер
 +volt|волт,В
 +farad|фарад

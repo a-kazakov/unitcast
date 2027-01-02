@@ -127,3 +127,4 @@ diopter|one=dioptri;dioptrier|dpt|
 +NOK|norske
 +DKK|kr
 +fluid-ounce|engelsk fluid ounce,engelske fluid ounces
++degree|gr,gr.

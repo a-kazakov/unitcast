@@ -89,3 +89,5 @@ que dia é hoje | December 30, 2026
 cotação do dólar | 1 USD
 2026 em algarismos romanos | 2026 → Roman numerals
 quantos dias tem 2028 | January 1, 2029 − January 1, 2028 → days
+32,12345 gr em gr+min+s | 32,12345 degrees → degrees + arcminutes + arcseconds
+32,12345 g em gr min s | 32,12345 degrees → degrees + arcminutes + arcseconds

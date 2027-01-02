@@ -19,3 +19,7 @@ de, en | 5 Pfund | 5 pounds | [pounds] / 500 grams / GBP / EGP / SDG / SYP / SSP
 nl, en | 5 pond | 5 pounds | [pounds] / 500 grams / GBP / EGP / SDG / SYP / SSP / LBP / GIP / SHP / FKP / CYP / IEP
 da, en | 5 pund | 5 pounds | [pounds] / 500 grams / GBP / EGP / SDG / SYP / SSP / LBP / GIP / CYP / IEP
 fr, en | 5 livres | 5 pounds | [pounds] / 500 grams / GBP / TRY / EGP / SDG / SYP / SSP / LBP / GIP / SHP / FKP / CYP / IEP
+ru | 45 гр | 45 grams | [grams] / degrees / grays
+ru | 45 гр. | 45 grams | [grams] / degrees
+ru | 45 гр в рад | 45 degrees → radians | grams / [degrees] / grays
+ru | 45 гр. в рад | 45 degrees → radians | grams / [degrees]

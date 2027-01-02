@@ -83,3 +83,4 @@ bugün günlerden ne | December 30, 2026
 dolar kuru | 1 USD
 2026 Romen rakamıyla | 2026 → Roman numerals
 2028 kaç gün | January 1, 2029 − January 1, 2028 → days
+32,12345 derece derece+dk+sn | 32,12345 degrees → degrees + arcminutes + arcseconds

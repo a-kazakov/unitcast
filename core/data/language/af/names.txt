@@ -122,3 +122,4 @@ ZAR-cent|Suid-Afrikaanse sent||
 +fluid-ounce|vloeistofonse,vl oz
 >mile/gallon|=VSA-mpg,mpg
 >pound-force/inch^2|=psi
++degree|gr,gr.

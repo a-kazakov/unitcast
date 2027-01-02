@@ -53,8 +53,8 @@ US-cent|one=američki cent;few=američka centa;alone=američki centi;američkih 
 EUR-cent|one=eurocent;few=eurocenta;alone=eurocenti;eurocenti||eurocenta,cent,centa,centi,centima
 penny|one=peni;few=penija;alone=peniji;penija||pens,pensa,pensi
 kopeck|few=kopejke;alone=kopejke;kopejki||kopejka
-arcminute|one=kutna minuta;few=kutne minute;alone=kutne minute;kutnih minuta|kut. min|kutnu minutu,kut. min,&minuta,&minute,&min
-arcsecond|one=kutna sekunda;few=kutne sekunde;alone=kutne sekunde;kutnih sekundi|kut. s|kutnu sekundu,kut. s,&sekunda,&sekunde,&sekundi,&s,&sek
+arcminute|one=kutna minuta;few=kutne minute;alone=kutne minute;kutnih minuta|kut. min|kutnu minutu,kut. min
+arcsecond|one=kutna sekunda;few=kutne sekunde;alone=kutne sekunde;kutnih sekundi|kut. s|kutnu sekundu,kut. s
 watt-hour|one=vatsat;few=vatsata;vatsati|Wh|+vatsat,+vatsata,+vatsati,+vat-sati,+vat-sat
 ampere-hour|one=ampersat;few=ampersata;ampersati|Ah|+ampersat,+ampersata,+ampersati,+amper-sati
 metric-horsepower|one=konjska snaga;few=konjske snage;alone=konjske snage;konjskih snaga|KS|KS,k.s.,konj,konja,konjska snaga
@@ -193,3 +193,4 @@ grain|one=grain;alone=grainovi;graina|one=grain;graina|gr
 +CHF|franku
 +RSD|dinaru
 +HUF|forinti
++degree|st,st.

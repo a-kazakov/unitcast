@@ -4,6 +4,7 @@ mod families;
 mod ranking;
 mod split;
 pub use families::{Families, Form};
+pub use ranking::may_suggest;
 pub use split::split;
 
 use std::collections::{BTreeMap, BTreeSet};

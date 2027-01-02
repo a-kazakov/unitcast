@@ -83,3 +83,4 @@ quintal|Doppelzentner||
 light-speed|Lichtgeschwindigkeit||-fache Lichtgeschwindigkeit,-fache Lichtg.,Lichtgeschw.
 >50 kilogram|Zentner,Zentnern
 >15 minute|Viertelstunde,Viertelstunden
++degree|Gr,Gr.

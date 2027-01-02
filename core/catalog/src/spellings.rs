@@ -234,6 +234,28 @@ impl Language {
                 }
             }
         }
+        // Expand after local names, international forms and set symbols are known.
+        // A contextual spelling never supplies a standalone name or a prefix.
+        let original = builder.items.len();
+        for &(id, source) in &names.parts {
+            let source = reading(source);
+            let mut parts = Vec::new();
+            for item in builder.items.iter().take(original) {
+                if item.reading == source && !item.part {
+                    let mut part = item.clone();
+                    part.reading = reading(id);
+                    part.part = true;
+                    part.name = false;
+                    part.unlikely = false;
+                    part.exact_alternative = false;
+                    parts.push(part);
+                }
+            }
+            if parts.is_empty() || catalog.unit(id).is_none() {
+                return Err(MalformedTable);
+            }
+            builder.items.extend(parts);
+        }
         builder.lengths()?;
         Ok(builder.items)
     }

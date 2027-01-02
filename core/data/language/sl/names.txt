@@ -165,3 +165,4 @@ funt|one=ruski funt;two=ruska funta;few=ruski funti;alone=ruski funti;ruskih fun
 +USD|dolarju
 +CHF|franku
 +HUF|forintu
++degree|st,st.

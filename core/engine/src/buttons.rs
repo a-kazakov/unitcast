@@ -284,10 +284,7 @@ impl Engine {
         let Evaluation::Amount(amount) = evaluation else {
             return vec![];
         };
-        if amount.target.is_some()
-            || amount.dimension.is_none()
-            || matches!(tree.kind, Expr::Convert(..))
-        {
+        if amount.target.is_some() || matches!(tree.kind, Expr::Convert(..)) {
             return vec![];
         }
         let mut seen = response
@@ -301,13 +298,20 @@ impl Engine {
             .filter_map(|a| a.key.as_deref())
             .map(|name| self.usual_key(name));
         let mut edited = q.clone();
-        keys.chain(self.starters(q, p))
+        // Only the converter knows which reciprocal destinations apply.
+        // Fill remaining space with direct conversions of the same dimension,
+        // including named amounts with an empty physical dimension.
+        let source = amount.source.as_ref().map(|_| amount.unit());
+        let extra = self.starters(q, p).into_iter().filter(|key| {
+            self.catalog.expression(key).is_some_and(|u| {
+                self.catalog.dimension(&u).as_ref() == Some(&amount.dimension)
+                    && unitcast_converter::may_suggest(&self.catalog, source.as_deref(), &u)
+            })
+        });
+        keys.chain(extra)
             .filter(|key| seen.insert(key.clone()))
             .filter_map(|key| {
                 let unit = self.catalog.expression(&key)?;
-                if self.catalog.dimension(&unit)? != amount.dimension {
-                    return None;
-                }
                 self.after_amount(&key, &unit, tree, &q.text, &mut edited)
             })
             .take(ROW_SIZE)

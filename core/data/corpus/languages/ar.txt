@@ -63,3 +63,6 @@
 سعر صرف الدولار | 1 USD
 2026 بالأرقام الرومانية | 2026 → Roman numerals
 كم يوم في 2028 | January 1, 2029 − January 1, 2028 → days
+32.12345 درجة إلى درجة+د+ث | 32.12345 degrees → degrees + arcminutes + arcseconds
+32.12345 درجة إلى درجة دقائق ثوان | 32.12345 degrees → degrees + arcminutes + arcseconds
+3.5 ساعة إلى س+د+ث | 3.5 hours → hours + minutes + seconds
