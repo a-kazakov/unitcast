@@ -101,3 +101,4 @@ diopter|one=diottria;diottrie|dpt|
 =ILS||shekel,sheqel
 =BTC||bitcoin
 +liter-per-100-km|l per 100 km,litri per 100 km,l ogni 100 km,litri ogni 100 km,l ai 100 km,litri ai 100 km,litri per 100 chilometri,L/100 km
++degree|gr,gr.,g,grad.

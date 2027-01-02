@@ -24,8 +24,8 @@ fahrenheit|ອົງສາຟາເຣນຮາຍ|°F|ຟາເຣນຮາຍ,
 kelvin|ອົງສາເຄວິນ|K|ເຄວິນ
 degree|ອົງສາມຸມ|°|ອົງສາ
 radian|ເຣດຽນ|rad|ຣາດຽນ
-arcminute|ລິບດາ||&ນາທີ
-arcsecond|ຟິລິບດາ||&ວິນາທີ
+arcminute|ລິບດາ||
+arcsecond|ຟິລິບດາ||
 rai|ໄຮ່|ໄຮ່|
 ngan|ງານ|ງານ|
 wa|ວາ|ວາ|

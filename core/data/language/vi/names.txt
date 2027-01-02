@@ -22,8 +22,8 @@ acre|mẫu Anh|ac|ac,acre
 celsius|độ C||độ Celsius,Celsius,độ xê,độ
 fahrenheit|độ F||độ Fahrenheit,Fahrenheit,độ ép,độ
 degree|độ góc|°|độ
-arcminute|phút góc|arcmin|&phút
-arcsecond|giây góc|arcsec|&giây
+arcminute|phút góc|arcmin|
+arcsecond|giây góc|arcsec|
 metric-horsepower|mã lực|PS|!PS,ngựa,sức ngựa
 horsepower|mã lực Anh|hp|hp
 ounce|ounce||aoxơ,ao-xơ

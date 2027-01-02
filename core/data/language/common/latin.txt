@@ -34,7 +34,7 @@ oil-barrel||bbl|bbl
 acre-foot||acre·ft|
 hectare||ha|ha
 second||s|~s
-minute||min|min
+minute||min|min,!!m
 hour||h|!h
 celsius||°C|!C,°C,° C
 fahrenheit||°F|!F,°F,° F

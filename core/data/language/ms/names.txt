@@ -22,8 +22,8 @@ horsepower|kuasa kuda British|hp|hp,kuasa kuda
 celsius|darjah Celsius||darjah Celcius,Celsius,Celcius,Selsius,darjah C,darjah selsius,darjah
 fahrenheit|darjah Fahrenheit||Fahrenheit,Farenheit,darjah Farenheit,darjah F,darjah
 degree|darjah sudut|°|darjah
-arcminute|minit arka|min arka|min arka,&minit
-arcsecond|saat arka|saat arka|&saat
+arcminute|minit arka|min arka|min arka
+arcsecond|saat arka|saat arka|
 hectopascal|hektopaskal|hPa|hPa,hektopascal
 pascal|paskal|Pa|pascal
 watt-hour|watt jam|Wh|+watt jam,+watt-jam

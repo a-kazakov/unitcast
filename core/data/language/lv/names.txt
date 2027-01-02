@@ -197,3 +197,4 @@ grain|zero=granu;one=grans;alone=grans;grana|zero=granu;one=grans;grana|gr.
 +kilocalorie|kilokalorijā
 +watt|vatā
 +kilowatt|kilovatā
++degree|gr,gr.

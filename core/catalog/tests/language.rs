@@ -395,3 +395,27 @@ fn percent_forms_allow_the_sign_next_to_either_word() {
     }
     assert!(!roles.iter().any(|w| w.phrase.contains("%age")));
 }
+
+#[test]
+fn parts_share_every_local_spelling_including_joined_symbols() {
+    let catalog = Catalog::load().unwrap();
+    for code in language_codes() {
+        let spellings = catalog.language(code).unwrap().spellings(&catalog).unwrap();
+        for (source, part) in [("minute", "arcminute"), ("second", "arcsecond")] {
+            let forms = |unit: &str, contextual: bool| {
+                spellings
+                    .iter()
+                    .filter(|s| {
+                        s.part == contextual
+                            && matches!(s.reading.factors.as_slice(), [(id,1)] if id == unit)
+                            && s.reading.count == integer(1)
+                    })
+                    .map(|s| s.text.as_str())
+                    .collect::<BTreeSet<_>>()
+            };
+            let sources = forms(source, false);
+            assert!(!sources.is_empty(), "{code} {source}");
+            assert_eq!(sources, forms(part, true), "{code} {part}");
+        }
+    }
+}

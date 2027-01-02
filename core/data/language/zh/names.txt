@@ -18,8 +18,8 @@ rankine|兰氏度|°R|蘭氏度
 short-ton|美吨||美噸,短吨,短噸,tn
 tonne|公吨|t|公噸,吨,噸
 long-ton|英吨||英噸,长吨,長噸
-arcminute|角分|角分|&分
-arcsecond|角秒|角秒|&秒
+arcminute|角分|角分|
+arcsecond|角秒|角秒|
 watt-hour|瓦时|Wh|+瓦小时,+瓦時,+瓦小時
 kilowatt-hour|千瓦时|kWh|千瓦時,千瓦小时,千瓦小時,度电,度電
 ampere-hour|安时|Ah|+安時,+安培小时,+安培小時

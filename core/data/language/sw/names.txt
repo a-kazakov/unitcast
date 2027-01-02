@@ -52,8 +52,8 @@ celsius|nyuzi za selsiasi||$nyuzi za selsiasi,$nyuzi selsiasi,$nyuzi joto,$nyuzi
 fahrenheit|nyuzi za farenheiti||$nyuzi za farenheiti,$nyuzi farenheiti,$nyuzi joto,$nyuzi,$nyuzijoto,$digrii,$digrii za farenheiti,$digrii farenheiti,$farenheiti,$farenhaiti,$fahrenheit,digrii za fahrenheit,nyuzi za fahrenheit
 kelvin|kelvini||$kelvini
 degree|digrii za pembe|°|$digrii za pembe,$digrii,$nyuzi
-arcminute|dakika za tao|′|&dakika
-arcsecond|sekunde za tao|″|&sekunde
+arcminute|dakika za tao|′|
+arcsecond|sekunde za tao|″|
 gradian|gradi|gon|
 radian|radiani||$radiani
 revolution|one=mzunguko;mizunguko|rev|$mzunguko,$mizunguko,$raundi

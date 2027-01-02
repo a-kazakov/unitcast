@@ -23,8 +23,8 @@ horsepower|daya kuda Inggris|hp|hp
 celsius|derajat Celsius||derajat Celcius,Celsius,Celcius,Selsius,derajat C,derajat
 fahrenheit|derajat Fahrenheit||Fahrenheit,Farenheit,derajat Farenheit,derajat F,derajat
 degree|derajat sudut|°|derajat
-arcminute|menit busur|mnt busur|mnt busur,&menit
-arcsecond|detik busur|dtk busur|dtk busur,&detik
+arcminute|menit busur|mnt busur|mnt busur
+arcsecond|detik busur|dtk busur|dtk busur
 watt-hour|watt-jam|Wh|+watt-jam,+watt jam
 ampere-hour|ampere-jam|Ah|+ampere-jam,+ampere jam
 person|orang||
@@ -89,3 +89,4 @@ ton-of-oil|ton setara minyak|toe|
 =SAR||riyal,real
 =BTC||bitcoin
 +liter-per-100-km|liter per 100 km,l per 100 km
++degree|der,der.

@@ -94,6 +94,7 @@ pub(crate) struct Names {
     index: BTreeMap<&'static str, usize>,
     pub prefixes: Vec<PrefixName>,
     pub sets: Vec<(&'static str, SetStyle)>,
+    pub parts: Vec<(&'static str, &'static str)>,
     pub aliases: Vec<(&'static str, &'static str)>,
     pub priorities: Vec<(&'static str, &'static str)>,
     pub compounds: Vec<(&'static str, &'static str)>,
@@ -116,7 +117,10 @@ impl Names {
             let body = row.trim_start_matches(mark);
             let (id, fields) = body.split_once('|').unwrap_or((body, ""));
             match mark {
-                '+' => table.aliases.push((id, fields)),
+                '+' => match fields.strip_prefix("&:") {
+                    Some(source) => table.parts.push((id, source)),
+                    None => table.aliases.push((id, fields)),
+                },
                 '*' => table.priorities.push((id, fields)),
                 '>' => table.compounds.push((id, fields)),
                 '=' => table.currencies.push((id, fields)),

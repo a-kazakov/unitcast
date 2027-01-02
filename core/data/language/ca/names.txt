@@ -87,3 +87,4 @@ grain|one=gra;grans|one=gra;grans|gr
 +liter-per-100-km|l als 100 km,litres als 100 km,litres als 100,l als 100,litres cada 100 km,l cada 100 km,l per 100 km,litres per 100 km
 >mile/hour|=mph
 >mile/gallon|=mpg EUA,mpg
++degree|gr,gr.

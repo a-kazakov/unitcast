@@ -148,3 +148,4 @@ funt|one=ruská libra;few=ruské libry;many=ruskej libry;alone=ruské libry;rusk
 +CHF|franku
 +UAH|hrivne
 +HUF|forinte
++degree|st,st.
