@@ -130,6 +130,11 @@ fn a_target_that_does_not_fit_yet_leaves_the_buttons_as_they_are() {
         ("ar", "3 كم", " إلى ل"),
         ("ko", "3km", "를 파"),
         ("ja", "3km", "をポ"),
+        // The parser marks the amount here, and not the letter that does not fit.
+        ("en", "7 L", " to UK q"),
+        ("de", "7 L", " entsprechen US p"),
+        ("es", "7 L", " equivale a US q"),
+        ("ja", "7 L", "から US p"),
     ] {
         let e = engine(&[code], code);
         let r = request(code);
