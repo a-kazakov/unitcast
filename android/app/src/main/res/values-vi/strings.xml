@@ -70,4 +70,10 @@
     <string name="places">Địa điểm</string>
     <string name="names_of_units">Tên đơn vị và ngày tháng</string>
     <string name="libraries">Thư viện</string>
+
+    <string name="crashed">Ứng dụng đã đóng đột ngột</string>
+    <string name="save_report">Lưu báo cáo</string>
+    <string name="share_report">Chia sẻ báo cáo</string>
+    <string name="dismiss">Đóng</string>
+    <string name="with_last_query">Kèm truy vấn gần nhất: %1$s</string>
 </resources>

@@ -70,4 +70,10 @@
     <string name="places">สถานที่</string>
     <string name="names_of_units">ชื่อหน่วยและวันที่</string>
     <string name="libraries">ไลบรารี</string>
+
+    <string name="crashed">แอปปิดลงโดยไม่คาดคิด</string>
+    <string name="save_report">บันทึกรายงาน</string>
+    <string name="share_report">แชร์รายงาน</string>
+    <string name="dismiss">ปิด</string>
+    <string name="with_last_query">พร้อมคำค้นล่าสุด: %1$s</string>
 </resources>

@@ -71,4 +71,10 @@
     <string name="places">Platser</string>
     <string name="names_of_units">Namn på enheter och datum</string>
     <string name="libraries">Bibliotek</string>
+
+    <string name="crashed">Appen stängdes oväntat</string>
+    <string name="save_report">Spara rapport</string>
+    <string name="share_report">Dela rapport</string>
+    <string name="dismiss">Stäng</string>
+    <string name="with_last_query">Med den senaste inmatningen: %1$s</string>
 </resources>

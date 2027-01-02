@@ -70,4 +70,10 @@
     <string name="places">ສະຖານທີ່</string>
     <string name="names_of_units">ຊື່ຫົວໜ່ວຍ ແລະ ວັນທີ</string>
     <string name="libraries">ໄລບຣາຣີ</string>
+
+    <string name="crashed">ແອັບປິດລົງໂດຍບໍ່ຄາດຄິດ</string>
+    <string name="save_report">ບັນທຶກລາຍງານ</string>
+    <string name="share_report">ແບ່ງປັນລາຍງານ</string>
+    <string name="dismiss">ປິດ</string>
+    <string name="with_last_query">ພ້ອມຄຳຖາມຫຼ້າສຸດ: %1$s</string>
 </resources>

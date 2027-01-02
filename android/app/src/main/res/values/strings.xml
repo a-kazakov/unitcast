@@ -91,4 +91,11 @@
     <string name="too_large">The number is too large</string>
     <string name="missing_rate">There is no exchange rate for this currency</string>
     <string name="internal_failure">Calculation failed</string>
+
+    <!-- After a crash. The parameter is the last text in the field, and the whole text belongs to a checkbox. -->
+    <string name="crashed">The app closed unexpectedly</string>
+    <string name="save_report">Save report</string>
+    <string name="share_report">Share report</string>
+    <string name="dismiss">Dismiss</string>
+    <string name="with_last_query">With the last query: %1$s</string>
 </resources>

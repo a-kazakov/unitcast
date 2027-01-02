@@ -1,5 +1,6 @@
 package net.akazakov.unitcast.ui
 
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -381,6 +382,33 @@ class ScreenshotTest {
     @Test
     @Config(qualifiers = "w411dp-h915dp-mdpi")
     fun phone_empty_no_keyboard() = capture("phone_empty_no_keyboard") { show(null, 0) }
+
+    @Test
+    @Config(qualifiers = "w411dp-h915dp-mdpi")
+    fun crash() = capture("crash") { show(null, 340, notice = { Notice("date in seattle") }) }
+
+    @Test
+    @Config(qualifiers = "w411dp-h915dp-mdpi")
+    fun crash_dark() = capture("crash_dark") { show(null, 340, dark = true, notice = { Notice("date in seattle") }) }
+
+    @Test
+    @Config(qualifiers = "ar-rEG-ldrtl-w411dp-h915dp-mdpi")
+    fun arabic_crash() = capture("arabic_crash") {
+        show(null, 340, units = unitsAt("", language = "ar"), notice = { Notice("5 أميال + 300 متر") })
+    }
+
+    /** Long words, large letters and a long query. */
+    @Test
+    @Config(qualifiers = "de-rDE-w360dp-h640dp-mdpi", fontScale = 2f)
+    fun crash_font_200() = capture("crash_font_200") { show(null, 260, notice = { Notice(MANY_WORDS) }) }
+
+    /** What does not fit scrolls. */
+    @Test
+    @Config(qualifiers = "w640dp-h360dp-land-mdpi")
+    fun crash_landscape() = capture("crash_landscape") { show(null, 200, notice = { Notice("date in seattle") }) }
+
+    @Composable
+    private fun Notice(query: String) = CrashNotice(query, withQuery = true, {}, {}, {}, {})
 
     /** An amount in two taps: `50`, then AUD, then USD. */
     @Test

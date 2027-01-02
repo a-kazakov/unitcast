@@ -71,4 +71,10 @@
     <string name="places">Վայրեր</string>
     <string name="names_of_units">Միավորների և ամսաթվերի անուններ</string>
     <string name="libraries">Գրադարաններ</string>
+
+    <string name="crashed">Հավելվածն անսպասելիորեն փակվեց</string>
+    <string name="save_report">Պահել հաշվետվությունը</string>
+    <string name="share_report">Կիսվել հաշվետվությամբ</string>
+    <string name="dismiss">Փակել</string>
+    <string name="with_last_query">Վերջին հարցումով՝ %1$s</string>
 </resources>

@@ -72,4 +72,10 @@
     <string name="places">Lieux</string>
     <string name="names_of_units">Noms des unités et des dates</string>
     <string name="libraries">Bibliothèques</string>
+
+    <string name="crashed">L\'application s\'est fermée de façon inattendue</string>
+    <string name="save_report">Enregistrer le rapport</string>
+    <string name="share_report">Partager le rapport</string>
+    <string name="dismiss">Fermer</string>
+    <string name="with_last_query">Avec la dernière requête : %1$s</string>
 </resources>

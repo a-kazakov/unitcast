@@ -72,4 +72,10 @@
     <string name="places">מקומות</string>
     <string name="names_of_units">שמות של יחידות ותאריכים</string>
     <string name="libraries">ספריות</string>
+
+    <string name="crashed">האפליקציה נסגרה באופן לא צפוי</string>
+    <string name="save_report">שמירת הדוח</string>
+    <string name="share_report">שיתוף הדוח</string>
+    <string name="dismiss">סגירה</string>
+    <string name="with_last_query">עם השאילתה האחרונה: %1$s</string>
 </resources>

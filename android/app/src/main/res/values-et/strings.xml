@@ -71,4 +71,10 @@
     <string name="places">Kohad</string>
     <string name="names_of_units">Ühikute ja kuupäevade nimed</string>
     <string name="libraries">Teegid</string>
+
+    <string name="crashed">Rakendus sulgus ootamatult</string>
+    <string name="save_report">Salvesta aruanne</string>
+    <string name="share_report">Jaga aruannet</string>
+    <string name="dismiss">Sulge</string>
+    <string name="with_last_query">Koos viimase päringuga: %1$s</string>
 </resources>

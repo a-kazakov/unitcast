@@ -136,6 +136,14 @@ class UnitcastViewModelTest {
     }
 
     @Test
+    fun `half of an emoji does not reach the library, which would throw`() = runTest(dispatcher) {
+        val model = model()
+        model.onTextChange("")
+        model.onTextChange("5 km \uD83D")
+        assertEquals("5 km ?", asked.last().first)
+    }
+
+    @Test
     fun `a query counts each of its units once, when it is finished`() = runTest(dispatcher) {
         val data = userData()
         val model = sampleModel(data)

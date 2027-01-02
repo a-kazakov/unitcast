@@ -103,7 +103,9 @@ class UnitcastViewModel(
         viewModelScope.launch { languages.active.drop(1).collect { change(Input::again) } }
     }
 
-    fun onTextChange(text: String) {
+    fun onTextChange(typed: String) {
+        // Some keyboards delete only a half of an emoji. The library does not take the other half, so it gets a `?`.
+        val text = typed.encodeToByteArray().decodeToString()
         val old = input.value
         when (old.text) {
             text -> Unit

@@ -73,4 +73,10 @@
     <string name="places">Místa</string>
     <string name="names_of_units">Názvy jednotek a dat</string>
     <string name="libraries">Knihovny</string>
+
+    <string name="crashed">Aplikace se neočekávaně zavřela</string>
+    <string name="save_report">Uložit hlášení</string>
+    <string name="share_report">Sdílet hlášení</string>
+    <string name="dismiss">Zavřít</string>
+    <string name="with_last_query">S posledním výrazem: %1$s</string>
 </resources>
