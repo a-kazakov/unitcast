@@ -130,6 +130,7 @@ sources | implements | Configuration.Provider | UnitcastApplication | - | the li
 sources | implements | MeasurePolicy | ScreenMeasurePolicy | - | the screen has a layout of its own, and every layout implements this interface
 sources | implements | TextAutoSize | LargestFit | - | the platform rounds the size that it has tried, which cuts off the end of a text
 sources | implements | DropdownMenuPopupPositionProvider | MenuPosition | - | to decide APP-19: menus cover the keyboard, which the default position does not know
+sources | provides | LocalLayoutDirection | ReadingsControl.kt | - | a word inside a formula has the direction of the formula, so that its arrow is at the end of the name
 sources | holds | Clipboard and HapticFeedback | CopyState | - | one tap copies an answer, vibrates and marks it, so its state needs both
 sources | names a kind of answer | Answers.kt | Unix | - | to remove APP-6: one kind of answer has a note in its row
 sources | has | missing | store/title.txt; store/short_description.txt; store/full_description.txt | * -en -ar -zh | to remove APP-14: the store has texts in three languages

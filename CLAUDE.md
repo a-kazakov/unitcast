@@ -14,6 +14,10 @@ Start in the repository root. See [README.md](README.md) for Android prerequisit
 The Rust workspace uses stable Rust and the lockfile under `core/`.
 The independent replay tests use Python 3.11 or newer with the system time zone database.
 
+The machine is shared, and `ci` runs everything anyway. Use as few builds and tests as you can, and check only what
+you really need to know: finish the change first, use a syntax check (`cargo check`, `compileDebugKotlin`) while you
+work, and then run the tests of the parts that changed.
+
 ```bash
 # Core, including the architecture and corpus tests
 rustup component add clippy rustfmt
@@ -35,6 +39,8 @@ android/tools/generate-bindings.sh
 (cd android && ./gradlew :app:testDebugUnitTest :app:verifyRoborazziDebug)  # fake calculator
 (cd android && ./gradlew :bindings:test :rates:test :architecture-tests:test)
 (cd android && ./gradlew :app:connectedDebugAndroidTest)  # running emulator
+(cd android && ./gradlew :device-tests:assembleDebugAndroidTest)
+android/tools/test-release.sh <signed APK> <APK of the tests>  # every control; replaces an installed app
 (cd android && ./gradlew :app:recordRoborazziDebug)  # inspect each changed image
 
 # All test suites together on Linux, including workflow tests (Node.js and jq)
@@ -69,7 +75,8 @@ to `core/` for Rust and Gradle project names under `android/` for Kotlin.
 | `:bindings` | Generated Kotlin API and host library tests | None |
 | `:rates` | Downloads, dated cache and bundled snapshot | `:bindings` |
 | `:app` | Compose UI, device context, settings and persistence | `:bindings`, `:rates` |
-| `:architecture-tests` | Gradle dependency tests | None |
+| `:device-tests` | Tests that use the installed release build like a person | None |
+| `:architecture-tests` | Gradle dependency tests, and what may be implemented of Android and Compose | None |
 
 `module_policies` in `core/architecture/tests/support/mod.rs` and `modulePolicies` in
 `android/architecture-tests` enforce the table. Register and justify new dependencies.
@@ -80,7 +87,7 @@ the catalog tables. See [core/TESTS.md](core/TESTS.md) for the test map.
 ## Workflow
 
 - Branch off current `main`, one purpose for each pull request, update by rebase. Never push to `main`.
-- Merging is squash only. Do not merge without green `ci` and `codex-review`.
+- Merging is squash only. Do not merge without green `ci`, `device` and `codex-review`.
 - `codex-review` is published by the workflow on `main` when the reviewer starts it after a review. A new
   commit has no status until then, so it cannot be merged.
 - Never post a `CODEX-VERDICT` for your own change.

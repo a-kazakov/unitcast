@@ -162,6 +162,11 @@ jobs:
           UNITCAST_FULL_SWEEPS: "1"
         run: cargo test --locked -p unitcast --lib --test all
 
+  # The signed release build on the oldest and the newest Android. Its time is not a part of the limit of the test run.
+  device:
+    name: device
+    uses: ./.github/workflows/device.yml
+
   # `gh pr checks` shows the description of a status, but no annotations. This one is always green.
   test-time:
     name: Say that the tests are slow

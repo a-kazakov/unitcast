@@ -7,6 +7,7 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.toSize
 import org.junit.Assert.assertEquals
@@ -108,6 +109,19 @@ class ScreenLayoutTest {
     @Test
     @Config(qualifiers = "w360dp-h780dp-mdpi", fontScale = 2f)
     fun `narrow phone, large font, the row is above every keyboard`() = checkRow()
+
+    @Test
+    @Config(qualifiers = COMMON_LANDSCAPE)
+    fun `a window without a width during a rotation`() {
+        screen.show(crowded)
+        listOf(0.dp, 1.dp, Margin, Margin * 2, Margin * 3, Margin * 6).forEach { width ->
+            screen.width = width
+            rule.waitForIdle()
+        }
+        screen.width = Dp.Unspecified
+        rule.waitForIdle()
+        screen.assertNothingIsClipped()
+    }
 
     /** From a plain keyboard to a tall one with a strip of suggestions. The answers give way, but never the row. */
     private fun checkRow() {

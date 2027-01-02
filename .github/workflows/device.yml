@@ -1,0 +1,216 @@
+name: device
+
+# Builds the signed release packages and uses the same APK on the oldest and on the newest Android like a
+# person. `ci` calls it with a temporary key, and `release` with the real one. A release publishes the
+# files from here, so nothing is built a second time after the test.
+
+on:
+  workflow_call:
+    inputs:
+      signed:
+        description: Whether to sign with the key of the releases
+        type: boolean
+        default: false
+    secrets:
+      SIGNING_KEYSTORE_BASE64:
+        required: false
+      SIGNING_KEYSTORE_PASSWORD:
+        required: false
+    outputs:
+      checksums:
+        description: SHA-256 of the tested packages, as sha256sum writes them
+        value: ${{ jobs.build.outputs.checksums }}
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build the signed packages
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    outputs:
+      checksums: ${{ steps.checksums.outputs.checksums }}
+    steps:
+      - name: Check that the signing secrets exist
+        if: inputs.signed
+        env:
+          KEYSTORE: ${{ secrets.SIGNING_KEYSTORE_BASE64 }}
+          PASSWORD: ${{ secrets.SIGNING_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE" ] || [ -z "$PASSWORD" ]; then
+            echo "::error::Set the secrets SIGNING_KEYSTORE_BASE64 and SIGNING_KEYSTORE_PASSWORD, then run this workflow again."
+            exit 1
+          fi
+
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up JDK
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      # A release uses nothing but its commit.
+      - name: Restore the files of Gradle
+        if: ${{ !inputs.signed }}
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ hashFiles('android/**/*.gradle.kts', 'android/gradle/**', 'android/gradle.properties') }}
+          restore-keys: gradle-
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+        with:
+          cache-disabled: true
+
+      - name: Install Android SDK packages
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "platforms;android-37.2" "build-tools;36.0.0" "ndk;29.0.14206865"
+          rustup target add aarch64-linux-android armv7-linux-androideabi x86_64-linux-android i686-linux-android
+
+      - name: Build the signed APK, the bundle for the stores and the tests
+        env:
+          SIGNED: ${{ inputs.signed }}
+          SIGNING_KEYSTORE_BASE64: ${{ secrets.SIGNING_KEYSTORE_BASE64 }}
+          SIGNING_KEYSTORE_FILE: ${{ runner.temp }}/release.p12
+          SIGNING_KEYSTORE_PASSWORD: ${{ secrets.SIGNING_KEYSTORE_PASSWORD }}
+        run: |
+          trap 'rm -f "$SIGNING_KEYSTORE_FILE"' EXIT
+          tasks=(:app:assembleRelease :device-tests:assembleDebugAndroidTest)
+          if [ "$SIGNED" = true ]; then
+            printf '%s' "$SIGNING_KEYSTORE_BASE64" | base64 --decode > "$SIGNING_KEYSTORE_FILE"
+            tasks+=(:app:bundleRelease)
+          else
+            SIGNING_KEYSTORE_PASSWORD=$(openssl rand -hex 24)
+            export SIGNING_KEYSTORE_PASSWORD
+            keytool -genkeypair -keystore "$SIGNING_KEYSTORE_FILE" -storetype PKCS12 -alias unitcast \
+              -storepass:env SIGNING_KEYSTORE_PASSWORD -dname CN=Unitcast -keyalg RSA -validity 1
+          fi
+          cd android
+          ./gradlew --no-configuration-cache "${tasks[@]}"
+
+      - name: Verify the signatures and collect the packages
+        id: checksums
+        env:
+          SIGNED: ${{ inputs.signed }}
+        run: |
+          mkdir packages
+          cp android/app/build/outputs/apk/release/app-release.apk packages/unitcast.apk
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose --print-certs packages/unitcast.apk
+          if [ "$SIGNED" = true ]; then
+            cp android/app/build/outputs/bundle/release/app-release.aab packages/unitcast.aab
+            # jarsigner accepts a file with no signature, so check its output instead.
+            jarsigner -verify packages/unitcast.aab | grep "jar verified"
+          fi
+          # These make a crash report readable.
+          gzip -9 -c android/app/build/outputs/mapping/release/mapping.txt > packages/unitcast-mapping.txt.gz
+          for target in aarch64-linux-android armv7-linux-androideabi x86_64-linux-android i686-linux-android; do
+            install -D "core/target/$target/release/libunitcast_bindings.so" "symbols/$target/libunitcast_bindings.so"
+          done
+          tar -czf packages/unitcast-native-symbols.tar.gz -C symbols .
+          cd packages
+          { echo "checksums<<END"; sha256sum -- *; echo END; } | tee -a "$GITHUB_OUTPUT"
+
+      - name: Keep the packages
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: unitcast-release
+          path: packages
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Keep the tests
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: device-tests
+          path: android/device-tests/build/outputs/apk/androidTest/debug/*.apk
+          if-no-files-found: error
+          retention-days: 14
+
+  test:
+    name: Use the app on ${{ matrix.android }}, ${{ matrix.part }}
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        android: [Android 8, Android 17]
+        # The long tests have separate parts, and the last one runs everything else.
+        part: [as installed, on its side, from right to left, life cycle, the others]
+        include:
+          - part: as installed
+            tests: class net.akazakov.unitcast.device.EveryControlTest#asItIsInstalled
+          - part: on its side
+            tests: class net.akazakov.unitcast.device.EveryControlTest#onItsSide
+          - part: from right to left
+            tests: class net.akazakov.unitcast.device.EveryControlTest#darkAndLargeFromRightToLeft
+          - part: life cycle
+            tests: class net.akazakov.unitcast.device.LifeCycleTest#everyPlace
+          - part: the others
+            tests: >-
+              notClass net.akazakov.unitcast.device.EveryControlTest#asItIsInstalled,net.akazakov.unitcast.device.EveryControlTest#onItsSide,net.akazakov.unitcast.device.EveryControlTest#darkAndLargeFromRightToLeft,net.akazakov.unitcast.device.LifeCycleTest#everyPlace
+          - android: Android 8
+            image: system-images;android-26;google_apis;x86_64
+            arguments: ""
+          - android: Android 17
+            image: system-images;android-37.2;default;x86_64
+            # The graphics driver in this image needs this to pass on frames. The emulator does not enable it.
+            arguments: -feature GLDMA,GLDMA2,GLDirectMem,HasSharedSlotsHostMemoryAllocator
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Get the packages and the tests
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: files
+
+      - name: Check that these are the packages of the build
+        env:
+          CHECKSUMS: ${{ needs.build.outputs.checksums }}
+        working-directory: files/unitcast-release
+        run: sha256sum --check --strict <<< "$CHECKSUMS"
+
+      - name: Start the device
+        env:
+          ARGUMENTS: ${{ matrix.arguments }}
+          IMAGE: ${{ matrix.image }}
+        run: |
+          read -ra arguments <<< "$ARGUMENTS"
+          android/tools/start-emulator.sh "$IMAGE" pixel_6 -memory 3072 -partition-size 6144 "${arguments[@]}"
+
+      - name: Use the app like a person
+        env:
+          PART: ${{ matrix.part }}
+          TESTS: ${{ matrix.tests }}
+        run: |
+          export PATH="$ANDROID_HOME/platform-tools:$PATH"
+          status=0
+          # Below the job limit, so the log is kept.
+          timeout 50m android/tools/test-release.sh files/unitcast-release/unitcast.apk files/device-tests/*.apk \
+            -e ${TESTS% *} "${TESTS#* }" || status=$?
+          echo "The device test took ${SECONDS}s on ${{ matrix.android }}, $PART" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$status" != 0 ]; then adb logcat -d > logcat.txt; adb exec-out screencap -p > screen.png; fi
+          exit "$status"
+
+      - name: Keep the log of the device
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: log ${{ matrix.android }} ${{ matrix.part }}
+          path: |
+            logcat.txt
+            screen.png
+            emulator.log
+          retention-days: 7
