@@ -100,10 +100,10 @@ internal object Phone {
         return screen
     }
 
-    /** The first screen that [isThere], or the last one if none comes. */
-    fun waitFor(millis: Long = WAIT_MILLIS, isThere: (Screen) -> Boolean): Screen {
+    /** The first screen that [isThere], beginning with the [current] one, or the last one if none comes. */
+    fun waitFor(millis: Long = WAIT_MILLIS, current: Screen = settled(), isThere: (Screen) -> Boolean): Screen {
         val end = SystemClock.uptimeMillis() + millis
-        var screen = settled()
+        var screen = current
         while (!isThere(screen) && SystemClock.uptimeMillis() < end) screen = settled()
         return screen
     }

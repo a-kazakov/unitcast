@@ -196,7 +196,7 @@ internal class Walk(private val gestures: List<Gesture> = Gesture.entries, priva
         val kinds = controls.map { it.kind }
         fun isThere(now: Screen) = now.page == place.page && now.controls.any { it.kind in kinds }
         return listOf(place.way, place.before).distinct().firstNotNullOfOrNull { way ->
-            follow(way)?.let { Phone.waitFor(Phone.SETTLE_MILLIS, ::isThere) }?.takeIf(::isThere)
+            follow(way)?.let { Phone.waitFor(Phone.SETTLE_MILLIS, it, ::isThere) }?.takeIf(::isThere)
         }
     }
 
@@ -211,7 +211,7 @@ internal class Walk(private val gestures: List<Gesture> = Gesture.entries, priva
 
     /** Returns the screen after this [step], or null if the app has ended or has no place for it. */
     fun take(step: Step, before: Screen = Phone.settled()): Screen? {
-        val ready = if (step.fits(before)) before else Phone.waitFor(Phone.SETTLE_MILLIS, step::fits)
+        val ready = if (step.fits(before)) before else Phone.waitFor(Phone.SETTLE_MILLIS, isThere = step::fits)
         if (!step.fits(ready)) return null
         step.perform(ready)
         steps = steps + step
@@ -240,7 +240,7 @@ internal class Walk(private val gestures: List<Gesture> = Gesture.entries, priva
     private companion object {
         const val TAG = "Unitcast"
         const val LONGEST_LIST = 30
-        const val LONGEST_WALK_MILLIS = 45 * 60_000L
+        const val LONGEST_WALK_MILLIS = 70 * 60_000L
 
         /** An answer, words with several readings, and a mistake. */
         val texts = listOf("5 ft 4 in + 8 cm", "3 pounds", "5 foo")
